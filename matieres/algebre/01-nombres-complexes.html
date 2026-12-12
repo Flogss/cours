@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1 — Nombres complexes</title>
+<meta name="description" content="Version simple : forme a + ib, module, conjugué, forme exponentielle, grandes puissances, racines carrées et n-ièmes, second degré, ensembles de points — TD 1.1 et 1.2 (♦) corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algèbre générale · SM102 · Chapitre 1 · version simple</p>
+  <h1>Nombres complexes</h1>
+  <ul class="objectifs">
+    <li>Calculer avec i comme avec une lettre, en remplaçant \(i^2\) par −1.</li>
+    <li>Voir un complexe comme un point du plan (distance et angle).</li>
+    <li>Calculer des grandes puissances, des racines, résoudre \(az^2 + bz + c = 0\).</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>La forme a + ib : calculer avec i</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>i est un nombre « inventé » tel que \(i^2 = -1\). On calcule avec i comme avec x en algèbre, et à chaque fois qu'on voit \(i^2\), on le remplace par −1.</p>
+  <p>Un complexe \(z = a + ib\), c'est le <strong>point (a, b)</strong> du plan : a = abscisse (partie réelle), b = ordonnée (partie imaginaire). Exemple : 3 + 4i est le point (3, 4).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Notion</th><th>Formule</th><th>Exemple avec z = 3 + 4i</th></tr>
+  <tr><td>Partie réelle / imaginaire</td><td>Re z = a, Im z = b</td><td>Re = 3, Im = 4</td></tr>
+  <tr><td>Conjugué (symétrique / axe x)</td><td>\(\bar z = a - ib\)</td><td>3 − 4i</td></tr>
+  <tr><td>Module (distance à O)</td><td>\(|z| = \sqrt{a^2 + b^2}\)</td><td>\(\sqrt{9 + 16} = 5\)</td></tr>
+  <tr><td>Astuce</td><td>\(z\bar z = a^2 + b^2\) (un réel !)</td><td>\((3 + 4i)(3 - 4i) = 25\)</td></tr>
+  <tr><td>Inverse</td><td>\(\frac1z = \frac{\bar z}{|z|^2}\)</td><td>\(\frac{3 - 4i}{25}\)</td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Puissances de i : un cycle de 4</h4>
+  <p>\(i^1 = i\), \(i^2 = -1\), \(i^3 = -i\), \(i^4 = 1\), puis ça recommence. Pour \(i^{49}\) : 49 = 4 × 12 + 1, reste 1, donc \(i^{49} = i\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Diviser deux complexes</h4>
+  <div class="enonce"><p>Écrire \(z = \dfrac{4 + i}{3 + 2i}\) sous la forme a + ib.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>L'astuce :</b> on multiplie en haut et en bas par le conjugué du bas, \(3 - 2i\). Le bas devient un réel.</li>
+      <li><b>Le bas :</b> \((3 + 2i)(3 - 2i) = 9 + 4 = 13\).</li>
+      <li><b>Le haut :</b> \((4 + i)(3 - 2i) = 12 - 8i + 3i - 2i^2 = 12 - 5i + 2 = 14 - 5i\).</li>
+    </ol>
+    <p class="res">\(z = \frac{14}{13} - \frac{5}{13}i\). Vérif : \(|z| = \frac{|4 + i|}{|3 + 2i|} = \frac{\sqrt{17}}{\sqrt{13}}\) ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>La forme exponentielle : distance et angle</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Pour situer un point, on peut donner ses coordonnées (a, b), ou bien dire « <strong>à quelle distance</strong> de O et <strong>dans quelle direction</strong> » (comme un radar). C'est \(z = re^{i\theta}\) : r = distance (module), θ = angle (argument).</p>
+  <p>Pourquoi c'est utile ? Pour multiplier, on <strong>multiplie les distances</strong> et on <strong>additionne les angles</strong>. Les grandes puissances deviennent faciles.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Passer de a + ib à \(re^{i\theta}\)</h4>
+  <ol>
+    <li>\(r = \sqrt{a^2 + b^2}\).</li>
+    <li>Trouver θ avec \(\cos\theta = \frac ar\) et \(\sin\theta = \frac br\) (cercle trigo).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Mettre 1 + i sous forme exponentielle</h4>
+  <div class="enonce"><p>z = 1 + i.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Distance :</b> \(r = \sqrt{1 + 1} = \sqrt2\).</li>
+      <li><b>Angle :</b> \(\cos\theta = \frac{1}{\sqrt2} = \frac{\sqrt2}{2}\) et \(\sin\theta = \frac{\sqrt2}{2}\) : c'est \(\theta = \frac\pi4\) (45°, normal, le point (1, 1) est sur la diagonale).</li>
+    </ol>
+    <p class="res">\(1 + i = \sqrt2\,e^{i\pi/4}\).</p>
+  </div>
+</div>
+
+<div class="bloc astuce">
+  <h4>À connaître (ça revient tout le temps)</h4>
+  <p>\(1 + i = \sqrt2e^{i\pi/4}\) ; \(1 - i = \sqrt2e^{-i\pi/4}\) ; \(\sqrt3 + i = 2e^{i\pi/6}\) ; \(1 + i\sqrt3 = 2e^{i\pi/3}\) ; \(i = e^{i\pi/2}\) ; \(-1 = e^{i\pi}\) ; \(-i = e^{-i\pi/2}\).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Opération</th><th>Règle</th><th>Exemple</th></tr>
+  <tr><td>Produit</td><td>distances ×, angles +</td><td>\(2e^{i\pi/3} \times 3e^{i\pi/6} = 6e^{i\pi/2} = 6i\)</td></tr>
+  <tr><td>Quotient</td><td>distances ÷, angles −</td><td>\(\frac{2e^{i\pi/3}}{2e^{i\pi/6}} = e^{i\pi/6}\)</td></tr>
+  <tr><td>Puissance (Moivre)</td><td>\((re^{i\theta})^n = r^ne^{in\theta}\)</td><td>\((\sqrt2e^{i\pi/4})^4 = 4e^{i\pi} = -4\)</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Une puissance énorme</h4>
+  <div class="enonce"><p>Calculer \((1 + i)^{150}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forme exponentielle :</b> \(1 + i = \sqrt2e^{i\pi/4}\).</li>
+      <li><b>Puissance :</b> \((\sqrt2)^{150} = 2^{75}\) et l'angle × 150 : \(\frac{150\pi}{4} = 37{,}5\pi\).</li>
+      <li><b>Enlever les tours complets</b> (2π = 1 tour) : \(37{,}5\pi = 36\pi + 1{,}5\pi\). 36π = 18 tours, on les jette. Il reste \(\frac{3\pi}{2}\) (vers le bas).</li>
+      <li><b>Lire :</b> \(e^{i3\pi/2} = -i\).</li>
+    </ol>
+    <p class="res">\((1 + i)^{150} = -2^{75}i\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Racines et équations du second degré</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Dans ℂ, <strong>tout</strong> nombre a des racines carrées, même −16 : \((4i)^2 = 16i^2 = -16\). Donc \(az^2 + bz + c = 0\) a toujours des solutions, même si Δ &lt; 0.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Racine carrée de w = α + iβ</h4>
+  <p>On cherche z = a + ib avec \(z^2 = w\). Trois équations :</p>
+  <ol>
+    <li>\(a^2 - b^2 = \alpha\) (parties réelles) ;</li>
+    <li>\(a^2 + b^2 = |w|\) (modules) ;</li>
+    <li>\(2ab = \beta\) (parties imaginaires) : son <strong>signe</strong> dit si a et b ont le même signe.</li>
+  </ol>
+  <p>On additionne 1 et 2 pour trouver \(a^2\), on soustrait pour \(b^2\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Équation du second degré avec Δ complexe</h4>
+  <div class="enonce"><p>\(z^2 - (1 + i)z + 3i - 6 = 0\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Δ = b² − 4ac :</b> \((1 + i)^2 - 4(3i - 6)\). Or \((1 + i)^2 = 1 + 2i + i^2 = 2i\). Donc \(\Delta = 2i - 12i + 24 = 24 - 10i\).</li>
+      <li><b>Racine de Δ :</b> \(a^2 - b^2 = 24\) et \(a^2 + b^2 = \sqrt{24^2 + 10^2} = \sqrt{676} = 26\).</li>
+      <li><b>Résoudre :</b> en additionnant, \(2a^2 = 50\), \(a^2 = 25\). En soustrayant, \(b^2 = 1\). Comme 2ab = −10 &lt; 0, a et b de signes contraires : \(\delta = 5 - i\).</li>
+      <li><b>Solutions :</b> \(z = \frac{(1 + i) \pm (5 - i)}{2}\) : \(z_1 = \frac{6}{2} = 3\) et \(z_2 = \frac{-4 + 2i}{2} = -2 + i\).</li>
+    </ol>
+    <p class="res">Vérif : \(3^2 - (1 + i) \times 3 + 3i - 6 = 9 - 3 - 3i + 3i - 6 = 0\) ✔.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Racines n-ièmes de \(w = \rho e^{i\varphi}\)</h4>
+  <p>Il y en a <strong>exactement n</strong>. Elles ont toutes la distance \(\sqrt[n]\rho\), et les angles \(\frac{\varphi}{n} + \frac{2k\pi}{n}\) (k = 0, 1, …, n − 1). Sur un dessin, elles forment un polygone régulier (3 → triangle, 4 → carré, 6 → hexagone).</p>
+</div>
+
+<div class="exemple">
+  <h4>Les racines cubiques de 8i</h4>
+  <div class="enonce"><p>Résoudre \(z^3 = 8i\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forme exponentielle :</b> \(8i = 8e^{i\pi/2}\).</li>
+      <li><b>Distance :</b> \(\sqrt[3]8 = 2\).</li>
+      <li><b>Angles :</b> \(\frac{\pi/2}{3} = \frac\pi6\), puis on ajoute \(\frac{2\pi}{3}\) (un tiers de tour) : \(\frac\pi6\), \(\frac{5\pi}{6}\), \(\frac{3\pi}{2}\).</li>
+    </ol>
+    <p class="res">\(2e^{i\pi/6} = \sqrt3 + i\), \(2e^{5i\pi/6} = -\sqrt3 + i\), \(2e^{3i\pi/2} = -2i\). Vérif : \((-2i)^3 = -8i^3 = 8i\) ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 1.1 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>Forme algébrique : a, b, d, e, f</summary>
+  <div class="enonce"><p>Calculer la partie réelle, la partie imaginaire, le module, le conjugué et l'inverse de :</p><p>a) \(z_1 = (3 + i)(2 - 3i)\) ; b) \(z_2 = (1 + i)(3 - 4i)(1 - i)(3 + 4i)\) ; d) \(z_4 = \frac{1 + i}{i}\) ; e) \(z_5 = \frac{4 + i}{3 + 2i}\) ; f) \(z_6 = (1 + i)^{150} - (1 - i)^{1240}\).</p></div>
+  <div class="indices" hidden>
+    <p>Un complexe s'écrit \(z = a + ib\) avec \(i^2 = -1\) : \(a\) est la partie réelle, \(b\) la partie imaginaire. Le conjugué est \(\bar z = a - ib\).</p>
+    <p>Module : \(|z| = \sqrt{a^2 + b^2}\). Et \(z\bar z = a^2 + b^2\), donc l'inverse vaut \(\dfrac1z = \dfrac{\bar z}{a^2 + b^2}\).</p>
+    <p>D'abord mettre \(z\) sous la forme \(a + ib\) (développer, ou multiplier en haut et en bas par le conjugué du dénominateur). Ensuite seulement : lire Re et Im, puis module, conjugué, inverse. Pour une grande puissance (f), passer en forme exponentielle.</p>
+    <p>a) Développe \((3 + i)(2 - 3i)\) (4 produits) puis remplace \(i^2\) par −1. b) Ne développe pas tout : regroupe \((1 + i)(1 - i)\) et \((3 - 4i)(3 + 4i)\), ce sont des produits \(z\bar z\).</p>
+    <p>a) \((3 + i)(2 - 3i) = 6 - 9i + 2i - 3i^2 = 9 - 7i\) : Re = 9, Im = −7. Il reste \(|z| = \sqrt{9^2 + 7^2}\), le conjugué \(9 + 7i\) et l'inverse \(\dfrac{9 + 7i}{130}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Pour cinq nombres complexes donnés par des produits, des quotients ou des puissances : partie réelle, partie imaginaire, module, conjugué et inverse.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Mettre chaque nombre sous la forme \(a + ib\) : développer les produits (en regroupant les conjugués), multiplier haut et bas par le conjugué du dénominateur, passer en exponentielle pour les grandes puissances.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(i^2 = -1\) ; \((a + ib)(a - ib) = a^2 + b^2\) ; \(|a + ib| = \sqrt{a^2 + b^2}\) ; \(\frac1z = \frac{\bar z}{|z|^2}\) ; \(\left|\frac{z}{w}\right| = \frac{|z|}{|w|}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Développer :</b> \(6 - 9i + 2i - 3i^2 = 6 - 7i + 3 = 9 - 7i\). Module \(\sqrt{81 + 49} = \sqrt{130}\). Conjugué 9 + 7i. Inverse \(\frac{9 + 7i}{130}\).</li>
+      <li><b>b) Regrouper les conjugués</b> (au lieu de tout développer) : \((1 + i)(1 - i) = 1 + 1 = 2\) et \((3 - 4i)(3 + 4i) = 9 + 16 = 25\). Donc \(z_2 = 50\) : réel, module 50, conjugué 50, inverse \(\frac1{50}\).</li>
+      <li><b>d)</b> \(\frac1i = -i\) (car \(i \times (-i) = -i^2 = 1\)). Donc \((1 + i)(-i) = -i - i^2 = 1 - i\). Module √2, conjugué 1 + i, inverse \(\frac{1 + i}{2}\).</li>
+      <li><b>e)</b> On multiplie haut et bas par le conjugué du bas, \(3 - 2i\) : haut \((4 + i)(3 - 2i) = 12 - 8i + 3i - 2i^2 = 14 - 5i\) ; bas \((3 + 2i)(3 - 2i) = 9 + 4 = 13\). Donc \(z_5 = \frac{14 - 5i}{13}\) : partie réelle \(\frac{14}{13}\), partie imaginaire \(-\frac{5}{13}\). Module \(\frac{|4 + i|}{|3 + 2i|} = \frac{\sqrt{17}}{\sqrt{13}} = \sqrt{\frac{17}{13}}\). Conjugué \(\frac{14 + 5i}{13}\). Inverse \(\frac{3 + 2i}{4 + i}\) : on multiplie par \(4 - i\), haut \(12 - 3i + 8i - 2i^2 = 14 + 5i\), bas \(16 + 1 = 17\), donc \(\frac{14 + 5i}{17}\).</li>
+      <li><b>f)</b> \(1 + i = \sqrt2e^{i\pi/4}\), donc \((1 + i)^{150} = (\sqrt2)^{150}e^{i150\pi/4} = 2^{75}e^{i\,75\pi/2}\). Or \(\frac{75\pi}{2} = 36\pi + \frac{3\pi}{2}\) (18 tours en plus) et \(e^{3i\pi/2} = -i\) : \((1 + i)^{150} = -2^{75}i\). De même \(1 - i = \sqrt2e^{-i\pi/4}\), donc \((1 - i)^{1240} = 2^{620}e^{-i310\pi}\) ; 310π = 155 tours, donc = \(2^{620}\). \(z_6 = -2^{620} - 2^{75}i\), conjugué \(-2^{620} + 2^{75}i\), module \(\sqrt{2^{1240} + 2^{150}}\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Multiplier par le conjugué du bas rend le dénominateur réel (\(a^2 + b^2\)) : on peut alors séparer partie réelle et partie imaginaire.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier que \(i^2 = -1\) en développant (\(-3i^2 = +3\)).</li><li>Écrire \(\frac{1}{a + ib} = \frac1a + \frac1{ib}\).</li><li>Développer \((1 + i)^{150}\) au lieu de passer en exponentielle.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Quotient ⟶ conjugué du bas ; produit ⟶ regrouper \(z\bar z\) ; grande puissance ⟶ forme exponentielle ; inverse ⟶ \(\frac{\bar z}{|z|^2}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \((9 - 7i) \times \frac{9 + 7i}{130} = \frac{81 + 49}{130} = 1\) ✔ (l'inverse est juste).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Forme algébrique, module, conjugué et inverse de \(z = (2 + i)(1 - 2i)\). <i>Réponses :</i> \(4 - 3i\) ; module 5 ; conjugué \(4 + 3i\) ; inverse \(\frac{4 + 3i}{25}\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2–3 ♦</span>Formes exponentielles, modules</summary>
+  <div class="enonce"><p><strong>Ex. 2</strong> — Forme exponentielle de : a) \(1 - i\) ; b) \((\sqrt3 + i)^2\) ; c) \(\frac{1 + i\sqrt3}{\sqrt3 + i}\) ; d) \(\left(\frac{1 + i\sqrt3}{2}\right)^{66}\) ; e) \(\frac{15e^{i\frac{13\pi}{5}}}{27e^{i\frac{8\pi}{5}}}\).</p><p><strong>Ex. 3 a)</strong> — Trouver, avec le moins de calculs possible, le module de \(z = (3 + 4i)^{10}\).</p></div>
+  <div class="indices" hidden>
+    <p>Forme exponentielle : \(z = re^{i\theta}\), où \(r = |z|\) est la distance à l'origine et \(\theta\) l'angle (l'argument), défini à \(2\pi\) près.</p>
+    <p>\(\cos\theta = \dfrac{a}{r}\), \(\sin\theta = \dfrac{b}{r}\). Produit : on multiplie les distances et on ajoute les angles ; quotient : on divise et on soustrait ; puissance : \((re^{i\theta})^n = r^ne^{in\theta}\).</p>
+    <p>Mettre chaque morceau simple (\(1 - i\), \(\sqrt3 + i\), \(1 + i\sqrt3\)…) en forme exponentielle, appliquer les règles, puis enlever les tours complets (multiples de \(2\pi\)).</p>
+    <p>2 a) \(r = |1 - i| = \sqrt2\) ; cherche l'angle de cosinus \(\frac{\sqrt2}{2}\) et de sinus \(-\frac{\sqrt2}{2}\). 3 a) Inutile de développer : \(|z^{10}| = |z|^{10}\).</p>
+    <p>2 a) \(\theta = -\frac\pi4\) donc \(1 - i = \sqrt2e^{-i\pi/4}\). 2 b) \(\sqrt3 + i = 2e^{i\pi/6}\) ; au carré : distance \(2^2 = 4\), angle \(2 \times \frac\pi6 = \frac\pi3\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Écrire des nombres complexes sous la forme \(re^{i\theta}\) (module et argument), y compris des quotients et des puissances ; trouver un module sans développer.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Pour \(a + ib\) : module \(r = \sqrt{a^2 + b^2}\), puis \(\cos\theta = \frac ar\), \(\sin\theta = \frac br\). Pour un produit, un quotient ou une puissance : écrire chaque morceau en exponentielle puis multiplier les modules et additionner les angles.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(re^{i\theta} \cdot se^{i\varphi} = rse^{i(\theta + \varphi)}\) ; \((re^{i\theta})^n = r^ne^{in\theta}\) ; \(|z^n| = |z|^n\) ; angles remarquables \(\frac\pi6, \frac\pi4, \frac\pi3\) ; \(e^{2ik\pi} = 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>2 a)</b> Distance √2 ; cos θ = \(\frac{\sqrt2}{2}\), sin θ = \(-\frac{\sqrt2}{2}\) : θ = \(-\frac\pi4\). \(1 - i = \sqrt2e^{-i\pi/4}\).</li>
+      <li><b>2 b)</b> \(\sqrt3 + i = 2e^{i\pi/6}\). Au carré : distance 4, angle \(\frac{2\pi}{6} = \frac\pi3\). Résultat \(4e^{i\pi/3}\).</li>
+      <li><b>2 c)</b> \(\frac{2e^{i\pi/3}}{2e^{i\pi/6}}\) : distances 2 ÷ 2 = 1, angles \(\frac\pi3 - \frac\pi6 = \frac\pi6\). Résultat \(e^{i\pi/6}\).</li>
+      <li><b>2 d)</b> \(\frac{1 + i\sqrt3}{2} = e^{i\pi/3}\). Puissance 66 : angle \(22\pi\) = 11 tours, donc \(e^{0} = 1\).</li>
+      <li><b>2 e)</b> \(\frac{15}{27} = \frac59\), angles \(\frac{13\pi}{5} - \frac{8\pi}{5} = \pi\). \(\frac59e^{i\pi} = -\frac59\).</li>
+      <li><b>3 a)</b> Le module d'une puissance = la puissance du module : \(|3 + 4i| = 5\), donc \(5^{10} = 9\,765\,625\). Aucun développement !</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">En exponentielle, multiplier revient à multiplier les distances et additionner les angles : une puissance 66 devient un simple « 66 fois l'angle », puis on enlève les tours complets.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Prendre \(\theta = \frac\pi4\) pour \(1 - i\) (le sinus est négatif : \(-\frac\pi4\)).</li><li>Oublier de retirer les tours complets (\(22\pi\) = 11 tours).</li><li>Développer \((3 + 4i)^{10}\) pour trouver son module.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Forme exponentielle : module, puis angle par \(\cos\) et \(\sin\) (vérifier le quadrant) ; produits et puissances directement en exponentielle.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">2 b) \((\sqrt3 + i)^2 = 3 + 2\sqrt3 i - 1 = 2 + 2\sqrt3 i = 4\left(\frac12 + i\frac{\sqrt3}2\right) = 4e^{i\pi/3}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Forme exponentielle de \(-1 + i\) ; valeur de \((1 + i)^8\) ; module de \((1 + 2i)^6\). <i>Réponses :</i> \(\sqrt2e^{3i\pi/4}\) ; \((\sqrt2)^8e^{2i\pi} = 16\) ; \((\sqrt5)^6 = 125\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="la-forme-a-ib-calculer-avec-i la-forme-exponentielle-distance-et-angle">
+  <summary><span class="tag">Ex. 5–6 ♦</span>Ensembles de points</summary>
+  <div class="enonce"><p><strong>Ex. 5</strong> — Tracer l'ensemble des points z tels que : a) \(\text{Re}(z) = \text{Im}(z)\) ; b) \(\text{Re}(z) = 2\) et \(\text{Re}(z) \gt \text{Im}(z)\).</p><p><strong>Ex. 6</strong> — Repérer dans le plan l'ensemble des points z tels que : a) \(|z| \leq 1\) ; c) \(|z - (2 + i)| = 1\).</p></div>
+  <div class="indices" hidden>
+    <p>On place \(z = x + iy\) au point de coordonnées \((x, y)\) : \(\text{Re}(z) = x\) et \(\text{Im}(z) = y\).</p>
+    <p>\(|z - A|\) est la distance entre le point \(z\) et le point \(A\). Donc \(|z - A| = r\) : cercle de centre \(A\), de rayon \(r\) ; \(|z - A| \le r\) : disque, bord compris.</p>
+    <p>Traduire chaque condition en équation ou inéquation sur \(x\) et \(y\), puis reconnaître une figure connue : droite, demi-plan, cercle, disque.</p>
+    <p>5 a) \(\text{Re}(z) = \text{Im}(z)\) s'écrit \(x = y\) : quelle droite ? 6 c) Le nombre \(2 + i\) est le point \(A(2, 1)\) : lis \(|z - (2 + i)| = 1\) comme une distance.</p>
+    <p>5 a) \(x = y\) : la droite \(y = x\). 5 b) \(x = 2\) et \(x \gt y\) donnent \(y \lt 2\) : la partie de la droite verticale \(x = 2\) située sous le point (2, 2), ce point exclu.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Décrire et tracer des ensembles de points \(z\) du plan définis par une égalité ou une inégalité sur \(\text{Re}\), \(\text{Im}\) ou un module.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Écrire \(z = x + iy\) et traduire en équation sur \(x\) et \(y\) ; lire \(|z - a|\) comme la distance entre le point \(z\) et le point \(a\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\text{Re}(x + iy) = x\), \(\text{Im}(x + iy) = y\) ; \(|z - a| = r\) : cercle de centre \(a\), rayon \(r\) ; \(|z - a| \le r\) : disque fermé ; \(|z - a| = |z - b|\) : médiatrice de \([ab]\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <figure class="graphe" data-x="-1.5,3.5" data-y="-1.5,3" data-f="x ; x>=-1 && x<=1 ? sqrt(1-x*x) : NaN ; x>=-1 && x<=1 ? -sqrt(1-x*x) : NaN ; x>=1 && x<=3 ? 1+sqrt(1-(x-2)**2) : NaN ; x>=1 && x<=3 ? 1-sqrt(1-(x-2)**2) : NaN" data-pts="2,2,o"></figure>
+    <div class="bloc astuce"><h4>Le truc</h4><p>On écrit z = x + iy, puis on traduit en équation sur x et y. Et \(|z - A|\) = distance entre z et le point A.</p></div>
+    <ol class="etapes">
+      <li><b>5 a)</b> x = y : la droite y = x (la diagonale).</li>
+      <li><b>5 b)</b> x = 2 et 2 &gt; y : la droite verticale x = 2, seulement sous le point (2, 2) (exclu).</li>
+      <li><b>6 a)</b> Distance à O ≤ 1 : le disque de centre O et de rayon 1 (bord compris).</li>
+      <li><b>6 c)</b> Distance à (2, 1) égale à 1 : le cercle de centre (2, 1) et de rayon 1.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un module de différence est une distance : les conditions sur \(|z - a|\) deviennent des cercles, des disques ou des médiatrices, sans calcul.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Lire \(|z - (2 + i)| = 1\) comme un cercle de centre \((-2, -1)\).</li><li>Oublier d'exclure le point \((2, 2)\) dans 5 b) (inégalité stricte).</li><li>Confondre cercle (=) et disque (≤).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Ensembles de points : \(z = x + iy\) pour \(\text{Re}\)/\(\text{Im}\) ; distance pour les modules.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">6 c) le point \(z = 3 + i\) est à distance \(|1| = 1\) de \(2 + i\) : il est bien sur le cercle ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Décrire : \(|z - i| = 2\) ; \(\text{Im}(z) = 1\) ; \(|z - 1| = |z + 1|\). <i>Réponses :</i> cercle de centre \((0, 1)\) et de rayon 2 ; droite horizontale \(y = 1\) ; médiatrice de \([-1, 1]\), c'est-à-dire l'axe imaginaire.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 1.2 corrigés pas à pas</h2>
+
+<details class="exo" data-notions="la-forme-a-ib-calculer-avec-i racines-et-equations-du-second-degre">
+  <summary><span class="tag">Ex. 7–8 ♦</span>Équation linéaire, racines carrées</summary>
+  <div class="enonce"><p><strong>Ex. 7 a)</strong> — Résoudre \((2 + i)z = 2 - i\) (forme algébrique).</p><p><strong>Ex. 8</strong> — Trouver les racines carrées de : a) \(-3 - 4i\) ; b) \(i\) ; c) \(9(1 + i)^{10}\).</p></div>
+  <div class="indices" hidden>
+    <p>Diviser par un complexe : multiplier en haut et en bas par le conjugué du bas. Une racine carrée de \(Z\) est un nombre \(w\) tel que \(w^2 = Z\) (il y en a deux, opposées).</p>
+    <p>Si \(w = a + ib\) et \(w^2 = Z\) : \(a^2 - b^2 = \text{Re}(Z)\), \(2ab = \text{Im}(Z)\), et (avec les modules) \(a^2 + b^2 = |Z|\).</p>
+    <p>7 : isoler \(z\), puis rendre le dénominateur réel. 8 : écrire les trois équations ; en additionnant et en soustrayant les deux qui contiennent \(a^2\) et \(b^2\), on trouve \(a^2\) et \(b^2\) ; le signe de \(2ab\) dit si \(a\) et \(b\) ont le même signe.</p>
+    <p>7 a) \(z = \dfrac{2 - i}{2 + i}\) : multiplie en haut et en bas par \(2 - i\). 8 a) Pour \(Z = -3 - 4i\) : \(a^2 - b^2 = -3\) et \(a^2 + b^2 = |Z| = 5\).</p>
+    <p>8 a) En additionnant : \(2a^2 = 2\), donc \(a^2 = 1\) ; en soustrayant : \(b^2 = 4\). Comme \(2ab = -4 \lt 0\), signes contraires : \(w = \pm(1 - 2i)\). Vérifie : \((1 - 2i)^2 = -3 - 4i\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Résoudre une équation du premier degré dans \(\mathbb C\), puis trouver les racines carrées de nombres complexes.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Équation : diviser, puis conjugué du bas. Racines carrées de \(c\) : poser \(w = a + ib\), écrire \(w^2 = c\) et \(|w|^2 = |c|\) ; on obtient \(a^2\), \(b^2\), puis le signe de \(ab\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((a + ib)^2 = a^2 - b^2 + 2iab\) ; \(|w^2| = |w|^2\), donc \(a^2 + b^2 = |c|\) ; un nombre non nul a exactement deux racines carrées opposées.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>7 a)</b> \(z = \frac{2 - i}{2 + i}\). On multiplie par le conjugué \(2 - i\) : haut \((2 - i)^2 = 4 - 4i + i^2 = 3 - 4i\), bas \(4 + 1 = 5\). \(z = \frac35 - \frac45i\).</li>
+      <li><b>8 a) −3 − 4i :</b> \(a^2 - b^2 = -3\) et \(a^2 + b^2 = |{-3 - 4i}| = 5\). Donc \(a^2 = 1\), \(b^2 = 4\). 2ab = −4 &lt; 0 : signes contraires. Racines \(\pm(1 - 2i)\). Vérif : \((1 - 2i)^2 = 1 - 4i - 4 = -3 - 4i\) ✔.</li>
+      <li><b>8 b) i :</b> \(a^2 - b^2 = 0\), \(a^2 + b^2 = 1\), donc \(a^2 = b^2 = \frac12\). 2ab = 1 &gt; 0 : même signe. \(\pm\frac{\sqrt2}{2}(1 + i)\).</li>
+      <li><b>8 c)</b> Astuce : \(9(1 + i)^{10} = \left(3(1 + i)^5\right)^2\). Donc les racines sont \(\pm3(1 + i)^5\). Or \((1 + i)^2 = 2i\), \((1 + i)^4 = -4\), \((1 + i)^5 = -4(1 + i)\). Racines \(\pm12(1 + i)\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les trois équations \(a^2 - b^2 = \text{Re}(c)\), \(a^2 + b^2 = |c|\), \(2ab = \text{Im}(c)\) suffisent : les deux premières donnent \(a^2\) et \(b^2\), la troisième dit si \(a\) et \(b\) ont le même signe.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier l'équation du module et se retrouver avec un système de degré 4.</li><li>Négliger le signe de \(2ab\) et donner quatre « racines ».</li><li>Écrire \(\sqrt{-3 - 4i}\) : la notation \(\sqrt{\ }\) n'a pas de sens pour un complexe non réel.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Racines carrées de \(c\) : \(a^2 - b^2 = \text{Re}\,c\), \(a^2 + b^2 = |c|\), signe de \(ab\) = signe de \(\text{Im}\,c\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">7 a) \((2 + i)\left(\frac35 - \frac45i\right) = \frac{6 - 8i + 3i + 4}{5} = \frac{10 - 5i}5 = 2 - i\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \((1 + i)z = 3 - i\) ; racines carrées de \(5 + 12i\). <i>Réponses :</i> \(z = \frac{(3 - i)(1 - i)}2 = 1 - 2i\) ; \(a^2 = 9\), \(b^2 = 4\), \(ab &gt; 0\) : \(\pm(3 + 2i)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="la-forme-exponentielle-distance-et-angle racines-et-equations-du-second-degre">
+  <summary><span class="tag">Ex. 9–10 ♦</span>Racines n-ièmes</summary>
+  <div class="enonce"><p><strong>Ex. 9</strong> — a) Déterminer les racines 6-ièmes de 1. b) Trouver parmi elles celles qui sont racines 3-ièmes de 1.</p><p><strong>Ex. 10</strong> — Résoudre et représenter les solutions dans le plan : a) \(z^3 = 27i\) ; b) \(z^4 = (1 + i\sqrt3)^2\).</p></div>
+  <div class="indices" hidden>
+    <p>L'équation \(z^n = Z\) (avec \(Z \ne 0\)) a exactement \(n\) solutions, placées en polygone régulier sur un cercle centré en O.</p>
+    <p>Si \(Z = Re^{i\alpha}\), les solutions sont \(z_k = R^{1/n}e^{i\left(\frac{\alpha}{n} + \frac{2k\pi}{n}\right)}\), \(k = 0, 1, \dots, n - 1\). Pour \(Z = 1\) : \(e^{2ik\pi/n}\).</p>
+    <p>Mettre le second membre en forme exponentielle, prendre la racine \(n\)-ième de la distance, diviser l'angle par \(n\), puis ajouter \(\frac{2\pi}{n}\) à chaque nouvelle solution.</p>
+    <p>9 a) \(1 = e^{i0}\) : les angles sont \(\frac{2k\pi}{6} = \frac{k\pi}{3}\), \(k = 0, \dots, 5\). 10 a) Écris \(27i = 27e^{i\pi/2}\).</p>
+    <p>10 a) Distance \(\sqrt[3]{27} = 3\), premier angle \(\frac{\pi/2}{3} = \frac\pi6\), puis on ajoute \(\frac{2\pi}{3}\) : angles \(\frac\pi6\), \(\frac{5\pi}{6}\), \(\frac{3\pi}{2}\). Il reste à passer en forme algébrique (\(3e^{3i\pi/2} = -3i\)).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trouver les racines \(n\)-ièmes de 1, puis résoudre \(z^n = c\) et placer les solutions dans le plan.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Écrire \(c = re^{i\theta}\) et chercher \(z = \rho e^{i\varphi}\) : \(\rho^n = r\) et \(n\varphi = \theta + 2k\pi\), pour \(k = 0, \dots, n - 1\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\rho = \sqrt[n]{r}\), \(\varphi = \frac{\theta}n + \frac{2k\pi}n\) ; les \(n\) solutions forment un polygone régulier à \(n\) côtés centré en 0.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>9 a)</b> 1 = \(e^{i0}\). Distance 1, angles \(\frac{2k\pi}{6} = \frac{k\pi}{3}\) (tous les 60°) : \(1\), \(\frac12 + i\frac{\sqrt3}{2}\), \(-\frac12 + i\frac{\sqrt3}{2}\), \(-1\), \(-\frac12 - i\frac{\sqrt3}{2}\), \(\frac12 - i\frac{\sqrt3}{2}\). Un hexagone.</li>
+      <li><b>9 b)</b> Les racines cubiques de 1 sont tous les 120° : on prend une sur deux (k = 0, 2, 4) : \(1\), \(-\frac12 + i\frac{\sqrt3}{2}\), \(-\frac12 - i\frac{\sqrt3}{2}\).</li>
+      <li><b>10 a)</b> \(27i = 27e^{i\pi/2}\). Distance \(\sqrt[3]{27} = 3\), angles \(\frac\pi6 + \frac{2k\pi}{3}\) : \(\frac{3\sqrt3}{2} + \frac32i\), \(-\frac{3\sqrt3}{2} + \frac32i\), \(-3i\). Un triangle.</li>
+      <li><b>10 b)</b> \((1 + i\sqrt3)^2 = (2e^{i\pi/3})^2 = 4e^{2i\pi/3}\). Distance \(\sqrt[4]4 = \sqrt2\), angles \(\frac\pi6 + \frac{k\pi}{2}\) : \(\frac{\sqrt6}{2} + i\frac{\sqrt2}{2}\), \(-\frac{\sqrt2}{2} + i\frac{\sqrt6}{2}\), \(-\frac{\sqrt6}{2} - i\frac{\sqrt2}{2}\), \(\frac{\sqrt2}{2} - i\frac{\sqrt6}{2}\). Un carré.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Ajouter un tour complet à l'angle de \(c\) ne change pas \(c\), mais divisé par \(n\) cela décale l'angle de \(z\) de \(\frac{2\pi}n\) : d'où \(n\) solutions régulièrement espacées.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le \(+ \frac{2k\pi}n\) et ne donner qu'une solution.</li><li>Diviser le module par \(n\) au lieu d'en prendre la racine \(n\)-ième.</li><li>Donner plus de \(n\) solutions (k va de 0 à \(n - 1\)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(z^n = re^{i\theta}\) : \(z_k = \sqrt[n]r\,e^{i(\theta + 2k\pi)/n}\), \(k = 0, \dots, n - 1\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">10 a) \((-3i)^3 = -27i^3 = 27i\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \(z^3 = -8\). <i>Réponse :</i> \(-8 = 8e^{i\pi}\), \(z_k = 2e^{i(\pi/3 + 2k\pi/3)}\) : \(1 + i\sqrt3\), \(-2\), \(1 - i\sqrt3\) (un triangle équilatéral).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11 ♦</span>Équations du second degré a, b, c</summary>
+  <div class="enonce"><p>Résoudre dans ℂ : a) \(z^2 - 6z + 13 = 0\) ; b) \(z^2 - (1 + i)z + 3i - 6 = 0\) ; c) \(z^2 - z + i + 1 = 0\).</p></div>
+  <div class="indices" hidden>
+    <p>Dans ℂ, toute équation \(az^2 + bz + c = 0\) a des solutions : on utilise toujours \(\Delta = b^2 - 4ac\), même s'il est négatif ou complexe.</p>
+    <p>Si \(\delta\) est une racine carrée de \(\Delta\) (\(\delta^2 = \Delta\)) : \(z = \dfrac{-b \pm \delta}{2a}\). Si \(\Delta\) est un réel négatif : \(\delta = i\sqrt{-\Delta}\).</p>
+    <p>Calculer \(\Delta\) ; trouver une racine carrée \(\delta\) (directement si \(\Delta\) est réel, sinon avec le système \(a^2 - b^2\), \(2ab\), \(a^2 + b^2 = |\Delta|\)) ; appliquer la formule ; vérifier une solution.</p>
+    <p>a) \(\Delta = (-6)^2 - 4 \times 13\). c) \(\Delta = (-1)^2 - 4(1 + i) = -3 - 4i\) : cherche \(\delta = a + ib\) avec \(a^2 - b^2 = -3\) et \(a^2 + b^2 = |{-3 - 4i}| = 5\).</p>
+    <p>a) \(\Delta = 36 - 52 = -16\), donc \(\delta = 4i\) et \(z = \dfrac{6 \pm 4i}{2} = 3 \pm 2i\). c) Avec \(\delta = 1 - 2i\) : \(z = \dfrac{1 \pm (1 - 2i)}{2}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois équations du second degré à résoudre dans ℂ : on veut toutes les solutions complexes. En a) les coefficients sont réels ; en b) et c) ils sont complexes.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Second degré → discriminant. La seule nouveauté par rapport au lycée : il faut une racine carrée \(\delta\) de \(\Delta\), même si \(\Delta\) est négatif ou complexe.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Calculer avec \(i\) (\(i^2 = -1\), \((1 + i)^2 = 2i\)) ; trouver une racine carrée \(\delta = a + ib\) d'un complexe (\(a^2 - b^2\) = partie réelle, \(a^2 + b^2\) = module, signe de \(ab\) = signe de la partie imaginaire) ; la formule \(z = \frac{-b \pm \delta}{2a}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(\Delta = 36 - 52 = -16\). Une racine de −16 est 4i. \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\). Vérif : \((3 + 2i)^2 = 5 + 12i\), \(-6(3 + 2i) = -18 - 12i\), \(5 - 18 + 13 = 0\) ✔.</li>
+      <li><b>b)</b> \(\Delta = (1 + i)^2 - 4(3i - 6) = 2i - 12i + 24 = 24 - 10i\). Racine carrée \(\delta = x + iy\) : \(x^2 - y^2 = 24\), \(x^2 + y^2 = |24 - 10i| = 26\), donc \(x^2 = 25\), \(y^2 = 1\), et \(2xy = -10 \lt 0\) : \(\delta = 5 - i\). \(z = \frac{(1 + i) \pm (5 - i)}{2}\) : \(z_1 = 3\), \(z_2 = -2 + i\).</li>
+      <li><b>c)</b> \(\Delta = 1 - 4(1 + i) = -3 - 4i\). On cherche \(\delta = a + ib\) avec \(\delta^2 = -3 - 4i\) : \(a^2 - b^2 = -3\) et \(a^2 + b^2 = |{-3 - 4i}| = 5\), donc \(a^2 = 1\) et \(b^2 = 4\) ; \(2ab = -4 \lt 0\) : signes contraires, \(\delta = 1 - 2i\) (vérif : \((1 - 2i)^2 = 1 - 4i - 4 = -3 - 4i\) ✔). \(z = \frac{1 \pm (1 - 2i)}{2}\) : \(z_1 = 1 - i\) et \(z_2 = i\). Vérif : \(i^2 - i + i + 1 = 0\) ✔.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La formule vient de la forme canonique : \(az^2 + bz + c = a\left[\left(z + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a^2}\right]\). Dès qu'on a \(\delta\) avec \(\delta^2 = \Delta\), c'est une différence de deux carrés qu'on factorise : c'est pour ça qu'on ne s'arrête plus quand \(\Delta \lt 0\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire « pas de solution » quand \(\Delta \lt 0\) : vrai dans ℝ, faux dans ℂ.</li><li>Écrire \(\sqrt{-16}\) ou \(\sqrt{\Delta}\) pour un \(\Delta\) complexe : le symbole √ est réservé aux réels positifs ; on écrit « une racine carrée de Δ est … ».</li><li>Oublier le signe de \(2ab\) en cherchant \(\delta\).</li><li>Se tromper sur \((1 + i)^2\) (c'est \(2i\), pas 2).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(\Delta\) → une racine carrée \(\delta\) → \(z = \frac{-b \pm \delta}{2a}\) → vérification. Coefficients réels et \(\Delta \lt 0\) : deux solutions conjuguées \(\frac{-b \pm i\sqrt{-\Delta}}{2a}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Remplacer une solution dans l'équation, ou utiliser somme et produit : \(z_1 + z_2 = -\frac{b}{a}\) et \(z_1z_2 = \frac{c}{a}\). En b) : \(3 + (-2 + i) = 1 + i\) ✔ et \(3(-2 + i) = -6 + 3i\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \(z^2 - 2z + 5 = 0\), puis \(z^2 - 3iz - 2 = 0\). <i>Réponses :</i> \(\Delta = -16\), \(z = 1 \pm 2i\) ; puis \(\Delta = (3i)^2 + 8 = -1\), \(\delta = i\), \(z = \frac{3i \pm i}{2}\), soit \(2i\) et \(i\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="la-forme-exponentielle-distance-et-angle racines-et-equations-du-second-degre la-forme-a-ib-calculer-avec-i">
+  <summary><span class="tag">Ex. 12 ♦</span>RAT 2024-2025</summary>
+  <div class="enonce"><p>\(z_1 = \left(\frac{1 + i\sqrt3}{\sqrt2 - i\sqrt2}\right)^{24} - i^{49}\left(\frac{\sqrt2 - i\sqrt2}{1 + i\sqrt3}\right)^{36}\). a) \(z_1 = 1 + i\). b) Racines 4-ièmes de \(z_1\). c) Résoudre \(|z|^2 + 2i\,\text{Im}(\bar z) = \bar z_1 + \text{Im}(z_1^8)\).</p></div>
+  <div class="indices" hidden>
+    <p>Pour de grandes puissances de quotients, la forme exponentielle est indispensable. Pour une équation qui contient \(\bar z\), \(|z|\) ou \(\text{Im}\), on écrit \(z = x + iy\).</p>
+    <p>\(1 + i\sqrt3 = 2e^{i\pi/3}\), \(\sqrt2 - i\sqrt2 = 2e^{-i\pi/4}\), \(e^{2ik\pi} = 1\), \(i^4 = 1\). Deux complexes sont égaux si leurs parties réelles ET leurs parties imaginaires sont égales.</p>
+    <p>a) Écrire \(w = \dfrac{1 + i\sqrt3}{\sqrt2 - i\sqrt2}\) en exponentielle ; la deuxième fraction est \(\dfrac1w\) ; enlever les tours complets. c) Remplacer \(z\) par \(x + iy\), calculer chaque morceau, puis identifier parties réelles et imaginaires.</p>
+    <p>a) \(w = \dfrac{2e^{i\pi/3}}{2e^{-i\pi/4}} = e^{7i\pi/12}\). Calcule \(w^{24}\), \(i^{49}\) (reste de 49 par 4) et \(w^{-36}\).</p>
+    <p>\(w^{24} = e^{14i\pi} = 1\) ; \(i^{49} = i^{48} \times i = i\) ; \(w^{-36} = e^{-21i\pi} = e^{-i\pi} = -1\). Donc \(z_1 = 1 - i \times (-1) = 1 + i\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois questions enchaînées : simplifier une expression avec de grandes puissances, trouver des racines 4-ièmes, résoudre une équation avec \(|z|\) et \(\text{Im}\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">a) tout en exponentielle, retirer les tours complets, \(i^n\) par le reste de \(n\) modulo 4. b) formule des racines \(n\)-ièmes. c) \(z = x + iy\), puis identifier parties réelles et imaginaires.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(i^{4q + r} = i^r\) ; \(\left(\frac1w\right)^n = w^{-n}\) ; \(e^{2ik\pi} = 1\), \(e^{i\pi} = -1\) ; deux complexes sont égaux si leurs parties réelles et imaginaires le sont.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Tout en exponentielle :</b> \(1 + i\sqrt3 = 2e^{i\pi/3}\) et \(\sqrt2 - i\sqrt2 = 2e^{-i\pi/4}\). Le quotient \(w = e^{i(\pi/3 + \pi/4)} = e^{7i\pi/12}\).</li>
+      <li><b>Les puissances :</b> \(w^{24} = e^{14i\pi} = 1\) (7 tours). \(i^{49} = i\) (49 = 4 × 12 + 1). La deuxième fraction est \(\frac1w\), et \(w^{-36} = e^{-21i\pi} = e^{-i\pi} = -1\).</li>
+      <li><b>Assembler :</b> \(z_1 = 1 - i \times (-1) = 1 + i\) ✔.</li>
+      <li><b>b)</b> \(1 + i = \sqrt2e^{i\pi/4}\). Distance \((\sqrt2)^{1/4} = 2^{1/8}\), angles \(\frac{\pi}{16} + \frac{k\pi}{2}\), k = 0, 1, 2, 3.</li>
+      <li><b>c)</b> \(z_1^8 = ((1 + i)^2)^4 = (2i)^4 = 16\), donc Im = 0. Avec z = x + iy : \(\text{Im}(\bar z) = -y\). L'équation devient \(x^2 + y^2 - 2iy = 1 - i\).</li>
+      <li><b>Identifier :</b> parties réelles \(x^2 + y^2 = 1\) ; parties imaginaires \(-2y = -1\), donc \(y = \frac12\). Puis \(x^2 = \frac34\).</li>
+    </ol>
+    <p class="res">\(z = \pm\frac{\sqrt3}{2} + \frac12i\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une égalité entre complexes contient deux équations réelles : c'est ce qui permet de trouver deux inconnues réelles \(x\) et \(y\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(i^{49}\) faux (\(49 = 4 \times 12 + 1\), donc \(i\)).</li><li>Oublier que \(\text{Im}(\bar z) = -y\).</li><li>Oublier une des deux valeurs \(x = \pm\frac{\sqrt3}2\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Grosse expression ⟶ exponentielle ; équation avec \(|z|\), \(\text{Re}\), \(\text{Im}\) ⟶ \(z = x + iy\) et identification.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">c) \(z = \frac{\sqrt3}2 + \frac i2\) : \(|z|^2 = 1\), \(2i\,\text{Im}(\bar z) = -i\), total \(1 - i = \bar z_1 + 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Calculer \(\left(\frac{1 + i}{1 - i}\right)^{10} + i^{2027}\) ; résoudre \(|z|^2 - 2i\,\text{Im}(z) = 2 - 2i\). <i>Réponses :</i> \(\frac{1 + i}{1 - i} = i\), donc \(i^{10} + i^3 = -1 - i\) ; \(y = 1\), \(x^2 + 1 = 2\) : \(z = \pm1 + i\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du DE d'algèbre du 19/12/2025 (Ef'Réussite). Cherche d'abord sans aide, comme le jour J : les indices et la correction sont là si tu bloques.</p>
+<details class="exo" data-notions="la-forme-exponentielle-distance-et-angle racines-et-equations-du-second-degre la-forme-a-ib-calculer-avec-i" data-niveau="6">
+  <summary><span class="tag">DE 25-26 · Ex. II ♦</span>Puissances, racines 4-ièmes, équation avec Re et Im (5 pts)</summary>
+  <div class="enonce"><p>On considère \(z_1 = \left(\dfrac{1 - i\sqrt3}{1 + i\sqrt3}\right)^{30} + i^{383}\).</p><ol><li>Montrer que \(z_1 = 1 - i\).</li><li>Déterminer toutes les racines 4-ièmes de \((z_1)^8\).</li><li>Déterminer tous les nombres complexes \(z\) solutions de \(|\text{Re}(z)|^2 - |\text{Im}(z)| - \bar z = \overline{z_1}\).</li></ol></div>
+  <div class="indices" hidden>
+    <p>Grandes puissances d'un quotient : forme exponentielle. Équation qui contient \(\text{Re}\), \(\text{Im}\), \(|\cdot|\) ou \(\bar z\) : on écrit \(z = x + iy\) et on identifie parties réelles et imaginaires.</p>
+    <p>\(1 + i\sqrt3 = 2e^{i\pi/3}\) ; le conjugué a l'angle opposé ; \(e^{2ik\pi} = 1\) ; \(i^4 = 1\). Racines n-ièmes de \(re^{i\theta}\) : \(r^{1/n}e^{i(\theta + 2k\pi)/n}\), \(k = 0, \dots, n - 1\).</p>
+    <p>1) Quotient en exponentielle, puis enlever les tours ; reste de 383 dans la division par 4. 2) Calculer \((z_1)^2\) d'abord. 3) Remplacer \(z = x + iy\), séparer partie réelle et partie imaginaire.</p>
+    <p>Le quotient vaut \(\dfrac{2e^{-i\pi/3}}{2e^{i\pi/3}} = e^{-2i\pi/3}\) : sa puissance 30 a l'angle \(-20\pi\). Et \((1 - i)^2 = 1 - 2i + i^2 = -2i\).</p>
+    <p>\(z_1 = 1 + (-i) = 1 - i\). \((z_1)^8 = (-2i)^4 = 16\). 3) Partie imaginaire : \(y = 1\) ; partie réelle : \(x^2 - 1 - x = 1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer qu'une expression avec des puissances vaut \(1 - i\), trouver les racines 4-ièmes de \((z_1)^8\), puis résoudre une équation avec \(\text{Re}\), \(\text{Im}\) et \(\bar z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Même méthode que le RAT : exponentielle et tours complets, \(i^n\) par le reste modulo 4 ; \((1 - i)^2 = -2i\) pour \((z_1)^8\) ; enfin \(z = x + iy\) et identification.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(1 + i\sqrt3 = 2e^{i\pi/3}\) ; \(i^{383} = i^3 = -i\) ; racines 4-ièmes de \(16 = 16e^{i0}\) : \(2e^{ik\pi/2}\) ; équation du second degré réelle.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1) Exponentielle :</b> \(|1 + i\sqrt3| = \sqrt{1 + 3} = 2\), \(\cos\theta = \frac12\), \(\sin\theta = \frac{\sqrt3}{2}\), donc \(1 + i\sqrt3 = 2e^{i\pi/3}\). Son conjugué : \(1 - i\sqrt3 = 2e^{-i\pi/3}\).</li>
+      <li><b>Le quotient :</b> \(\dfrac{2e^{-i\pi/3}}{2e^{i\pi/3}} = e^{-2i\pi/3}\). Puissance 30 : \(e^{-20i\pi} = 1\) (10 tours complets).</li>
+      <li><b>La puissance de i :</b> \(383 = 4 \times 95 + 3\), donc \(i^{383} = i^3 = -i\). Donc \(z_1 = 1 - i\) ✔.</li>
+      <li><b>2)</b> \((1 - i)^2 = -2i\), donc \((z_1)^8 = (-2i)^4 = 16\). Les racines 4-ièmes de \(16 = 16e^{i0}\) : distance \(16^{1/4} = 2\), angles \(\frac{2k\pi}{4} = \frac{k\pi}{2}\). On obtient \(2\), \(2i\), \(-2\), \(-2i\). Vérif : \((2i)^4 = 16i^4 = 16\) ✔.</li>
+      <li><b>3) Avec \(z = x + iy\) :</b> \(|\text{Re}(z)|^2 = x^2\), \(|\text{Im}(z)| = |y|\), \(\bar z = x - iy\), \(\overline{z_1} = 1 + i\). L'équation devient \(x^2 - |y| - x + iy = 1 + i\).</li>
+      <li><b>Identifier :</b> parties imaginaires \(y = 1\). Parties réelles \(x^2 - |y| - x = 1\), soit \(x^2 - x - 2 = 0\). \(\Delta = 1 + 8 = 9\), donc \(x = \frac{1 \pm 3}{2}\) : \(x = 2\) ou \(x = -1\).</li>
+      <li><b>Vérif</b> \(z = 2 + i\) : \(4 - 1 - (2 - i) = 1 + i\) ✔. \(z = -1 + i\) : \(1 - 1 - (-1 - i) = 1 + i\) ✔.</li>
+    </ol>
+    <p class="res">1) \(z_1 = 1 - i\). 2) \(2, 2i, -2, -2i\). 3) \(z = 2 + i\) ou \(z = -1 + i\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La partie imaginaire de l'équation fixe \(y\) directement ; en la reportant, la partie réelle devient une équation du second degré en \(x\), avec deux solutions.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Se tromper dans le reste de 383 modulo 4.</li><li>Oublier la valeur absolue \(|y|\) (ici \(y = 1 &gt; 0\), elle disparaît).</li><li>Ne donner qu'une racine 4-ième de 16.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Expression à simplifier ⟶ exponentielle ; équation mixte ⟶ \(x + iy\), partie imaginaire d'abord.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(z = 2 + i\) : \(4 - 1 - (2 - i) = 1 + i = \overline{z_1}\) ✔ ; \(z = -1 + i\) : \(1 - 1 - (-1 - i) = 1 + i\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer que \(\left(\frac{1 + i}{1 - i}\right)^{20} + i^{101} = 1 + i\) ; résoudre \(x^2 - x + iy = 2 + 3i\) avec \(z = x + iy\). <i>Réponses :</i> \(i^{20} + i = 1 + i\) ✔ ; \(y = 3\), \(x^2 - x - 2 = 0\) : \(z = 2 + 3i\) ou \(z = -1 + 3i\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'algèbre du 11/12/2023, 1 h 50, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="la-forme-exponentielle-distance-et-angle racines-et-equations-du-second-degre" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Q1 ♦</span>Racines 4es de \(-2 + i\sqrt{12}\)</summary>
+  <div class="enonce"><p>Donner, sous forme exponentielle et sous forme algébrique, les solutions dans ℂ de \(z^4 = -2 + i\sqrt{12}\), et les placer sur un dessin.</p></div>
+  <div class="indices" hidden>
+    <p>Mettre d'abord le second membre sous forme \(r e^{i\theta}\) : \(r = \sqrt{a^2 + b^2}\), puis \(\cos\theta = \frac ar\) et \(\sin\theta = \frac br\).</p>
+    <p>\(\sqrt{12} = 2\sqrt3\). Le module vaut \(\sqrt{4 + 12} = 4\).</p>
+    <p>Si \(z = \rho e^{i\varphi}\), alors \(z^4 = \rho^4 e^{4i\varphi}\). On identifie : \(\rho^4 = r\) et \(4\varphi = \theta + 2k\pi\).</p>
+    <p>Il y a exactement 4 solutions : \(\varphi = \frac\theta4 + \frac{k\pi}2\) pour \(k = 0, 1, 2, 3\).</p>
+    <p>Dessin : les 4 points sont sur le cercle de rayon \(\rho\) et forment un carré (écart d'angle \(\frac\pi2\)).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Résoudre \(z^4 = -2 + i\sqrt{12}\) sous forme exponentielle et algébrique, puis placer les solutions.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Écrire le second membre en exponentielle (\(4e^{2i\pi/3}\)), appliquer la formule des racines 4-ièmes, puis convertir chaque solution avec \(\cos\) et \(\sin\) des angles obtenus.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\sqrt{12} = 2\sqrt3\) ; \(\rho^4 = 4 \Rightarrow \rho = \sqrt2\) ; \(\varphi = \frac\pi6 + \frac{k\pi}2\) ; \(e^{i(\varphi + \pi)} = -e^{i\varphi}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Forme exponentielle du second membre.</b> \(-2 + 2\sqrt3\,i\) : module \(\sqrt{(-2)^2 + (2\sqrt3)^2} = \sqrt{16} = 4\). \(\cos\theta = -\frac12\), \(\sin\theta = \frac{\sqrt3}2\), donc \(\theta = \frac{2\pi}3\). Ainsi \(-2 + i\sqrt{12} = 4e^{2i\pi/3}\).</li>
+      <li><b>On pose</b> \(z = \rho e^{i\varphi}\) avec \(\rho &gt; 0\). \(z^4 = \rho^4 e^{4i\varphi} = 4e^{2i\pi/3}\) donne \(\rho^4 = 4\), donc \(\rho = \sqrt2\) ; et \(4\varphi = \frac{2\pi}3 + 2k\pi\), donc \(\varphi = \frac\pi6 + \frac{k\pi}2\).</li>
+      <li><b>Les 4 solutions (k = 0, 1, 2, 3).</b> \(z_0 = \sqrt2 e^{i\pi/6}\) ; \(z_1 = \sqrt2 e^{2i\pi/3}\) ; \(z_2 = \sqrt2 e^{7i\pi/6}\) ; \(z_3 = \sqrt2 e^{5i\pi/3}\).</li>
+      <li><b>Forme algébrique.</b> \(z_0 = \sqrt2\left(\frac{\sqrt3}2 + \frac i2\right) = \frac{\sqrt6}2 + i\frac{\sqrt2}2\) ; \(z_1 = \sqrt2\left(-\frac12 + i\frac{\sqrt3}2\right) = -\frac{\sqrt2}2 + i\frac{\sqrt6}2\) ; \(z_2 = -z_0 = -\frac{\sqrt6}2 - i\frac{\sqrt2}2\) ; \(z_3 = -z_1 = \frac{\sqrt2}2 - i\frac{\sqrt6}2\).</li>
+      <li><b>Vérification.</b> \(z_0^2 = 2e^{i\pi/3} = 1 + i\sqrt3\), puis \(z_0^4 = (1 + i\sqrt3)^2 = 1 + 2i\sqrt3 - 3 = -2 + 2i\sqrt3\) ✔.</li>
+      <li><b>Dessin.</b> Cercle de centre O et de rayon \(\sqrt2 \approx 1{,}41\). Points aux angles 30°, 120°, 210°, 300° : un carré centré en O.</li>
+    </ol>
+    <p class="res">\(S = \{\sqrt2 e^{i\pi/6}, \sqrt2 e^{2i\pi/3}, \sqrt2 e^{7i\pi/6}, \sqrt2 e^{5i\pi/3}\} = \left\{\pm\left(\frac{\sqrt6}2 + i\frac{\sqrt2}2\right), \pm\left(-\frac{\sqrt2}2 + i\frac{\sqrt6}2\right)\right\}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les quatre solutions sont espacées de \(\frac\pi2\) : elles forment un carré, et deux solutions opposées sont des nombres opposés (\(z_2 = -z_0\), \(z_3 = -z_1\)).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Prendre \(\rho = \frac{4}{4} = 1\) au lieu de \(\sqrt[4]4 = \sqrt2\).</li><li>Mal lire l'angle : \(\cos\theta = -\frac12\), \(\sin\theta &gt; 0\) donne \(\frac{2\pi}3\).</li><li>Recalculer \(z_2\) et \(z_3\) au lieu d'utiliser \(z_2 = -z_0\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(z^n = c\) : exponentielle de \(c\), formule des racines, puis forme algébrique ; les opposés se lisent directement quand \(n\) est pair.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(z_0^4 = (1 + i\sqrt3)^2 = 1 + 2i\sqrt3 - 3 = -2 + 2i\sqrt3\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \(z^4 = -8 + 8i\sqrt3\). <i>Réponse :</i> \(16e^{2i\pi/3}\), donc \(\rho = 2\), \(\varphi = \frac\pi6 + \frac{k\pi}2\) : \(\sqrt3 + i\), \(-1 + i\sqrt3\), \(-\sqrt3 - i\), \(1 - i\sqrt3\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="la-forme-a-ib-calculer-avec-i la-forme-exponentielle-distance-et-angle" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex2 ♦</span>L'application \(f(z) = \frac{z + i}{z - i}\)</summary>
+  <div class="enonce"><p>Soit \(f : \C \setminus \{i\} \to \C\), \(f(z) = \frac{z + i}{z - i}\).</p><p>a) Résoudre \(f(z) = \sqrt2 e^{3i\pi/4}\) (forme algébrique). b) \(f\) est-elle injective ? surjective ? c) On pose \(E = \{z \in \C \mid f(z) \in \R\}\). Représenter \(E\).</p></div>
+  <div class="indices" hidden>
+    <p>a) Passer d'abord \(\sqrt2 e^{3i\pi/4}\) en forme \(a + ib\) avec \(\cos\frac{3\pi}4 = -\frac{\sqrt2}2\) et \(\sin\frac{3\pi}4 = \frac{\sqrt2}2\).</p>
+    <p>a) \(\frac{z + i}{z - i} = w\) équivaut à \(z + i = w(z - i)\) : on regroupe les \(z\) d'un côté, puis on divise.</p>
+    <p>b) Injective : partir de \(f(z) = f(z')\), faire le produit en croix et montrer \(z = z'\). Surjective : pour \(w\) donné, chercher \(z\) avec \(f(z) = w\) ; regarder le cas \(w = 1\).</p>
+    <p>c) Pour la partie imaginaire d'un quotient, multiplier en haut et en bas par le conjugué du dénominateur : \(\frac{A}{B} = \frac{A\bar B}{|B|^2}\).</p>
+    <p>c) Écrire \(z = x + iy\). Le conjugué de \(z - i\) est \(\bar z + i\). Ne pas oublier que \(z = i\) est exclu.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">L'application \(f(z) = \frac{z + i}{z - i}\) : résoudre \(f(z) = w\), étudier l'injectivité et la surjectivité, puis l'ensemble des \(z\) pour lesquels \(f(z)\) est réel.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Résoudre \(f(z) = w\) comme une équation du premier degré : \(z + i = w(z - i)\). Injectivité : partir de \(f(z) = f(z')\). Surjectivité : chercher pour quel \(w\) l'équation n'a pas de solution.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(f\) injective : \(f(z) = f(z') \Rightarrow z = z'\) ; \(f\) surjective : tout \(w\) a un antécédent ; \(\frac{z + i}{z - i}\) réel ⟺ \(z\), \(i\), \(-i\) alignés (ou \(z = -i\)).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Le second membre.</b> \(w = \sqrt2\left(-\frac{\sqrt2}2 + i\frac{\sqrt2}2\right) = -1 + i\).</li>
+      <li><b>a) Résolution.</b> \(z + i = w(z - i)\) ⇔ \(z - wz = -i - wi\) ⇔ \(z(1 - w) = -i(1 + w)\). Avec \(1 - w = 2 - i\) et \(1 + w = i\) : \(z(2 - i) = -i \times i = 1\), donc \(z = \frac1{2 - i} = \frac{2 + i}{(2 - i)(2 + i)} = \frac{2 + i}5\).</li>
+      <li><b>a) Vérification.</b> \(z + i = \frac{2 + 6i}5\) et \(z - i = \frac{2 - 4i}5\). \(\frac{2 + 6i}{2 - 4i} = \frac{(2 + 6i)(2 + 4i)}{4 + 16} = \frac{4 + 8i + 12i - 24}{20} = \frac{-20 + 20i}{20} = -1 + i\) ✔. Et \(z \ne i\) ✔.</li>
+      <li><b>b) Injective.</b> Si \(f(z) = f(z')\) : \((z + i)(z' - i) = (z' + i)(z - i)\). On développe : \(zz' - iz + iz' + 1 = zz' - iz' + iz + 1\), donc \(2iz' = 2iz\), donc \(z = z'\). \(f\) est injective.</li>
+      <li><b>b) Surjective ?</b> Pour \(w\) donné : \(z(w - 1) = i(w + 1)\). Si \(w = 1\) : on obtient \(0 = 2i\), impossible ; 1 n'a pas d'antécédent, donc \(f\) n'est pas surjective. Si \(w \ne 1\) : \(z = \frac{i(w + 1)}{w - 1}\), qui n'est jamais égal à \(i\) (sinon \(w + 1 = w - 1\)). Donc \(f\) est une bijection de \(\C \setminus \{i\}\) sur \(\C \setminus \{1\}\).</li>
+      <li><b>c) Partie imaginaire.</b> \(f(z) = \frac{(z + i)(\bar z + i)}{|z - i|^2}\). Numérateur : \(z\bar z + iz + i\bar z + i^2 = |z|^2 - 1 + i(z + \bar z)\). Avec \(z = x + iy\) : \(z + \bar z = 2x\), donc \(\mathrm{Im}\,f(z) = \frac{2x}{|z - i|^2}\).</li>
+      <li><b>c) Conclusion.</b> \(f(z) \in \R\) ⇔ \(x = 0\). Donc \(E\) = l'axe des imaginaires purs privé du point \(i\). Exemples : \(f(0) = \frac{i}{-i} = -1\) ✔ ; \(f(2i) = \frac{3i}{i} = 3\) ✔ ; \(f(1) = \frac{1 + i}{1 - i} = i\), qui n'est pas réel ✔.</li>
+    </ol>
+    <p class="res">a) \(z = \frac25 + \frac15 i\). b) Injective, non surjective (1 n'est pas atteint). c) \(E = \{iy \mid y \in \R, y \ne 1\}\) : l'axe vertical sans le point \(i\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">L'équation \(z(w - 1) = i(w + 1)\) se résout pour tout \(w \ne 1\) ; pour \(w = 1\), elle devient \(0 = 2i\) : la valeur 1 n'est jamais atteinte.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Diviser par \(w - 1\) sans traiter le cas \(w = 1\).</li><li>Oublier de vérifier que la solution trouvée n'est pas \(i\) (valeur interdite).</li><li>Se tromper dans la forme algébrique de \(\sqrt2e^{3i\pi/4} = -1 + i\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Fonction homographique : résoudre \(f(z) = w\) en isolant \(z\) ; la valeur de \(w\) qui annule le coefficient de \(z\) n'a pas d'antécédent.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) vérification déjà faite : \(f\left(\frac{2 + i}5\right) = -1 + i\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(g(z) = \frac{z - 1}{z + 1}\) sur \(\mathbb C \setminus \{-1\}\) : résoudre \(g(z) = i\) ; \(g\) est-elle surjective ? <i>Réponses :</i> \(z(1 - i) = 1 + i\), \(z = i\) ; non, 1 n'a pas d'antécédent (\(z - 1 = z + 1\) impossible).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : RAT 2023-2024 corrigé</h2>
+<p class="intro">Sujet du rattrapage (RAT) d'algèbre du 16/02/2024, 1 h, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="la-forme-exponentielle-distance-et-angle racines-et-equations-du-second-degre la-forme-a-ib-calculer-avec-i" data-niveau="6">
+  <summary><span class="tag">RAT 23-24 Ex1 ♦</span>Racines carrées de \(\frac{-1 + i\sqrt3}{\sqrt3 - i}\) et \(\cos\frac{\pi}{12}\)</summary>
+  <div class="enonce"><p>\(z = \frac{-1 + i\sqrt3}{\sqrt3 - i}\). a) Forme exponentielle de \(z\). b) Forme exponentielle des deux racines carrées de \(z\). c) Forme algébrique de \(z\). d) Forme algébrique des deux racines carrées de \(z\). e) En déduire \(\cos\frac{5\pi}{12}\) et \(\cos\frac{\pi}{12}\).</p></div>
+  <div class="indices" hidden>
+    <p>a) Mettre le numérateur et le dénominateur sous forme \(re^{i\theta}\) séparément, puis \(\frac{r_1e^{i\theta_1}}{r_2e^{i\theta_2}} = \frac{r_1}{r_2}e^{i(\theta_1 - \theta_2)}\).</p>
+    <p>b) Si \(z = re^{i\theta}\), ses racines carrées sont \(\pm\sqrt r\,e^{i\theta/2}\).</p>
+    <p>d) Méthode algébrique : \(w = a + ib\) avec \(w^2 = z\) donne \(a^2 - b^2 = \mathrm{Re}\,z\), \(2ab = \mathrm{Im}\,z\), et (modules) \(a^2 + b^2 = |z|\).</p>
+    <p>d) On trouve \(a^2\) et \(b^2\) en additionnant / soustrayant ; le signe de \(2ab\) dit si \(a\) et \(b\) ont le même signe. Utile : \(\sqrt{2 - \sqrt3} = \frac{\sqrt6 - \sqrt2}2\) (élever au carré pour vérifier).</p>
+    <p>e) Les deux écritures de la même racine sont égales : identifier les parties réelles et imaginaires. \(\cos\frac{\pi}{12} = \sin\frac{5\pi}{12}\) car \(\frac\pi{12} = \frac\pi2 - \frac{5\pi}{12}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trouver les racines carrées d'un complexe de deux façons (exponentielle et algébrique), puis en déduire des valeurs exactes de cosinus.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer les racines sous les deux formes et identifier : la partie réelle de \(e^{5i\pi/12}\) est \(\cos\frac{5\pi}{12}\), et c'est aussi le \(a\) trouvé par la méthode algébrique.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Racines carrées de \(e^{i\theta}\) : \(\pm e^{i\theta/2}\) ; méthode \(a^2 - b^2\), \(a^2 + b^2\), \(2ab\) ; \(\cos\frac{\pi}{12} = \sin\frac{5\pi}{12}\) car \(\frac\pi{12} + \frac{5\pi}{12} = \frac\pi2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(-1 + i\sqrt3 = 2\left(-\frac12 + i\frac{\sqrt3}2\right) = 2e^{2i\pi/3}\). \(\sqrt3 - i = 2\left(\frac{\sqrt3}2 - \frac i2\right) = 2e^{-i\pi/6}\). Donc \(z = e^{i(2\pi/3 + \pi/6)} = e^{5i\pi/6}\).</li>
+      <li><b>b)</b> Module 1, angle moitié : \(w_1 = e^{5i\pi/12}\) et \(w_2 = -w_1 = e^{i(5\pi/12 + \pi)} = e^{17i\pi/12}\).</li>
+      <li><b>c)</b> \(z = \cos\frac{5\pi}6 + i\sin\frac{5\pi}6 = -\frac{\sqrt3}2 + \frac12 i\). (Vérif directe : \(\frac{(-1 + i\sqrt3)(\sqrt3 + i)}{3 + 1} = \frac{-\sqrt3 - i + 3i - \sqrt3}{4} = \frac{-2\sqrt3 + 2i}4\) ✔.)</li>
+      <li><b>d) Système.</b> \(w = a + ib\), \(w^2 = z\) : \(a^2 - b^2 = -\frac{\sqrt3}2\) ; \(a^2 + b^2 = |z| = 1\) ; \(2ab = \frac12 &gt; 0\).</li>
+      <li><b>d) Résolution.</b> En additionnant : \(2a^2 = 1 - \frac{\sqrt3}2\), donc \(a^2 = \frac{2 - \sqrt3}4\). En soustrayant : \(b^2 = \frac{2 + \sqrt3}4\). Or \(\left(\frac{\sqrt6 - \sqrt2}4\right)^2 = \frac{6 + 2 - 2\sqrt{12}}{16} = \frac{8 - 4\sqrt3}{16} = \frac{2 - \sqrt3}4\) ✔ ; de même \(\left(\frac{\sqrt6 + \sqrt2}4\right)^2 = \frac{2 + \sqrt3}4\).</li>
+      <li><b>d) Signes.</b> \(ab &gt; 0\) : \(a\) et \(b\) de même signe. Les racines sont \(\pm\left(\frac{\sqrt6 - \sqrt2}4 + i\frac{\sqrt6 + \sqrt2}4\right)\).</li>
+      <li><b>e) Identifier.</b> \(w_1 = e^{5i\pi/12}\) a une partie réelle positive (\(\frac{5\pi}{12} &lt; \frac\pi2\)), c'est donc la racine avec le signe +. Parties réelles : \(\cos\frac{5\pi}{12} = \frac{\sqrt6 - \sqrt2}4\). Parties imaginaires : \(\sin\frac{5\pi}{12} = \frac{\sqrt6 + \sqrt2}4 = \cos\frac\pi{12}\).</li>
+      <li><b>Contrôle numérique.</b> \(\frac{\sqrt6 - \sqrt2}4 \approx \frac{2{,}449 - 1{,}414}4 \approx 0{,}259\) et \(\cos 75° \approx 0{,}259\) ✔ ; \(\frac{\sqrt6 + \sqrt2}4 \approx 0{,}966 \approx \cos 15°\) ✔.</li>
+    </ol>
+    <p class="res">\(z = e^{5i\pi/6} = -\frac{\sqrt3}2 + \frac i2\) ; racines \(\pm e^{5i\pi/12} = \pm\left(\frac{\sqrt6 - \sqrt2}4 + i\frac{\sqrt6 + \sqrt2}4\right)\) ; \(\cos\frac{5\pi}{12} = \frac{\sqrt6 - \sqrt2}4\), \(\cos\frac\pi{12} = \frac{\sqrt6 + \sqrt2}4\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un même nombre écrit de deux manières : en identifiant, on obtient gratuitement \(\cos\) et \(\sin\) d'angles non remarquables.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Se tromper de signe pour choisir la racine (\(\cos\frac{5\pi}{12} &gt; 0\), donc \(a &gt; 0\)).</li><li>Laisser \(\sqrt{\frac{2 - \sqrt3}4}\) sans le simplifier en \(\frac{\sqrt6 - \sqrt2}4\).</li><li>Oublier la seconde racine \(-w_1\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Valeur exacte d'un \(\cos\) : racine carrée d'un complexe connu, calculée en exponentielle et en algébrique, puis identification.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(\frac{\sqrt6 - \sqrt2}4 \approx 0{,}2588 = \cos 75°\) ✔ et \(\frac{\sqrt6 + \sqrt2}4 \approx 0{,}9659 = \cos 15°\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Avec les racines carrées de \(e^{i\pi/4} = \frac{\sqrt2}2(1 + i)\), trouver \(\cos\frac\pi8\). <i>Réponse :</i> \(a^2 - b^2 = \frac{\sqrt2}2\), \(a^2 + b^2 = 1\), donc \(a^2 = \frac{2 + \sqrt2}4\) et \(\cos\frac\pi8 = \frac{\sqrt{2 + \sqrt2}}2 \approx 0{,}924\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>a + ib</h4><p>\(i^2 = -1\). Diviser : multiplier par le conjugué du bas.</p></div>
+  <div class="bloc prop"><h4>\(re^{i\theta}\)</h4><p>Produit : distances ×, angles +. Puissance : \(r^n\), angle × n, enlever les tours.</p></div>
+  <div class="bloc methode"><h4>Racine carrée</h4><p>\(a^2 - b^2\), \(a^2 + b^2 = |w|\), signe de 2ab.</p></div>
+  <div class="bloc prop"><h4>n racines n-ièmes</h4><p>Polygone régulier : on tourne de \(\frac{2\pi}{n}\).</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Oublier des racines ; oublier d'enlever les tours de 2π ; \(|z|^2 \neq z^2\).</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

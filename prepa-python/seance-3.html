@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chaînes, listes 2D, format, modules + QCM blanc — révision Python</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s3">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle de Python · Séance 3 · mercredi 25 novembre · 1 h 20</p>
+  <h1>Chaînes, listes 2D, format, modules + QCM blanc</h1>
+  <ul class="objectifs"><li>Lire une chaîne, utiliser ord et chr, parcourir une liste 2D.</li><li>Prévoir ce qu'affichent format() et round().</li><li>Importer et utiliser math, random, time et datetime.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes », puis fais les questions et les exercices sur une feuille avant de regarder la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s3-b1">
+<h2>Rappel d'hier</h2>
+<p class="objectif-bloc">5 minutes pour vérifier mardi.</p>
+<div class="rappels">
+<div class="rappel-q" id="q-s3-q1" data-id="s3-q1" data-notion="p2-listes"><p class="q"><code>L = [5, 6, 7, 8]</code>. Que vaut <code>L[1:3]</code> ?</p><div class="rep">[6, 7].</div></div>
+<div class="rappel-q" id="q-s3-q2" data-id="s3-q2" data-notion="p1-boucles"><p class="q">Valeurs de i dans <code>range(10, 0, -3)</code> ?</p><div class="rep">10, 7, 4, 1.</div></div>
+<div class="rappel-q" id="q-s3-q3" data-id="s3-q3" data-notion="p2-listes"><p class="q"><code>L = [1, 2]</code>, <code>L.append(3)</code>, <code>del L[0]</code> : L ?</p><div class="rep">[2, 3].</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b2">
+<h2>Chaînes et listes 2D</h2>
+<p class="objectif-bloc">lire une chaîne lettre par lettre et utiliser une liste de listes.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Une chaîne se lit comme une liste : <code>s[0]</code>, <code>s[-1]</code>, <code>len(s)</code>, tranches <code>s[1:4]</code>, <code>for c in s</code>.</li><li>Mais elle ne se <b>modifie pas</b> : <code>s[0] = &quot;B&quot;</code> → TypeError. On en fabrique une nouvelle : <code>s = &quot;B&quot; + s[1:]</code>. <code>list(s)</code> la transforme en liste de lettres.</li><li>Code ASCII : <code>ord(&quot;a&quot;)</code> = 97, <code>ord(&quot;A&quot;)</code> = 65 ; <code>chr(66)</code> = "B". Majuscules 65–90, minuscules 97–122, écart <b>32</b>. Lettre suivante : <code>chr(ord(c) + 1)</code>.</li><li>Liste 2D = liste de lignes : <code>M = [[1, 2, 3], [4, 5, 6]]</code>. <code>M[i][j]</code> = ligne i, colonne j ; <code>M[0]</code> = toute la ligne 0 ; <code>len(M)</code> = nombre de lignes, <code>len(M[0])</code> = nombre de colonnes.</li><li>Parcours 2D : deux boucles, <code>for i in range(len(M)):</code> puis <code>for j in range(len(M[i])):</code>.</li></ul></div><article class="exo-p" id="s3-e1" data-id="s3-e1" data-notion="p2-chaines" data-niv="1" data-methode="Chaîne = liste de lettres en lecture seule ; écart majuscule / minuscule = 32.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Qu'affiche ce code ?</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><pre class="python">s = &quot;Python&quot;
+print(s[0], s[-1], len(s))
+print(s[1:4], s[:2] + s[4:])
+print(ord(&quot;b&quot;), chr(ord(&quot;y&quot;) - 32))</pre></div>
+  <div class="indice"><ul><li>Indices de "Python" : P=0, y=1, t=2, h=3, o=4, n=5.</li><li>Minuscule → majuscule : code − 32.</li></ul><p class="debut">Par où commencer : écris les indices sous chaque lettre.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>s[0] = "P", s[-1] = "n", len = 6.</li><li>s[1:4] = indices 1 à 3 : "yth" ; s[:2] + s[4:] = "Py" + "on".</li><li>ord("b") = 98 ; ord("y") = 121, 121 − 32 = 89, chr(89) = "Y".</li></ol><pre class="sortie">P n 6
+yth Pyon
+98 Y</pre></div>
+</article>
+<article class="exo-p" id="s3-e2" data-id="s3-e2" data-notion="p2-chaines" data-niv="2" data-methode="for c in mot + test c in &quot;aeiouy&quot; + compteur.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Compter les voyelles</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Écrire un programme qui lit un mot en minuscules et affiche son nombre de voyelles. Exemple : « informatique » → 6.</p></div>
+  <div class="indice"><ul><li>Parcourir les lettres : <code>for c in mot:</code>.</li><li>Tester une voyelle : <code>c in &quot;aeiouy&quot;</code> (in marche aussi sur une chaîne).</li><li>Compteur : <code>nb = 0</code> puis <code>nb += 1</code>.</li></ul><p class="debut">Par où commencer : crée le compteur à 0.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">mot = input(&quot;Mot : &quot;)
+nb = 0
+for c in mot:
+    if c in &quot;aeiouy&quot;:
+        nb += 1
+print(nb, &quot;voyelles&quot;)</pre><pre class="sortie">Mot : informatique
+6 voyelles</pre></div>
+</article>
+<article class="exo-p" id="s3-e3" data-id="s3-e3" data-notion="p2-listes2d" data-niv="2" data-methode="M[i] = ligne i ; M[i][j] ; deux boucles pour tout parcourir.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après le CM2</span></div>
+  <h3>Liste 2D</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Qu'affiche ce code ?</p><pre class="python">M = [[1, 2, 3],
+     [4, 5, 6],
+     [7, 8, 9]]
+total = 0
+for i in range(len(M)):
+    for j in range(len(M[i])):
+        total += M[i][j]
+print(M[1], M[2][0], total)</pre></div>
+  <div class="indice"><ul><li><code>M[1]</code> = la ligne 1 entière ; <code>M[i][j]</code> = ligne i, colonne j.</li><li>Les deux boucles visitent toutes les cases.</li></ul><p class="debut">Par où commencer : M[1] est une ligne, pas un nombre.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>M[1] = [4, 5, 6].</li><li>M[2][0] = ligne 2, colonne 0 = 7.</li><li>total = 1 + 2 + … + 9 = 45.</li></ol><pre class="sortie">[4, 5, 6] 7 45</pre></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b3">
+<h2>format, round et modules</h2>
+<p class="objectif-bloc">mettre en forme un affichage et utiliser math, random, time.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>&quot;a = {}, b = {}&quot;.format(a, b)</code> : chaque <code>{}</code> est remplacé dans l'ordre. Avec numéros : <code>&quot;{1} {0}&quot;.format(&quot;x&quot;, &quot;y&quot;)</code> → "y x". Avec noms : <code>&quot;{n}&quot;.format(n=5)</code>.</li><li>Alignement sur une largeur : <code>{:&gt;10}</code> à droite, <code>{:&lt;10}</code> à gauche, <code>{:^10}</code> centré, <code>{:.&gt;10}</code> complété par des points. <code>{:.5}</code> : 5 caractères au plus.</li><li>Nombres : <code>{:8d}</code> entier sur 8 positions ; <code>{:.2f}</code> 2 chiffres après la virgule ; <code>{:6.2f}</code> 6 caractères en tout dont 2 décimales.</li><li><code>round(5.86743, 2)</code> = 5.87 ; <code>round(5.86743)</code> = 6. round n'est pas dans math : pas besoin d'import.</li><li>Importer : <code>import math</code> → on écrit <code>math.sqrt(25)</code> ; <code>from math import sqrt</code> ou <code>from math import *</code> → on écrit <code>sqrt(25)</code> ; <code>import random as rd</code> → <code>rd.randint(1, 6)</code>.</li><li>math : sqrt, floor (partie entière), pow, cos, sin, pi. random : <code>random()</code> dans [0, 1[, <code>randint(a, b)</code> <b>b inclus</b>, <code>randrange(a, b, pas)</code> <b>b exclu</b>, <code>choice(liste)</code>, <code>seed(n)</code>. time : <code>time.time()</code>, <code>time.sleep(2)</code>. datetime : <code>dt.date.today()</code>, <code>dt.date(2024, 10, 25)</code>.</li></ul></div><article class="exo-p" id="s3-e4" data-id="s3-e4" data-notion="p3-format" data-niv="1" data-methode="format : {} dans l&#x27;ordre, {n} par numéro ; &gt; &lt; ^ pour aligner ; .2f pour les décimales.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après le CM3</span></div>
+  <h3>Qu'affiche format ?</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><pre class="python">nom, note = &quot;Lina&quot;, 14.456
+print(&quot;{} a {} points&quot;.format(nom, round(note, 1)))
+print(&quot;{1} : {0}&quot;.format(nom, &quot;Élève&quot;))
+print(&quot;|{:&gt;6}|{:&lt;6}|{:^6}|&quot;.format(&quot;ab&quot;, &quot;cd&quot;, &quot;ef&quot;))
+print(&quot;{:.2f} et {:6.1f}&quot;.format(note, note))</pre></div>
+  <div class="indice"><ul><li><code>{1}</code> = le 2ᵉ argument de format (on compte à partir de 0).</li><li><code>{:&gt;6}</code> : 6 caractères, texte collé à droite ; <code>{:^6}</code> : centré.</li><li><code>{:.2f}</code> : 2 décimales ; <code>{:6.1f}</code> : 6 caractères en tout, 1 décimale (complété par des espaces à gauche).</li></ul><p class="debut">Par où commencer : round(14.456, 1) = ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>round(14.456, 1) = 14.5.</li><li>{1} = "Élève", {0} = "Lina".</li><li>"ab" à droite sur 6 : 4 espaces puis ab ; "cd" à gauche ; "ef" centré (2 espaces de chaque côté).</li><li>14.456 avec 2 décimales : 14.46 ; avec 1 décimale sur 6 caractères : "  14.5".</li></ol><pre class="sortie">Lina a 14.5 points
+Élève : Lina
+|    ab|cd    |  ef  |
+14.46 et   14.5</pre></div>
+</article>
+<article class="exo-p" id="s3-e5" data-id="s3-e5" data-notion="p3-modules" data-niv="1" data-methode="import math → math.f() ; from m import f → f() ; sqrt et pow renvoient des float.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après le CM3</span></div>
+  <h3>Modules : qu'affiche ce code ?</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><pre class="python">import math
+from random import randint
+print(math.sqrt(49), math.floor(7.9), math.pow(2, 3))
+print(round(math.pi, 3))
+de = randint(1, 6)
+print(1 &lt;= de &lt;= 6)</pre></div>
+  <div class="indice"><ul><li>Après <code>import math</code>, on écrit <code>math.</code> devant. Après <code>from random import randint</code>, on écrit randint directement.</li><li><code>math.sqrt</code> et <code>math.pow</code> renvoient des float.</li><li><code>randint(1, 6)</code> : entre 1 et 6, les deux inclus.</li></ul><p class="debut">Par où commencer : sqrt(49) donne-t-il 7 ou 7.0 ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>sqrt(49) = 7.0 (float) ; floor(7.9) = 7 ; pow(2, 3) = 8.0 (float).</li><li>round(pi, 3) = 3.142.</li><li>Le dé est toujours entre 1 et 6 : True.</li></ol><pre class="sortie">7.0 7 8.0
+3.142
+True</pre></div>
+</article>
+<article class="exo-p" id="s3-e6" data-id="s3-e6" data-notion="p3-modules" data-niv="2" data-methode="import math → math.sqrt ; from math import * → sqrt.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Quel import ? Quelle erreur ?</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Pour chaque programme, dire s'il marche, et sinon pourquoi.</p><p>a)</p><pre class="python">import math
+print(sqrt(16))</pre><p>b)</p><pre class="python">from math import *
+print(sqrt(16))</pre><p>c)</p><pre class="python">import random as rd
+print(rd.choice([1, 2, 3]))</pre><p>d)</p><pre class="python">print(round(2.567, 1))</pre></div>
+  <div class="indice"><ul><li><code>import math</code> : il faut écrire <code>math.sqrt</code>.</li><li><code>from math import *</code> : on écrit <code>sqrt</code> directement.</li><li><code>as rd</code> : rd remplace le nom random.</li><li>round est intégré à Python : pas d'import.</li></ul><p class="debut">Par où commencer : a) avec import math, comment appelle-t-on sqrt ?</p></div><!--/indice-->
+  <div class="correction"><ul><li>a) <b>Erreur</b> (NameError : sqrt inconnu) : il faut <code>math.sqrt(16)</code>.</li><li>b) Marche : affiche <code>4.0</code>.</li><li>c) Marche : affiche 1, 2 ou 3 au hasard.</li><li>d) Marche : affiche <code>2.6</code>.</li></ul></div>
+</article>
+<article class="exo-p" id="s3-e7" data-id="s3-e7" data-notion="p3-modules" data-niv="2" data-methode="randint inclut b ; randrange l&#x27;exclut comme range.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Valeurs possibles avec random</h3></header>
+  <p class="consigne">≈ 3 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Donner toutes les valeurs possibles de : a) <code>random.randint(2, 5)</code> b) <code>random.randrange(2, 5)</code> c) <code>random.randrange(0, 10, 3)</code></p></div>
+  <div class="indice"><ul><li><code>randint(a, b)</code> : b <b>inclus</b>.</li><li><code>randrange</code> : comme range, b <b>exclu</b>, avec un pas éventuel.</li></ul><p class="debut">Par où commencer : écris range(2, 5) et range(0, 10, 3).</p></div><!--/indice-->
+  <div class="correction"><ul><li>a) 2, 3, 4, 5.</li><li>b) 2, 3, 4.</li><li>c) 0, 3, 6, 9.</li></ul></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s3-td">
+<h2>Exercices de ton TD (zyBooks)</h2>
+<p class="objectif-bloc">tes TP2, TP3 et TP4 : chaînes, listes 2D et random (15 minutes, avant l'examen blanc).</p>
+<p class="doux petit-texte">Énoncés reformulés d'après tes TP zyBooks. Tu peux aussi les refaire directement sur <a href="https://moodle.myefrei.fr/mod/lti/view.php?id=136997" target="_blank" rel="noopener">zyBooks (via Moodle)</a> pour avoir la correction automatique.</p><article class="exo-p" id="td-2-2-12" data-id="td-2-2-12" data-notion="p2-chaines" data-niv="1" data-methode="ord / chr avec l&#x27;écart de 32 ; on construit une nouvelle chaîne.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP2 Intermédiaire · Ex. 2.2.12</span></div>
+  <h3>Mettre en majuscules avec ord et chr</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Sans utiliser upper(), lire une chaîne et l'afficher en majuscules. Seules les lettres minuscules changent. Exemple : « Python 3! » → « PYTHON 3! ».</p></div>
+  <div class="indice"><ul><li>Minuscule : <code>ord(&quot;a&quot;) &lt;= ord(c) &lt;= ord(&quot;z&quot;)</code>.</li><li>Majuscule = code − 32 : <code>chr(ord(c) - 32)</code>.</li><li>Une chaîne ne se modifie pas : on construit <code>res = &quot;&quot;</code> puis <code>res = res + …</code>.</li></ul><p class="debut">Par où commencer : crée res vide et parcours s lettre par lettre.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">s = input(&quot;Enter a string: &quot;)
+res = &quot;&quot;
+for c in s:
+    if ord(&quot;a&quot;) &lt;= ord(c) &lt;= ord(&quot;z&quot;):
+        res = res + chr(ord(c) - 32)
+    else:
+        res = res + c
+print(res)</pre><pre class="sortie">Enter a string: Python 3!
+PYTHON 3!</pre></div>
+</article>
+<article class="exo-p" id="td-3-1-3" data-id="td-3-1-3" data-notion="p2-listes2d" data-niv="1" data-methode="range avec un pas de 2 pour les indices pairs ou impairs.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP3 Débutant · Ex. 3.1.3 et 3.1.4</span></div>
+  <h3>Lignes paires, colonnes impaires</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Avec <code>M = [[0, -1, 10], [5, -7, 6], [22, 0, 16], [9, 31, 8]]</code> : a) afficher les lignes d'indices pairs sous la forme 0,-1,10 ; b) afficher les valeurs des colonnes d'indices impairs, une par ligne.</p></div>
+  <div class="indice"><ul><li>Lignes paires : <code>range(0, len(M), 2)</code>.</li><li>Colonnes impaires : <code>range(1, len(M[i]), 2)</code>.</li><li>Pour les virgules : toutes les valeurs sauf la dernière avec <code>end=&quot;,&quot;</code>, puis la dernière seule.</li></ul><p class="debut">Par où commencer : quels indices de lignes sont pairs ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">M = [[0, -1, 10], [5, -7, 6], [22, 0, 16], [9, 31, 8]]
+for i in range(0, len(M), 2):
+    for j in range(len(M[i]) - 1):
+        print(M[i][j], end=&quot;,&quot;)
+    print(M[i][-1])
+for i in range(len(M)):
+    for j in range(1, len(M[i]), 2):
+        print(M[i][j])</pre><pre class="sortie">0,-1,10
+22,0,16
+-1
+-7
+0
+31</pre></div>
+</article>
+<article class="exo-p" id="td-3-1-9" data-id="td-3-1-9" data-notion="p2-listes2d" data-niv="2" data-methode="Deux boucles, i == j sur la diagonale, append ligne par ligne.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">TD zyBooks · TP3 Débutant · Ex. 3.1.9</span></div>
+  <h3>Matrice identité</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire n, remplir une matrice n × n avec des 1 sur la diagonale et des 0 ailleurs, puis l'afficher ligne par ligne (valeurs séparées par des tabulations).</p></div>
+  <div class="indice"><ul><li>Remplissage : pour chaque ligne i, une liste <code>ligne</code> qu'on remplit, puis <code>M.append(ligne)</code>.</li><li>Diagonale : <code>i == j</code>.</li><li>Affichage : <code>end=&quot;\t&quot;</code> puis <code>print()</code> à la fin de chaque ligne.</li></ul><p class="debut">Par où commencer : écris les deux boucles i et j.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Nombre de lignes : &quot;))
+M = []
+for i in range(n):
+    ligne = []
+    for j in range(n):
+        if i == j:
+            ligne.append(1)
+        else:
+            ligne.append(0)
+    M.append(ligne)
+for ligne in M:
+    for x in ligne:
+        print(x, end=&quot;\t&quot;)
+    print()</pre><pre class="sortie">Nombre de lignes : 4
+1	0	0	0	
+0	1	0	0	
+0	0	1	0	
+0	0	0	1	</pre></div>
+</article>
+<article class="exo-p" id="td-4-1-4" data-id="td-4-1-4" data-notion="p3-modules" data-niv="1" data-methode="random.choice dans une boucle, en construisant la chaîne.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP4 Débutant · Ex. 4.1.4</span></div>
+  <h3>Séquence ADN aléatoire</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Construire une séquence ADN de longueur n (lue au clavier) : une chaîne de n caractères tirés au hasard parmi A, T, C et G.</p></div>
+  <div class="indice"><ul><li><code>import random</code> puis <code>random.choice(liste)</code> tire un élément au hasard.</li><li>Construire la chaîne : <code>adn = &quot;&quot;</code> puis <code>adn = adn + …</code> dans une boucle.</li></ul><p class="debut">Par où commencer : quelle fonction de random choisit dans une liste ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">import random
+n = int(input(&quot;Longueur de la séquence : &quot;))
+adn = &quot;&quot;
+for i in range(n):
+    adn = adn + random.choice([&quot;A&quot;, &quot;T&quot;, &quot;C&quot;, &quot;G&quot;])
+print(adn)</pre><p>Un exemple d'exécution avec n = 12 (le résultat change à chaque fois) :</p><pre class="sortie">Longueur de la séquence : 12
+CTGAAACATAAG</pre></div>
+</article>
+<article class="exo-p" id="td-4-2-1" data-id="td-4-2-1" data-notion="p3-modules" data-niv="2" data-methode="randint + while essai != mystere + compteur.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">TD zyBooks · TP4 Intermédiaire · Ex. 4.2.1</span></div>
+  <h3>Deviner un nombre</h3></header>
+  <p class="consigne">≈ 7 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>L'ordinateur choisit un nombre mystère entre 1 et 10000. L'utilisateur propose des nombres ; on répond « Trop petit » ou « Trop grand » jusqu'à ce qu'il trouve, puis on affiche le nombre d'essais.</p></div>
+  <div class="indice"><ul><li><code>random.randint(1, 10000)</code> : entier entre 1 et 10000 inclus.</li><li>On ne sait pas combien d'essais : <code>while essai != mystere:</code>.</li><li>Ne pas oublier de relire un essai dans la boucle, et de compter.</li></ul><p class="debut">Par où commencer : tire le nombre mystère, puis lis un premier essai.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">import random
+mystere = random.randint(1, 10000)
+essai = int(input(&quot;Devine le nombre : &quot;))
+nb = 1
+while essai != mystere:
+    if essai &lt; mystere:
+        print(&quot;Trop petit&quot;)
+    else:
+        print(&quot;Trop grand&quot;)
+    essai = int(input(&quot;Devine le nombre : &quot;))
+    nb = nb + 1
+print(&quot;Bravo ! Trouvé en&quot;, nb, &quot;essais&quot;)</pre><p>Un exemple d'exécution (ici le nombre mystère était 7412) :</p><pre class="sortie">Devine le nombre : 5000
+Trop petit
+Devine le nombre : 2500
+Trop petit
+Devine le nombre : 7412
+Bravo ! Trouvé en 3 essais</pre></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b4">
+<h2>Examen blanc (35 min)</h2>
+<p class="objectif-bloc">faire un QCM et deux programmes en conditions réelles.</p>
+<p>Un examen blanc de <b>35 minutes</b>, comme le vrai : un QCM (une seule bonne réponse par question, pas de points négatifs) et deux petits programmes à écrire.</p><ul><li>Cours fermé, sur une feuille. Le chronomètre démarre au clic sur « Commencer ».</li><li>QCM : élimine d'abord les réponses impossibles. Ne laisse aucune case vide : une mauvaise réponse ne retire rien.</li></ul>
+<p class="info-examen"></p>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b5">
+<h2>Correction</h2>
+<p class="objectif-bloc">comprendre chaque point perdu.</p>
+<ol><li>Coche la grille de chaque question et choisis les types d'erreur.</li><li>Relis, sur la <a href="formules.html">fiche Python</a>, les cartes des questions ratées.</li><li>Demain matin : 15 minutes de questions éclair (séance 4), rien de nouveau.</li></ol>
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page.</p>
+<div class="resume-cols"><div class="resume-col"><h3>À retenir</h3><ul><li>Chaîne : s[i], s[-1], len, tranches, for c in s ; mais pas de s[i] = … (TypeError).</li><li>ord("a") = 97, chr(65) = "A", écart de 32.</li><li>M[i][j] = ligne i, colonne j ; deux boucles pour tout parcourir.</li><li>"{} {}".format(a, b) ; {:>10} {:<10} {:^10} ; {:.2f}.</li><li>round(x, n) sans import.</li><li>import math → math.sqrt ; from math import * → sqrt ; randint inclut b, randrange l'exclut.</li></ul></div><div class="resume-col"><h3>Pièges à éviter</h3><ul><li>Modifier une lettre d'une chaîne.</li><li>Oublier math. après import math.</li><li>Confondre randint (b inclus) et randrange (b exclu).</li><li>Compter les {0} {1} à partir de 1.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> la borne de droite est exclue partout (range, tranches, randrange), sauf avec randint.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche Python complète</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 3 — Limites et continuité des fonctions</title>
+<meta name="description" content="Version simple : limites de fonctions, gauche/droite, équivalents, continuité, sauts, asymptotes, TVI — TD 3.1 (♦) + test corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Analyse 1 · SM101 · Chapitre 3 · version simple</p>
+  <h1>Limites et continuité des fonctions</h1>
+  <ul class="objectifs">
+    <li>Calculer une limite de fonction, en regardant à gauche et à droite.</li>
+    <li>Savoir si une courbe se trace « sans lever le crayon » (continuité).</li>
+    <li>Trouver les asymptotes (les droites que la courbe longe).</li>
+    <li>Prouver qu'une équation a une solution (TVI).</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Limites de fonctions</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>C'est comme pour les suites, mais x peut aussi s'approcher d'un nombre, par exemple de 2. Et on peut arriver <strong>par la gauche</strong> (1,9 ; 1,99 ; 1,999) ou <strong>par la droite</strong> (2,1 ; 2,01 ; 2,001). Si les deux côtés donnent la même chose, c'est la limite.</p>
+  <p>Exemple : \(\frac{|x|}{x}\) en 0. Par la droite ça vaut 1, par la gauche −1. Pas de limite.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Les outils (les mêmes que pour les suites)</h4>
+  <ul>
+    <li><strong>Factoriser et simplifier</strong> quand on a « 0/0 » avec des polynômes.</li>
+    <li><strong>Le terme qui gagne</strong> en \(\pm\infty\) : ln &lt; puissances de x &lt; exponentielles &lt; \(x^x\).</li>
+    <li><strong>Équivalents</strong> quand u → 0 : \(\sin u \approx u\), \(\tan u \approx u\), \(1 - \cos u \approx \frac{u^2}{2}\), \(\ln(1 + u) \approx u\), \(e^u - 1 \approx u\), \(a^u - 1 \approx u\ln a\), \((1 + u)^k - 1 \approx ku\).</li>
+    <li><strong>Se ramener à 0</strong> : si x → π, on pose \(t = x - \pi\) (t → 0) pour pouvoir utiliser les équivalents.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Factoriser pour lever « 0/0 »</h4>
+  <div class="enonce"><p>\(\displaystyle\lim_{x \to 1}\frac{x^3 - x^2 - 4x + 4}{x^2 - 1}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>On remplace :</b> en x = 1, le haut vaut 1 − 1 − 4 + 4 = 0 et le bas 0. Forme 0/0 : il y a un facteur (x − 1) caché en haut et en bas.</li>
+      <li><b>Factoriser le haut :</b> \(x^2(x - 1) - 4(x - 1) = (x - 1)(x^2 - 4)\). Le bas : \((x - 1)(x + 1)\).</li>
+      <li><b>Simplifier :</b> \(\frac{x^2 - 4}{x + 1}\), puis remplacer x par 1 : \(\frac{1 - 4}{2} = -\frac32\).</li>
+    </ol>
+    <p class="res">Limite \(-\frac32\). Vérif x = 1,001 : −1,5007.</p>
+  </div>
+</div>
+
+<div class="exemple">
+  <h4>Se ramener à 0 + équivalent</h4>
+  <div class="enonce"><p>\(\displaystyle\lim_{x \to \pi}\frac{1 + \cos x}{(x - \pi)^2}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Poser</b> \(t = x - \pi\), donc \(x = \pi + t\) et t → 0.</li>
+      <li><b>Formule de trigo :</b> \(\cos(\pi + t) = -\cos t\), donc \(1 + \cos x = 1 - \cos t\).</li>
+      <li><b>Équivalent :</b> \(1 - \cos t \approx \frac{t^2}{2}\), donc \(\frac{t^2/2}{t^2} = \frac12\).</li>
+    </ol>
+    <p class="res">Limite \(\frac12\). Vérif x = 3,14 : 0,49999.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Continuité : tracer sans lever le crayon</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>f est continue en a si on peut tracer la courbe en passant par a sans lever le crayon. En calcul : <strong>limite à gauche = limite à droite = f(a)</strong>.</p>
+  <p>Exemple de la vie : le prix d'un colis selon son poids. À 1 kg pile, le prix « saute » de 5 € à 8 € : ce n'est pas continu.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Type de « trou »</th><th>Ce qu'on voit</th><th>Exemple</th></tr>
+  <tr><td>Éliminable</td><td>Un point mal placé : la limite existe mais ≠ f(a). On peut « réparer » en changeant f(a).</td><td>\(\frac{\sin x}{x}\) en 0 (limite 1)</td></tr>
+  <tr><td>1re espèce (saut)</td><td>Une marche : gauche et droite finies mais différentes.</td><td>Partie entière en 1</td></tr>
+  <tr><td>2e espèce</td><td>La courbe part à l'infini ou oscille.</td><td>\(\frac1x\) en 0</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>Fonction en morceaux avec des paramètres α, β</h4>
+  <ol>
+    <li>Chaque morceau tout seul est continu (ce sont des fonctions usuelles).</li>
+    <li>Le seul danger est aux <strong>points de raccord</strong>. Là, on calcule la limite à gauche, à droite, et la valeur.</li>
+    <li>On écrit qu'elles sont égales : ça donne des équations en α, β à résoudre.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Recoller deux morceaux</h4>
+  <div class="enonce"><p>\(f(x) = x^2\) si x &lt; 1 et \(f(x) = ax + 3\) si x ≥ 1. Pour quel a f est-elle continue ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>À gauche de 1 :</b> \(x^2 \to 1\).</li>
+      <li><b>À droite et en 1 :</b> \(a \times 1 + 3 = a + 3\).</li>
+      <li><b>Recoller :</b> \(a + 3 = 1\) ⟹ \(a = -2\).</li>
+    </ol>
+    <p class="res">a = −2. Vérif : en 1, les deux morceaux valent 1.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Asymptotes : les droites que la courbe longe</h2>
+
+<div class="tableau"><table>
+  <tr><th>Asymptote</th><th>Quand ?</th><th>Exemple</th></tr>
+  <tr><td>Verticale x = a</td><td>f part à l'infini quand x → a</td><td>\(\frac1{x - 2}\) : x = 2</td></tr>
+  <tr><td>Horizontale y = b</td><td>f → b quand x → ±∞</td><td>\(\frac{3x}{x + 1}\) : y = 3</td></tr>
+  <tr><td>Oblique y = ax + b</td><td>\(a = \lim\limits_{x \to \pm\infty}\frac{f(x)}{x}\) (fini, ≠ 0), puis \(b = \lim\limits_{x \to \pm\infty}(f(x) - ax)\) (fini)</td><td>voir ci-dessous</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Asymptote oblique</h4>
+  <div class="enonce"><p>\(f(x) = \dfrac{2x^2 + 3x}{x + 1}\) en \(+\infty\).</p></div>
+  <div class="correction">
+    <figure class="graphe" data-x="-6,6" data-y="-10,14" data-f="(2*x*x+3*x)/(x+1) ; 2*x+1" data-noms="f ; y = 2x + 1"></figure>
+    <ol class="etapes">
+      <li><b>La pente a :</b> \(\frac{f(x)}{x} = \frac{2x^2 + 3x}{x^2 + x}\). Terme qui gagne : \(\frac{2x^2}{x^2} = 2\).</li>
+      <li><b>Le décalage b :</b> \(f(x) - 2x = \frac{2x^2 + 3x - 2x(x + 1)}{x + 1} = \frac{x}{x + 1} \to 1\).</li>
+    </ol>
+    <p class="res">Asymptote \(y = 2x + 1\). Vérif x = 100 : f = 201,0 et 2x + 1 = 201 ✔. (Et x = −1 est une asymptote verticale.)</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Attention</h4>
+  <p>Si \(\frac{f(x)}{x} \to \infty\) (comme \(x^2\)) ou si b est infini, il n'y a <strong>pas</strong> d'asymptote (on parle de branche parabolique).</p>
+</div>
+</section>
+
+<section>
+<h2>Le théorème des valeurs intermédiaires (TVI)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Tu montes de 0 m à 100 m d'altitude en marchant (sans te téléporter). Alors à un moment tu es passé par 50 m. Pour une fonction continue : si f(a) est négatif et f(b) positif, f s'annule quelque part entre a et b.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Les trois théorèmes</h4>
+  <ul>
+    <li><strong>TVI</strong> : f continue sur [a, b], f(a) et f(b) de signes contraires ⟹ f s'annule entre a et b.</li>
+    <li><strong>Bijection</strong> : si en plus f est strictement croissante (ou décroissante), la solution est <strong>unique</strong>.</li>
+    <li><strong>Weierstrass</strong> : f continue sur [a, b] a un plus petit et un plus grand valeur, atteints.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Une équation qu'on ne sait pas résoudre</h4>
+  <div class="enonce"><p>Montrer que \(x^3 + x - 1 = 0\) a une seule solution, et qu'elle est entre 0 et 1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>La fonction :</b> \(f(x) = x^3 + x - 1\) est continue (polynôme) et strictement croissante (\(x^3\) et x montent tous les deux).</li>
+      <li><b>Les signes :</b> \(f(0) = -1\) (négatif) et \(f(1) = 1 + 1 - 1 = 1\) (positif).</li>
+      <li><b>TVI :</b> f passe de négatif à positif, donc elle s'annule entre 0 et 1.</li>
+      <li><b>Unique :</b> f monte toujours, elle ne peut passer par 0 qu'une fois.</li>
+    </ol>
+    <p class="res">Une seule solution, ≈ 0,682 (calculatrice : f(0,682) ≈ 0).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 3.1 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>c, e, h, i, k, m, n, o</summary>
+  <div class="enonce"><p>Déterminer : c) \(\lim_{+\infty}\frac{x^2 + 250\arctan x}{\sqrt{x + 2} - 3}\) ; e) \(\lim_{+\infty}\frac{e^{3x} + x^x + 2}{5^x + 10x + 11}\) ; h) \(\lim_{x \to 1}[x^2 + 3]\) (partie entière) ; i) \(\lim_{x \to 1}\frac{x^3 - x^2 - 4x + 4}{x^2 - 1}\) ; k) \(\lim_{x \to 1}\frac{\tan^4(x - 1)}{e^{x - 1} - 1}\) ; m) \(\lim_{0^+}x\ln x\) ; n) \(\lim_{0^+}x^x\) ; o) \(\lim_{0^+}x\,3^{1/x}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Huit limites de fonctions : en \(+\infty\) (termes dominants), en un point (forme \(\frac00\), partie entière, équivalents) et en \(0^+\) (croissances comparées).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Identifier la forme de chaque limite : « qui gagne ? » en \(+\infty\) ; factoriser par \(x - 1\) pour \(\frac00\) ; comparer gauche et droite pour la partie entière ; écrire \(x^x = e^{x\ln x}\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Échelle \(\ln x \ll x^a \ll a^x \ll x^x\) ; \(x\ln x \to 0\) en \(0^+\) ; \(\tan t \sim t\), \(e^t - 1 \sim t\) ; \([y]\) = entier juste en dessous de \(y\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>c)</b> arctan reste entre \(-\frac\pi2\) et \(\frac\pi2\), il ne compte pas. Terme qui gagne : \(\frac{x^2}{\sqrt x} = x^{1{,}5} \to +\infty\).</li>
+      <li><b>e)</b> \(x^x\) est le plus fort de tous (plus fort que \(e^{3x}\) et \(5^x\)) : on a ≈ \(\frac{x^x}{5^x} = \left(\frac x5\right)^x \to +\infty\).</li>
+      <li><b>h) Partie entière</b> [y] = l'entier juste en dessous de y. Si x est un peu plus grand que 1, \(x^2 + 3 = 4{,}01\) donc [ ] = 4. Si x est un peu plus petit, \(x^2 + 3 = 3{,}99\) donc [ ] = 3. Gauche ≠ droite : <strong>pas de limite</strong>.</li>
+      <li><b>i)</b> En \(x = 1\), haut et bas valent 0 (forme \(\frac00\)) : on factorise par \(x - 1\). Haut : \(x^3 - x^2 - 4x + 4 = x^2(x - 1) - 4(x - 1) = (x - 1)(x^2 - 4) = (x - 1)(x - 2)(x + 2)\). Bas : \(x^2 - 1 = (x - 1)(x + 1)\). On simplifie : \(\frac{(x - 2)(x + 2)}{x + 1}\). En \(x = 1\) : \(\frac{(-1) \times 3}{2} = -\frac32\).</li>
+      <li><b>k)</b> On pose t = x − 1 → 0. \(\tan t \approx t\) donc \(\tan^4 t \approx t^4\) ; \(e^t - 1 \approx t\). Quotient ≈ \(\frac{t^4}{t} = t^3 \to 0\).</li>
+      <li><b>m)</b> x (qui va vers 0) gagne contre ln x : <strong>0</strong>. (x = 0,001 : −0,0069.)</li>
+      <li><b>n)</b> \(x^x = e^{x\ln x}\) et \(x\ln x \to 0\) (question m), donc \(e^0 = 1\).</li>
+      <li><b>o)</b> On pose \(t = \frac1x \to +\infty\) : \(x \cdot 3^{1/x} = \frac{3^t}{t}\). L'exponentielle gagne : \(+\infty\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une limite existe seulement si la fonction s'approche d'une même valeur des deux côtés : la partie entière saute de 3 à 4 en \(x = 1\), d'où l'absence de limite en h).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(0^0 = 1\) ou \(0 \times \infty = 0\) sans calcul (n) et o) sont des formes indéterminées).</li><li>Oublier de factoriser en i) et conclure « pas de limite ».</li><li>Confondre \(x^x\) et \(e^{3x}\) en vitesse de croissance.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">En un point : remplacer, et si \(\frac00\), factoriser ou utiliser un équivalent ; en \(0^+\) avec \(x^x\) ou \(\ln\) : passer à \(e^{\dots\ln\dots}\) et aux croissances comparées.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">i) en \(x = 1{,}001\) : \(\frac{(x - 2)(x + 2)}{x + 1} \approx -1{,}498\) ✔ (proche de \(-\frac32\)). n) \(0{,}001^{0{,}001} \approx 0{,}993\), proche de 1 ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites : \(\lim_{0^+}x^2\ln x\), \(\lim_{x \to 2}\frac{x^2 - 4}{x^2 - 3x + 2}\), \(\lim_{0^+}x^{2x}\). <i>Réponses :</i> 0 ; \(\frac{x + 2}{x - 1} \to 4\) ; \(e^{2x\ln x} \to e^0 = 1\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>q, u, v, x, y</summary>
+  <div class="enonce"><p>Déterminer : q) \(\lim_{+\infty}\frac{x^3 + \sin x + 3}{x^6\left(e^{2/x^3} - 1\right)}\) ; u) \(\lim_0\frac{\arctan(\arcsin x)}{3(1 - \cos\sqrt{|x|})}\) ; v) \(\lim_{+\infty}2x\ln\frac{x + 2}{x - 1}\) ; x) \(\lim_{0^+}\sqrt[3]{x^3}\,\sin\frac{2}{\sqrt[3]{x^2}}\) ; y) \(\lim_{+\infty}x^3\sin\left(\frac{\pi x^2 + 4}{x^2}\right)\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Cinq limites où une petite quantité apparaît dans une exponentielle, un logarithme, un cosinus ou un sinus.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Faire apparaître la petite quantité \(u \to 0\), remplacer par l'équivalent usuel, simplifier ; pour \(\sin\) borné, gendarmes ; pour \(\sin(\pi + h)\), formule de trigonométrie d'abord.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Quand \(u \to 0\) : \(e^u - 1 \sim u\), \(\ln(1 + u) \sim u\), \(1 - \cos u \sim \frac{u^2}2\), \(\arcsin u \sim u\), \(\arctan u \sim u\) ; \(\sin(\pi + h) = -\sin h\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>q)</b> \(\frac{2}{x^3}\) est petit, donc \(e^{2/x^3} - 1 \approx \frac{2}{x^3}\). Le bas ≈ \(x^6 \times \frac{2}{x^3} = 2x^3\). Le haut ≈ \(x^3\). Limite \(\frac{x^3}{2x^3} = \frac12\).</li>
+      <li><b>u)</b> Haut : arcsin x ≈ x, puis arctan(…) ≈ x. Bas : \(1 - \cos\sqrt{|x|} \approx \frac{(\sqrt{|x|})^2}{2} = \frac{|x|}{2}\). Quotient ≈ \(\frac{x}{3|x|/2} = \frac{2x}{3|x|}\). À droite (x &gt; 0) : \(\frac23\). À gauche : \(-\frac23\). <strong>Pas de limite</strong>.</li>
+      <li><b>v)</b> \(\frac{x + 2}{x - 1} = 1 + \frac{3}{x - 1}\), et \(\ln(1 + \text{petit}) \approx \text{petit}\). Donc ≈ \(2x \times \frac{3}{x - 1} \to 6\).</li>
+      <li><b>x)</b> \(\sqrt[3]{x^3} = x \to 0\) et le sin reste entre −1 et 1 : gendarmes, <strong>0</strong>.</li>
+      <li><b>y)</b> \(\frac{\pi x^2 + 4}{x^2} = \pi + \frac{4}{x^2}\). Et \(\sin(\pi + h) = -\sin h \approx -h\). Donc ≈ \(x^3 \times \left(-\frac{4}{x^2}\right) = -4x \to -\infty\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les équivalents remplacent une fonction compliquée par son « morceau principal » près de 0 ; dans un produit ou un quotient, cela ne change pas la limite.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier que \(\sqrt{|x|}^2 = |x|\) et rater les deux côtés différents en u).</li><li>Écrire \(\sin\left(\pi + \frac4{x^2}\right) \approx \frac4{x^2}\) (le signe − manque).</li><li>Utiliser un équivalent dans une somme.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Équivalents : repérer \(u \to 0\), remplacer, simplifier ; si la valeur absolue apparaît, traiter \(0^+\) et \(0^-\) séparément.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">v) en \(x = 10^5\) : \(2x\ln\frac{x + 2}{x - 1} \approx 5{,}9999\) ✔. q) les deux \(x^3\) se simplifient bien en \(\frac12\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites en \(+\infty\) : \(x\ln\frac{x + 3}{x - 1}\), \(x^4\left(1 - \cos\frac1{x^2}\right)\), \(x^2\sin\left(\pi + \frac1x\right)\). <i>Réponses :</i> 4 ; \(\frac12\) ; \(-\infty\) (\(\approx -x\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2 ♦</span>d, g, h, k, n</summary>
+  <div class="enonce"><p>Déterminer : d) \(\lim_0\frac{3^{x^2} - 2^{x^2}}{x\sin x}\) ; g) \(\lim_\pi\frac{1 + \cos x}{(x - \pi)^2}\) ; h) \(\lim_0(1 - \sin 2x)^{\frac{1}{\ln(1 + 5x)}}\) ; k) \(\lim_{+\infty}\frac{\sin x}{2 + \cos x}\) ; n) \(\lim_{1^+}\frac{x - 1}{5 - 4x - x^2}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Cinq limites : différence de deux exponentielles, forme \(\frac00\) en \(\pi\), forme \(1^\infty\), fonction qui oscille, fraction rationnelle.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">d) ajouter et retirer 1 pour avoir deux équivalents ; g) poser \(h = x - \pi\) ; h) écrire \(a^b = e^{b\ln a}\) ; k) trouver deux suites de points avec des valeurs différentes ; n) factoriser.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(a^u - 1 \sim u\ln a\) ; \(\cos(\pi + h) = -\cos h\) ; \(1 - \cos h \sim \frac{h^2}2\) ; \(\ln(1 + u) \sim u\) ; une limite unique impose la même valeur le long de toutes les suites.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>d) Astuce :</b> on ajoute et enlève 1 en haut : \((3^{x^2} - 1) - (2^{x^2} - 1)\). Chaque morceau : \(a^u - 1 \approx u\ln a\), donc le haut ≈ \(x^2\ln 3 - x^2\ln 2 = x^2\ln\frac32\). Le bas \(x\sin x \approx x^2\). Limite \(\ln\frac32 \approx 0{,}405\).</li>
+      <li><b>g)</b> Forme \(\frac00\). On pose \(h = x - \pi \to 0\) : \(\cos x = \cos(\pi + h) = -\cos h\), donc \(1 + \cos x = 1 - \cos h\). La limite devient \(\frac{1 - \cos h}{h^2}\). Limite usuelle (ou DL \(\cos h = 1 - \frac{h^2}{2} + o(h^2)\)) : \(1 - \cos h \approx \frac{h^2}{2}\), donc \(\frac{1 - \cos h}{h^2} \to \frac12\).</li>
+      <li><b>h) Forme 1^∞ :</b> on écrit \(e^{\frac{\ln(1 - \sin 2x)}{\ln(1 + 5x)}}\). Haut : \(\ln(1 - \sin 2x) \approx -\sin 2x \approx -2x\). Bas : \(\ln(1 + 5x) \approx 5x\). Exposant → \(-\frac25\). Limite \(e^{-2/5} \approx 0{,}67\).</li>
+      <li><b>k)</b> Ça oscille : pour \(x = \frac\pi2, \frac\pi2 + 2\pi, \dots\) on trouve \(\frac{1}{2 + 0} = \frac12\) ; pour \(x = \frac{3\pi}{2}, \dots\) on trouve \(-\frac12\). <strong>Pas de limite</strong>.</li>
+      <li><b>n) Factoriser :</b> \(5 - 4x - x^2 = -(x - 1)(x + 5)\) (vérif en x = 1 : 0 ✔). Simplifier : \(-\frac{1}{x + 5} \to -\frac16\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Changer de variable (\(h = x - \pi\)) ramène toujours en 0, là où les équivalents usuels s'appliquent. Pour montrer qu'il n'y a pas de limite, deux suites qui tendent vers \(+\infty\) avec deux valeurs limites différentes suffisent.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(3^{x^2} - 2^{x^2} \sim 1 - 1 = 0\).</li><li>Oublier \(\ln\) dans l'exposant de h) : \(1^\infty\) n'est pas égal à 1.</li><li>Dire que k) tend vers 0 parce que \(\sin\) est borné (le bas ne tend pas vers l'infini).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Toujours ramener en 0 (\(h = x - a\)), puis utiliser les équivalents ; pour \(1^\infty\) : \(e^{\text{exposant} \times \ln(\text{base})}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">d) en \(x = 10^{-3}\), le quotient vaut 0,405 ✔. h) \(e^{-0{,}4} \approx 0{,}670\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites : \(\lim_0\frac{5^x - 3^x}{x}\), \(\lim_{\pi/2}\frac{1 - \sin x}{(x - \frac\pi2)^2}\), \(\lim_0(1 + \sin 3x)^{1/x}\). <i>Réponses :</i> \(\ln\frac53 \approx 0{,}511\) ; \(\frac12\) (car \(\sin(\frac\pi2 + h) = \cos h\)) ; \(e^3\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5 ♦</span>Continuité avec deux paramètres α, β</summary>
+  <div class="enonce"><p>\(f(x) = \dfrac{2^{x-2} - 1}{x\ln(1 + (x^2 - 4))}\) si \(\sqrt3 \lt x \lt 2\) ; \(\alpha x^2 + \beta x + 1\) si \(2 \leq x \leq 3\) ; \((x - 3)^3\ln^2(x - 3)\) si \(x \gt 3\). a) \(D_f\). b) α, β pour que f soit continue. c) Discontinuités. d) Asymptotes.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une fonction en trois morceaux avec deux paramètres \(\alpha\), \(\beta\) : domaine, valeurs qui rendent \(f\) continue, discontinuités possibles, asymptotes.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer la limite du morceau voisin en chaque point de raccord (2 et 3) et l'égaler à la valeur du morceau du milieu : deux équations, deux inconnues.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Continuité en \(a\) : limite à gauche = limite à droite = \(f(a)\) ; \(2^t - 1 \sim t\ln 2\) ; \(\ln(1 + u) \sim u\) ; \(t^3\ln^2 t \to 0\) en \(0^+\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>Trois morceaux, deux points de raccord (2 et 3) : deux équations pour trouver α et β.</p>
+    <ol class="etapes">
+      <li><b>a) Domaine :</b> dans le ln, \(1 + x^2 - 4 = x^2 - 3\) doit être &gt; 0 : vrai si \(x \gt \sqrt3\). Les deux autres morceaux sont toujours définis. \(D_f = ]\sqrt3, +\infty[\).</li>
+      <li><b>Raccord en 2, côté gauche :</b> on pose t = x − 2 → 0. Haut : \(2^t - 1 \approx t\ln 2\). Bas : \(\ln(1 + (x^2 - 4)) \approx x^2 - 4 = (x - 2)(x + 2) \approx 4t\), et x ≈ 2, donc bas ≈ 8t. Limite : \(\frac{t\ln 2}{8t} = \frac{\ln 2}{8}\).</li>
+      <li><b>Équation 1</b> (valeur du morceau du milieu en 2) : \(4\alpha + 2\beta + 1 = \frac{\ln 2}{8}\).</li>
+      <li><b>Raccord en 3, côté droit :</b> avec t = x − 3 → 0⁺, \(t^3\ln^2 t \to 0\) (la puissance gagne contre ln). <b>Équation 2</b> : \(9\alpha + 3\beta + 1 = 0\).</li>
+      <li><b>Résoudre :</b> de l'équation 2, \(\beta = -\frac13 - 3\alpha\). On remplace dans l'équation 1 : \(4\alpha - \frac23 - 6\alpha + 1 = \frac{\ln 2}{8}\), soit \(-2\alpha = \frac{\ln 2}{8} - \frac13\).</li>
+    </ol>
+    <p class="res">\(\alpha = \frac16 - \frac{\ln 2}{16} \approx 0{,}123\) et \(\beta = -\frac56 + \frac{3\ln 2}{16} \approx -0{,}703\).</p>
+    <ol class="etapes">
+      <li><b>c)</b> Pour d'autres α, β : en 2 et/ou 3, gauche et droite sont finies mais différentes : <strong>saut</strong> (1re espèce).</li>
+      <li><b>d)</b> En \(\sqrt3\) : le bas part vers −∞, le haut reste fini, donc f → 0 : pas d'asymptote verticale. En +∞ : \((x - 3)^3\ln^2(x - 3)\) grandit plus vite que x : pas d'asymptote.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le morceau du milieu est continu partout ; seuls les raccords posent problème. Imposer les deux raccords donne un système linéaire qui fixe exactement \(\alpha\) et \(\beta\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le facteur \(x \approx 2\) au dénominateur (on obtient \(\frac{\ln 2}4\) au lieu de \(\frac{\ln 2}8\)).</li><li>Mal résoudre le système (substituer \(\beta = -\frac13 - 3\alpha\)).</li><li>Annoncer une asymptote verticale en \(\sqrt3\) sans calculer la limite.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Fonction par morceaux à paramètres : une équation par point de raccord (limite = valeur), puis résoudre le système.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(9\alpha + 3\beta + 1 \approx 9 \times 0{,}1233 - 3 \times 0{,}7034 + 1 \approx 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \frac{e^{x-1} - 1}{x - 1}\) si \(x &lt; 1\) ; \(\alpha x + \beta\) si \(1 \le x \le 2\) ; \((x - 2)\ln(x - 2)\) si \(x &gt; 2\). Trouver \(\alpha\), \(\beta\). <i>Réponses :</i> en 1 : \(\alpha + \beta = 1\) ; en 2 : \(2\alpha + \beta = 0\) ; \(\alpha = -1\), \(\beta = 2\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Test du chapitre 3 corrigé</h2>
+
+<details class="exo">
+  <summary><span class="tag">Test</span>Continuité en 0 et asymptotes</summary>
+  <div class="enonce"><p>\(f(x) = \dfrac{1 - \cos(2\sqrt[3]x)}{e^{\sqrt[3]x} - 1}\) si \(x \gt 0\) ; \(\dfrac{\sqrt[8]{1 + 2x^4} - 1}{\ln(1 + 2x^4)}\) si \(x \lt 0\) ; \(f(0) = 1\). 1) \(D_f\). 2) Continuité. 3) Asymptotes.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Domaine :</b> on ne divise jamais par 0 (pour x &gt; 0, \(e^{\sqrt[3]x} \gt 1\) ; pour x &lt; 0, \(1 + 2x^4 \gt 1\) donc ln &gt; 0). \(D_f = \R\).</li>
+      <li><b>À droite de 0 :</b> on pose \(u = \sqrt[3]x \to 0\). Haut : \(1 - \cos 2u \approx \frac{(2u)^2}{2} = 2u^2\). Bas : \(e^u - 1 \approx u\). Quotient ≈ 2u → <strong>0</strong>.</li>
+      <li><b>À gauche de 0 :</b> on pose \(v = 2x^4 \to 0\). Haut : \((1 + v)^{1/8} - 1 \approx \frac v8\). Bas : \(\ln(1 + v) \approx v\). Quotient → <strong>\(\frac18\)</strong>.</li>
+      <li><b>2) Conclusion :</b> gauche \(\frac18\), droite 0, valeur 1 : tout est différent. f est continue partout sauf en 0, où il y a un <strong>saut</strong> (1re espèce).</li>
+      <li><b>3) En +∞ :</b> le haut reste entre 0 et 2, le bas devient énorme : f → 0. <strong>Asymptote y = 0</strong>.</li>
+      <li><b>En −∞ :</b> f ≈ \(\frac{2^{1/8}\sqrt{|x|}}{4\ln|x|}\) qui tend vers +∞, mais moins vite que x : pas d'asymptote.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'analyse de janvier 2026, 1 h 50. Corrections rédigées pour ce site et comparées au corrigé officiel.</p>
+<details class="exo" data-notions="continuite-tracer-sans-lever-le-crayon limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex I ♦</span>Fonction par morceaux : domaine, discontinuités, intégrabilité</summary>
+  <div class="enonce"><p>\(f(x) = \cos(\pi x)\sqrt{1 + 4\sin(\pi x)}\) si \(x \le 0\) ; \(f(x) = x\ln(1 + 3x^2)\) si \(0 &lt; x \le 2\) ; \(f(x) = \frac{1 - \cos(2 - x)}{e^{(2-x)^3} - 1}\) si \(x &gt; 2\).</p><p>1) Calculer \(D_f\), étudier la continuité de \(f\) et classer les discontinuités. 2) \(f\) est-elle intégrable au sens de Riemann sur \([-1, 1]\) ? Calculer, si possible, \(\int_{-1}^1 f(x)\,dx\). 3) Soit \(g(x) = f(x) - f(-x)\). Calculer, si possible, \(\int_{-1}^1 g(x)\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>Domaine : une racine carrée demande un radicande \(\ge 0\), un quotient un dénominateur \(\ne 0\). Ici : \(\sin(\pi x) \ge -\frac14\) pour \(x \le 0\), et \(e^{(2-x)^3} = 1\) seulement si \(x = 2\).</p>
+    <p>\(\sin\theta \ge -\frac14\) ⇔ \(\theta \in [-\alpha + 2m\pi,\ \pi + \alpha + 2m\pi]\) avec \(\alpha = \arcsin\frac14\). Remplacer \(\theta\) par \(\pi x\).</p>
+    <p>Continuité aux raccords \(x_0\) : comparer \(f(x_0)\), la limite à gauche et la limite à droite. Limite finie différente = saut (1re espèce) ; limite infinie = 2e espèce.</p>
+    <p>Équivalents en 0 : \(1 - \cos u \sim \frac{u^2}2\) et \(e^u - 1 \sim u\). Poser \(h = x - 2 \to 0^+\).</p>
+    <p>Riemann sur \([a, b]\) : la fonction doit d'abord être définie (et bornée) sur tout \([a, b]\). Regarder \(x = -\frac12\) : \(\sin\left(-\frac\pi2\right) = -1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Fonction en trois morceaux : domaine (avec une racine), continuité et type des discontinuités en 0 et 2, puis intégrabilité sur \([-1, 1]\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Domaine : condition sous la racine ; continuité : limites à gauche et à droite en 0 et 2 avec équivalents ; intégrabilité : \(f\) doit au moins être définie et bornée sur tout l'intervalle.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">1re espèce = limites finies des deux côtés mais différentes (saut) ; 2e espèce = une limite infinie ou inexistante ; \(1 - \cos h \sim \frac{h^2}2\), \(e^u - 1 \sim u\) ; Riemann-intégrable demande une fonction définie et bornée sur \([a, b]\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1) Domaine, partie \(x \le 0\).</b> Il faut \(1 + 4\sin(\pi x) \ge 0\), soit \(\sin(\pi x) \ge -\frac14\). Avec \(\alpha = \arcsin\frac14 \approx 0{,}25\) : \(\pi x \in [-\alpha + 2m\pi,\ \pi + \alpha + 2m\pi]\), donc \(x \in \left[2m - \frac\alpha\pi,\ 2m + 1 + \frac\alpha\pi\right]\), \(m \in \Z\).</li>
+      <li><b>1) Domaine, le reste.</b> Pour \(0 &lt; x \le 2\), aucune contrainte. Pour \(x &gt; 2\), \((2 - x)^3 \ne 0\) donc \(e^{(2-x)^3} \ne 1\) : aucune contrainte. Bilan : \(D_f = \bigcup_{n \ge 1}\left[-2n - \frac\alpha\pi,\ -2n + 1 + \frac\alpha\pi\right] \cup \left[-\frac\alpha\pi,\ +\infty\right[\), avec \(\frac\alpha\pi \approx 0{,}08\). Par exemple \(-\frac12 \notin D_f\) (car \(1 + 4\sin(-\frac\pi2) = -3\)).</li>
+      <li><b>1) Continuité sur chaque morceau.</b> Chaque expression est construite par somme, produit, quotient et composée de fonctions continues : \(f\) est continue sur \(D_f\) sauf peut-être en 0 et en 2.</li>
+      <li><b>1) En 0.</b> \(f(0) = \cos 0 \cdot \sqrt1 = 1\) (et la limite à gauche vaut 1). À droite : \(x\ln(1 + 3x^2) \to 0 \times \ln 1 = 0\). \(1 \ne 0\) : discontinuité de 1re espèce (saut fini), continuité à gauche seulement.</li>
+      <li><b>1) En 2.</b> \(f(2) = 2\ln 13\). À droite, \(h = x - 2 \to 0^+\) : \(1 - \cos(-h) \sim \frac{h^2}2\) et \(e^{-h^3} - 1 \sim -h^3\), donc \(f(x) \sim \frac{h^2/2}{-h^3} = -\frac1{2h} \to -\infty\). Discontinuité de 2e espèce (limite infinie).</li>
+      <li><b>2)</b> \(f\) n'est pas définie sur tout \([-1, 1]\) : il lui manque \(\left]-1 + \frac\alpha\pi,\ -\frac\alpha\pi\right[\) (par exemple \(x = -\frac12\)). La question de l'intégrabilité au sens de Riemann sur \([-1, 1]\) ne se pose donc pas : on ne peut pas calculer \(\int_{-1}^1 f\). C'est la réponse du corrigé officiel.</li>
+      <li><b>3)</b> \(g(x)\) existe seulement si \(x\) et \(-x\) sont dans \(D_f\). Pour \(x = -\frac12\), \(f(-\frac12)\) n'existe pas : \(g\) n'est pas définie sur tout \([-1, 1]\), donc pas d'intégrale de Riemann non plus. (Piège : on aurait envie de dire « \(g\) est impaire donc l'intégrale vaut 0 », mais il faut d'abord que \(g\) soit définie sur tout l'intervalle.)</li>
+    </ol>
+    <p class="res">\(D_f = \bigcup_{n \ge 1}\left[-2n - \frac\alpha\pi, -2n + 1 + \frac\alpha\pi\right] \cup \left[-\frac\alpha\pi, +\infty\right[\) (\(\alpha = \arcsin\frac14\)) ; saut en 0, limite \(-\infty\) à droite de 2 ; les deux intégrales sont impossibles (\(f\) et \(g\) non définies sur tout \([-1, 1]\)).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fonction continue par morceaux avec des sauts finis reste intégrable ; mais une fonction qui n'est pas définie sur une partie de \([-1, 1]\) (ici \(-\frac12\)) ne peut pas être intégrée sur cet intervalle.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier la contrainte \(1 + 4\sin(\pi x) \ge 0\).</li><li>Confondre saut fini (1re espèce) et limite infinie (2e espèce).</li><li>Calculer l'intégrale sans vérifier que \(f\) est définie sur tout \([-1, 1]\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Fonction par morceaux : domaine de chaque morceau, puis limites aux raccords, puis classer chaque discontinuité selon que les limites sont finies ou non.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(f(-\frac12)\) demanderait \(\sqrt{1 - 4} = \sqrt{-3}\) : impossible ✔. En 2 : \(h = 0{,}01\) donne \(f \approx -50 = -\frac1{2h}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \cos x\) si \(x \le 0\), \(x\ln(1 + x)\) si \(0 &lt; x \le 1\), \(\frac1{x - 1}\) si \(x &gt; 1\). Discontinuités ? \(\int_{-1}^1 f\) ? <i>Réponses :</i> en 0 saut (1 contre 0), 1re espèce ; en 1 limite à droite \(+\infty\), 2e espèce ; sur \([-1, 1]\), \(f\) est bornée avec un saut, donc intégrable : \(\sin 1 + \frac14 \approx 1{,}091\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2024-2025 (énoncés repris du corrigé officiel). Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex4 ♦</span>Deux limites avec équivalents et DL</summary>
+  <div class="enonce"><p>Calculer : a) \(\lim_{x \to +\infty}\frac{2x^3 + x - 5}{x - 1}\tan\left(\frac2{x^2}\right)\) ; b) \(\lim_{x \to 0}\left(\frac1{x^2} - \frac1{\sin^2 x}\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>Équivalents : un polynôme est équivalent en \(\pm\infty\) à son terme de plus haut degré ; on peut multiplier et diviser des équivalents (jamais les additionner).</p>
+    <p>Quand \(X \to 0\) : \(\tan X \sim X\). Ici \(X = \frac2{x^2} \to 0\) quand \(x \to +\infty\).</p>
+    <p>b) Forme \(\infty - \infty\) : réduire au même dénominateur.</p>
+    <p>b) \(\sin x = x - \frac{x^3}6 + o(x^4)\), donc \(\sin^2 x = x^2 - \frac{x^4}3 + o(x^4)\) ; et \(x^2\sin^2 x \sim x^4\).</p>
+    <p>b) Il faut aller jusqu'à l'ordre 4 car les termes en \(x^2\) s'annulent au numérateur.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux limites : un produit « grand × petit » en \(+\infty\) et une différence \(\infty - \infty\) en 0.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">a) un équivalent pour chaque facteur, puis multiplier. b) mettre au même dénominateur, puis développement limité du numérateur (un équivalent ne suffit pas : il s'annule).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\tan u \sim u\) ; \(\sin x = x - \frac{x^3}6 + o(x^3)\) ; \((a + b)^2 = a^2 + 2ab + b^2\) ; on garde les termes jusqu'à l'ordre qui ne s'annule pas.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(\frac{2x^3 + x - 5}{x - 1} \sim \frac{2x^3}x = 2x^2\). Et \(\tan\frac2{x^2} \sim \frac2{x^2}\). Produit : \(\sim 2x^2 \times \frac2{x^2} = 4\). Limite 4 (contrôle numérique en \(x = 10^4\) : 4,0004).</li>
+      <li><b>b) Même dénominateur.</b> \(\frac1{x^2} - \frac1{\sin^2 x} = \frac{\sin^2 x - x^2}{x^2\sin^2 x}\).</li>
+      <li><b>b) Numérateur.</b> \(\sin^2 x = \left(x - \frac{x^3}6\right)^2 + o(x^4) = x^2 - \frac{x^4}3 + o(x^4)\), donc \(\sin^2 x - x^2 = -\frac{x^4}3 + o(x^4)\).</li>
+      <li><b>b) Dénominateur.</b> \(x^2\sin^2 x \sim x^2 \cdot x^2 = x^4\).</li>
+      <li><b>b) Conclusion.</b> Le quotient \(\sim \frac{-x^4/3}{x^4} = -\frac13\). Limite \(-\frac13\).</li>
+    </ol>
+    <p class="res">a) 4 ; b) \(-\frac13\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Dans \(\sin^2 x - x^2\), les termes \(x^2\) se détruisent : il faut aller chercher le terme suivant, \(-\frac{x^4}3\), qui donne la vraie taille du numérateur.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Remplacer \(\sin^2 x\) par \(x^2\) dans la différence : on obtient \(\frac00\) et rien.</li><li>Développer \(\sin x\) seulement à l'ordre 1.</li><li>Se tromper sur le double produit : \(2 \times x \times \left(-\frac{x^3}6\right) = -\frac{x^4}3\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(\infty - \infty\) avec des fractions : même dénominateur ; si le numérateur s'annule à l'ordre principal, DL à l'ordre suivant.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">b) en \(x = 0{,}01\) : \(\frac1{x^2} - \frac1{\sin^2 x} \approx -0{,}3333\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\lim_{+\infty}\frac{3x^2 + 1}{x}\sin\frac1x\) et \(\lim_0\left(\frac1{1 - \cos x} - \frac2{x^2}\right)\). <i>Réponses :</i> 3 ; \(\frac16\) (car \(1 - \cos x = \frac{x^2}2 - \frac{x^4}{24} + o(x^4)\)).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2023-2024. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex4 ♦</span>Deux limites : \(+\infty\) avec une exponentielle, et \(\infty - \infty\) en 0</summary>
+  <div class="enonce"><p>Calculer \(\lim_{x \to +\infty}\frac{2x^3 + 1}{x + 1}\left(e^{-1/x} - 1\right)\) et \(\lim_{x \to 0}\left(\frac1{x^3} - \frac1{\ln(1 + x^3)}\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>Équivalents usuels quand \(X \to 0\) : \(e^X - 1 \sim X\) et \(\ln(1 + X) \sim X\). On multiplie les équivalents, on ne les additionne pas.</p>
+    <p>Première limite : \(X = -\frac1x \to 0\) quand \(x \to +\infty\).</p>
+    <p>Seconde limite : forme \(\infty - \infty\). Réduire au même dénominateur.</p>
+    <p>\(\ln(1 + X) = X - \frac{X^2}2 + o(X^2)\) avec \(X = x^3\).</p>
+    <p>Le dénominateur \(x^3\ln(1 + x^3) \sim x^6\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux limites : un produit dont un facteur tend vers 0 en \(+\infty\), et une différence \(\infty - \infty\) en 0 avec un logarithme.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">1 : équivalent de chaque facteur. 2 : même dénominateur, puis DL de \(\ln(1 + u)\) à l'ordre 2 avec \(u = x^3\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(e^u - 1 \sim u\) ; \(\ln(1 + u) = u - \frac{u^2}2 + o(u^2)\) ; \(\ln(1 + u) \sim u\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Limite 1.</b> \(\frac{2x^3 + 1}{x + 1} \sim \frac{2x^3}x = 2x^2\) et \(e^{-1/x} - 1 \sim -\frac1x\). Produit \(\sim -2x \to -\infty\).</li>
+      <li><b>Limite 2 : même dénominateur.</b> \(\frac1{x^3} - \frac1{\ln(1 + x^3)} = \frac{\ln(1 + x^3) - x^3}{x^3\ln(1 + x^3)}\).</li>
+      <li><b>Numérateur.</b> \(\ln(1 + x^3) - x^3 = -\frac{x^6}2 + o(x^6)\).</li>
+      <li><b>Dénominateur.</b> \(x^3\ln(1 + x^3) \sim x^3 \cdot x^3 = x^6\).</li>
+      <li><b>Conclusion.</b> Quotient \(\sim \frac{-x^6/2}{x^6} = -\frac12\). (Contrôle numérique en \(x = 0{,}02\) : −0,4999992.)</li>
+    </ol>
+    <p class="res">\(-\infty\) et \(-\frac12\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le numérateur \(\ln(1 + x^3) - x^3\) perd son terme principal : c'est \(-\frac{x^6}2\) qui compte, de même ordre que le dénominateur \(x^6\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(e^{-1/x} - 1 \sim \frac1x\) (le signe − manque).</li><li>Remplacer \(\ln(1 + x^3)\) par \(x^3\) dans la différence.</li><li>Écrire \(\frac{u^2}2 = \frac{x^5}2\) au lieu de \(\frac{x^6}2\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Même méthode qu'au DE 24-25 : produit ⟶ équivalents ; différence qui s'annule ⟶ DL à l'ordre suivant.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">En \(x = 0{,}02\) : −0,4999992 ✔ ; en \(x = 100\) le premier vaut environ −197, proche de \(-2x\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\lim_{+\infty}\frac{x^3 + 1}{x + 2}\left(e^{-1/x} - 1\right)\) et \(\lim_0\left(\frac1x - \frac1{e^x - 1}\right)\). <i>Réponses :</i> \(-\infty\) (\(\sim -x\)) ; \(\frac12\) (numérateur \(e^x - 1 - x \sim \frac{x^2}2\), dénominateur \(\sim x^2\)).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercice supplémentaire sur le TVI</h2>
+<p class="intro">Exercice créé pour ce site (aucun exercice du TD ne portait directement sur cette partie). Valeurs vérifiées par calcul.</p>
+<details class="exo" data-notions="le-theoreme-des-valeurs-intermediaires-tvi" data-niveau="3">
+  <summary><span class="tag">Ex. S1</span>Une seule racine de \(x^3 - 3x + 1\) dans \([0, 1]\) (créé pour ce site)</summary>
+  <div class="enonce"><p>Soit \(f(x) = x^3 - 3x + 1\). 1) Montrer que l'équation \(f(x) = 0\) admet une unique solution \(\alpha\) dans \([0, 1]\). 2) Donner un encadrement de \(\alpha\) d'amplitude 0,1.</p></div>
+  <div class="indices" hidden>
+    <p>TVI : si \(f\) est continue sur \([a, b]\) et si \(f(a)\) et \(f(b)\) sont de signes contraires, alors \(f\) s'annule au moins une fois entre \(a\) et \(b\).</p>
+    <p>Calcule \(f(0)\) et \(f(1)\) : quels sont leurs signes ?</p>
+    <p>Pour l'unicité, il faut que \(f\) soit strictement monotone sur \([0, 1]\) : étudie le signe de \(f'(x) = 3x^2 - 3\).</p>
+    <p>Pour l'encadrement, calcule \(f(0{,}1), f(0{,}2), \dots\) jusqu'à trouver un changement de signe.</p>
+    <p>\(f(0{,}3) \approx 0{,}127\) et \(f(0{,}4) \approx -0{,}136\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Continuité.</b> \(f\) est un polynôme, donc continue sur \([0, 1]\).</li>
+      <li><b>Signes aux bornes.</b> \(f(0) = 0 - 0 + 1 = 1 &gt; 0\) et \(f(1) = 1 - 3 + 1 = -1 &lt; 0\). Le TVI donne au moins une solution dans \(]0, 1[\).</li>
+      <li><b>Unicité.</b> \(f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)\). Pour \(0 \le x &lt; 1\) : \(x - 1 &lt; 0\) et \(x + 1 &gt; 0\), donc \(f'(x) &lt; 0\). \(f\) est strictement décroissante sur \([0, 1]\) : elle ne peut passer par 0 qu'une seule fois.</li>
+      <li><b>Conclusion 1).</b> Continue, strictement décroissante, \(f(0) &gt; 0 &gt; f(1)\) : l'équation \(f(x) = 0\) a une unique solution \(\alpha \in\ ]0, 1[\).</li>
+      <li><b>Balayage.</b> \(f(0{,}3) = 0{,}027 - 0{,}9 + 1 = 0{,}127 &gt; 0\) et \(f(0{,}4) = 0{,}064 - 1{,}2 + 1 = -0{,}136 &lt; 0\).</li>
+      <li><b>Conclusion 2).</b> Le changement de signe se fait entre 0,3 et 0,4 : \(0{,}3 &lt; \alpha &lt; 0{,}4\).</li>
+    </ol>
+    <p class="res">\(\alpha\) est unique et \(0{,}3 &lt; \alpha &lt; 0{,}4\) (en fait \(\alpha \approx 0{,}347\)).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex3 ♦</span>Deux limites avec équivalents et DL</summary>
+  <div class="enonce"><p>Calculer : 1) \(\lim_{x \to +\infty} (x^2 - 1)\ln\left(1 + \frac3{x^2}\right)\). 2) \(\lim_{x \to 0} \left(\frac{\cos x}{x^2} - \frac1{\sin^2 x}\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>Équivalent usuel : si \(u \to 0\), \(\ln(1 + u) \sim u\).</p>
+    <p>Des équivalents se multiplient : si \(a \sim b\) et \(c \sim d\), alors \(ac \sim bd\). On ne les additionne pas !</p>
+    <p>Forme \(\infty - \infty\) : on réduit au même dénominateur.</p>
+    <p>DL en 0 : \(\cos x = 1 - \frac{x^2}2 + \frac{x^4}{24} + o(x^4)\), \(\sin x = x - \frac{x^3}6 + o(x^3)\), donc \(\sin^2 x = x^2 - \frac{x^4}3 + o(x^4)\).</p>
+    <p>Au dénominateur \(x^2\sin^2 x \sim x^4\) : il faut donc le numérateur à l'ordre 4.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Quand \(x \to +\infty\), \(\frac3{x^2} \to 0\), donc \(\ln\left(1 + \frac3{x^2}\right) \sim \frac3{x^2}\). Et \(x^2 - 1 \sim x^2\).</li>
+      <li>Produit : \((x^2 - 1)\ln\left(1 + \frac3{x^2}\right) \sim x^2 \times \frac3{x^2} = 3\). La limite vaut <b>3</b>.</li>
+      <li><b>2)</b> Même dénominateur : \(\frac{\cos x}{x^2} - \frac1{\sin^2 x} = \frac{\cos x\sin^2 x - x^2}{x^2\sin^2 x}\).</li>
+      <li>Numérateur à l'ordre 4 : \(\cos x\sin^2 x = \left(1 - \frac{x^2}2\right)\left(x^2 - \frac{x^4}3\right) + o(x^4) = x^2 - \frac{x^4}3 - \frac{x^4}2 + o(x^4) = x^2 - \frac56x^4 + o(x^4)\).</li>
+      <li>Donc numérateur \(= -\frac56x^4 + o(x^4)\), et dénominateur \(x^2\sin^2 x \sim x^4\).</li>
+      <li>Quotient \(\to -\frac56\). <b>Contrôle</b> pour \(x = 0{,}001\) : \(\approx -0{,}8333\) ✔.</li>
+    </ol>
+    <p class="res">1) 3 ; 2) \(-\frac56\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : CE 2021-2022 corrigé</h2>
+<p class="intro">Contrôle écrit (CE) d'analyse 2021-2022 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">CE 21-22 Ex1 ♦</span>Trois limites par équivalents</summary>
+  <div class="enonce"><p>Déterminer : a) \(\lim_{x \to 0} \frac{(e^{2x} - 1)\sin x}{\ln(1 + 8x^2)}\). b) \(\lim_{x \to +\infty} (4x^2 - 2x + 3)\left(e^{-1/x} - 1\right)^2\). c) \(\lim_{x \to 0} \frac{\cos x - \cos(2x)}x\).</p></div>
+  <div class="indices" hidden>
+    <p>Équivalents en 0 (avec \(u \to 0\)) : \(e^u - 1 \sim u\), \(\sin u \sim u\), \(\ln(1 + u) \sim u\).</p>
+    <p>Les équivalents se multiplient, se divisent et passent aux puissances (mais ne s'additionnent pas).</p>
+    <p>En \(+\infty\), poser \(u = -\frac1x \to 0\) ; et un polynôme est équivalent à son terme de plus haut degré.</p>
+    <p>\(\cos u = 1 - \frac{u^2}2 + o(u^2)\).</p>
+    <p>Autre méthode pour c) : \(\frac{g(x) - g(0)}{x - 0} \to g'(0)\) (nombre dérivé).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> \(e^{2x} - 1 \sim 2x\), \(\sin x \sim x\), \(\ln(1 + 8x^2) \sim 8x^2\).</li>
+      <li>Quotient : \(\frac{2x \cdot x}{8x^2} = \frac14\). Limite \(\frac14\).</li>
+      <li><b>b)</b> \(-\frac1x \to 0\), donc \(e^{-1/x} - 1 \sim -\frac1x\) et \(\left(e^{-1/x} - 1\right)^2 \sim \frac1{x^2}\). Et \(4x^2 - 2x + 3 \sim 4x^2\).</li>
+      <li>Produit : \(4x^2 \cdot \frac1{x^2} = 4\). Limite <b>4</b>.</li>
+      <li><b>c)</b> \(\cos x - \cos(2x) = \left(1 - \frac{x^2}2\right) - (1 - 2x^2) + o(x^2) = \frac32x^2 + o(x^2)\).</li>
+      <li>Donc \(\frac{\cos x - \cos(2x)}x = \frac32x + o(x) \to 0\). (Corrigé officiel : L'Hôpital, \(\frac{-\sin 0 + 2\sin 0}1 = 0\).)</li>
+    </ol>
+    <p class="res">a) \(\frac14\) ; b) 4 ; c) 0.</p>
+  </div>
+</details>
+<details class="exo" data-notions="continuite-tracer-sans-lever-le-crayon" data-niveau="6">
+  <summary><span class="tag">CE 21-22 Ex3 ♦</span>Bijection et réciproque de f(x) = e^(2x) − 1</summary>
+  <div class="enonce"><p>\(f(x) = e^{2x} - 1\) sur \(\mathbb R\). a) Montrer que \(f\) est une bijection de \(\mathbb R\) sur un intervalle à préciser. b) Déterminer sa réciproque \(f^{-1}\).</p></div>
+  <div class="indices" hidden>
+    <p>Théorème de la bijection : \(f\) continue et strictement monotone sur un intervalle \(I\) réalise une bijection de \(I\) sur \(f(I)\).</p>
+    <p>\(f(I)\) se lit avec les limites aux bornes (pour \(f\) croissante : de la limite à gauche à la limite à droite).</p>
+    <p>\(e^{2x} \to 0\) quand \(x \to -\infty\), et \(\to +\infty\) quand \(x \to +\infty\).</p>
+    <p>Pour la réciproque : on résout \(y = f(x)\) en \(x\).</p>
+    <p>\(\ln(e^a) = a\), valable car \(e^a > 0\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> \(f\) est dérivable (donc continue) sur \(\mathbb R\) et \(f'(x) = 2e^{2x} > 0\) : \(f\) est strictement croissante.</li>
+      <li>\(\lim_{-\infty} f = 0 - 1 = -1\) et \(\lim_{+\infty} f = +\infty\). Donc \(f\) est une bijection de \(\mathbb R\) sur \(]-1 ; +\infty[\).</li>
+      <li><b>b)</b> Pour \(y > -1\) : \(y = e^{2x} - 1 \iff e^{2x} = y + 1 \iff 2x = \ln(y + 1)\) (possible car \(y + 1 > 0\)).</li>
+      <li>Donc \(f^{-1}(y) = \frac{\ln(y + 1)}2\), définie sur \(]-1 ; +\infty[\).</li>
+      <li><b>Contrôle</b> : \(f(0{,}3) = e^{0{,}6} - 1 \approx 0{,}822\) et \(\frac{\ln(1{,}822)}2 \approx 0{,}3\) ✔.</li>
+    </ol>
+    <p class="res">Bijection de \(\mathbb R\) sur \(]-1 ; +\infty[\) ; \(f^{-1}(x) = \frac{\ln(x + 1)}2\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2019-2020 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse du 18/01/2020 (Ef'Réussite, sujet seul). Corrections rédigées pour ce site, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="limites-de-fonctions" data-niveau="6">
+  <summary><span class="tag">DE 19-20 Ex3 ♦</span>Limite d'une somme de deux termes qui explosent</summary>
+  <div class="enonce"><p>Déterminer \(\lim_{x \to 0} \left(\frac2{\sin^2 x} + \frac1{\cos x - 1}\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>Chaque terme tend vers \(\pm\infty\) : forme \(\infty - \infty\). Il faut des DL plus précis que les équivalents.</p>
+    <p>\(\sin^2 x = x^2 - \frac{x^4}3 + o(x^4)\), donc \(\frac1{\sin^2 x} = \frac1{x^2}\cdot\frac1{1 - \frac{x^2}3 + o(x^2)}\).</p>
+    <p>\(\cos x - 1 = -\frac{x^2}2 + \frac{x^4}{24} + o(x^4) = -\frac{x^2}2\left(1 - \frac{x^2}{12} + o(x^2)\right)\).</p>
+    <p>\(\frac1{1 - u} = 1 + u + o(u)\).</p>
+    <p>Les termes en \(\frac1{x^2}\) doivent se compenser ; la limite est la somme des constantes restantes.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li>\(\frac2{\sin^2 x} = \frac2{x^2}\left(1 + \frac{x^2}3 + o(x^2)\right) = \frac2{x^2} + \frac23 + o(1)\).</li>
+      <li>\(\frac1{\cos x - 1} = -\frac2{x^2}\cdot\frac1{1 - \frac{x^2}{12} + o(x^2)} = -\frac2{x^2}\left(1 + \frac{x^2}{12} + o(x^2)\right) = -\frac2{x^2} - \frac16 + o(1)\).</li>
+      <li>Somme : les \(\frac2{x^2}\) s'annulent, il reste \(\frac23 - \frac16 + o(1) = \frac12 + o(1)\).</li>
+      <li>Limite \(\frac12\). <b>Contrôle</b> : pour \(x = 0{,}001\), on obtient 0,49997 ✔.</li>
+    </ol>
+    <p class="res">\(\frac12\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc astuce"><h4>Gauche et droite</h4><p>Avec |x|, la partie entière ou un morceau différent de chaque côté : calculer les deux.</p></div>
+  <div class="bloc methode"><h4>x → a ≠ 0</h4><p>Poser t = x − a pour revenir en 0.</p></div>
+  <div class="bloc def"><h4>Continue</h4><p>Gauche = droite = valeur. Morceaux : vérifier aux raccords.</p></div>
+  <div class="bloc prop"><h4>TVI</h4><p>Changement de signe + continue ⟹ solution. + strictement monotone ⟹ unique.</p></div>
+  <div class="bloc methode"><h4>Oblique</h4><p>a = lim f(x)/x, puis b = lim (f(x) − ax).</p></div>
+  <div class="bloc piege"><h4>Piège</h4><p>Ne pas additionner les équivalents : faire « −1 +1 » d'abord.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure de la matière — atome, configurations, cristaux</title>
+<meta name="description" content="Version simple : atome, isotopes, mole, niveaux d'énergie de l'hydrogène, Bohr, De Broglie, configurations électroniques, tableau périodique, mailles cubiques, bandes — TD 1, 2, 3 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Physique générale · SP107 · Structure de la matière · version simple</p>
+  <h1>Structure de la matière</h1>
+  <ul class="objectifs">
+    <li>Lire \({}^A_ZX\) : protons, neutrons, électrons ; compter des atomes avec la mole.</li>
+    <li>Calculer les niveaux d'énergie de l'hydrogène et la couleur de la lumière émise.</li>
+    <li>Ranger les électrons dans les couches et placer l'élément dans le tableau.</li>
+    <li>Compter les atomes dans un cristal cubique.</li>
+    <li>Dire si un matériau est conducteur, semi-conducteur ou isolant grâce à son gap.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>L'atome</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Si le noyau était une bille de 1 cm au centre d'un stade, les électrons tourneraient au niveau des tribunes. L'atome est presque entièrement <strong>vide</strong>. Le noyau (protons + et neutrons) contient presque toute la masse ; les électrons (−) sont autour.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Lire \({}^A_ZX\) : exemple \({}^{12}_6\text{C}\)</h4>
+  <ul>
+    <li><strong>Z = 6</strong> protons (c'est Z qui dit quel élément : 6 = carbone).</li>
+    <li><strong>A = 12</strong> nucléons (protons + neutrons), donc N = A − Z = <strong>6 neutrons</strong>.</li>
+    <li>Atome neutre : autant d'électrons que de protons, <strong>6 électrons</strong>.</li>
+    <li><strong>Isotopes</strong> : même Z, nombre de neutrons différent (\({}^{12}\)C, \({}^{13}\)C, \({}^{14}\)C : tous du carbone).</li>
+  </ul>
+</div>
+
+<div class="bloc def">
+  <h4>La mole : une « douzaine » géante</h4>
+  <p>Comme une douzaine = 12 œufs, une mole = \(N_A = 6{,}022 \times 10^{23}\) atomes. Formules : \(n = \frac mM\) (moles = masse ÷ masse molaire) et \(N = n \times N_A\) (nombre d'atomes).</p>
+  <p>Exemple : 12 g de carbone (M = 12 g/mol) = 1 mol = \(6{,}022 \times 10^{23}\) atomes.</p>
+</div>
+</section>
+
+<section>
+<h2>Les niveaux d'énergie et la lumière</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>L'électron ne peut pas avoir n'importe quelle énergie : seulement certains « étages » (n = 1, 2, 3…), comme les marches d'un escalier. Quand il descend d'une marche, il émet un grain de lumière (photon) dont la couleur dépend de la hauteur de la marche.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Les formules (hydrogène et ions à 1 électron)</h4>
+  \[E_n = -13{,}6\,\frac{Z^2}{n^2}\ \text{eV}\]
+  <ul>
+    <li>n = 1 : niveau le plus bas (fondamental). n → ∞ : électron arraché (E = 0).</li>
+    <li>Photon : \(\Delta E = \frac{hc}{\lambda}\), donc \(\lambda = \frac{hc}{\Delta E}\) (h = 6,626 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s).</li>
+    <li><strong>De Broglie</strong> : toute particule est aussi une onde de longueur \(\lambda = \frac{h}{mv}\).</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>La couleur rouge de l'hydrogène</h4>
+  <div class="enonce"><p>L'électron passe de n = 3 à n = 2. Longueur d'onde de la lumière émise ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Énergies :</b> \(E_3 = -\frac{13{,}6}{9} = -1{,}51\) eV et \(E_2 = -\frac{13{,}6}{4} = -3{,}40\) eV.</li>
+      <li><b>Hauteur de la marche :</b> \(\Delta E = 3{,}40 - 1{,}51 = 1{,}89\) eV. En joules : \(1{,}89 \times 1{,}602 \times 10^{-19} \approx 3{,}03 \times 10^{-19}\) J.</li>
+      <li><b>Longueur d'onde :</b> \(\lambda = \frac{6{,}626 \times 10^{-34} \times 2{,}998 \times 10^8}{3{,}03 \times 10^{-19}} \approx 6{,}56 \times 10^{-7}\) m.</li>
+    </ol>
+    <p class="res">656 nm : de la lumière rouge (la raie \(H_\alpha\)).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Ranger les électrons (configurations)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Les électrons remplissent des « tiroirs » (sous-couches s, p, d) dans un ordre précis, du moins cher en énergie au plus cher. Comme on remplit un hôtel en commençant par les étages du bas.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Sous-couche</th><th>Cases</th><th>Électrons max</th></tr>
+  <tr><td>s</td><td>1</td><td>2</td></tr>
+  <tr><td>p</td><td>3</td><td>6</td></tr>
+  <tr><td>d</td><td>5</td><td>10</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>Les 3 règles</h4>
+  <ul>
+    <li><strong>Ordre (Klechkowski)</strong> : 1s 2s 2p 3s 3p <strong>4s 3d</strong> 4p 5s 4d… (attention, 4s avant 3d !).</li>
+    <li><strong>Pauli</strong> : 2 électrons max par case, de « spins » opposés (↑↓).</li>
+    <li><strong>Hund</strong> : dans une sous-couche, on met d'abord un électron par case (comme dans un bus, chacun prend une place libre avant de s'asseoir à côté de quelqu'un).</li>
+  </ul>
+  <p><strong>Valence</strong> = les électrons de la dernière couche (n le plus grand), plus la d en cours de remplissage. Ce sont eux qui font la chimie.</p>
+</div>
+
+<div class="exemple">
+  <h4>L'oxygène (Z = 8)</h4>
+  <div class="enonce"><p>Configuration, électrons célibataires, valence.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Remplir 8 électrons dans l'ordre :</b> 1s² (2) ; 2s² (4) ; 2p⁴ (8). Donc 1s² 2s² 2p⁴.</li>
+      <li><b>Cases du 2p (Hund) :</b> 4 électrons dans 3 cases : ↑↓ ↑ ↑. Deux électrons seuls : <strong>2 célibataires</strong>.</li>
+      <li><b>Valence :</b> couche n = 2 : 2s² 2p⁴ = <strong>6 électrons</strong>.</li>
+    </ol>
+    <p class="res">Période 2 (n max = 2), groupe 12 + 4 = 16.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Place dans le tableau</h4>
+  <p><strong>Ligne (période)</strong> = n le plus grand. <strong>Colonne (groupe)</strong> : finit par s¹ → 1 ; s² → 2 ; d^x → 2 + x ; p^y → 12 + y.</p>
+</div>
+</section>
+
+<section>
+<h2>Les cristaux : mailles cubiques</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un métal, c'est des atomes rangés comme des oranges sur un étal, dans un motif qui se répète : la <strong>maille</strong>. Un atome au coin d'un cube est partagé entre 8 cubes (il compte pour ⅛) ; sur une face, entre 2 (½) ; au centre, il compte pour 1.</p>
+</div>
+
+<div class="tableau"><table class="centre">
+  <tr><th>Maille</th><th>Atomes par maille</th><th>Voisins</th><th>Où ils se touchent</th><th>Remplissage</th></tr>
+  <tr><td>Cubique simple</td><td>8 × ⅛ = 1</td><td>6</td><td>sur l'arête : a = 2r</td><td>52 %</td></tr>
+  <tr><td>Cubique centrée</td><td>8 × ⅛ + 1 = 2</td><td>8</td><td>diagonale du cube : a√3 = 4r</td><td>68 %</td></tr>
+  <tr><td>Cubique faces centrées</td><td>8 × ⅛ + 6 × ½ = 4</td><td>12</td><td>diagonale d'une face : a√2 = 4r</td><td>74 %</td></tr>
+</table></div>
+<p>Masse volumique : \(\rho = \dfrac{(\text{atomes par maille}) \times M}{N_A \times a^3}\).</p>
+</section>
+
+<section>
+<h2>Conducteurs, isolants, semi-conducteurs : les bandes d'énergie</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Dans un atome seul, les électrons ont des niveaux d'énergie bien précis. Dans un solide, il y a énormément d'atomes (de l'ordre de \(6 \times 10^{23}\)) : leurs niveaux se serrent tellement qu'ils forment des <b>bandes</b> continues.</p>
+  <p>Image : la <b>bande de valence</b> est un parking plein où les voitures (les électrons) ne peuvent pas bouger ; la <b>bande de conduction</b> est la route où elles circulent. Entre les deux, une marche à monter : le <b>gap</b>. Plus la marche est haute, plus il est difficile de faire circuler le courant.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Les bandes</h4>
+  <ul>
+    <li><b>Bande de valence</b> : la dernière bande complètement remplie d'électrons ; elle ne conduit pas.</li>
+    <li><b>Bande de conduction</b> : la bande suivante ; c'est elle qui permet aux électrons de circuler.</li>
+    <li><b>Bande interdite</b> (le « gap » \(E_G\)) : l'écart d'énergie entre les deux, où aucun électron ne peut se trouver.</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>Classer un matériau avec son gap</h4>
+  <ul>
+    <li><b>Métal (conducteur)</b> : gap &lt; 0,5 eV ; les deux bandes se chevauchent, les électrons circulent tout de suite. Exemple : le sodium.</li>
+    <li><b>Semi-conducteur</b> : 0,5 eV &lt; gap &lt; 4 eV. Exemples : germanium 0,66 eV, silicium 1,12 eV, phosphure de gallium 2,26 eV.</li>
+    <li><b>Isolant</b> : gap &gt; 4 eV ; les électrons ne peuvent pas franchir la marche. Exemple : le diamant, 5,2 eV.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Pourquoi le silicium est un semi-conducteur</h4>
+  <div class="enonce"><p>Le silicium a un gap de 1,12 eV, le diamant 5,2 eV. Lequel peut conduire si on le chauffe ou si on l'éclaire ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Comparer aux seuils</b> : 1,12 eV est entre 0,5 et 4 eV (semi-conducteur) ; 5,2 eV est au-dessus de 4 eV (isolant).</li>
+      <li><b>Apporter de l'énergie</b> : en chauffant ou en éclairant le silicium, on donne assez d'énergie à des électrons pour sauter le gap de 1,12 eV : ils passent dans la bande de conduction et le courant circule.</li>
+      <li><b>Le diamant</b> : la marche de 5,2 eV est trop haute ; en forçant, on détruirait le cristal avant de faire passer les électrons.</li>
+    </ol>
+    <p class="res">Le silicium conduit quand on lui apporte de l'énergie ; le diamant reste isolant.</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Piège</h4>
+  <p>Le gap est donné en électronvolts : \(1\ \text{eV} = 1{,}6 \times 10^{-19}\) J. Convertis avant tout calcul avec des joules (par exemple avec \(E = hc/\lambda\)).</p>
+</div>
+</section>
+
+<section>
+<h2>TD 1 — Atome et niveaux d'énergie</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 1</span>Expérience de Rutherford</summary>
+  <div class="enonce"><p>En 1909, Rutherford envoie des particules α (\({}^4_2\text{He}^{2+}\)) sur une mince feuille d'or \({}^{197}_{79}\text{Au}\). La plupart traversent sans être déviées, d'autres sont fortement déviées, certaines renvoyées vers l'arrière. 1. Conclusions ? 2. Particules du noyau, chargées ? 3. Pourquoi certaines α sont déviées ? 4. Nom, symbole, unité de la charge du proton. 5. Charge d'un noyau à Z protons ; celle du noyau d'or. 6. Charge d'un électron. 7. Nombre d'électrons d'un atome. 8. Où sont-ils ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Conclusions :</b> presque toutes passent → l'atome est surtout du <strong>vide</strong>. Quelques-unes rebondissent → il y a au centre un <strong>noyau</strong> minuscule, très lourd et chargé +.</li>
+      <li><b>Le noyau :</b> protons (+) et neutrons (neutres).</li>
+      <li><b>Pourquoi déviées :</b> les α sont + et le noyau est + : ils se <strong>repoussent</strong>.</li>
+      <li><b>Charge du proton :</b> la charge élémentaire e = 1,602 × 10⁻¹⁹ coulombs (C).</li>
+      <li><b>Noyau :</b> +Ze. Or (Z = 79) : \(79 \times 1{,}602 \times 10^{-19} \approx 1{,}27 \times 10^{-17}\) C.</li>
+      <li><b>Électrons :</b> charge −e ; il y en a Z dans un atome neutre, en nuage autour du noyau.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 2</span>Carbone, sélénium, soufre</summary>
+  <div class="enonce"><p>A. Le carbone le plus répandu a 6 protons et 12 nucléons : symbole, neutrons, électrons ; définition d'un isotope ; deux autres isotopes.</p><p>B. Sélénium (Z = 34, M = 78,97 g/mol) : 1. Quantité de matière et nombre d'atomes dans 28 g. 2. Parmi ⁷⁴Se, ⁷⁶Se, ⁷⁷Se, ⁷⁸Se, ⁸⁰Se, ⁸²Se, lesquels dominent ?</p><p>C. Soufre : ³²S, ³³S, ³⁴S (32, 33, 34 g/mol) ; ³⁴S est 4 fois plus abondant que ³³S ; M moyenne = 32,09 g/mol. Abondance de chaque isotope ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>A.</b> \({}^{12}_6\)C : 6 protons, 12 − 6 = 6 neutrons, 6 électrons. Isotopes (même Z, autre A) : \({}^{13}_6\)C et \({}^{14}_6\)C.</li>
+      <li><b>B.1</b> \(n = \frac{28}{78{,}97} \approx 0{,}355\) mol. Nombre d'atomes : \(0{,}355 \times 6{,}022 \times 10^{23} \approx 2{,}14 \times 10^{23}\).</li>
+      <li><b>B.2</b> La moyenne (78,97) est entre 78 et 80 : ce sont surtout <strong>⁷⁸Se et ⁸⁰Se</strong>.</li>
+      <li><b>C. Inconnues :</b> on appelle x l'abondance de ³³S. Alors ³⁴S = 4x, et ³²S = 1 − 5x (le total fait 100 %).</li>
+      <li><b>Moyenne pondérée :</b> \(32(1 - 5x) + 33x + 34 \times 4x = 32{,}09\). On développe : \(32 - 160x + 33x + 136x = 32{,}09\), soit \(9x = 0{,}09\), x = 0,01.</li>
+    </ol>
+    <p class="res">³³S : 1 % ; ³⁴S : 4 % ; ³²S : 95 %.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 3</span>Diagramme énergétique de H et de Li²⁺</summary>
+  <div class="enonce"><p>\(E_n = -hcR\frac{Z^2}{n^2}\) (h = 6,626·10⁻³⁴ J·s, c = 2,998·10⁸ m/s, R = 1,097·10⁷ m⁻¹). 1. Z, symbole et électrons de H. 2. Définition d'un hydrogénoïde. 3. Sens et homogénéité de la formule. 4. \(E_n\) en eV. 5. Niveau fondamental. 6. \(E_n\) pour n = 1, 2, 3, 4, ∞. 7. Diagrammes de H et de Li²⁺. 8. Longueur d'onde d'une excitation \(n_1 \to n_2\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>H :</b> Z = 1, 1 électron. <b>Hydrogénoïde</b> : un ion qui n'a plus qu'un électron (He⁺, Li²⁺).</li>
+      <li><b>Unités :</b> J·s × m/s × 1/m = J ✔. \(hcR \approx 2{,}18 \times 10^{-18}\) J ; divisé par 1,602 × 10⁻¹⁹ : 13,6 eV.</li>
+      <li><b>Fondamental :</b> n = 1 (le plus bas).</li>
+      <li><b>Valeurs :</b> on divise −13,6 par n² (et on multiplie par Z² = 9 pour Li²⁺).</li>
+    </ol>
+    <div class="tableau"><table class="centre">
+      <tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>∞</th></tr>
+      <tr><td>H (eV)</td><td>−13,6</td><td>−3,40</td><td>−1,51</td><td>−0,85</td><td>0</td></tr>
+      <tr><td>H (J)</td><td>−2,18·10⁻¹⁸</td><td>−5,45·10⁻¹⁹</td><td>−2,42·10⁻¹⁹</td><td>−1,36·10⁻¹⁹</td><td>0</td></tr>
+      <tr><td>Li²⁺ (eV)</td><td>−122,4</td><td>−30,6</td><td>−13,6</td><td>−7,65</td><td>0</td></tr>
+    </table></div>
+    <p class="res">Excitation \(n_1 \to n_2\) : \(\lambda = \dfrac{1}{RZ^2\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)}\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 4</span>Modèle de Bohr</summary>
+  <div class="enonce"><p>Retrouver l'énergie de l'électron de l'hydrogène dans le modèle de Bohr : a) force de Coulomb électron-noyau (A.N.) ; b) force gravitationnelle, comparaison ; c) force centrifuge pour une orbite de rayon r à vitesse v ; d) PFD : r en fonction de e, m, v ; e) énergie potentielle ; f) énergie cinétique ; g) relation de De Broglie ; h) avec \(2\pi r = n\lambda\), rayon \(r_n\) ; i) énergie mécanique en J et en eV.</p></div>
+  <div class="correction">
+    <div class="bloc astuce"><h4>L'idée de Bohr</h4><p>L'électron tourne autour du noyau comme la Lune autour de la Terre, mais retenu par la force électrique. Et seules certaines orbites sont permises : celles où « l'onde » de l'électron fait un nombre entier de tours.</p></div>
+    <ol class="etapes">
+      <li><b>a–b) Forces :</b> électrique \(F = \frac{e^2}{4\pi\varepsilon_0r^2} \approx 8{,}2 \times 10^{-8}\) N ; gravitation ≈ 3,6 × 10⁻⁴⁷ N. Négligeable.</li>
+      <li><b>c–d) Orbite :</b> la force électrique fait tourner : \(\frac{mv^2}{r} = \frac{e^2}{4\pi\varepsilon_0r^2}\), donc \(r = \frac{e^2}{4\pi\varepsilon_0mv^2}\).</li>
+      <li><b>e–f) Énergies :</b> \(E_p = -\frac{e^2}{4\pi\varepsilon_0r}\) et \(E_c = \frac12mv^2 = \frac{e^2}{8\pi\varepsilon_0r}\) (la moitié de |E_p|).</li>
+      <li><b>g–h) Orbites permises :</b> \(\lambda = \frac{h}{mv}\) et \(2\pi r = n\lambda\). On trouve \(r_n \approx 0{,}529\,n^2\) Å (1 Å = 10⁻¹⁰ m).</li>
+      <li><b>i) Total :</b> \(E = E_c + E_p = -\frac{e^2}{8\pi\varepsilon_0r_n} \approx -\frac{13{,}6}{n^2}\) eV. On retrouve la formule du cours !</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 5</span>Longueur d'onde de De Broglie</summary>
+  <div class="enonce"><p>Longueur d'onde de De Broglie de : 1. un électron à 10⁷ m/s ; 2. un ballon de 400 g à 130 km/h ; 3. une Clio de 1,4 t à 130 km/h. 4. Les propriétés ondulatoires se manifestent-elles dans tous les cas ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Électron :</b> \(\lambda = \frac{6{,}63 \times 10^{-34}}{9{,}11 \times 10^{-31} \times 10^7} \approx 7{,}3 \times 10^{-11}\) m : la taille d'un atome.</li>
+      <li><b>Ballon</b> (130 km/h = 36,1 m/s) : \(\frac{6{,}63 \times 10^{-34}}{0{,}4 \times 36{,}1} \approx 4{,}6 \times 10^{-35}\) m.</li>
+      <li><b>Clio :</b> \(\frac{6{,}63 \times 10^{-34}}{1400 \times 36{,}1} \approx 1{,}3 \times 10^{-38}\) m.</li>
+    </ol>
+    <p class="res">L'effet « onde » ne se voit que pour les particules minuscules : pour un ballon, λ est infiniment plus petit que tout obstacle.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD 2 — Configurations et tableau périodique</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 1</span>Configurations, électrons célibataires, valence</summary>
+  <div class="enonce"><p>1. Nombre maximal d'électrons des sous-couches s, p, d. 2. Règles de Klechkowski, Hund, Pauli. 3. Pour ₁H, ₄Be, ₇N, ₈O, ₁₄Si, ₁₆S, ₁₃Al, ₂₆Fe, ₃₀Zn : configuration fondamentale, électrons célibataires (cases quantiques), électrons de cœur et de valence.</p></div>
+  <div class="correction">
+    <p>s : 2, p : 6, d : 10. Les règles sont dans le cours. [Ne] = 1s² 2s² 2p⁶ (10 électrons), [Ar] = [Ne] 3s² 3p⁶ (18).</p>
+    <div class="tableau"><table>
+      <tr><th>Élément</th><th>Configuration</th><th>Célibataires</th><th>Valence</th></tr>
+      <tr><td>₁H</td><td>1s¹</td><td>1</td><td>1</td></tr>
+      <tr><td>₄Be</td><td>1s² 2s²</td><td>0</td><td>2</td></tr>
+      <tr><td>₇N</td><td>1s² 2s² 2p³</td><td>3 (↑ ↑ ↑)</td><td>5</td></tr>
+      <tr><td>₈O</td><td>1s² 2s² 2p⁴</td><td>2 (↑↓ ↑ ↑)</td><td>6</td></tr>
+      <tr><td>₁₃Al</td><td>[Ne] 3s² 3p¹</td><td>1</td><td>3</td></tr>
+      <tr><td>₁₄Si</td><td>[Ne] 3s² 3p²</td><td>2</td><td>4</td></tr>
+      <tr><td>₁₆S</td><td>[Ne] 3s² 3p⁴</td><td>2</td><td>6</td></tr>
+      <tr><td>₂₆Fe</td><td>[Ar] 4s² 3d⁶</td><td>4 (↑↓ ↑ ↑ ↑ ↑)</td><td>8</td></tr>
+      <tr><td>₃₀Zn</td><td>[Ar] 4s² 3d¹⁰</td><td>0</td><td>2 (3d pleine)</td></tr>
+    </table></div>
+    <p>Électrons de cœur = Z − valence (Fe : 26 − 8 = 18).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 2</span>Position dans le tableau, dopage du silicium</summary>
+  <div class="enonce"><p>1. Configurations de ₄Be, ₈O, ₁₁Na, ₁₃Al, ₃₅Br et position dans le tableau. 2. Dopage du silicium avec un élément de la colonne 13 (dopage p) ou 15 (dopage n) : configurations de ₁₄Si, ₃₁Ga, ₃₃As, électrons de valence, conclusion.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Positions</b> (ligne = n max ; colonne avec la règle du cours) : Be 1s² 2s² → ligne 2, colonne 2. O 2p⁴ → ligne 2, colonne 16. Na [Ne] 3s¹ → ligne 3, colonne 1. Al 3p¹ → ligne 3, colonne 13. Br [Ar] 4s² 3d¹⁰ 4p⁵ → ligne 4, colonne 17.</li>
+      <li><b>Silicium</b> [Ne] 3s² 3p² : 4 électrons de valence.</li>
+      <li><b>Gallium</b> [Ar] 4s² 3d¹⁰ 4p¹ : 3 électrons de valence, un de moins que Si → il manque un électron (un « trou » +) : <strong>dopage p</strong>.</li>
+      <li><b>Arsenic</b> [Ar] 4s² 3d¹⁰ 4p³ : 5, un de plus → un électron en trop (−) : <strong>dopage n</strong>.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD 3 — État solide</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 1</span>Mailles CS, CC, CFC</summary>
+  <div class="enonce"><p>Pour les mailles cubique simple, cubique centrée et cubique faces centrées : représentation et nombre d'atomes par maille, coordinence, relation entre l'arête a et le rayon r, compacité ; site cubique de la CS ; sites tétraédriques et octaédriques de la CFC.</p></div>
+  <div class="correction">
+    <div class="bloc methode"><h4>Compacité</h4><p>= volume des boules ÷ volume du cube = \(\frac{(\text{nb d'atomes}) \times \frac43\pi r^3}{a^3}\).</p></div>
+    <ol class="etapes">
+      <li><b>CS :</b> 1 atome, 6 voisins, a = 2r. Compacité \(\frac{\frac43\pi r^3}{(2r)^3} = \frac\pi6 \approx 0{,}52\). Trou au centre du cube : rayon \((\sqrt3 - 1)r \approx 0{,}73r\).</li>
+      <li><b>CC :</b> 2 atomes, 8 voisins. Contact le long de la grande diagonale (longueur a√3) qui traverse 4 rayons : a√3 = 4r. Compacité ≈ 0,68.</li>
+      <li><b>CFC :</b> 4 atomes, 12 voisins. Contact sur la diagonale d'une face (a√2) : a√2 = 4r. Compacité ≈ 0,74 (le maximum possible).</li>
+      <li><b>Trous de la CFC :</b> octaédriques au centre + milieux des 12 arêtes (× ¼) = 4 ; tétraédriques au centre des 8 petits cubes = 8.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 2</span>Le cuivre (CFC)</summary>
+  <div class="enonce"><p>Le cuivre cristallise en CFC, ρ = 8,96 g/cm³, M = 63,5 g/mol. 1. Paramètre de maille a. 2. Rayon atomique.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Masse d'une maille :</b> 4 atomes, chacun pèse \(\frac{63{,}5}{6{,}022 \times 10^{23}}\) g. Total ≈ \(4{,}22 \times 10^{-22}\) g.</li>
+      <li><b>Volume :</b> masse ÷ masse volumique = \(\frac{4{,}22 \times 10^{-22}}{8{,}96} \approx 4{,}71 \times 10^{-23}\) cm³ = a³.</li>
+      <li><b>Arête :</b> racine cubique : \(a \approx 3{,}61 \times 10^{-8}\) cm = <strong>361 pm</strong>.</li>
+      <li><b>Rayon :</b> a√2 = 4r, donc \(r = \frac{361 \times 1{,}414}{4} \approx\) <strong>128 pm</strong>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 3</span>Métal, semi-conducteur ou isolant ?</summary>
+  <div class="enonce"><p>D'après le gap : Si (1,12 eV), Ge (0,7 eV), diamant (5,5 eV), étain α (0,1 eV) : métal, semi-conducteur ou isolant ?</p></div>
+  <div class="correction">
+    <div class="bloc astuce"><h4>Le gap, c'est un fossé</h4><p>Pour conduire, un électron doit sauter un « fossé » d'énergie (le gap). Pas de fossé : métal. Petit fossé (moins de ~3 eV) : semi-conducteur. Gros fossé (plus de ~4 eV) : isolant.</p></div>
+    <p class="res">Si (1,12 eV) et Ge (0,7 eV) : semi-conducteurs. Diamant (5,5 eV) : isolant. Étain α (0,1 eV) : semi-conducteur à tout petit gap, qui conduit presque comme un métal.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) de physique du 18/01/2025 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="l-atome ranger-les-electrons-configurations" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex2 ♦</span>Atome, isotopes du lithium, configuration de l'iode</summary>
+  <div class="enonce"><p><b>A.</b> 1) Comment s'appellent les petites particules qui constituent toute la matière ? 2) Ordre de grandeur du diamètre d'un atome et de son noyau ; rapport des deux ; quelle caractéristique de l'atome cela met-il en évidence ? 3) Si le noyau était une bille de 0,5 cm de diamètre et de masse 1 g, quel serait le diamètre de l'atome, et sa masse ?</p><p><b>B.</b> Le lithium (\(Z = 3\), \(M = 6{,}94\) g/mol) a deux isotopes stables : \(^7\)Li (majoritaire) et \(^6\)Li. \(N_A = 6{,}022 \times 10^{23}\) mol⁻¹. 4) Composition du noyau de \(^7\)Li. 5) Abondances isotopiques (masse molaire d'un nucléon : 1 g/mol). 6) Une batterie contient 389 mol de lithium ; nombre d'atomes ? Le lithium représente une fraction massique \(x = 30 \times 10^{-6}\) de la croûte terrestre : quelle masse de croûte faut-il traiter ?</p><p><b>C.</b> 7) Configuration électronique de l'iode (\(Z = 53\)), électrons célibataires, bloc. 8) Position dans le tableau et famille.</p></div>
+  <div class="indices" hidden>
+    <p>Ordres de grandeur : atome \(\approx 10^{-10}\) m, noyau \(\approx 10^{-15}\) m. La masse de l'atome est presque toute dans le noyau.</p>
+    <p>\(^A_Z\)X : \(Z\) protons, \(N = A - Z\) neutrons.</p>
+    <p>Masse molaire moyenne : \(M = x_6M_6 + x_7M_7\) avec \(x_6 + x_7 = 1\).</p>
+    <p>\(N = n \times N_A\) ; \(m = n \times M\) ; fraction massique \(x = \frac{m_{Li}}{m_{croûte}}\).</p>
+    <p>Ordre de remplissage (Klechkowski) : 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p… (s : 2 e⁻, p : 6, d : 10). Règle de Hund : dans une sous-couche, un électron par case avant d'apparier.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Les atomes. <b>2)</b> \(D_{atome} \approx 10^{-10}\) m, \(D_{noyau} \approx 10^{-15}\) m, rapport \(10^5\) : l'atome est essentiellement constitué de vide (structure lacunaire).</li>
+      <li><b>3)</b> \(D_{atome} = 0{,}5 \times 10^5\) cm \(= 5 \times 10^4\) cm \(= 500\) m. Masse ≈ 1 g (les électrons ont une masse négligeable).</li>
+      <li><b>4)</b> \(^7_3\)Li : 3 protons et \(N = 7 - 3 = 4\) neutrons.</li>
+      <li><b>5)</b> \(6x_6 + 7x_7 = 6{,}94\) et \(x_7 = 1 - x_6\) : \(6x_6 + 7 - 7x_6 = 6{,}94\), donc \(x_6 = 0{,}06 = 6\ \%\) et \(x_7 = 94\ \%\).</li>
+      <li><b>6)</b> \(N = 389 \times 6{,}022 \times 10^{23} \approx 2{,}34 \times 10^{26}\) atomes. \(m_{Li} = 389 \times 6{,}94 \approx 2700\) g, donc \(m_{croûte} = \frac{2700}{30 \times 10^{-6}} \approx 9{,}0 \times 10^7\) g \(= 90\) tonnes.</li>
+      <li><b>7)</b> \(_{53}\)I : 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁵ (total : 2+2+6+2+6+2+10+6+2+10+5 = 53 ✔). La sous-couche 5p⁵ a 3 cases : ↑↓ ↑↓ ↑ → <b>1 électron célibataire</b>. Dernière sous-couche remplie : p → bloc p.</li>
+      <li><b>8)</b> Couche externe \(n = 5\) → 5ᵉ ligne ; 5s² 5p⁵ = 7 électrons de valence → 17ᵉ colonne : famille des <b>halogènes</b>.</li>
+    </ol>
+    <p class="res">Atome \(10^{-10}\) m, noyau \(10^{-15}\) m (rapport \(10^5\), vide) ; atome-modèle 500 m, 1 g ; \(^7\)Li : 3 p, 4 n ; 6 % / 94 % ; \(2{,}34 \times 10^{26}\) atomes, 90 t ; iode […]5s² 4d¹⁰ 5p⁵, 1 célibataire, bloc p, ligne 5, colonne 17, halogène.</p>
+  </div>
+</details>
+<details class="exo" data-notions="les-cristaux-mailles-cubiques" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex3 ♦</span>Polonium cubique simple, puis plomb</summary>
+  <div class="enonce"><p>Le polonium (M = 209 g/mol) cristallise en cubique simple, paramètre \(a = 335\) pm. \(N_A = 6{,}022 \times 10^{23}\) mol⁻¹.</p><p>1) Nombre d'atomes par maille. 2) Masse volumique en g/cm³. 3) Rayon atomique (contact). 4) En se désintégrant, le polonium devient du plomb 206 (206 g/mol), noyaux en place, même maille : nouvelle masse volumique ? 5) Le plomb naturel (M = 207,2 g/mol) a une masse volumique de 11,35 g/cm³. Que vaudrait-elle avec 100 % de \(^{206}\)Pb ? Le cristal se réorganise-t-il ?</p></div>
+  <div class="indices" hidden>
+    <p>Un atome placé à un sommet est partagé entre 8 mailles : il compte pour \(\frac18\).</p>
+    <p>\(\rho = \frac{Z \times M}{N_A \times a^3}\) (masse des atomes de la maille divisée par son volume).</p>
+    <p>Conversion : 1 pm \(= 10^{-10}\) cm, donc \(a^3\) en cm³ : \((335 \times 10^{-10})^3\).</p>
+    <p>En cubique simple, les atomes se touchent le long d'une arête : \(a = 2r\).</p>
+    <p>À structure égale, \(\rho\) est proportionnelle à \(M\) : \(\rho_{206} = \rho_{nat} \times \frac{206}{207{,}2}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> 8 sommets × \(\frac18\) = <b>1 atome</b> par maille.</li>
+      <li><b>2)</b> \(a^3 = (335 \times 10^{-10})^3 \approx 3{,}76 \times 10^{-23}\) cm³. \(\rho = \frac{1 \times 209}{6{,}022 \times 10^{23} \times 3{,}76 \times 10^{-23}} \approx 9{,}23\) g/cm³.</li>
+      <li><b>3)</b> \(a = 2r\), donc \(r = \frac{335}2 = 167{,}5\) pm.</li>
+      <li><b>4)</b> Seule la masse change : \(\rho = \frac{206}{6{,}022 \times 10^{23} \times 3{,}76 \times 10^{-23}} \approx 9{,}10\) g/cm³.</li>
+      <li><b>5)</b> \(\rho_{206} = 11{,}35 \times \frac{206}{207{,}2} \approx 11{,}28\) g/cm³.</li>
+      <li>Si le cristal gardait la maille du polonium, on aurait 9,10 g/cm³. On trouve 11,28 g/cm³, nettement plus : le plomb se réorganise dans une maille plus compacte (le plomb réel est cubique à faces centrées).</li>
+    </ol>
+    <p class="res">1 atome/maille ; \(\rho \approx 9{,}23\) g/cm³ ; \(r = 167{,}5\) pm ; 9,10 g/cm³ ; 11,28 g/cm³ > 9,10 : réorganisation plus compacte.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Atome</h4><p>\({}^A_ZX\) : Z protons, A − Z neutrons. \(n = m/M\), \(N = nN_A\).</p></div>
+  <div class="bloc prop"><h4>Énergie</h4><p>\(E_n = -13{,}6Z^2/n^2\) eV ; \(\lambda = hc/\Delta E\) ; De Broglie \(\lambda = h/mv\).</p></div>
+  <div class="bloc methode"><h4>Configurations</h4><p>1s 2s 2p 3s 3p 4s 3d… ; 1 électron par case d'abord.</p></div>
+  <div class="bloc def"><h4>Mailles</h4><p>CS 1 / CC 2 / CFC 4 atomes ; 52 % / 68 % / 74 %.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>4s avant 3d ; eV ↔ J (× 1,602 × 10⁻¹⁹) ; pm = 10⁻¹² m.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

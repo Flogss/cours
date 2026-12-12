@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc d'algèbre — sujet A</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="examen">
+<div class="prepa-page">
+<nav class="prepa-nav"></nav>
+<main class="examen" data-exam="algebre-a" data-duree="45">
+
+<section class="ex-intro">
+  <header class="chap">
+    <p class="surtitre">Examen blanc · Algèbre · sujet A</p>
+    <h1>Examen blanc d'algèbre — sujet A</h1>
+  </header>
+  <div class="carte">
+    <p><b>Durée : 45 minutes.</b> Barème : <span class="bareme-total">20</span> points. Calculatrice autorisée pour vérifier, mais rédige les calculs.</p>
+    <ul>
+      <li>Exercice 1 — Nombres complexes (6 points)</li>
+      <li>Exercice 2 — Un polynôme de degré 3 (5 points)</li>
+      <li>Exercice 3 — Arithmétique : division, diviseurs, PGCD (5 points)</li>
+      <li>Exercice 4 — Racine double et factorisation (4 points)</li>
+    </ul>
+    <p class="doux petit-texte">Sujet d'entraînement construit pour ce site avec les méthodes des exercices ♦ de tes TD d'algèbre, en respectant le programme annoncé (chapitres 1 et 2, chapitre 3 jusqu'au 3.3) ; ce n'est pas un sujet officiel.</p>
+    <p>Rédige sur ta copie ; saisis les résultats demandés (nombre, fraction, ou <code>pi/3</code>, <code>-pi/4</code>…). Le chronomètre continue si tu fermes la page ; tes réponses sont sauvegardées.</p>
+    <div class="btns"><button type="button" class="btn ex-commencer">Commencer (45 min)</button><a class="btn sec" href="examens.html">Retour aux examens</a></div>
+    <div class="ex-historique"></div>
+  </div>
+</section>
+
+<section class="ex-bilan" hidden></section>
+
+<section class="ex-sujet" hidden>
+<div class="ex-barre"></div>
+
+<article class="ex-exo">
+<h2>Exercice 1 — Nombres complexes <span class="pts-exo"></span></h2>
+
+<div class="ex-q" data-q="1a" data-type="num" data-rep="2" data-tol="0.01" data-label="Partie imaginaire de z" data-chap="al1" data-notion="al1-calcul" data-td="algebre/01-nombres-complexes.html|Ex. 1 ♦" data-methode="Quotient : multiplier en haut et en bas par le conjugué du dénominateur.">
+  <div class="q-tete"><span><b>1. a)</b> Écrire \(z = \dfrac{1 + 3i}{1 - i}\) sous la forme \(a + ib\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Diviser par un complexe : multiplier en haut et en bas par le conjugué du bas ; \((a + ib)(a - ib) = a^2 + b^2\).</p>
+    <ol class="etapes"><li>Conjugué du bas : \(1 + i\). Bas : \(1^2 + 1^2 = 2\).</li><li>Haut : \((1 + 3i)(1 + i) = 1 + i + 3i + 3i^2 = 1 + 4i - 3 = -2 + 4i\).</li><li>\(z = \frac{-2 + 4i}{2} = -1 + 2i\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : partie imaginaire 2</li>
+      <li data-pts="0.5">Multiplication par le conjugué \(1 + i\)</li>
+      <li data-pts="0.5">\(z = -1 + 2i\) (partie réelle −1 juste)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1b" data-type="num" data-rep="-pi/3" data-tol="0.01" data-label="Argument θ (dans ]−π, π])" data-placeholder="ex. pi/4, -pi/6" data-chap="al1" data-notion="al1-exp" data-td="algebre/01-nombres-complexes.html|Ex. 2–3 ♦" data-methode="r = √(a² + b²), cos θ = a/r, sin θ = b/r, puis le tableau des angles.">
+  <div class="q-tete"><span><b>1. b)</b> Écrire \(w = 1 - i\sqrt3\) sous forme exponentielle \(re^{i\theta}\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">\(r = \sqrt{a^2 + b^2}\) ; \(\cos\theta = \frac ar\), \(\sin\theta = \frac br\) ; \(\cos\frac\pi3 = \frac12\), \(\sin\frac\pi3 = \frac{\sqrt3}{2}\).</p>
+    <ol class="etapes"><li>\(r = \sqrt{1 + 3} = 2\).</li><li>\(\cos\theta = \frac12\) et \(\sin\theta = -\frac{\sqrt3}{2}\) (négatif : en bas à droite), donc \(\theta = -\frac\pi3\).</li><li>\(w = 2e^{-i\pi/3}\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : θ = −π/3</li>
+      <li data-pts="0.5">Module 2</li>
+      <li data-pts="0.5">\(\cos\theta = \frac12\) et \(\sin\theta = -\frac{\sqrt3}{2}\)</li>
+      <li data-pts="0.5">\(w = 2e^{-i\pi/3}\) écrit</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1c" data-type="num" data-rep="64" data-tol="0.01" data-label="w⁶" data-chap="al1" data-notion="al1-exp" data-td="algebre/01-nombres-complexes.html|Ex. 2–3 ♦" data-methode="(re^{iθ})^n = r^n e^{inθ}.">
+  <div class="q-tete"><span><b>1. c)</b> En déduire \(w^6\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">\((re^{i\theta})^n = r^ne^{in\theta}\) ; \(e^{-2i\pi} = 1\).</p>
+    <ol class="etapes"><li>Distance : \(2^6 = 64\). Angle : \(6 \times \left(-\frac\pi3\right) = -2\pi\), un tour complet.</li><li>\(w^6 = 64e^{-2i\pi} = 64\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 64</li>
+      <li data-pts="0.5">Module puissance 6, argument fois 6</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1d" data-type="num" data-rep="3" data-tol="0.01" data-label="Partie imaginaire de la solution « du haut »" data-chap="al1" data-notion="al1-racines" data-td="algebre/01-nombres-complexes.html|Ex. 11 ♦" data-methode="Δ &lt; 0 : z = (−b ± i√(−Δ)) / 2a.">
+  <div class="q-tete"><span><b>1. d)</b> Résoudre dans ℂ : \(z^2 + 2z + 10 = 0\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">\(\Delta = b^2 - 4ac\) ; si \(\Delta \lt 0\) : \(z = \frac{-b \pm i\sqrt{-\Delta}}{2a}\).</p>
+    <ol class="etapes"><li>a = 1, b = 2, c = 10 : \(\Delta = 4 - 40 = -36\).</li><li>\(\sqrt{36} = 6\), donc \(z = \frac{-2 \pm 6i}{2} = -1 \pm 3i\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : partie imaginaire 3</li>
+      <li data-pts="0.5">\(\Delta = -36\)</li>
+      <li data-pts="0.5">Les deux solutions \(-1 + 3i\) et \(-1 - 3i\)</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 2 — Un polynôme de degré 3 <span class="pts-exo"></span></h2>
+<p>On pose \(P = X^3 - 4X^2 + X + 6\).</p>
+
+<div class="ex-q" data-q="2a" data-type="libre" data-chap="al2" data-notion="al2-racines" data-td="algebre/02-polynomes.html|Ex. 2–3 ♦" data-methode="Remplacer X par la valeur et calculer.">
+  <div class="q-tete"><span><b>2. a)</b> Montrer que −1 est racine de P.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">a est racine de P si \(P(a) = 0\).</p>
+    <ol class="etapes"><li>\(P(-1) = (-1)^3 - 4(-1)^2 + (-1) + 6 = -1 - 4 - 1 + 6 = 0\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="1">Calcul de \(P(-1)\) juste et conclusion</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="2b" data-type="libre" data-chap="al2" data-notion="al2-racines" data-td="algebre/02-polynomes.html|Ex. 1 ♦" data-methode="Division posée : diviser le terme de plus haut degré, soustraire, recommencer.">
+  <div class="q-tete"><span><b>2. b)</b> Effectuer la division euclidienne de P par \(X + 1\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Division posée. À chaque tour, <b>3 gestes</b> : ① diviser le premier terme par X ; ② multiplier par \((X + 1)\) et l'écrire avec les <b>signes changés</b> ; ③ additionner colonne par colonne. On s'arrête quand il ne reste plus de X.</p>
+    <div class="div-posee"><table><tr><td class="n"></td><td class="t">\(X^3\)</td><td class="t">\(-4X^2\)</td><td class="t">\(+X\)</td><td class="t">\(+6\)</td><td class="dv">\(X + 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-X^3\)</td><td class="t">\(-X^2\)</td><td></td><td></td><td class="dv q">\(X^2 - 5X + 6\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(-5X^2\)</td><td class="t">\(+X\)</td><td class="t">\(+6\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(+5X^2\)</td><td class="t">\(+5X\)</td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(6X\)</td><td class="t">\(+6\)</td><td></td></tr><tr class="dm"><td class="n">③</td><td></td><td></td><td class="t">\(-6X\)</td><td class="t">\(-6\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td class="t"></td><td class="t">\(0\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(X^3 \div X = X^2\), on l'écrit au quotient. Puis \(X^2 \times (X + 1) = X^3 + X^2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^3 - X^2\). On additionne la colonne : \(-4X^2 - X^2 = -5X^2\).</p><p><b>Tour ② :</b> \((-5X^2) \div X = -5X\), on l'écrit au quotient. Puis \((-5X) \times (X + 1) = -5X^2 - 5X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(5X^2 + 5X\). On additionne la colonne : \(X + 5X = 6X\).</p><p><b>Tour ③ :</b> \(6X \div X = 6\), on l'écrit au quotient. Puis \(6 \times (X + 1) = 6X + 6\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-6X - 6\). On additionne la colonne : \(6 - 6 = 0\).</p><p>Il reste <b>0</b> : plus de X, on s'arrête. La division tombe juste.</p></div><p>Quotient \(X^2 - 5X + 6\).</p>
+    <ul class="grille-pts">
+      <li data-pts="1">Quotient \(X^2 - 5X + 6\)</li>
+      <li data-pts="0.5">Reste nul</li>
+      <li data-pts="0.5">Division posée lisiblement (étapes de soustraction)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="2c" data-type="num" data-rep="3" data-tol="0.01" data-label="Plus grande racine de P" data-chap="al2" data-notion="al2-factorisation" data-td="algebre/02-polynomes.html|Ex. 4 ♦" data-methode="Factoriser le quotient de degré 2 avec Δ.">
+  <div class="q-tete"><span><b>2. c)</b> Factoriser complètement P dans \(\R[X]\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Degré 2 : \(\Delta = b^2 - 4ac\), racines \(\frac{-b \pm \sqrt\Delta}{2a}\).</p>
+    <ol class="etapes"><li>\(X^2 - 5X + 6\) : \(\Delta = 25 - 24 = 1\), racines \(\frac{5 \pm 1}{2}\) : 3 et 2.</li><li>\(P = (X + 1)(X - 2)(X - 3)\) : la plus grande racine est 3.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 3</li>
+      <li data-pts="0.5">\(P = (X + 1)(X - 2)(X - 3)\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="2d" data-type="qcm" data-rep="a" data-chap="al2" data-notion="al2-factorisation" data-td="algebre/02-polynomes.html|Ex. 4 ♦" data-methode="Degré 2 et Δ &lt; 0 : irréductible dans ℝ.">
+  <div class="q-tete"><span><b>2. d)</b> Dans \(\R[X]\), le polynôme \(X^2 + 2X + 5\) :</span><span class="pts"></span></div>
+  <div class="qcm">
+    <label><input type="radio" name="alg-2d" value="a"> est irréductible</label>
+    <label><input type="radio" name="alg-2d" value="b"> se factorise en \((X + 1)^2\)</label>
+    <label><input type="radio" name="alg-2d" value="c"> se factorise en \((X - 1)(X + 5)\)</label>
+  </div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Degré 2 et \(\Delta \lt 0\) : pas de racine réelle, donc irréductible dans ℝ.</p>
+    <ol class="etapes"><li>\(\Delta = 4 - 20 = -16 \lt 0\) : irréductible dans ℝ (réponse a).</li><li>Dans ℂ il se casserait : \((X + 1 - 2i)(X + 1 + 2i)\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Bonne réponse : a</li>
+      <li data-pts="0.5">Justification par \(\Delta \lt 0\)</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 3 — Arithmétique : division, diviseurs, PGCD <span class="pts-exo"></span></h2>
+
+<div class="ex-q" data-q="3a" data-type="num" data-rep="12" data-tol="0.001" data-label="Reste" data-chap="al3" data-notion="al3-pgcd" data-td="algebre/03-arithmetique.html|Ex. 1–3 ♦" data-methode="a = b × q + r avec r plus petit que b.">
+  <div class="q-tete"><span><b>3. a)</b> Effectuer la division euclidienne de 250 par 17.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Division euclidienne : \(a = bq + r\) avec \(0 \le r \lt b\).</p>
+    <ol class="etapes"><li>\(17 \times 14 = 238\) et \(17 \times 15 = 255\) dépasse 250.</li><li>Reste \(250 - 238 = 12 \lt 17\) : \(250 = 17 \times 14 + 12\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : reste 12</li>
+      <li data-pts="0.5">\(250 = 17 \times 14 + 12\) écrit, avec reste plus petit que 17</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3b" data-type="libre" data-chap="al3" data-notion="al3-pgcd" data-td="algebre/03-arithmetique.html|Ex. 1–3 ♦" data-methode="Diviser par 2, puis 3, puis 5, puis 7…">
+  <div class="q-tete"><span><b>3. b)</b> Décomposer 126 et 45 en produit de nombres premiers.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Diviser par 2 tant qu'on peut, puis par 3, 5, 7…</p>
+    <ol class="etapes"><li>\(126 \div 2 = 63\), \(63 \div 3 = 21\), \(21 \div 3 = 7\) : \(126 = 2 \times 3^2 \times 7\).</li><li>\(45 \div 3 = 15\), \(15 \div 3 = 5\) : \(45 = 3^2 \times 5\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5">\(126 = 2 \times 3^2 \times 7\)</li>
+      <li data-pts="0.5">\(45 = 3^2 \times 5\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3c" data-type="num" data-rep="9" data-tol="0.001" data-label="PGCD" data-chap="al3" data-notion="al3-pgcd" data-td="algebre/03-arithmetique.html|Ex. 4–5 ♦" data-methode="Euclide : dernier reste non nul ; ou nombres premiers communs avec le plus petit exposant.">
+  <div class="q-tete"><span><b>3. c)</b> Calculer PGCD(126, 45) par l'algorithme d'Euclide, et vérifier avec 3. b).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Euclide : dernier reste non nul. Ou : nombres premiers communs avec le plus petit exposant.</p>
+    <ol class="etapes"><li>\(126 = 2 \times 45 + 36\) ; \(45 = 1 \times 36 + 9\) ; \(36 = 4 \times 9 + 0\). PGCD = 9.</li><li>Avec 3. b) : seul 3 est commun, plus petit exposant 2 : \(3^2 = 9\) ✔.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 9</li>
+      <li data-pts="0.5">Les trois divisions d'Euclide</li>
+      <li data-pts="0.5">Vérification par les nombres premiers</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3d" data-type="num" data-rep="12" data-tol="0.001" data-label="Nombre de diviseurs" data-chap="al3" data-notion="al3-pgcd" data-td="algebre/03-arithmetique.html|Ex. 4–5 ♦" data-methode="Nombre de diviseurs = produit des (exposant + 1).">
+  <div class="q-tete"><span><b>3. d)</b> Combien de diviseurs a 126 ?</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Nombre de diviseurs = produit des (exposant + 1).</p>
+    <ol class="etapes"><li>\(126 = 2^1 \times 3^2 \times 7^1\).</li><li>\((1 + 1)(2 + 1)(1 + 1) = 2 \times 3 \times 2 = 12\) diviseurs.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 12</li>
+      <li data-pts="0.5">Exposants lus sur la décomposition</li>
+      <li data-pts="0.5">Produit des (exposant + 1)</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 4 — Racine double et factorisation <span class="pts-exo"></span></h2>
+<p>On pose \(Q = X^3 - 5X^2 + 8X - 4\).</p>
+
+<div class="ex-q" data-q="4a" data-type="libre" data-chap="al2" data-notion="al2-racines" data-td="algebre/02-polynomes.html|Ex. 2–3 ♦" data-methode="Racine double : Q(a) = 0 et Q'(a) = 0.">
+  <div class="q-tete"><span><b>4. a)</b> Montrer que 2 est racine double de Q.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Racine double : \(Q(a) = 0\) et \(Q'(a) = 0\). Dérivée : \((X^n)' = nX^{n-1}\).</p>
+    <ol class="etapes"><li>\(Q(2) = 8 - 20 + 16 - 4 = 0\).</li><li>\(Q' = 3X^2 - 10X + 8\) et \(Q'(2) = 12 - 20 + 8 = 0\).</li><li>2 est racine de Q et de Q′ : racine double.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5">\(Q(2) = 0\)</li>
+      <li data-pts="1">\(Q'\) juste et \(Q'(2) = 0\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="4b" data-type="num" data-rep="1" data-tol="0.01" data-label="L'autre racine" data-chap="al2" data-notion="al2-factorisation" data-td="algebre/02-polynomes.html|Ex. 1 ♦" data-methode="On sort (X − 2)², il reste un facteur de degré 1 ; le terme constant donne la dernière racine.">
+  <div class="q-tete"><span><b>4. b)</b> Factoriser Q dans \(\R[X]\). Quelle est l'autre racine ?</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Racine double 2 : on peut sortir \((X - 2)^2\) ; le terme constant donne la dernière racine.</p>
+    <ol class="etapes"><li>\(Q = (X - 2)^2(X - c)\). Termes constants : \(4 \times (-c) = -4\), donc \(c = 1\).</li><li>\(Q = (X - 1)(X - 2)^2\). Vérif : \((X - 1)(X^2 - 4X + 4) = X^3 - 5X^2 + 8X - 4\) ✔.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 1</li>
+      <li data-pts="1">\(Q = (X - 1)(X - 2)^2\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="4c" data-type="qcm" data-rep="b" data-chap="al2" data-notion="al2-factorisation" data-td="algebre/02-polynomes.html|Ex. 4 ♦" data-methode="Dans ℂ, X² + a² = (X − ia)(X + ia).">
+  <div class="q-tete"><span><b>4. c)</b> Dans \(\C[X]\), le polynôme \(X^2 + 9\) :</span><span class="pts"></span></div>
+  <div class="qcm">
+    <label><input type="radio" name="alg-4c" value="a"> vaut \((X - 3)(X + 3)\)</label>
+    <label><input type="radio" name="alg-4c" value="b"> vaut \((X - 3i)(X + 3i)\)</label>
+    <label><input type="radio" name="alg-4c" value="c"> ne se factorise pas</label>
+  </div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Dans ℂ : \(X^2 + a^2 = (X - ia)(X + ia)\).</p>
+    <ol class="etapes"><li>\((X - 3i)(X + 3i) = X^2 - 9i^2 = X^2 + 9\) : réponse b.</li><li>Dans ℝ, il serait irréductible (Δ = −36) ; dans ℂ, il se casse.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="1" data-auto>Bonne réponse : b</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+</section>
+</main>
+</div>
+</body>
+</html>

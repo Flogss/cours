@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1-2 — Repères, référentiels et cinématique</title>
+<meta name="description" content="Version simple : vecteurs, coordonnées, polaires, projections, référentiels, position-vitesse-accélération, MRU, MRUV, chute libre, tir, mouvement circulaire — exercices d'application + TD1 ex. 1 à 4 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Physique générale · SP107 · Mécanique ch. 1 et 2 · version simple</p>
+  <h1>Repères, référentiels et cinématique</h1>
+  <ul class="objectifs">
+    <li>Repérer un point avec des coordonnées, calculer une distance, projeter une force.</li>
+    <li>Passer de la position à la vitesse puis à l'accélération (en dérivant).</li>
+    <li>Reconnaître les mouvements classiques : vitesse constante, freinage, chute, tir, cercle.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Repères et vecteurs</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un repère, c'est un point de départ O et des directions (x, y, z), comme les rues et les étages pour donner une adresse. Un vecteur, c'est une flèche : il a une direction, un sens et une longueur (sa <strong>norme</strong>).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Quoi</th><th>Formule</th><th>Exemple</th></tr>
+  <tr><td>Norme (longueur)</td><td>\(\|\vec u\| = \sqrt{u_x^2 + u_y^2 + u_z^2}\)</td><td>\(\vec u = (3, 4, 0)\) : \(\sqrt{9 + 16} = 5\)</td></tr>
+  <tr><td>Vecteur de A vers B</td><td>\(\vec{AB} = (x_B - x_A,\ y_B - y_A,\ z_B - z_A)\)</td><td>A(1, 2), B(4, 6) : (3, 4), AB = 5</td></tr>
+  <tr><td>Polaires → cartésiennes</td><td>\(x = r\cos\theta\), \(y = r\sin\theta\)</td><td>\((2, \frac\pi3)\) : \((1, \sqrt3)\)</td></tr>
+  <tr><td>Cartésiennes → polaires</td><td>\(r = \sqrt{x^2 + y^2}\), angle avec le dessin</td><td>(1, 1) : \((\sqrt2, \frac\pi4)\)</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>Projeter une force (la décomposer en x et y)</h4>
+  <p>Une force F qui fait un angle θ avec l'axe x : \(F_x = F\cos\theta\) et \(F_y = F\sin\theta\).</p>
+  <p>Exemple : tu tires une valise avec F = 100 N à 30° au-dessus du sol. Partie qui avance : \(100\cos 30° \approx 87\) N. Partie qui soulève : \(100\sin 30° = 50\) N.</p>
+</div>
+
+<div class="bloc piege">
+  <h4>Polaires : regarder le dessin</h4>
+  <p>Pour \(D(-2, \sqrt3)\) : \(r = \sqrt{4 + 3} = \sqrt7\). Le point est à gauche (x &lt; 0), donc l'angle est entre 90° et 180° : \(\theta = \pi - \arctan\frac{\sqrt3}{2} \approx 2{,}43\) rad (139°). La calculatrice donnerait −0,71 : faux !</p>
+</div>
+
+<div class="exemple">
+  <h4>Le skieur sur une pente</h4>
+  <div class="enonce"><p>Skieur de masse m sur une pente d'angle α. On prend l'axe x le long de la pente (vers le haut) et l'axe y perpendiculaire à la pente.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Pourquoi ce repère ?</b> La réaction du sol \(\vec R\) est perpendiculaire à la pente : elle tombe pile sur l'axe y. Les frottements sont le long de la pente : sur l'axe x. Seul le poids est « de travers ».</li>
+      <li><b>Le poids</b> (vers le bas, norme mg) fait l'angle α avec l'axe −y. Il se découpe en : une partie qui tire le skieur vers le bas de la pente, \(mg\sin\alpha\), et une partie qui l'appuie sur la pente, \(mg\cos\alpha\).</li>
+      <li><b>Composantes :</b> \(\vec P = (-mg\sin\alpha,\ -mg\cos\alpha)\), \(\vec R = (0, R)\), \(\vec f = (f, 0)\).</li>
+    </ol>
+    <p class="res">Vérif : pente plate (α = 0) : \(\vec P = (0, -mg)\), tout le poids appuie ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Référentiels : « par rapport à quoi ? »</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Dans un train, tu lâches une balle : pour toi, elle tombe tout droit. Pour quelqu'un sur le quai, elle avance avec le train et fait une courbe. Le mouvement dépend de <strong>qui regarde</strong> : c'est le référentiel.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Référentiel</th><th>Lié à</th><th>Pour étudier</th></tr>
+  <tr><td>Terrestre</td><td>le sol</td><td>une voiture, une balle, un skieur</td></tr>
+  <tr><td>Géocentrique</td><td>le centre de la Terre</td><td>la Lune, les satellites</td></tr>
+  <tr><td>Héliocentrique</td><td>le centre du Soleil</td><td>les planètes</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Position, vitesse, accélération</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La <strong>vitesse</strong>, c'est de combien la position change chaque seconde. L'<strong>accélération</strong>, c'est de combien la vitesse change chaque seconde. En maths : on <strong>dérive</strong>.</p>
+  <p>Exemple : une voiture passe de 0 à 100 km/h (27,8 m/s) en 10 s : son accélération est \(\frac{27{,}8}{10} \approx 2{,}8\) m/s².</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Les formules</h4>
+  <p>Position \(\vec r = (x, y, z)\) → vitesse \(\vec v = (x', y', z')\) → accélération \(\vec a = (x'', y'', z'')\) (dérivées par rapport au temps t).</p>
+  <ul>
+    <li>La vitesse est toujours <strong>tangente</strong> à la trajectoire.</li>
+    <li>Dans un virage à vitesse constante (compteur fixe), il y a quand même une accélération, car la <strong>direction</strong> de la vitesse change.</li>
+    <li>Pour trouver la trajectoire : on exprime t avec x, puis on remplace dans y.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Dériver pour trouver la vitesse</h4>
+  <div class="enonce"><p>\(x = 2t\), \(y = t^2\) (mètres, secondes). Vitesse, accélération, trajectoire.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Dériver une fois :</b> \(v_x = 2\), \(v_y = 2t\). À t = 1 s : \(\vec v = (2, 2)\), norme \(\sqrt{8} \approx 2{,}83\) m/s.</li>
+      <li><b>Dériver deux fois :</b> \(a_x = 0\), \(a_y = 2\) : accélération constante de 2 m/s² vers le haut.</li>
+      <li><b>Trajectoire :</b> \(t = \frac x2\), donc \(y = \left(\frac x2\right)^2 = \frac{x^2}{4}\). Une parabole.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Mouvement</th><th>Formules</th><th>Exemple concret</th></tr>
+  <tr><td>Uniforme (MRU) : vitesse constante</td><td>\(a = 0\), \(x = v_0t + x_0\)</td><td>Voiture à 90 km/h sur autoroute</td></tr>
+  <tr><td>Uniformément varié (MRUV) : accélération constante</td><td>\(v = at + v_0\), \(x = \frac12at^2 + v_0t + x_0\), \(v^2 - v_0^2 = 2a(x - x_0)\)</td><td>Freinage, démarrage</td></tr>
+  <tr><td>Chute libre (lâché de h)</td><td>\(v = \sqrt{2gh}\), durée \(T = \sqrt{\frac{2h}{g}}\)</td><td>h = 20 m : 19,8 m/s en 2,02 s</td></tr>
+  <tr><td>Tir (vitesse \(v_0\), angle α)</td><td>\(x = v_0\cos\alpha\,t\), \(z = -\frac12gt^2 + v_0\sin\alpha\,t\)</td><td>Ballon, boulet</td></tr>
+  <tr><td>Circulaire uniforme (rayon R)</td><td>\(\omega = \frac{2\pi}{T}\), \(v = \omega R\), \(a = \frac{v^2}{R}\) vers le centre</td><td>Roue, manège</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Un tir : retrouver la vitesse de départ</h4>
+  <div class="enonce"><p>Un projectile monte à Z = 50 m et retombe à X = 100 m. Trouver \(v_0\) et α (g = 9,81 m/s²).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>La montée</b> (seule la vitesse verticale compte) : au sommet, \(v_z = 0\). Avec \(v^2 - v_0^2 = 2a\Delta z\) : \(0 - v_{0z}^2 = -2gZ\), donc \(v_{0z} = \sqrt{2 \times 9{,}81 \times 50} \approx 31{,}3\) m/s.</li>
+      <li><b>Durée du vol :</b> monter prend \(\frac{v_{0z}}{g} = 3{,}19\) s, redescendre autant : T ≈ 6,39 s.</li>
+      <li><b>L'horizontale</b> (vitesse constante) : \(v_{0x} = \frac{X}{T} = \frac{100}{6{,}39} \approx 15{,}7\) m/s.</li>
+      <li><b>Assembler :</b> \(v_0 = \sqrt{15{,}7^2 + 31{,}3^2} \approx 35{,}0\) m/s et \(\tan\alpha = \frac{31{,}3}{15{,}7} = 2\), donc α ≈ 63,4°.</li>
+    </ol>
+    <p class="res">\(v_0 \approx 35\) m/s (126 km/h) à 63°.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices d'application du cours (corrigés pas à pas)</h2>
+
+<details class="exo">
+  <summary><span class="tag">App. 2 et 4</span>Normes, distances, polaires</summary>
+  <div class="enonce"><p><strong>App. 2</strong> — 1. Distance à l'origine du point \(M(3, 4, 5)\). 2. Norme de \(-2\vec v\) avec \(\vec v = (-2, \sqrt2, -2\sqrt3)\). 3. Norme de \(\vec v - 2\vec w\). 4. Distance entre \(A(0, 2, -3)\) et \(B(1, 0, 4)\).</p><p><strong>App. 4</strong> — 1. Passer en cartésiennes les points polaires \(A(1, \frac\pi4)\) et \(B(2, \frac{2\pi}3)\). 2. Passer en polaires les points \(C(1, 1)\) et \(D(-2, \sqrt3)\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>OM :</b> \(\sqrt{3^2 + 4^2 + 5^2} = \sqrt{50} = 5\sqrt2 \approx 7{,}07\).</li>
+      <li><b>\(-2\vec v\) :</b> multiplier par −2 double la longueur (le signe change juste le sens). \(\|\vec v\| = \sqrt{4 + 2 + 12} = \sqrt{18}\), donc \(\|-2\vec v\| = 2\sqrt{18} = 6\sqrt2 \approx 8{,}49\).</li>
+      <li><b>AB :</b> \(\vec{AB} = (1 - 0,\ 0 - 2,\ 4 - (-3)) = (1, -2, 7)\). \(AB = \sqrt{1 + 4 + 49} = \sqrt{54} \approx 7{,}35\).</li>
+      <li><b>A :</b> \((\cos\frac\pi4, \sin\frac\pi4) = (\frac{\sqrt2}{2}, \frac{\sqrt2}{2})\). <b>B :</b> \((2\cos\frac{2\pi}3, 2\sin\frac{2\pi}{3}) = (-1, \sqrt3)\).</li>
+      <li><b>C :</b> \(r = \sqrt2\), sur la diagonale : \(\frac\pi4\). <b>D :</b> \(r = \sqrt7\), angle ≈ 2,43 rad (voir le piège du cours).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">App. 8 à 10</span>Position, vitesse, accélération à partir de \(\vec r(t)\)</summary>
+  <div class="enonce"><p><strong>App. 8</strong> — Un point M a pour coordonnées \(x = 2t\), \(y = t^2\), \(z = 1\) (m, s). 1. Coordonnées et 2. vecteur position à tout instant. 3. Distance à O. 4. Valeurs en t = 0. 5. Position à 30 s. 6. Trajectoire.</p><p><strong>App. 9</strong> — \(\vec r(t) = 2t\,\vec e_x + (0{,}25t^2 - 1)\vec e_y + \vec e_z\). Vecteur vitesse et sa norme à tout instant, puis à \(t_0 = 0\) s et \(t_1 = 1\) s.</p><p><strong>App. 10</strong> — 1. Accélération pour le mouvement précédent. 2. Vitesse et accélération pour \(\vec r(t) = \left(\frac{a_0}{2}t^2 + v_0t + x_0\right)\vec e_x\) avec \(a_0 = 5\) m·s⁻², \(v_0 = 10\) m·s⁻¹.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>App. 8 :</b> \(\vec r = 2t\,\vec e_x + t^2\vec e_y + \vec e_z\). Distance \(OM = \sqrt{4t^2 + t^4 + 1}\). À t = 0 : M = (0, 0, 1), OM = 1 m. À t = 30 s : M = (60, 900, 1) m. Trajectoire : on élimine t. De \(x = 2t\), on tire \(t = \frac x2\), puis \(y = t^2 = \left(\frac x2\right)^2 = \frac{x^2}{4}\), et z reste égal à 1. C'est la parabole \(y = \frac{x^2}{4}\) dans le plan z = 1 (seulement la moitié \(x \ge 0\) si \(t \ge 0\)).</li>
+      <li><b>App. 9 — dériver chaque coordonnée :</b> \(2t \to 2\) ; \(0{,}25t^2 - 1 \to 0{,}5t\) ; \(1 \to 0\). \(\vec v = 2\vec e_x + 0{,}5t\,\vec e_y\), norme \(\sqrt{4 + 0{,}25t^2}\). À t = 0 : 2 m/s. À t = 1 s : \(\sqrt{4{,}25} \approx 2{,}06\) m/s.</li>
+      <li><b>App. 10 — dériver encore :</b> \(\vec a = 0{,}5\,\vec e_y\) (constante). Pour le 2e mouvement : \(\vec v = (a_0t + v_0)\vec e_x = (5t + 10)\vec e_x\) et \(\vec a = 5\,\vec e_x\). C'est un MRUV.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">App. 11 et 12</span>MRUV et chute libre</summary>
+  <div class="enonce"><p><strong>App. 11</strong> — Un graphe montre une accélération constante \(a_x = -2\) m·s⁻². 1. Type de mouvement ? 2. Équations horaires sans vitesse initiale avec \(x_0 = 1\) m. 3. Chronogrammes. 4. Que changent une vitesse initiale \(v_0 = 2\) m·s⁻¹ ?</p><p><strong>App. 12</strong> — Un objet tombe sans vitesse initiale de h = 20 m puis de h = 100 m. 1. Vitesse d'impact (sans frottements). 2. Durée de chute. 3. Effet de l'air ? d'une vitesse initiale vers le haut ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>App. 11 :</b> accélération constante → MRUV. Formules avec a = −2, \(v_0 = 0\), \(x_0 = 1\) : \(v = -2t\), \(x = -t^2 + 1\). Avec \(v_0 = 2\) : \(v = 2 - 2t\) (il avance, s'arrête à t = 1 s, puis recule) et \(x = 1 + 2t - t^2\).</li>
+      <li><b>App. 12 — vitesse :</b> \(v = \sqrt{2gh}\). h = 20 : \(\sqrt{392} \approx 19{,}8\) m/s (71 km/h). h = 100 : ≈ 44,3 m/s (159 km/h).</li>
+      <li><b>Durée :</b> \(T = \sqrt{\frac{2h}{g}}\) : 2,02 s et 4,52 s. (5 fois plus haut ne donne pas 5 fois plus long : racine !)</li>
+      <li><b>Air :</b> les frottements ralentissent, la chute dure plus longtemps. Lancé vers le haut : il monte d'abord, la chute dure plus longtemps et l'impact est plus rapide.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">App. 15</span>Roue à 1000 tr/min, R = 0,20 m</summary>
+  <div class="enonce"><p>Une roue de rayon R = 0,20 m tourne à N = 1000 tr/min. 1. Fréquence et vitesse angulaire. 2. Vitesse linéaire d'un point du bord et accélération normale. 3. Période. 4. Orientation des vecteurs position, vitesse et accélération.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Fréquence</b> (tours par seconde) : \(f = \frac{1000}{60} \approx 16{,}7\) Hz.</li>
+      <li><b>Vitesse angulaire</b> (1 tour = 2π rad) : \(\omega = 2\pi f \approx 104{,}7\) rad/s.</li>
+      <li><b>Vitesse au bord :</b> \(v = \omega R = 104{,}7 \times 0{,}20 \approx 20{,}9\) m/s (75 km/h).</li>
+      <li><b>Accélération :</b> \(a = \omega^2R \approx 2190\) m/s², vers le centre. <b>Période :</b> \(T = \frac1f = 0{,}060\) s.</li>
+      <li><b>Directions :</b> position du centre vers le point, vitesse tangente au cercle, accélération vers le centre.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD1 : exercices 1 à 4 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 1</span>Cinématique en cartésiennes</summary>
+  <div class="enonce"><p>Questions de cours (1 à 5), puis 6 : \(x(t) = 3t - 3\), \(y(t) = (t - 1)^2 - 2\), \(z = 0\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Cours :</b> \(\vec i\) et \(\vec j\) ont une longueur 1 et sont perpendiculaires ; repère « direct » = on tourne de \(\vec i\) vers \(\vec j\) dans le sens inverse des aiguilles d'une montre. Position, vitesse, accélération : coordonnées, puis dérivées.</li>
+      <li><b>6 a) Dériver :</b> \(\vec v = 3\vec i + 2(t - 1)\vec j\) ; dériver encore : \(\vec a = 2\vec j\).</li>
+      <li><b>6 b) Trajectoire :</b> \(t - 1 = \frac x3\), donc \(y = \frac{x^2}{9} - 2\). Parabole de sommet (0, −2).</li>
+      <li><b>6 d) À t = 0 :</b> position (−3, −1), vitesse (3, −2) (tangente à la courbe), accélération (0, 2).</li>
+    </ol>
+    <figure class="graphe" data-x="-6,6" data-y="-3,3" data-f="x*x/9-2" data-pts="-3,-1,p"></figure>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 2</span>Rame de métro en trois phases</summary>
+  <div class="enonce"><p>\(a_1 = 2\) m·s⁻² pendant 10 s, puis vitesse constante 50 s, puis \(a_3 = -1\) m·s⁻² jusqu'à l'arrêt.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Phase 1 (démarrage, 10 s) :</b> \(v = 2t\), atteint 20 m/s. Distance \(\frac12 \times 2 \times 10^2 = 100\) m.</li>
+      <li><b>Phase 2 (croisière, 50 s) :</b> 20 m/s × 50 s = 1000 m. Total 1100 m à t = 60 s.</li>
+      <li><b>Phase 3 (freinage) :</b> on perd 1 m/s chaque seconde : de 20 à 0 en 20 s. Distance avec \(v^2 - v_0^2 = 2a\Delta x\) : \(0 - 400 = -2\Delta x\), donc 200 m.</li>
+    </ol>
+    <p class="res">Durée totale 80 s, distance AB = 1300 m.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 3</span>Rencontre de deux mobiles</summary>
+  <div class="enonce"><p>\(x_1(t) = -4t^2 + 6{,}4t\) ; mobile 2 part de x = 4 m en sens inverse à 1,6 m·s⁻¹.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Mobile 1 :</b> on reconnaît \(\frac12at^2 + v_0t\) avec a = −8 m/s² et \(v_0 = 6{,}4\) m/s. Vitesse \(v = -8t + 6{,}4\), nulle à t = 0,8 s (il fait demi-tour en x = 2,56 m).</li>
+      <li><b>Mobile 2 :</b> part de 4 et recule à 1,6 m/s : \(x_2 = 4 - 1{,}6t\).</li>
+      <li><b>Rencontre = même position :</b> \(-4t^2 + 6{,}4t = 4 - 1{,}6t\), soit \(4t^2 - 8t + 4 = 0\), soit \((t - 1)^2 = 0\) : t = 1 s, en x = 2,4 m.</li>
+    </ol>
+    <p class="res">À t = 1 s, \(v_1 = -1{,}6\) m/s : même vitesse que le mobile 2, ils se « frôlent » (racine double).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 4</span>Mouvement circulaire uniforme</summary>
+  <div class="enonce"><p>1. Un vélo roule à 10 m/s sans glissement. a) Vitesse angulaire des roues de rayon 30 cm ? b) Pour la même vitesse angulaire, quel rayon donnerait 15 m/s ?</p><p>2. Un disque horizontal tourne à 500 tours/min. a) Vitesse d'un point à R = 5,0 cm de l'axe ? b) Ce point a-t-il une accélération ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Vélo :</b> \(v = \omega R\) donc \(\omega = \frac{10}{0{,}30} \approx 33{,}3\) rad/s. Pour 15 m/s : \(R = \frac{15}{33{,}3} = 0{,}45\) m (une roue plus grande va plus vite).</li>
+      <li><b>Disque :</b> \(\omega = 500 \times \frac{2\pi}{60} \approx 52{,}4\) rad/s ; \(v = 52{,}4 \times 0{,}05 \approx 2{,}62\) m/s.</li>
+      <li><b>Accélération ?</b> Oui ! La direction de la vitesse change sans arrêt. \(a = \omega^2R \approx 137\) m/s², vers le centre.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) de physique du 18/01/2025 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="position-vitesse-acceleration" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex1 ♦</span>Balle lancée depuis un toit : portée, hauteur max, angle d'impact</summary>
+  <div class="enonce"><p>Une balle est lancée depuis un toit de 16 m de haut, avec \(v_0 = 21\) m/s, à 30° au-dessus de l'horizontale. Équations horaires (SI) : \(x = 18{,}2\,t\) et \(y = -4{,}9\,t^2 + 10{,}5\,t + 16\).</p><p>1) Durée de la trajectoire (la balle touche le sol quand \(y = 0\)). 2) Avec \(t = 3{,}17\) s, portée horizontale \(R\). 3) Coordonnées de la vitesse \(v_x\), \(v_y\). 4) Au sommet, \(v_y = 0\) : date et hauteur maximale \(H\). 5) Angle d'impact au sol : \(\tan\theta = \frac{v_y}{v_x}\) à \(t = 3{,}17\) s.</p></div>
+  <div class="indices" hidden>
+    <p>Les coefficients viennent de \(v_0\cos 30° \approx 18{,}2\) m/s, \(v_0\sin 30° = 10{,}5\) m/s et \(\frac g2 = 4{,}9\) m/s².</p>
+    <p>Équation du second degré \(at^2 + bt + c = 0\) : \(t = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\). Une durée doit être positive.</p>
+    <p>La vitesse est la dérivée de la position : \(v_x = \frac{dx}{dt}\), \(v_y = \frac{dy}{dt}\).</p>
+    <p>Au sommet de la trajectoire, la vitesse verticale s'annule (elle passe de positive à négative).</p>
+    <p>\(\theta = \arctan\frac{v_y}{v_x}\) ; \(\theta < 0\) signifie que la balle descend.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> \(-4{,}9t^2 + 10{,}5t + 16 = 0\). \(\Delta = 10{,}5^2 + 4 \times 4{,}9 \times 16 = 110{,}25 + 313{,}6 = 423{,}85\), \(\sqrt\Delta \approx 20{,}59\).</li>
+      <li>\(t = \frac{-10{,}5 \pm 20{,}59}{-9{,}8}\) : \(t_1 \approx 3{,}17\) s et \(t_2 \approx -1{,}03\) s (rejetée car négative). Durée : 3,17 s.</li>
+      <li><b>2)</b> \(R = 18{,}2 \times 3{,}17 \approx 57{,}7\) m.</li>
+      <li><b>3)</b> \(v_x = 18{,}2\) m/s (constante) ; \(v_y = -9{,}8\,t + 10{,}5\).</li>
+      <li><b>4)</b> \(v_y = 0 \iff t = \frac{10{,}5}{9{,}8} \approx 1{,}07\) s. \(H = -4{,}9 \times 1{,}07^2 + 10{,}5 \times 1{,}07 + 16 \approx 21{,}6\) m.</li>
+      <li><b>5)</b> À \(t = 3{,}17\) s : \(v_y = -9{,}8 \times 3{,}17 + 10{,}5 \approx -20{,}6\) m/s. \(\theta = \arctan\frac{-20{,}6}{18{,}2} \approx -48{,}5°\) : la balle arrive 48,5° sous l'horizontale.</li>
+    </ol>
+    <p class="res">Durée 3,17 s ; \(R \approx 57{,}7\) m ; \(v_x = 18{,}2\), \(v_y = -9{,}8t + 10{,}5\) ; sommet à 1,07 s, \(H \approx 21{,}6\) m ; \(\theta \approx -48{,}5°\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>Dériver</h4><p>Position → vitesse → accélération. Vitesse tangente à la trajectoire.</p></div>
+  <div class="bloc def"><h4>MRUV</h4><p>\(x = \frac12at^2 + v_0t + x_0\) ; \(v^2 - v_0^2 = 2a\Delta x\) (sans le temps).</p></div>
+  <div class="bloc def"><h4>Cercle</h4><p>\(v = \omega R\), \(a = \omega^2R\) vers le centre.</p></div>
+  <div class="bloc astuce"><h4>Projeter</h4><p>\(F_x = F\cos\theta\), \(F_y = F\sin\theta\) ; choisir un repère où un maximum de forces est sur un axe.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Unités : tr/min → rad/s (× 2π/60), km/h → m/s (÷ 3,6). Vitesse constante en virage ≠ accélération nulle.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

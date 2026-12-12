@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche Python — révision</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="formules">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle de Python · jeudi 26 novembre</p>
+  <h1>Fiche Python : tout le programme</h1>
+  <ul class="objectifs">
+    <li>CM1, CM2 et CM3, sans les fichiers ni turtle (hors programme d'après le mail).</li>
+    <li>Chaque carte : le code, ce qu'il affiche (vérifié en l'exécutant), l'explication et le piège.</li>
+  </ul>
+  <p class="doux petit-texte">Pour te tester : cache l'affichage et prévois-le de tête avant de regarder.</p>
+</header>
+<main>
+<section class="formules-partie"><h2>1 · Types, variables, opérateurs</h2><p class="doux">CM1.</p><div class="fiches"><div class="fiche"><h3>Les 4 types</h3><pre class="python">a, b, c, d = 7, 3.5, &quot;abc&quot;, True
+print(type(a), type(b), type(c), type(d))</pre><pre class="sortie">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;bool&#x27;&gt;</pre><p class="mots">int (entier), float (réel, avec un point), str (texte entre guillemets), bool (True / False). Python devine le type tout seul.</p><p class="piege">True et False prennent une majuscule.</p></div><div class="fiche"><h3>Noms de variables</h3><p class="mots">Lettres, chiffres, _ ; pas de chiffre au début, pas d'espace, pas d'accent, pas de mot réservé (if, for, print…). La casse compte : note, Note et NOTE sont trois variables.</p><p class="piege">1note, ma note, for : invalides.</p></div><div class="fiche"><h3>Affectation</h3><pre class="python">x, y = 5, 2
+x, y = y, x + y
+a = b = 3
+print(x, y, a, b)</pre><pre class="sortie">2 7 3 3</pre><p class="mots">= range une valeur à gauche. Avec plusieurs variables, toute la partie droite est calculée d'abord.</p><p class="piege">On ne peut pas écrire 5 = x ni a + 1 = b.</p></div><div class="fiche"><h3>Opérateurs de calcul</h3><pre class="python">print(7 / 2, 7 // 2, 7 % 2, 2 ** 3)
+x = 10
+x += 5
+x //= 4
+print(x)</pre><pre class="sortie">3.5 3 1 8
+3</pre><p class="mots">/ division (toujours un float), // quotient entier, % reste, ** puissance. x += 5 veut dire x = x + 5 (pareil pour -= *= /= //= %= **=).</p><p class="piege">Confondre / et // dans un QCM.</p></div><div class="fiche"><h3>Comparaisons et logique</h3><pre class="python">x = 3
+print(x == 3, x != 3, x &gt;= 4)
+print(x &gt; 1 and x &lt; 2, x &gt; 1 or x &lt; 2, not x == 3)</pre><pre class="sortie">True False False
+False True False</pre><p class="mots">== != < <= > >= donnent True ou False. and : les deux vraies ; or : au moins une ; not : le contraire.</p><p class="piege">= range, == compare.</p></div><div class="fiche"><h3>in et is</h3><pre class="python">L = [1, 2, 3]
+print(2 in L, 5 not in L, &quot;y&quot; in &quot;Python&quot;)</pre><pre class="sortie">True True True</pre><p class="mots">in / not in : appartenance (liste ou chaîne). is / is not : même objet en mémoire (x is True).</p></div><div class="fiche"><h3>Chaînes : + et *</h3><pre class="python">print(&quot;cours&quot; + &quot;python&quot;, 3 * &quot;ab&quot;)</pre><pre class="sortie">courspython ababab</pre><p class="mots">+ colle deux chaînes (concaténation), * répète.</p><p class="piege">"3" + 4 : erreur (str + int). Il faut str(4) ou int("3").</p></div><div class="fiche"><h3>Conversions</h3><pre class="python">print(int(2.8), int(&quot;3&quot;), float(&quot;3&quot;), float(&quot;4.2&quot;), str(3.0))</pre><pre class="sortie">2 3 3.0 4.2 3.0</pre><p class="mots">int() coupe la partie décimale ; float() ; str() ; type(x) donne le type.</p><p class="piege">int(2.8) = 2 : pas d'arrondi.</p></div><div class="fiche"><h3>Commentaires, indentation, erreurs</h3><pre class="python"># commentaire sur une ligne
+&quot;&quot;&quot;
+commentaire
+sur plusieurs lignes
+&quot;&quot;&quot;
+if 3 &gt; 2:
+    print(&quot;indenté&quot;)</pre><pre class="sortie">indenté</pre><p class="mots"># commente une ligne ; """ … """ ou ''' … ''' plusieurs lignes. L'indentation délimite les blocs (obligatoire). Erreur de syntaxe : le code ne respecte pas la grammaire ; erreur sémantique : il tourne mais donne un mauvais résultat.</p></div></div></section>
+<section class="formules-partie"><h2>2 · Entrées, sorties, conditions, boucles</h2><p class="doux">CM1.</p><div class="fiches"><div class="fiche"><h3>print</h3><pre class="python">print(&quot;x =&quot;, 3, &quot;et&quot;, 3 &gt; 2)
+print(&quot;Bonjour&quot;, end=&quot; &quot;)
+print(&quot;le monde&quot;, end=&quot;;&quot;)
+print()</pre><pre class="sortie">x = 3 et True
+Bonjour le monde;</pre><p class="mots">Les morceaux séparés par des virgules s'affichent avec un espace entre eux. end="…" remplace le retour à la ligne.</p></div><div class="fiche"><h3>input</h3><pre class="python">nom = input(&quot;Nom : &quot;)
+n = int(input(&quot;Nombre : &quot;))
+print(nom, n * 2)</pre><pre class="sortie">Nom : Lina
+Nombre : 21
+Lina 42</pre><p class="mots">input attend la saisie et renvoie <b>toujours un str</b>. Pour un nombre : int(input()) ou float(input()).</p><p class="piege">input() * 2 répète le texte au lieu de multiplier.</p></div><div class="fiche"><h3>if / elif / else</h3><pre class="python">a = -4
+if a &gt; 0:
+    print(&quot;positif&quot;)
+elif a &lt; 0:
+    print(&quot;négatif&quot;)
+else:
+    print(&quot;nul&quot;)</pre><pre class="sortie">négatif</pre><p class="mots">Deux-points et indentation obligatoires. Un seul bloc s'exécute : le premier dont la condition est vraie.</p><p class="piege">Jamais de condition après else.</p></div><div class="fiche"><h3>while</h3><pre class="python">x = 2
+while x &lt; 5:
+    print(x, end=&quot; &quot;)
+    x = x + 1</pre><pre class="sortie">2 3 4 </pre><p class="mots">Répète tant que la condition est vraie ; test avant chaque tour. Initialiser avant, faire évoluer dedans.</p><p class="piege">Oublier x = x + 1 : boucle infinie.</p></div><div class="fiche"><h3>for et range</h3><pre class="python">for i in range(4):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(2, 7):
+    print(i, end=&quot; &quot;)
+print()
+for i in range(2, 10, 2):
+    print(i, end=&quot; &quot;)</pre><pre class="sortie">0 1 2 3 
+2 3 4 5 6 
+2 4 6 8 </pre><p class="mots">range(n) : 0 à n − 1 ; range(a, b) : a à b − 1 ; range(a, b, pas). La borne de fin est exclue.</p><p class="piege">range(1, n) n'inclut pas n : range(1, n + 1).</p></div><div class="fiche"><h3>for sur une chaîne, break</h3><pre class="python">for c in &quot;abc&quot;:
+    print(c, end=&quot; &quot;)
+print()
+for i in range(10):
+    if i == 3:
+        break
+    print(i, end=&quot; &quot;)</pre><pre class="sortie">a b c 
+0 1 2 </pre><p class="mots">for c in "texte" : une lettre par tour. break arrête la boucle tout de suite.</p></div></div></section>
+<section class="formules-partie"><h2>3 · Listes, chaînes, listes 2D</h2><p class="doux">CM2.</p><div class="fiches"><div class="fiche"><h3>Créer et lire</h3><pre class="python">L = [2, 3, 5, 7, 11]
+print(L[0], L[3], L[-1], L[-2], len(L))</pre><pre class="sortie">2 7 11 7 5</pre><p class="mots">Indices de 0 à len − 1 ; négatifs depuis la fin (−1 = dernier). len() = nombre d'éléments.</p><p class="piege">L[len(L)] : IndexError.</p></div><div class="fiche"><h3>Modifier</h3><pre class="python">L = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+L.append(&quot;d&quot;)
+del L[1]
+L[0] = &quot;z&quot;
+print(L, len(L))</pre><pre class="sortie">[&#x27;z&#x27;, &#x27;c&#x27;, &#x27;d&#x27;] 3</pre><p class="mots">append(v) ajoute à la fin ; del L[i] supprime (les suivants reculent) ; L[i] = v remplace.</p></div><div class="fiche"><h3>Tranches (slices)</h3><pre class="python">L = [10, 20, 30, 40, 50]
+print(L[1:3], L[:2], L[3:], L[:])</pre><pre class="sortie">[20, 30] [10, 20] [40, 50] [10, 20, 30, 40, 50]</pre><p class="mots">L[n:p] : indices n à p − 1 ; L[:p] depuis le début ; L[p:] jusqu'à la fin.</p></div><div class="fiche"><h3>+, * et in</h3><pre class="python">print([1, 2] + [3], [0] * 4, 3 in [1, 2, 3])</pre><pre class="sortie">[1, 2, 3] [0, 0, 0, 0] True</pre><p class="mots">+ colle deux listes ; [0] * n crée une liste de n zéros ; in teste la présence.</p></div><div class="fiche"><h3>Parcourir</h3><pre class="python">L = [&quot;x&quot;, &quot;y&quot;, &quot;z&quot;]
+for i in range(len(L)):
+    print(i, L[i])
+for v in L:
+    print(v, end=&quot; &quot;)</pre><pre class="sortie">0 x
+1 y
+2 z
+x y z </pre><p class="mots">Par indice (on a i et L[i]) ou par valeur (on a juste la valeur).</p></div><div class="fiche"><h3>Chaînes</h3><pre class="python">s = &quot;Python&quot;
+print(s[0], s[-1], s[1:4], len(s), list(&quot;abc&quot;))</pre><pre class="sortie">P n yth 6 [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</pre><p class="mots">Comme une liste de lettres : indices, tranches, len, for. Mais une chaîne ne se modifie pas.</p><p class="piege">s[0] = "J" : TypeError. Faire s = "J" + s[1:].</p></div><div class="fiche"><h3>ord et chr</h3><pre class="python">print(ord(&quot;A&quot;), ord(&quot;a&quot;), chr(66), chr(ord(&quot;e&quot;) + 1))</pre><pre class="sortie">65 97 B f</pre><p class="mots">ord(c) : code ASCII ; chr(n) : caractère. Majuscules 65–90, minuscules 97–122, écart 32.</p></div><div class="fiche"><h3>Listes 2D</h3><pre class="python">M = [[1, 2, 3],
+     [4, 5, 6]]
+print(M[0], M[1][2], len(M), len(M[0]))
+for ligne in M:
+    for x in ligne:
+        print(x, end=&quot; &quot;)
+    print()</pre><pre class="sortie">[1, 2, 3] 6 2 3
+1 2 3 
+4 5 6 </pre><p class="mots">M[i] = ligne i ; M[i][j] = ligne i, colonne j ; len(M) lignes, len(M[0]) colonnes. Remplir : une liste L par ligne, puis M.append(L).</p></div></div></section>
+<section class="formules-partie"><h2>4 · format, round, modules</h2><p class="doux">CM3 (sans fichiers ni turtle).</p><div class="fiches"><div class="fiche"><h3>format : remplacer</h3><pre class="python">a, b = 12, 43.5
+print(&quot;a = {}, b = {}&quot;.format(a, b))
+print(&quot;{1} puis {0}&quot;.format(&quot;x&quot;, &quot;y&quot;))
+print(&quot;{n} ans&quot;.format(n=20))</pre><pre class="sortie">a = 12, b = 43.5
+y puis x
+20 ans</pre><p class="mots">{} dans l'ordre ; {0} {1} par numéro (à partir de 0) ; {nom} par nom.</p></div><div class="fiche"><h3>format : aligner</h3><pre class="python">for m in [&quot;kiwi&quot;, &quot;orange&quot;]:
+    print(&quot;|{:&gt;8}|{:&lt;8}|{:^8}|&quot;.format(m, m, m))
+print(&quot;{:.&gt;8}&quot;.format(&quot;ab&quot;), &quot;{:.3}&quot;.format(&quot;artichaut&quot;))</pre><pre class="sortie">|    kiwi|kiwi    |  kiwi  |
+|  orange|orange  | orange |
+......ab art</pre><p class="mots">> droite, < gauche, ^ centré, sur une largeur ; un caractère avant le signe sert de remplissage ; {:.3} coupe à 3 caractères.</p></div><div class="fiche"><h3>format : nombres</h3><pre class="python">print(&quot;|{:5d}|&quot;.format(42))
+print(&quot;{:.2f}&quot;.format(3.14159))
+print(&quot;|{:6.1f}|&quot;.format(2.718))</pre><pre class="sortie">|   42|
+3.14
+|   2.7|</pre><p class="mots">{:5d} entier sur 5 positions ; {:.2f} 2 décimales ; {:6.1f} 6 caractères en tout dont 1 décimale.</p></div><div class="fiche"><h3>round</h3><pre class="python">print(round(5.86743, 2), round(5.86743, 0), round(5.86743))</pre><pre class="sortie">5.87 6.0 6</pre><p class="mots">round(x, n) arrondit à n décimales ; round(x) donne l'entier le plus proche. Intégré à Python : pas d'import.</p><p class="piege">round(x, 0) donne un float (6.0), round(x) un int (6).</p></div><div class="fiche"><h3>import</h3><pre class="python">import math
+print(math.sqrt(25))
+from math import floor, pi
+print(floor(12.7), round(pi, 2))
+import random as rd</pre><pre class="sortie">5.0
+12 3.14</pre><p class="mots">import math → math.f() ; from math import f → f() ; from math import * → toutes les fonctions sans préfixe ; import … as alias.</p><p class="piege">Après import math, sqrt(25) seul : NameError.</p></div><div class="fiche"><h3>math</h3><pre class="python">import math
+print(math.sqrt(16), math.floor(7.9), math.pow(9, 2), math.cos(0))</pre><pre class="sortie">4.0 7 81.0 1.0</pre><p class="mots">sqrt racine carrée, floor partie entière, pow puissance (float), cos, sin, tan, pi. dir(math) liste les fonctions, help(…) donne l'aide.</p></div><div class="fiche"><h3>random</h3><pre class="python">import random
+random.seed(2)
+x = random.random()
+d = random.randint(1, 6)
+p = random.randrange(2, 20, 2)
+c = random.choice([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])
+print(0 &lt;= x &lt; 1, 1 &lt;= d &lt;= 6, p % 2 == 0, c in &quot;abc&quot;)</pre><pre class="sortie">True True True True</pre><p class="mots">random() dans [0, 1[ ; randint(a, b) entier de a à b <b>inclus</b> ; randrange(a, b, pas) comme range (<b>b exclu</b>) ; choice(liste) ; seed(n) rend le tirage reproductible.</p><p class="piege">randint(1, 3) peut donner 3, randrange(1, 3) jamais.</p></div><div class="fiche"><h3>time et datetime</h3><pre class="python">import datetime as dt
+print(dt.date(2024, 10, 25))
+print(dt.datetime(2024, 10, 25, 13, 50, 0))</pre><pre class="sortie">2024-10-25
+2024-10-25 13:50:00</pre><p class="mots">time.time() : secondes écoulées depuis 1970 ; time.sleep(2.3) : pause. dt.date.today() date du jour ; dt.datetime.today() date et heure ; dt.date(a, m, j) ; dt.datetime(a, m, j, h, min, s).</p></div></div></section>
+</main>
+</div>
+</div>
+</body>
+</html>

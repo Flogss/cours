@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc d'électronique — sujet A</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="examen">
+<div class="prepa-page">
+<nav class="prepa-nav"></nav>
+<main class="examen" data-exam="elec-a" data-duree="45">
+
+<section class="ex-intro">
+  <header class="chap">
+    <p class="surtitre">Examen blanc · Électronique · sujet A</p>
+    <h1>Examen blanc d'électronique — sujet A</h1>
+  </header>
+  <div class="carte">
+    <p><b>Durée : 45 minutes.</b> Barème : <span class="bareme-total">20</span> points. Calculatrice autorisée.</p>
+    <ul>
+      <li>Exercice 1 — Générateur réel et résistances (5 points)</li>
+      <li>Exercice 2 — Théorème de Millman (5 points)</li>
+      <li>Exercice 3 — Générateur de Thévenin (5 points)</li>
+      <li>Exercice 4 — Circuit RC en régime sinusoïdal (5 points)</li>
+    </ul>
+    <p class="doux petit-texte">Sujet d'entraînement construit pour ce site avec les méthodes de tes TD d'électricité (TD1, TD2, TD3 jusqu'à l'Ex. 6, et exercices supplémentaires 1 et 2) ; il respecte le programme annoncé : cours jusqu'à la loi d'Ohm complexe ; ce n'est pas un sujet officiel.</p>
+    <p>Rédige sur ta copie ; saisis les résultats numériques (nombre seul, dans l'unité demandée). Le chronomètre continue si tu fermes la page ; tes réponses sont sauvegardées.</p>
+    <div class="btns"><button type="button" class="btn ex-commencer">Commencer (45 min)</button><a class="btn sec" href="examens.html">Retour aux examens</a></div>
+    <div class="ex-historique"></div>
+  </div>
+</section>
+
+<section class="ex-bilan" hidden></section>
+
+<section class="ex-sujet" hidden>
+<div class="ex-barre"></div>
+
+<article class="ex-exo">
+<h2>Exercice 1 — Générateur réel et résistances <span class="pts-exo"></span></h2>
+<figure class="schema"><!--schema ex_elec_a1--><svg class="schema-svg" viewBox="0 0 478.4 234.6" width="478.4" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice 1</title><rect class="boite" x="2.3" y="6.9" width="119.6" height="179.4" rx="8"/><text class="lbl-doux" x="62.1" y="174.8" text-anchor="middle" dominant-baseline="middle">générateur réel</text><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="59.8" y="96.6" text-anchor="start" dominant-baseline="middle">E = 12 V</text><polyline class="fil" points="27.6,27.6 39.1,27.6"/><line class="fil" x1="39.1" y1="27.6" x2="50.6" y2="27.6"/><line class="fil" x1="96.6" y1="27.6" x2="108.1" y2="27.6"/><rect class="comp fond" x="50.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="73.6" y="2.3" text-anchor="middle" dominant-baseline="middle">r = 1 Ω</text><polyline class="fil" points="108.1,27.6 138,27.6"/><line class="fil" x1="138" y1="27.6" x2="161" y2="27.6"/><line class="fil" x1="207" y1="27.6" x2="230" y2="27.6"/><rect class="comp fond" x="161" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="184" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 3 Ω</text><polyline class="fil" points="230,27.6 363.4,27.6"/><circle class="noeud" cx="257.6" cy="27.6" r="4"/><circle class="noeud" cx="257.6" cy="165.6" r="4"/><line class="fil" x1="257.6" y1="27.6" x2="257.6" y2="73.6"/><line class="fil" x1="257.6" y1="119.6" x2="257.6" y2="165.6"/><rect class="comp fond" x="249.3" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="282.9" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 6 Ω</text><line class="fil" x1="363.4" y1="27.6" x2="363.4" y2="73.6"/><line class="fil" x1="363.4" y1="119.6" x2="363.4" y2="165.6"/><rect class="comp fond" x="355.1" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="388.7" y="96.6" text-anchor="start" dominant-baseline="middle">R₃ = 12 Ω</text><polyline class="fil" points="363.4,165.6 27.6,165.6"/><polygon class="courant" points="134.3,27.6 123.3,33.1 123.3,22.1"/><text class="lbl-courant" x="128.8" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text></svg><!--/schema--></figure>
+<p>Le générateur réel a une f.é.m. E = 12 V et une résistance interne r = 1 Ω. Il alimente \(R_1 = 3\ \Omega\) en série avec le groupe \(R_2 = 6\ \Omega \parallel R_3 = 12\ \Omega\).</p>
+
+<div class="ex-q" data-q="1a" data-type="num" data-rep="4" data-tol="0.01" data-label="R₂₃ (Ω)" data-chap="e1" data-notion="e1-associations" data-td="electricite/01-dipoles-et-associations.html|TD1 · Ex. 1" data-methode="Deux résistances en parallèle : produit sur somme.">
+  <div class="q-tete"><span><b>1. a)</b> Résistance équivalente \(R_{23}\) du groupe \(R_2 \parallel R_3\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Parallèle : \(\frac{R_2R_3}{R_2 + R_3}\) (produit ÷ somme).</p>
+    <ol class="etapes"><li>\(R_2\) et \(R_3\) sont côte à côte, entre les deux mêmes points : parallèle.</li><li>\(R_{23} = \frac{6 \times 12}{6 + 12} = \frac{72}{18} = 4\ \Omega\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 4 Ω</li>
+      <li data-pts="0.5">Formule produit sur somme (ou somme des inverses)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1b" data-type="num" data-rep="1.5" data-tol="0.01" data-label="I (A)" data-chap="e1" data-notion="e1-generateurs" data-td="electricite/01-dipoles-et-associations.html|TD1 · Ex. 1" data-methode="Tout est en série avec le groupe parallèle : résistance totale r + R₁ + R₂₃, puis I = E / R_tot.">
+  <div class="q-tete"><span><b>1. b)</b> Calculer le courant I débité par le générateur.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Série : on additionne (la résistance interne r compte aussi). Loi d'Ohm : \(I = \frac{E}{R_{tot}}\).</p>
+    <ol class="etapes"><li>r, \(R_1\) et le groupe \(R_{23}\) sont traversés par le même courant : série.</li><li>\(R_{tot} = 1 + 3 + 4 = 8\ \Omega\).</li><li>\(I = \frac{12}{8} = 1{,}5\) A.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 1,5 A</li>
+      <li data-pts="0.5">Résistance totale 8 Ω (r comprise)</li>
+      <li data-pts="0.5">\(I = E / R_{tot}\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1c" data-type="num" data-rep="10.5" data-tol="0.01" data-label="U (V)" data-chap="e1" data-notion="e1-generateurs" data-td="electricite/02-lois-et-theoremes.html|TD2 · Ex. 1" data-methode="Générateur réel : U = E − rI.">
+  <div class="q-tete"><span><b>1. c)</b> Tension U aux bornes du générateur réel.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Générateur réel : \(U = E - rI\).</p>
+    <ol class="etapes"><li>\(U = E - rI = 12 - 1 \times 1{,}5 = 10{,}5\) V.</li><li>Vérification : \(R_1\) prend \(3 \times 1{,}5 = 4{,}5\) V et le groupe \(4 \times 1{,}5 = 6\) V ; \(4{,}5 + 6 = 10{,}5\) V ✔.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 10,5 V</li>
+      <li data-pts="0.5">\(U = E - rI\) (ou somme des tensions de \(R_1\) et du groupe)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="1d" data-type="num" data-rep="1" data-tol="0.01" data-label="I₂ (A)" data-chap="e2" data-notion="e2-diviseurs" data-td="electricite/02-lois-et-theoremes.html|TD2 · Ex. 6" data-methode="Diviseur de courant : I₂ = I × R₃ / (R₂ + R₃) — l'autre résistance en haut.">
+  <div class="q-tete"><span><b>1. d)</b> Courant \(I_2\) dans \(R_2\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Tension du groupe parallèle = \(R_{23} \times I\) ; puis loi d'Ohm dans la branche : \(I_2 = \frac{U}{R_2}\). (Ou diviseur de courant : \(I_2 = I\frac{R_3}{R_2 + R_3}\).)</p>
+    <ol class="etapes"><li>Tension du groupe : \(U_{23} = R_{23} \times I = 4 \times 1{,}5 = 6\) V.</li><li>Loi d'Ohm dans \(R_2\) : \(I_2 = \frac{6}{6} = 1\) A.</li><li>Vérification : \(I_3 = \frac{6}{12} = 0{,}5\) A et \(1 + 0{,}5 = 1{,}5\) A ✔ (loi des nœuds).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 1 A</li>
+      <li data-pts="0.5">Méthode : diviseur de courant ou tension du groupe (6 V)</li>
+      <li data-pts="0.5">Bonne résistance en haut (\(R_3\)) ou loi d'Ohm correcte</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 2 — Théorème de Millman <span class="pts-exo"></span></h2>
+<figure class="schema"><!--schema ex_elec_a2--><svg class="schema-svg" viewBox="0 0 441.6 257.6" width="441.6" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice 2</title><polyline class="fil" points="101.2,50.6 331.2,50.6"/><circle class="noeud" cx="216.2" cy="50.6" r="4"/><text class="lbl" x="216.2" y="34.5" text-anchor="middle" dominant-baseline="middle">X</text><line class="fil" x1="101.2" y1="50.6" x2="101.2" y2="66.7"/><line class="fil" x1="101.2" y1="112.7" x2="101.2" y2="128.8"/><rect class="comp fond" x="92.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="75.9" y="89.7" text-anchor="end" dominant-baseline="middle">R₁ = 4 Ω</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="182.6"/><line class="fil" x1="101.2" y1="144" x2="101.2" y2="128.8"/><circle class="comp fond" cx="101.2" cy="163.3" r="19.3"/><line class="comp" x1="101.2" y1="182.6" x2="101.2" y2="144"/><text class="lbl" x="69" y="163.3" text-anchor="end" dominant-baseline="middle">E₁ = 12 V</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="207.8"/><line class="fil" x1="85.2" y1="207.8" x2="117.2" y2="207.8"/><line class="fil" x1="91.2" y1="212.8" x2="111.2" y2="212.8"/><line class="fil" x1="97.2" y1="217.8" x2="105.2" y2="217.8"/><line class="fil" x1="216.2" y1="50.6" x2="216.2" y2="66.7"/><line class="fil" x1="216.2" y1="112.7" x2="216.2" y2="128.8"/><rect class="comp fond" x="207.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="241.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₃ = 4 Ω</text><polyline class="fil" points="216.2,128.8 216.2,197.8"/><line class="fil" x1="216.2" y1="197.8" x2="216.2" y2="207.8"/><line class="fil" x1="200.2" y1="207.8" x2="232.2" y2="207.8"/><line class="fil" x1="206.2" y1="212.8" x2="226.2" y2="212.8"/><line class="fil" x1="212.2" y1="217.8" x2="220.2" y2="217.8"/><line class="fil" x1="331.2" y1="50.6" x2="331.2" y2="66.7"/><line class="fil" x1="331.2" y1="112.7" x2="331.2" y2="128.8"/><rect class="comp fond" x="322.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="356.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₂ = 2 Ω</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="182.6"/><line class="fil" x1="331.2" y1="144" x2="331.2" y2="128.8"/><circle class="comp fond" cx="331.2" cy="163.3" r="19.3"/><line class="comp" x1="331.2" y1="182.6" x2="331.2" y2="144"/><text class="lbl" x="363.4" y="163.3" text-anchor="start" dominant-baseline="middle">E₂ = 6 V</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="207.8"/><line class="fil" x1="315.2" y1="207.8" x2="347.2" y2="207.8"/><line class="fil" x1="321.2" y1="212.8" x2="341.2" y2="212.8"/><line class="fil" x1="327.2" y1="217.8" x2="335.2" y2="217.8"/></svg><!--/schema--></figure>
+<p>Trois branches se rejoignent au nœud X : (\(E_1 = 12\) V, \(R_1 = 4\ \Omega\)), \(R_3 = 4\ \Omega\) reliée à la masse, et (\(E_2 = 6\) V, \(R_2 = 2\ \Omega\)).</p>
+
+<div class="ex-q" data-q="2a" data-type="num" data-rep="6" data-tol="0.01" data-label="V_X (V)" data-chap="e2" data-notion="e2-millman" data-td="electricite/02-lois-et-theoremes.html|Supp. 2 · Ex. 4;electricite/02-lois-et-theoremes.html|TD2 · Ex. 8" data-methode="Millman : somme des E/R en haut (0 pour la branche à la masse), somme des 1/R en bas.">
+  <div class="q-tete"><span><b>2. a)</b> Calculer le potentiel \(V_X\) par le théorème de Millman.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Millman : \(V_X = \dfrac{\sum E/R}{\sum 1/R}\) ; une branche à la masse sans pile met 0 en haut mais compte en bas.</p>
+    <ol class="etapes"><li>En haut : \(\frac{12}{4} + \frac{6}{2} + \frac{0}{4} = 3 + 3 + 0 = 6\).</li><li>En bas : \(\frac14 + \frac12 + \frac14 = 1\).</li><li>\(V_X = \frac61 = 6\) V.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="1" data-auto>Résultat : 6 V</li>
+      <li data-pts="1">Numérateur : \(3 + 3 + 0 = 6\) (branche à la masse : 0)</li>
+      <li data-pts="1">Dénominateur : \(\frac14 + \frac12 + \frac14 = 1\) (les trois branches)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="2b" data-type="num" data-rep="1.5" data-tol="0.01" data-label="Courant dans R₃ (A)" data-chap="e2" data-notion="e2-kirchhoff" data-td="electricite/02-lois-et-theoremes.html|TD2 · Ex. 1" data-methode="R₃ est entre X et la masse : tension V_X, puis loi d'Ohm.">
+  <div class="q-tete"><span><b>2. b)</b> Courant dans \(R_3\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Loi d'Ohm : \(I = \frac UR\), avec U = tension entre les deux bouts de la résistance.</p>
+    <ol class="etapes"><li>\(R_3\) est entre X (6 V) et la masse (0 V) : sa tension est 6 V.</li><li>\(I_3 = \frac{6}{4} = 1{,}5\) A, de X vers la masse.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 1,5 A</li>
+      <li data-pts="0.5">Loi d'Ohm avec la tension \(V_X\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="2c" data-type="num" data-rep="1.5" data-tol="0.01" data-label="Courant dans R₁ (A)" data-chap="e2" data-notion="e2-kirchhoff" data-td="electricite/02-lois-et-theoremes.html|Supp. 2 · Ex. 3" data-methode="Courant dans une branche (E, R) vers X : (E − V_X) / R ; puis loi des nœuds pour vérifier.">
+  <div class="q-tete"><span><b>2. c)</b> Courant dans \(R_1\) (vers X). Que vaut le courant dans \(R_2\) ? Vérifier la loi des nœuds en X.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Courant dans une branche (E, R) qui arrive en X : \(\frac{E - V_X}{R}\). Loi des nœuds : entrées = sorties.</p>
+    <ol class="etapes"><li>\(R_1\) a la tension \(12 - 6 = 6\) V : \(I_1 = \frac64 = 1{,}5\) A (vers X).</li><li>\(R_2\) a la tension \(6 - 6 = 0\) V : \(I_2 = 0\).</li><li>Nœud X : il arrive \(1{,}5 + 0\) A et il repart 1,5 A dans \(R_3\) ✔.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 1,5 A</li>
+      <li data-pts="0.5">Courant nul dans \(R_2\) et loi des nœuds vérifiée</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 3 — Générateur de Thévenin <span class="pts-exo"></span></h2>
+<figure class="schema"><!--schema ex_elec_a3--><svg class="schema-svg" viewBox="0 0 331.2 220.8" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice 3</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 20 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 10 Ω</text><polyline class="fil" points="142.6,27.6 234.6,27.6"/><circle class="noeud" cx="174.8" cy="27.6" r="4"/><circle class="noeud" cx="174.8" cy="165.6" r="4"/><line class="fil" x1="174.8" y1="27.6" x2="174.8" y2="73.6"/><line class="fil" x1="174.8" y1="119.6" x2="174.8" y2="165.6"/><rect class="comp fond" x="166.5" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="200.1" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 10 Ω</text><circle class="borne" cx="234.6" cy="27.6" r="5"/><text class="lbl" x="250.7" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="27.6,165.6 234.6,165.6"/><circle class="borne" cx="234.6" cy="165.6" r="5"/><text class="lbl" x="250.7" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><line class="tension" x1="262.2" y1="142.6" x2="262.2" y2="50.6"/><polygon class="tension-plein" points="262.2,50.6 267.7,61.6 256.7,61.6"/><text class="lbl-tension" x="270.5" y="96.6" text-anchor="start" dominant-baseline="middle">U<tspan dy="5" font-size="11">AB</tspan><tspan dy="-5"> </tspan></text></svg><!--/schema--></figure>
+<p>E = 20 V, \(R_1 = 10\ \Omega\), \(R_2 = 10\ \Omega\). On étudie le circuit vu depuis les bornes A et B.</p>
+
+<div class="ex-q" data-q="3a" data-type="num" data-rep="10" data-tol="0.01" data-label="E_th (V)" data-chap="e2" data-notion="e2-thevenin" data-td="electricite/02-lois-et-theoremes.html|Supp. 2 · Ex. 5" data-methode="E_th = U_AB à vide : diviseur de tension.">
+  <div class="q-tete"><span><b>3. a)</b> Tension de Thévenin \(E_{th}\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">\(E_{th}\) = tension entre A et B à vide (rien de branché) ; ici un partage de tension.</p>
+    <ol class="etapes"><li>À vide, aucun courant ne part vers A : \(R_1\) et \(R_2\) sont en série sous E.</li><li>\(E_{th} = 20 \times \frac{10}{10 + 10} = 10\) V.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 10 V</li>
+      <li data-pts="1">À vide + diviseur de tension (justifié)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3b" data-type="num" data-rep="5" data-tol="0.01" data-label="R_th (Ω)" data-chap="e2" data-notion="e2-thevenin" data-td="electricite/02-lois-et-theoremes.html|Supp. 2 · Ex. 5" data-methode="R_th : générateur remplacé par un fil, puis résistance vue de A et B.">
+  <div class="q-tete"><span><b>3. b)</b> Résistance de Thévenin \(R_{th}\).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">\(R_{th}\) : pile remplacée par un fil, puis résistance vue depuis A et B.</p>
+    <ol class="etapes"><li>E devient un fil : depuis A et B, \(R_1\) et \(R_2\) relient les deux mêmes points : parallèle.</li><li>\(R_{th} = \frac{10 \times 10}{10 + 10} = 5\ \Omega\) (deux égales : la moitié).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 5 Ω</li>
+      <li data-pts="0.5">Générateur éteint = fil</li>
+      <li data-pts="0.5">\(R_1 \parallel R_2\) vues de A et B</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3c" data-type="num" data-rep="0.5" data-tol="0.01" data-label="I (A)" data-chap="e2" data-notion="e2-thevenin" data-td="electricite/02-lois-et-theoremes.html|TD2 · Ex. 9" data-methode="Avec la charge R : I = E_th / (R_th + R).">
+  <div class="q-tete"><span><b>3. c)</b> On branche une résistance R = 15 Ω entre A et B. Courant dans R ?</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Charge R branchée sur le générateur de Thévenin : \(I = \frac{E_{th}}{R_{th} + R}\).</p>
+    <ol class="etapes"><li>\(I = \frac{10}{5 + 15} = \frac{10}{20} = 0{,}5\) A.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 0,5 A</li>
+      <li data-pts="0.5">Formule \(E_{th} / (R_{th} + R)\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="3d" data-type="num" data-rep="7.5" data-tol="0.01" data-label="U_AB (V)" data-chap="e2" data-notion="e2-thevenin" data-td="electricite/02-lois-et-theoremes.html|Supp. 2 · Ex. 5" data-methode="Loi d'Ohm sur la résistance branchée : U = RI.">
+  <div class="q-tete"><span><b>3. d)</b> Tension \(U_{AB}\) aux bornes de R.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Loi d'Ohm : \(U = RI\).</p>
+    <ol class="etapes"><li>\(U_{AB} = 15 \times 0{,}5 = 7{,}5\) V.</li><li>Autre chemin : \(E_{th} - R_{th}I = 10 - 5 \times 0{,}5 = 7{,}5\) V ✔.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 7,5 V</li>
+      <li data-pts="0.5">Loi d'Ohm \(U = RI\)</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 4 — Circuit RC en régime sinusoïdal <span class="pts-exo"></span></h2>
+<figure class="schema"><!--schema ex_elec_a4--><svg class="schema-svg" viewBox="0 0 312.8 220.8" width="312.8" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice 4 : ω = 1000 rad/s</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><path class="comp" d="M18.4,96.6 q4.6,-9.2 9.2,0 t9.2,0"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">Um = 10 V</text><polyline class="fil" points="27.6,27.6 55.2,27.6"/><line class="fil" x1="55.2" y1="27.6" x2="96.6" y2="27.6"/><line class="fil" x1="142.6" y1="27.6" x2="184" y2="27.6"/><rect class="comp fond" x="96.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="119.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R = 300 Ω</text><polyline class="fil" points="184,27.6 211.6,27.6"/><line class="fil" x1="211.6" y1="27.6" x2="211.6" y2="91.5"/><line class="fil" x1="211.6" y1="101.7" x2="211.6" y2="165.6"/><line class="comp epais" x1="227.2" y1="91.5" x2="196" y2="91.5"/><line class="comp epais" x1="227.2" y1="101.7" x2="196" y2="101.7"/><text class="lbl" x="236.9" y="96.6" text-anchor="start" dominant-baseline="middle">C = 2,5 µF</text><polyline class="fil" points="211.6,165.6 27.6,165.6"/><polygon class="courant" points="114.1,165.6 125.1,160.1 125.1,171.1"/><text class="lbl-courant" x="119.6" y="183.1" text-anchor="middle" dominant-baseline="middle">i</text></svg><!--/schema--></figure>
+<p>Le générateur délivre une tension sinusoïdale d'amplitude \(U_m = 10\) V et de pulsation ω = 1000 rad/s. R = 300 Ω, C = 2,5 µF.</p>
+
+<div class="ex-q" data-q="4a" data-type="num" data-rep="400" data-tol="0.01" data-label="|Z_C| (Ω)" data-chap="e3" data-notion="e3-impedances" data-td="electricite/03-regime-sinusoidal.html|TD3 · Ex. 4" data-methode="Z_C = 1 / (jCω) ; son module est 1 / (Cω).">
+  <div class="q-tete"><span><b>4. a)</b> Impédance complexe \(\underline Z_C\) du condensateur et son module.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Condensateur : \(\underline Z_C = \frac{1}{\j C\omega} = -\frac{\j}{C\omega}\), de module \(\frac{1}{C\omega}\).</p>
+    <ol class="etapes"><li>\(C\omega = 2{,}5 \times 10^{-6} \times 1000 = 2{,}5 \times 10^{-3}\).</li><li>\(\frac{1}{C\omega} = \frac{1}{0{,}0025} = 400\). Donc \(\underline Z_C = -400\j\ \Omega\), module 400 Ω.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 400 Ω</li>
+      <li data-pts="0.5">\(\underline Z_C = \frac{1}{\j C\omega} = -400\j\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="4b" data-type="num" data-rep="500" data-tol="0.01" data-label="|Z| (Ω)" data-chap="e3" data-notion="e3-impedances" data-td="electricite/03-regime-sinusoidal.html|TD3 · Ex. 4" data-methode="Série : on additionne les impédances ; module = racine de (Re² + Im²).">
+  <div class="q-tete"><span><b>4. b)</b> Impédance totale \(\underline Z\) et son module.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">En série on additionne les impédances ; module de \(a + \j b\) : \(\sqrt{a^2 + b^2}\).</p>
+    <ol class="etapes"><li>\(\underline Z = R + \underline Z_C = 300 - 400\j\).</li><li>\(|\underline Z| = \sqrt{300^2 + 400^2} = \sqrt{90\,000 + 160\,000} = \sqrt{250\,000} = 500\ \Omega\).</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 500 Ω</li>
+      <li data-pts="0.5">\(\underline Z = R + \underline Z_C\) (série)</li>
+      <li data-pts="0.5">Module par Pythagore</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="4c" data-type="num" data-rep="0.02" data-tol="0.01" data-label="I_m (A)" data-chap="e3" data-notion="e3-impedances" data-td="electricite/03-regime-sinusoidal.html|TD3 · Ex. 4" data-methode="Loi d'Ohm complexe en amplitudes : I_m = U_m / |Z|.">
+  <div class="q-tete"><span><b>4. c)</b> Amplitude \(I_m\) du courant (loi d'Ohm complexe).</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Loi d'Ohm complexe : \(\underline U = \underline Z\,\underline I\), donc en amplitudes \(I_m = \frac{U_m}{|\underline Z|}\).</p>
+    <ol class="etapes"><li>\(I_m = \frac{10}{500} = 0{,}02\) A = 20 mA.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 0,02 A</li>
+      <li data-pts="0.5">\(I_m = U_m / |\underline Z|\)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="ex-q" data-q="4d" data-type="num" data-rep="8" data-tol="0.01" data-label="Amplitude de u_C (V)" data-chap="e3" data-notion="e3-impedances" data-td="electricite/03-regime-sinusoidal.html|TD3 · Ex. 4" data-methode="Loi d'Ohm complexe sur le condensateur seul : U_C = |Z_C| × I_m.">
+  <div class="q-tete"><span><b>4. d)</b> Amplitude de la tension aux bornes du condensateur.</span><span class="pts"></span></div>
+  <div class="ex-corr">
+    <p class="rappel-ex">Loi d'Ohm complexe sur un seul composant : \(U_C = |\underline Z_C| \times I_m\).</p>
+    <ol class="etapes"><li>Le condensateur a l'impédance de module 400 Ω et il est traversé par \(I_m = 0{,}02\) A.</li><li>\(U_C = 400 \times 0{,}02 = 8\) V.</li></ol>
+    <ul class="grille-pts">
+      <li data-pts="0.5" data-auto>Résultat : 8 V</li>
+      <li data-pts="0.5">\(U_C = |\underline Z_C| \times I_m\)</li>
+      <li data-pts="0.5">Bonne impédance (celle du condensateur seul, pas \(|\underline Z|\))</li>
+    </ul>
+  </div>
+</div>
+</article>
+
+</section>
+</main>
+</div>
+</body>
+</html>

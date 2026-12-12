@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparation aux contrôles — tableau de bord</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="tableau">
+<div class="prepa-page">
+<nav class="prepa-nav"><a href="../index.html">⌂ Cours</a></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · électronique et algèbre</p>
+  <h1>Tableau de bord</h1>
+  <div class="compte" id="compte"><span class="doux">Chargement…</span></div>
+</header>
+<main>
+<noscript><div class="bandeau erreur">JavaScript est désactivé : le suivi de progression et les examens chronométrés ne fonctionnent pas sans lui.</div></noscript>
+
+<div class="carte mise-en-avant" id="seance-jour"><p class="doux">Chargement de la séance du jour…</p></div>
+<div class="bandeau" id="retard" hidden></div>
+
+<h2>Ma progression</h2>
+<div class="grille-cartes" id="progression"></div>
+
+<h2>Mes notions</h2>
+<div class="grille-cartes" id="notions"></div>
+
+<h2>Accès rapides</h2>
+<div class="grille-cartes" id="acces"></div>
+
+<h2>Planning jusqu'à samedi</h2>
+<p class="doux petit-texte">Mardi, mercredi, jeudi : environ 1 h 35 à 1 h 45 par soir, électronique et algèbre réunies, avec un court rappel de la veille au début. Vendredi : les deux examens blancs. Samedi : relecture facultative de 20 minutes. Le diagnostic est facultatif.</p>
+<div class="planning" id="planning"></div>
+
+<h2>Ce que couvre ce programme</h2>
+<details class="carte">
+  <summary><b>Chapitres retenus, sources et limites connues</b></summary>
+  <div class="bandeau info">Électronique : programme réduit d'après le mail du professeur (cours jusqu'à la loi d'Ohm complexe, TD jusqu'au TD3 Ex. 6). Algèbre : jusqu'au 3.3 (diviseurs communs) inclus.</div>
+  <h3>Électronique : programme annoncé par le professeur (mail de M. Morgado)</h3>
+  <ul>
+    <li><b>Cours : tout jusqu'à la loi d'Ohm complexe (incluse).</b> Donc : dipôles et associations (courant, tension, conventions, série, parallèle, générateur réel), lois et théorèmes (Kirchhoff, ponts diviseurs, Millman, superposition, Thévenin), régime sinusoïdal jusqu'à la loi d'Ohm complexe (amplitude, pulsation, fréquence, déphasage, impédances de R, L, C, \(\underline U = \underline Z\,\underline I\)).</li>
+    <li><b>TD : tout jusqu'à l'exercice 6 du TD 3 (inclus)</b> : TD1, TD2, TD3 Ex. 1 à 6. Les TD supplémentaires 1 et 2 (chapitres 1 et 2) restent comme entraînement.</li>
+    <li><b>Retiré du programme de révision</b> : la fin du chapitre 3 (représentation de Fresnel, circuits RLC et résonance), tout le chapitre 4 (valeur efficace, puissances), TD3 Ex. 7 à 11, TD4 et TD supplémentaire 3. Les pages de cours restent sur le site.</li>
+  </ul>
+  <h3>Algèbre : programme jusqu'au 3.3 (inclus)</h3>
+  <ul>
+    <li><b>Au programme</b> : chapitre 1 (nombres complexes), chapitre 2 (polynômes), et le chapitre 3 jusqu'au 3.3 : 3.1 Rappels, 3.2 Calculs dans ℤ, 3.3 Diviseurs communs (division euclidienne, nombres premiers, nombre de diviseurs, PGCD, algorithme d'Euclide).</li>
+    <li>Exercices utilisés : exercices ♦ des TD 1, 2 et du TD 3.1.</li>
+    <li><b>Retiré du programme de révision</b> : 3.4 Multiples communs (PPCM), 3.5 Deux théorèmes fondamentaux, 3.6 Congruences (calculs modulo), tout le chapitre 4 (logique, ensembles, applications), ainsi que les exercices ♦ des TD 3.2 à 3.4 et du TD 4. Les pages de cours restent sur le site.</li>
+  </ul>
+  <h3>Ressources vérifiées et limites</h3>
+  <ul>
+    <li>Les exercices de TD des séances sont copiés automatiquement depuis tes pages de cours (énoncé et correction identiques).</li>
+    <li>Les PDF sources des TD d'électricité ne sont plus sur l'ordinateur : ces exercices reposent sur leur transcription dans les pages de cours, sans nouvelle comparaison avec l'original. Certains énoncés renvoient à un schéma du TD : s'il manque, ouvre le cours avec le lien « Voir dans le cours ».</li>
+    <li>Les explications « Comprendre en 2 minutes », les schémas, les exercices marqués « Exercice supplémentaire », le diagnostic et les examens blancs sont créés pour ce site : ce ne sont pas des exercices de tes TD. Leurs résultats numériques ont été vérifiés par calcul.</li>
+  </ul>
+</details>
+
+<h2>Sauvegarde</h2>
+<div class="carte" id="sauvegarde"></div>
+</main>
+</div>
+</body>
+</html>

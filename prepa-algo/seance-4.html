@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonctions, procédures, matrices — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s4">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle d'algo · Séance 4 · jeudi 12 novembre · 1 h 50</p>
+  <h1>Fonctions, procédures, matrices</h1>
+  <ul class="objectifs"><li>Écrire une fonction et une procédure, et les appeler correctement.</li><li>Savoir quand un paramètre est copié ou modifié.</li><li>Parcourir une matrice : tout, une ligne, une colonne, la diagonale.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes » et l'exemple, puis fais les exercices sur une feuille. Bloqué ? Ouvre l'indice (rappel de cours) avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s4-b1">
+<h2>Rappel de mardi</h2>
+<p class="objectif-bloc">vérifier tableaux et chaînes (5 minutes).</p>
+<div class="rappels">
+<div class="rappel-q" id="q-s4-q1" data-id="s4-q1" data-notion="a4-parcours"><p class="q">Recherche de x dans T : quelle condition de boucle ?</p><div class="rep"><code>Tant que (i ≤ n ET NON trouve)</code>, avec <code>i ← 1</code> et <code>trouve ← faux</code> avant.</div></div>
+<div class="rappel-q" id="q-s4-q2" data-id="s4-q2" data-notion="a4-decaler"><p class="q">T = {7, 8, 9}, n = 3. On supprime la case 1. T et n ?</p><div class="rep">Décalage à gauche depuis la case 1 : T = {8, 9}, n = 2.</div></div>
+<div class="rappel-q" id="q-s4-q3" data-id="s4-q3" data-notion="a5-chaines"><p class="q">s = "Abc". Que donne la boucle qui passe les minuscules en majuscules ?</p><div class="rep">"ABC" ('b' − 32 = 'B', 'c' − 32 = 'C', 'A' recopié).</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b2">
+<h2>Fonctions et procédures</h2>
+<p class="objectif-bloc">écrire, déclarer et appeler une fonction ou une procédure.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Une <b>fonction</b> est un petit algorithme avec un nom. Elle reçoit des <b>paramètres</b> et renvoie <b>une</b> valeur avec <code>Retourner</code>. Prototype : <code>Fonction max2(a : entier, b : entier) → entier</code> (le type après → est le type renvoyé).</li><li>Une <b>procédure</b> ne renvoie rien : <code>Procédure affiche(T : tableau de entier, n : entier)</code>. Elle affiche, ou modifie ses paramètres.</li><li>Sous le prototype, on écrit : <code>Paramètres copiés :</code>, <code>Paramètres modifiés :</code>, <code>Variables locales :</code>, puis <code>Début</code> … <code>Fin</code>.</li><li><b>Copié</b> (par défaut) : la fonction travaille sur une copie, l'original ne change pas. <b>Modifié</b> : la procédure change la vraie variable de l'appelant (échanger, remplir un tableau, changer n).</li><li><b>Appel</b> : <code>m ← max2(3, 8)</code>. Même nombre de paramètres, même ordre, mêmes types que le prototype. Le résultat d'une fonction se range dans une variable (ou s'affiche).</li><li>Une fonction ne voit que ses paramètres et ses variables locales. Elle ne fait pas de <code>Lire</code> : tout arrive par les paramètres.</li></ul></div><div class="exemple"><h4>max2, puis max3 qui utilise max2</h4><pre class="algo">Fonction max2(a : entier, b : entier) → entier
+Paramètres copiés : a, b
+Paramètres modifiés : aucun
+Début
+    Si (a &gt; b) alors
+        Retourner a
+    Sinon
+        Retourner b
+    Fin Si
+Fin
+
+Fonction max3(a : entier, b : entier, c : entier) → entier
+Paramètres copiés : a, b, c
+Paramètres modifiés : aucun
+Début
+    Retourner max2(max2(a, b), c)
+Fin</pre><p>Appel : <code>m ← max3(4, 9, 2)</code>. max2(4, 9) = 9, puis max2(9, 2) = 9 : m = 9.</p></div><article class="exo-p" id="s4-e1" data-id="s4-e1" data-notion="a6-fonctions" data-niv="1" data-methode="Fonction … → type ; Procédure sans flèche ; tableau + n.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD6 Ex. 1</span></div>
+  <h3>Écrire des prototypes</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Donner le prototype (la première ligne) de :</p><ul><li>a) une fonction qui renvoie le carré d'un réel ;</li><li>b) une fonction qui dit si un entier est pair ;</li><li>c) une procédure qui affiche les n cases d'un tableau d'entiers ;</li><li>d) une procédure qui échange deux entiers.</li></ul></div>
+  <div class="indice"><ul><li>Fonction : <code>Fonction nom(paramètre : type, …) → type renvoyé</code>.</li><li>Procédure : <code>Procédure nom(paramètre : type, …)</code>, sans flèche.</li><li>Un tableau en paramètre vient toujours avec sa taille n.</li></ul><p class="debut">Par où commencer : pour a) : que reçoit la fonction, et que renvoie-t-elle ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction carre(x : réel) → réel
+Fonction estPair(n : entier) → booléen
+Procédure afficheTab(T : tableau de entier, n : entier)
+Procédure echanger(a : entier, b : entier)</pre><p>Pour d), il faudra écrire en dessous <code>Paramètres modifiés : a, b</code> (voir l'exercice « Échanger »).</p><p class="piege-court">oublier n à côté du tableau, ou mettre une flèche → à une procédure.</p></div>
+</article>
+<article class="exo-p" id="s4-e2" data-id="s4-e2" data-notion="a6-fonctions" data-niv="2" data-methode="Fonction avec Retourner ; appel v ← f(…).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Somme d'un tableau</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la fonction <code>somme</code> qui reçoit un tableau T de n entiers et renvoie la somme de ses cases. Puis écrire l'appel qui range dans s la somme de A = {3, 5, 2} (n = 3).</p></div>
+  <div class="indice"><ul><li>Prototype : <code>Fonction somme(T : tableau de entier, n : entier) → entier</code>.</li><li>Le tableau est seulement lu : paramètres <b>copiés</b>.</li><li>Variables locales : <code>i, s : entier</code>. À la fin : <code>Retourner s</code>.</li></ul><p class="debut">Par où commencer : écris le prototype, puis le schéma somme à l'intérieur.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction somme(T : tableau de entier, n : entier) → entier
+Paramètres copiés : T, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + T[i]
+    Fin Pour
+    Retourner s
+Fin
+
+(* appel dans l&#x27;algorithme principal *)
+s ← somme(A, 3)</pre><p class="res">s = 3 + 5 + 2 = 10.</p><p class="piege-court">écrire <code>somme(A, 3)</code> seul sur une ligne : le résultat est perdu. On le range : <code>s ← somme(A, 3)</code>.</p></div>
+</article>
+<article class="exo-p" id="s4-e3" data-id="s4-e3" data-notion="a6-parametres" data-niv="2" data-methode="Paramètres modifiés pour changer les variables de l&#x27;appelant.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Échanger deux variables</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la procédure <code>echanger</code> qui échange les valeurs de deux entiers de l'appelant. Avec x = 3 et y = 8, après <code>echanger(x, y)</code>, on doit avoir x = 8 et y = 3.</p></div>
+  <div class="indice"><ul><li>La procédure doit changer les vraies variables x et y : <b>paramètres modifiés</b>.</li><li>Échange : variable locale <code>tmp</code>.</li></ul><p class="debut">Par où commencer : a et b sont-ils copiés ou modifiés ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Procédure echanger(a : entier, b : entier)
+Paramètres copiés : aucun
+Paramètres modifiés : a, b
+Variables locales :
+    tmp : entier
+Début
+    tmp ← a
+    a ← b
+    b ← tmp
+Fin</pre><p class="res">Après <code>echanger(x, y)</code> : x = 8, y = 3.</p><p class="piege-court">avec des paramètres copiés, la procédure échangerait seulement ses copies : x et y ne bougeraient pas.</p></div>
+</article>
+<article class="exo-p" id="s4-e4" data-id="s4-e4" data-notion="a6-fonctions" data-niv="2" data-methode="Appel = même nombre, ordre et types que le prototype ; garder le résultat.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD6 Ex. 2</span></div>
+  <h3>Trouver les erreurs d'appel</h3></header>
+  <p class="consigne">≈ 5 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>On a <code>Fonction moyenne(T : tableau de réel, n : entier) → réel</code>, un tableau <code>notes</code> de 5 réels et une variable réelle m. Quels appels sont faux, et pourquoi ?</p><ul><li>a) <code>m ← moyenne(5, notes)</code></li><li>b) <code>m ← moyenne(notes)</code></li><li>c) <code>moyenne(notes, 5)</code></li><li>d) <code>m ← moyenne(notes, 5)</code></li></ul></div>
+  <div class="indice"><ul><li>Un appel doit avoir le même <b>nombre</b> de paramètres, dans le même <b>ordre</b>, avec les mêmes <b>types</b> que le prototype.</li><li>Le résultat d'une fonction doit être gardé (rangé ou affiché).</li></ul><p class="debut">Par où commencer : compare chaque appel au prototype : ordre, nombre.</p></div><!--/indice-->
+  <div class="correction"><ul><li>a) <b>Faux</b> : ordre inversé (le tableau doit venir en premier).</li><li>b) <b>Faux</b> : il manque n.</li><li>c) <b>Inutile</b> : le résultat n'est rangé nulle part, il est perdu.</li><li>d) <b>Juste.</b></li></ul></div>
+</article>
+<article class="exo-p" id="s4-e5" data-id="s4-e5" data-notion="a6-fonctions" data-niv="3" data-methode="Tableau rempli dans l&#x27;ordre depuis les cas de base : W[i] = W[i − 1] + W[i − 2].">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">D'après TD6 Ex. 6</span></div>
+  <h3>L'escalier</h3></header>
+  <p class="consigne">≈ 10 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>On monte un escalier de n marches, 1 ou 2 marches à la fois. W[i] = nombre de façons d'arriver à la marche i. On a W[1] = 1, W[2] = 2 et W[i] = W[i − 1] + W[i − 2]. Écrire la fonction <code>escalier(n)</code> (n ≥ 2) qui renvoie W[n]. Combien de façons pour n = 5 ?</p></div>
+  <div class="indice"><ul><li>Programmation dynamique : un tableau rempli <b>dans l'ordre</b>, à partir des cas de base W[1] et W[2].</li><li>Pour arriver à la marche i, on vient de i − 1 (pas de 1) ou de i − 2 (pas de 2) : on additionne.</li></ul><p class="debut">Par où commencer : remplis à la main W[1] à W[5].</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction escalier(n : entier) → entier
+Paramètres copiés : n
+Paramètres modifiés : aucun
+Variables locales :
+    W[100] : Tableau de entier
+    i : entier
+Début
+    W[1] ← 1
+    W[2] ← 2
+    Pour i ← 3 à n Faire
+        W[i] ← W[i - 1] + W[i - 2]
+    Fin Pour
+    Retourner W[n]
+Fin</pre><p>W = 1, 2, 3, 5, 8.</p><p class="res">escalier(5) = 8.</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b3">
+<h2>Matrices</h2>
+<p class="objectif-bloc">parcourir une matrice avec deux boucles.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>M[i][j]</code> = case de la <b>ligne i</b>, <b>colonne j</b>. Déclaration : <code>M[10][10] : Tableau de entier</code>, avec n lignes et m colonnes utilisées.</li><li>Tout parcourir : <b>deux boucles</b> l'une dans l'autre : <code>Pour i</code> (lignes), et dedans <code>Pour j</code> (colonnes).</li><li>Une <b>ligne</b> i fixée : une boucle sur j. Une <b>colonne</b> j fixée : une boucle sur i.</li><li>Matrice carrée n × n : <b>diagonale</b> <code>M[i][i]</code>, <b>anti-diagonale</b> <code>M[i][n - i + 1]</code>, une seule boucle.</li><li>Pour afficher : <code>"\NL"</code> après chaque ligne. Une procédure qui fabrique une matrice la reçoit en <b>paramètre modifié</b>.</li></ul></div><div class="exemple"><h4>afficher une matrice (n lignes, m colonnes)</h4><pre class="algo">Procédure affiche_mat(mat : tableau de entier, n : entier, m : entier)
+Paramètres copiés : mat, n, m
+Paramètres modifiés : aucun
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            Ecrire(mat[i][j], &quot; &quot;)
+        Fin Pour
+        Ecrire(&quot;\NL&quot;)
+    Fin Pour
+Fin</pre></div><p><b>La matrice M des exercices</b> (3 lignes, 3 colonnes) :</p><div class="tableau"><table class="centre trace"><tr><th></th><th>col 1</th><th>col 2</th><th>col 3</th></tr><tr><td>ligne 1</td><td>1</td><td>2</td><td>3</td></tr><tr><td>ligne 2</td><td>4</td><td>5</td><td>6</td></tr><tr><td>ligne 3</td><td>7</td><td>8</td><td>9</td></tr></table></div><article class="exo-p" id="s4-e6" data-id="s4-e6" data-notion="a7-matrices" data-niv="1" data-methode="Somme + double boucle (i lignes, j colonnes).">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD7 Ex. 4</span></div>
+  <h3>Somme de tous les éléments</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la fonction <code>somme_mat(M, n, m)</code> qui renvoie la somme de toutes les cases d'une matrice de n lignes et m colonnes. Que renvoie-t-elle pour la matrice 3 × 3 ci-dessus ?</p></div>
+  <div class="indice"><ul><li>Schéma somme + deux boucles imbriquées (i pour les lignes, j pour les colonnes).</li><li>Prototype : <code>Fonction somme_mat(M : tableau de entier, n : entier, m : entier) → entier</code>.</li></ul><p class="debut">Par où commencer : écris les deux boucles, puis ajoute <code>s ← s + M[i][j]</code> au milieu.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction somme_mat(M : tableau de entier, n : entier, m : entier) → entier
+Paramètres copiés : M, n, m
+Paramètres modifiés : aucun
+Variables locales :
+    i, j, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            s ← s + M[i][j]
+        Fin Pour
+    Fin Pour
+    Retourner s
+Fin</pre><p class="res">1 + 2 + … + 9 = 45.</p></div>
+</article>
+<article class="exo-p" id="s4-e7" data-id="s4-e7" data-notion="a7-matrices" data-niv="1" data-methode="Diagonale M[i][i], anti-diagonale M[i][n − i + 1], une seule boucle.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD7 Ex. 5–6</span></div>
+  <h3>Diagonale et anti-diagonale</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire les fonctions <code>somme_diag(M, n)</code> et <code>somme_anti_diag(M, n)</code> pour une matrice carrée n × n. Résultats pour la matrice ci-dessus ?</p></div>
+  <div class="indice"><ul><li>Une seule boucle i de 1 à n.</li><li>Diagonale : <code>M[i][i]</code>. Anti-diagonale : <code>M[i][n - i + 1]</code>.</li></ul><p class="debut">Par où commencer : pour n = 3 et i = 1, quelle case de l'anti-diagonale ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction somme_diag(M : tableau de entier, n : entier) → entier
+Paramètres copiés : M, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + M[i][i]
+    Fin Pour
+    Retourner s
+Fin
+
+(* somme_anti_diag : la même, avec s ← s + M[i][n - i + 1] *)</pre><p>Diagonale : M[1][1] + M[2][2] + M[3][3] = 1 + 5 + 9. Anti-diagonale : M[1][3] + M[2][2] + M[3][1] = 3 + 5 + 7.</p><p class="res">15 et 15.</p><p class="piege-court">deux boucles imbriquées pour la diagonale : inutile, et faux si on additionne toutes les cases.</p></div>
+</article>
+<article class="exo-p" id="s4-e8" data-id="s4-e8" data-notion="a7-matrices" data-niv="2" data-methode="Ligne fixée → boucle sur j ; colonne fixée → boucle sur i.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD7 Ex. 7–8</span></div>
+  <h3>Somme d'une ligne, d'une colonne</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire <code>somme_ligne(M, m, k)</code> (somme de la ligne k, m colonnes) et <code>somme_colonne(M, n, k)</code> (somme de la colonne k, n lignes). Calculer la ligne 2 et la colonne 3 de la matrice ci-dessus.</p></div>
+  <div class="indice"><ul><li>Ligne k fixée : c'est la colonne qui bouge → boucle sur j de 1 à m, case <code>M[k][j]</code>.</li><li>Colonne k fixée : c'est la ligne qui bouge → boucle sur i de 1 à n, case <code>M[i][k]</code>.</li></ul><p class="debut">Par où commencer : dans <code>M[k][j]</code>, lequel des deux indices bouge ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Fonction somme_ligne(M : tableau de entier, m : entier, k : entier) → entier
+Paramètres copiés : M, m, k
+Paramètres modifiés : aucun
+Variables locales :
+    j, s : entier
+Début
+    s ← 0
+    Pour j ← 1 à m Faire
+        s ← s + M[k][j]
+    Fin Pour
+    Retourner s
+Fin
+
+(* somme_colonne : boucle Pour i ← 1 à n, avec s ← s + M[i][k] *)</pre><p class="res">Ligne 2 : 4 + 5 + 6 = 15. Colonne 3 : 3 + 6 + 9 = 18.</p></div>
+</article>
+<article class="exo-p" id="s4-e9" data-id="s4-e9" data-notion="a7-matrices" data-niv="3" data-methode="Résultat matrice : procédure + paramètre modifié, tM[j][i] ← M[i][j].">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">D'après TD7 Ex. 9</span></div>
+  <h3>Transposée</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>La transposée tM d'une matrice M (n lignes, m colonnes) a m lignes et n colonnes, avec tM[j][i] = M[i][j]. Écrire la procédure <code>transposee(M, n, m, tM)</code>. Que devient la ligne 1 de la matrice ci-dessus ?</p></div>
+  <div class="indice"><ul><li>Le résultat est une matrice : on la remplit dans une <b>procédure</b>, avec tM en <b>paramètre modifié</b>.</li><li>Double boucle sur i et j : <code>tM[j][i] ← M[i][j]</code>.</li></ul><p class="debut">Par où commencer : tM est-il copié ou modifié ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Procédure transposee(M : tableau de entier, n : entier, m : entier, tM : tableau de entier)
+Paramètres copiés : M, n, m
+Paramètres modifiés : tM
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            tM[j][i] ← M[i][j]
+        Fin Pour
+    Fin Pour
+Fin</pre><p class="res">La ligne 1 (1, 2, 3) devient la colonne 1 de tM. Les lignes de tM sont (1, 4, 7), (2, 5, 8) et (3, 6, 9).</p><p class="piege-court">renvoyer une matrice avec Retourner : impossible, on passe par un paramètre modifié.</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b4">
+<h2>Découper un problème</h2>
+<p class="objectif-bloc">comprendre la méthode du TD8 sur un exemple simple.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Un gros problème se découpe en <b>petites fonctions</b>, chacune avec <b>un seul rôle</b> (lire, calculer une somme, chercher…). On écrit les petites d'abord, puis l'algorithme principal qui les appelle.</li><li>Beaucoup d'exercices du TD8 remplissent un <b>tableau dans l'ordre</b> avec une formule qui utilise les cases d'avant (comme l'escalier).</li><li><b>Préfixes</b> : <code>pre[i] = pre[i - 1] + tab[i]</code> (somme des i premières cases). Somme de tab[i] à tab[j] : <code>pre[j] - pre[i - 1]</code> (et <code>pre[j]</code> si i = 1).</li></ul></div><article class="exo-p" id="s4-e10" data-id="s4-e10" data-notion="a8-decoupage" data-niv="2" data-methode="pre[i] = pre[i − 1] + tab[i] ; somme de i à j = pre[j] − pre[i − 1].">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD8 Ex. 2</span></div>
+  <h3>Tableau des préfixes</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>tab = {3, 1, 4, 1, 5}, n = 5. 1) Écrire la procédure <code>prefixes(tab, n, pre)</code> qui remplit pre. 2) Calculer pre, puis la somme de tab[2] à tab[4] avec pre.</p></div>
+  <div class="indice"><ul><li>pre[1] = tab[1], puis <code>pre[i] ← pre[i - 1] + tab[i]</code> pour i de 2 à n.</li><li>pre est rempli par la procédure : <b>paramètre modifié</b>.</li><li>Somme de tab[i] à tab[j] = <code>pre[j] - pre[i - 1]</code>.</li></ul><p class="debut">Par où commencer : remplis pre à la main : 3, puis 3 + 1…</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Procédure prefixes(tab : tableau de entier, n : entier, pre : tableau de entier)
+Paramètres copiés : tab, n
+Paramètres modifiés : pre
+Variables locales :
+    i : entier
+Début
+    pre[1] ← tab[1]
+    Pour i ← 2 à n Faire
+        pre[i] ← pre[i - 1] + tab[i]
+    Fin Pour
+Fin</pre><p>pre = {3, 4, 8, 9, 14}.</p><p class="res">Somme de tab[2] à tab[4] = pre[4] − pre[1] = 9 − 3 = 6.</p><p class="verif">Vérification : 1 + 4 + 1 = 6 ✔.</p></div>
+</article>
+
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚙ À retenir</h3><ul><li>Fonction : <code>Fonction nom(p : type, …) → type</code>, renvoie une valeur avec <code>Retourner</code>. Procédure : pas de flèche, ne renvoie rien.</li><li>Sous le prototype : Paramètres copiés / modifiés, Variables locales, Début … Fin.</li><li>Copié = lu seulement ; modifié = la procédure change la variable de l'appelant (échanger, remplir, changer n).</li><li>Appel : même nombre, ordre et types ; garder le résultat : <code>v ← f(…)</code>.</li><li>Matrice : <code>M[i][j]</code>, deux boucles ; diagonale <code>M[i][i]</code> ; anti-diagonale <code>M[i][n - i + 1]</code> ; ligne → boucle sur j ; colonne → boucle sur i.</li><li>Découper : petites fonctions à un seul rôle ; tableaux remplis dans l'ordre (préfixes, escalier).</li></ul></div><div class="resume-col"><h3>⚠ Pièges à éviter</h3><ul><li>Lire ou Ecrire dans une fonction qui doit seulement calculer.</li><li>Oublier n à côté d'un tableau.</li><li>Paramètre copié alors qu'il faut le modifier (échange sans effet).</li><li>Renvoyer un tableau ou une matrice avec Retourner.</li><li>Appel dont le résultat n'est pas rangé.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> une fonction reçoit tout par ses paramètres et rend son résultat avec Retourner.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche méthodes complète</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b5">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir demain.</p>
+<p>Relis les corrections des exercices ratés. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s4">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s4" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

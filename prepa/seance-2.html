@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 2 — Millman, Thévenin + complexes (2), polynômes</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s2">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · Séance 2 · mercredi 4 novembre · 1 h 45</p>
+  <h1>Millman, Thévenin + complexes (2), polynômes</h1>
+  <ul class="objectifs">
+    <li>Trouver la tension d'un nœud (Millman) ; remplacer un circuit par une seule pile (Thévenin).</li>
+    <li>Décrire un complexe par sa distance et son angle ; résoudre \(z^2 + \dots = 0\) quand Δ est négatif.</li>
+    <li>Trouver les racines d'un polynôme et le factoriser.</li>
+  </ul>
+  <p class="doux petit-texte">Comment faire : rappel rapide sans rien rouvrir, puis règle → exemple → exercices sur une feuille avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s2-b1">
+<h2>Rappel : circuits et calculs avec i</h2>
+<p class="objectif-bloc">vérifier qu'hier est encore là (5 minutes).</p>
+<div class="rappels">
+  <div class="rappel-q" id="q-s2-q1" data-id="s2-q1" data-notion="e1-associations"><p class="q">12 Ω et 4 Ω en parallèle ?</p><div class="rep">\(\frac{12 \times 4}{12 + 4} = \frac{48}{16} = 3\ \Omega\).</div></div>
+  <div class="rappel-q" id="q-s2-q2" data-id="s2-q2" data-notion="e2-diviseurs"><p class="q">E = 10 V sur 1 kΩ puis 4 kΩ en série. Tension sur 4 kΩ ?</p><div class="rep">\(10 \times \frac45 = 8\) V.</div></div>
+  <div class="rappel-q" id="q-s2-q3" data-id="s2-q3" data-notion="al1-calcul"><p class="q">\((1 - 2i)(3 + i)\) ?</p><div class="rep">\(3 + i - 6i - 2i^2 = 3 - 5i + 2 = 5 - 5i\).</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b2">
+<h2>Millman et Thévenin</h2>
+<p class="objectif-bloc">deux raccourcis pour éviter les gros calculs.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<ul>
+  <li><b>Millman</b> : plusieurs fils arrivent au même point X. Chaque fil « tire » X vers la tension de sa pile. Si toutes les résistances sont égales, X est simplement <b>la moyenne</b> des tensions. Exemple : piles de 12 V, 6 V et un fil à la masse (0 V), trois résistances égales : \(V_X = \frac{12 + 6 + 0}{3} = 6\) V.</li>
+  <li><b>Thévenin</b> : vu depuis deux bornes A et B, un circuit compliqué se comporte comme <b>une seule pile</b> \(E_{th}\) avec une résistance \(R_{th}\).</li>
+</ul>
+</div>
+
+<div class="bloc methode"><h4>Millman (résistances différentes)</h4>
+<p>\[V_X = \dfrac{\text{somme des } \dfrac{E}{R}}{\text{somme des } \dfrac1R}\]</p>
+<p>Un fil qui va à la masse sans pile : il met <b>0 en haut</b>, mais compte <b>en bas</b>.</p>
+</div>
+
+<div class="exemple"><h4>Millman</h4>
+<figure class="schema"><!--schema ex_millman_cours--><svg class="schema-svg" viewBox="0 0 441.6 257.6" width="441.6" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exemple de Millman</title><polyline class="fil" points="101.2,50.6 331.2,50.6"/><circle class="noeud" cx="216.2" cy="50.6" r="4"/><text class="lbl" x="216.2" y="34.5" text-anchor="middle" dominant-baseline="middle">X</text><line class="fil" x1="101.2" y1="50.6" x2="101.2" y2="66.7"/><line class="fil" x1="101.2" y1="112.7" x2="101.2" y2="128.8"/><rect class="comp fond" x="92.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="75.9" y="89.7" text-anchor="end" dominant-baseline="middle">R₁ = 2 Ω</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="182.6"/><line class="fil" x1="101.2" y1="144" x2="101.2" y2="128.8"/><circle class="comp fond" cx="101.2" cy="163.3" r="19.3"/><line class="comp" x1="101.2" y1="182.6" x2="101.2" y2="144"/><text class="lbl" x="69" y="163.3" text-anchor="end" dominant-baseline="middle">E₁ = 10 V</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="207.8"/><line class="fil" x1="85.2" y1="207.8" x2="117.2" y2="207.8"/><line class="fil" x1="91.2" y1="212.8" x2="111.2" y2="212.8"/><line class="fil" x1="97.2" y1="217.8" x2="105.2" y2="217.8"/><line class="fil" x1="216.2" y1="50.6" x2="216.2" y2="66.7"/><line class="fil" x1="216.2" y1="112.7" x2="216.2" y2="128.8"/><rect class="comp fond" x="207.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="241.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₃ = 4 Ω</text><polyline class="fil" points="216.2,128.8 216.2,197.8"/><line class="fil" x1="216.2" y1="197.8" x2="216.2" y2="207.8"/><line class="fil" x1="200.2" y1="207.8" x2="232.2" y2="207.8"/><line class="fil" x1="206.2" y1="212.8" x2="226.2" y2="212.8"/><line class="fil" x1="212.2" y1="217.8" x2="220.2" y2="217.8"/><line class="fil" x1="331.2" y1="50.6" x2="331.2" y2="66.7"/><line class="fil" x1="331.2" y1="112.7" x2="331.2" y2="128.8"/><rect class="comp fond" x="322.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="356.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₂ = 2 Ω</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="182.6"/><line class="fil" x1="331.2" y1="144" x2="331.2" y2="128.8"/><circle class="comp fond" cx="331.2" cy="163.3" r="19.3"/><line class="comp" x1="331.2" y1="182.6" x2="331.2" y2="144"/><text class="lbl" x="363.4" y="163.3" text-anchor="start" dominant-baseline="middle">E₂ = 4 V</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="207.8"/><line class="fil" x1="315.2" y1="207.8" x2="347.2" y2="207.8"/><line class="fil" x1="321.2" y1="212.8" x2="341.2" y2="212.8"/><line class="fil" x1="327.2" y1="217.8" x2="335.2" y2="217.8"/></svg><!--/schema--></figure>
+<ol class="etapes">
+  <li><b>En haut :</b> \(\frac{10}{2} + \frac{4}{2} + \frac{0}{4} = 5 + 2 + 0 = 7\).</li>
+  <li><b>En bas :</b> \(\frac12 + \frac12 + \frac14 = 1{,}25\).</li>
+  <li><b>Résultat :</b> \(V_X = \frac{7}{1{,}25} = 5{,}6\) V.</li>
+</ol>
+</div>
+
+<div class="bloc methode"><h4>Thévenin en 3 étapes</h4>
+<ol>
+  <li><b>\(E_{th}\)</b> = la tension entre A et B quand <b>rien n'est branché</b>. C'est presque toujours un partage de tension.</li>
+  <li><b>\(R_{th}\)</b> = on remplace la pile par <b>un fil</b>, et on calcule la résistance vue depuis A et B.</li>
+  <li>Si on branche une résistance R entre A et B : \(I = \dfrac{E_{th}}{R_{th} + R}\).</li>
+</ol>
+</div>
+
+<div class="exemple"><h4>Thévenin</h4>
+<figure class="schema"><!--schema ex_thevenin_cours--><svg class="schema-svg" viewBox="0 0 331.2 220.8" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Ce circuit vu depuis A et B</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 12 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 4 Ω</text><polyline class="fil" points="142.6,27.6 234.6,27.6"/><circle class="noeud" cx="174.8" cy="27.6" r="4"/><circle class="noeud" cx="174.8" cy="165.6" r="4"/><line class="fil" x1="174.8" y1="27.6" x2="174.8" y2="73.6"/><line class="fil" x1="174.8" y1="119.6" x2="174.8" y2="165.6"/><rect class="comp fond" x="166.5" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="200.1" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 12 Ω</text><circle class="borne" cx="234.6" cy="27.6" r="5"/><text class="lbl" x="250.7" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="27.6,165.6 234.6,165.6"/><circle class="borne" cx="234.6" cy="165.6" r="5"/><text class="lbl" x="250.7" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><line class="tension" x1="262.2" y1="142.6" x2="262.2" y2="50.6"/><polygon class="tension-plein" points="262.2,50.6 267.7,61.6 256.7,61.6"/><text class="lbl-tension" x="270.5" y="96.6" text-anchor="start" dominant-baseline="middle">U<tspan dy="5" font-size="11">AB</tspan><tspan dy="-5"> </tspan></text></svg><!--/schema--></figure>
+<ol class="etapes">
+  <li><b>\(E_{th}\) :</b> rien de branché, partage de tension : \(12 \times \frac{12}{4 + 12} = 9\) V.</li>
+  <li><b>\(R_{th}\) :</b> la pile devient un fil ; depuis A et B, 4 Ω et 12 Ω sont côte à côte : \(\frac{4 \times 12}{16} = 3\ \Omega\).</li>
+  <li><b>Avec 6 Ω branchés :</b> \(I = \frac{9}{3 + 6} = 1\) A.</li>
+</ol>
+<figure class="schema"><!--schema thevenin--><svg class="schema-svg" viewBox="0 0 469.2 225.4" width="469.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Équivalent de Thévenin</title><rect class="boite" x="27.6" y="27.6" width="138" height="138" rx="8"/><text class="lbl-doux" x="96.6" y="82.8" text-anchor="middle" dominant-baseline="middle">réseau</text><text class="lbl-doux" x="96.6" y="110.4" text-anchor="middle" dominant-baseline="middle">compliqué</text><polyline class="fil" points="165.6,50.6 211.6,50.6"/><circle class="borne" cx="211.6" cy="50.6" r="5"/><text class="lbl" x="225.4" y="36.8" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="165.6,142.6 211.6,142.6"/><circle class="borne" cx="211.6" cy="142.6" r="5"/><text class="lbl" x="225.4" y="156.4" text-anchor="middle" dominant-baseline="middle">B</text><text class="lbl-gros" x="257.6" y="96.6" text-anchor="middle" dominant-baseline="middle">⇔</text><line class="fil" x1="303.6" y1="142.6" x2="303.6" y2="115.9"/><line class="fil" x1="303.6" y1="77.3" x2="303.6" y2="50.6"/><circle class="comp fond" cx="303.6" cy="96.6" r="19.3"/><line class="comp" x1="303.6" y1="115.9" x2="303.6" y2="77.3"/><text class="lbl" x="335.8" y="96.6" text-anchor="start" dominant-baseline="middle">Eth</text><polyline class="fil" points="303.6,50.6 326.6,50.6"/><line class="fil" x1="326.6" y1="50.6" x2="338.1" y2="50.6"/><line class="fil" x1="384.1" y1="50.6" x2="395.6" y2="50.6"/><rect class="comp fond" x="338.1" y="42.3" width="46" height="16.6" rx="2"/><text class="lbl" x="361.1" y="25.3" text-anchor="middle" dominant-baseline="middle">Rth</text><polyline class="fil" points="395.6,50.6 418.6,50.6"/><circle class="borne" cx="418.6" cy="50.6" r="5"/><text class="lbl" x="434.7" y="50.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="303.6,142.6 418.6,142.6"/><circle class="borne" cx="418.6" cy="142.6" r="5"/><text class="lbl" x="434.7" y="142.6" text-anchor="middle" dominant-baseline="middle">B</text><text class="lbl-cle" x="234.6" y="188.6" text-anchor="middle" dominant-baseline="middle">Eth = tension à vide entre A et B · Rth = résistance vue de A et B, générateurs éteints</text></svg><!--/schema--><figcaption>Tout le circuit = une pile de 9 V avec 3 Ω.</figcaption></figure>
+</div>
+
+<article class="exo-p" id="s2-e1" data-id="s2-e1" data-notion="e2-millman" data-niv="2" data-methode="Millman : somme des E/R en haut (0 pour le fil à la masse), somme des 1/R en bas.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Millman</h3></header>
+  <p class="consigne">≈ 5 min.</p>
+  <div class="enonce"><figure class="schema"><!--schema ex_millman_s3--><svg class="schema-svg" viewBox="0 0 441.6 257.6" width="441.6" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice : Millman</title><polyline class="fil" points="101.2,50.6 331.2,50.6"/><circle class="noeud" cx="216.2" cy="50.6" r="4"/><text class="lbl" x="216.2" y="34.5" text-anchor="middle" dominant-baseline="middle">X</text><line class="fil" x1="101.2" y1="50.6" x2="101.2" y2="66.7"/><line class="fil" x1="101.2" y1="112.7" x2="101.2" y2="128.8"/><rect class="comp fond" x="92.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="75.9" y="89.7" text-anchor="end" dominant-baseline="middle">R₁ = 3 Ω</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="182.6"/><line class="fil" x1="101.2" y1="144" x2="101.2" y2="128.8"/><circle class="comp fond" cx="101.2" cy="163.3" r="19.3"/><line class="comp" x1="101.2" y1="182.6" x2="101.2" y2="144"/><text class="lbl" x="69" y="163.3" text-anchor="end" dominant-baseline="middle">E₁ = 6 V</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="207.8"/><line class="fil" x1="85.2" y1="207.8" x2="117.2" y2="207.8"/><line class="fil" x1="91.2" y1="212.8" x2="111.2" y2="212.8"/><line class="fil" x1="97.2" y1="217.8" x2="105.2" y2="217.8"/><line class="fil" x1="216.2" y1="50.6" x2="216.2" y2="66.7"/><line class="fil" x1="216.2" y1="112.7" x2="216.2" y2="128.8"/><rect class="comp fond" x="207.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="241.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₃ = 6 Ω</text><polyline class="fil" points="216.2,128.8 216.2,197.8"/><line class="fil" x1="216.2" y1="197.8" x2="216.2" y2="207.8"/><line class="fil" x1="200.2" y1="207.8" x2="232.2" y2="207.8"/><line class="fil" x1="206.2" y1="212.8" x2="226.2" y2="212.8"/><line class="fil" x1="212.2" y1="217.8" x2="220.2" y2="217.8"/><line class="fil" x1="331.2" y1="50.6" x2="331.2" y2="66.7"/><line class="fil" x1="331.2" y1="112.7" x2="331.2" y2="128.8"/><rect class="comp fond" x="322.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="356.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₂ = 6 Ω</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="182.6"/><line class="fil" x1="331.2" y1="144" x2="331.2" y2="128.8"/><circle class="comp fond" cx="331.2" cy="163.3" r="19.3"/><line class="comp" x1="331.2" y1="182.6" x2="331.2" y2="144"/><text class="lbl" x="363.4" y="163.3" text-anchor="start" dominant-baseline="middle">E₂ = 12 V</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="207.8"/><line class="fil" x1="315.2" y1="207.8" x2="347.2" y2="207.8"/><line class="fil" x1="321.2" y1="212.8" x2="341.2" y2="212.8"/><line class="fil" x1="327.2" y1="217.8" x2="335.2" y2="217.8"/></svg><!--/schema--></figure>
+  <p>Calculer \(V_X\), puis le courant dans \(R_3\).</p></div>
+  <div class="indice"><p><b>Théorème de Millman</b> au nœud X :</p><p>\(V_X = \dfrac{\dfrac{E_1}{R_1} + \dfrac{E_2}{R_2} + \dfrac{0}{R_3}}{\dfrac1{R_1} + \dfrac1{R_2} + \dfrac1{R_3}}\)</p><ul><li>En haut : pour chaque branche, (tension de sa pile) ÷ (sa résistance). Une branche sans pile, reliée à la masse, met <b>0</b>.</li><li>En bas : la somme des \(\frac1R\) de <b>toutes</b> les branches.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>En haut :</b> \(\frac{E_1}{R_1} + \frac{E_2}{R_2} + \frac{0}{R_3} = \frac63 + \frac{12}{6} + 0 = 2 + 2 = 4\).</li><li><b>En bas :</b> \(\frac13 + \frac16 + \frac16\). Même dénominateur 6 : \(\frac26 + \frac16 + \frac16 = \frac46 = \frac23\).</li><li><b>On divise :</b> \(V_X = 4 \div \frac23 = 4 \times \frac32 = 6\) V.</li><li><b>Courant dans \(R_3\) :</b> \(R_3\) est entre X (6 V) et la masse (0 V), donc sa tension est 6 V. Loi d'Ohm : \(I_3 = \frac{6}{6} = 1\) A.</li></ol><p class="res">\(V_X = 6\) V et \(I_3 = 1\) A.</p><p class="piege-court">oublier \(\frac{1}{R_3}\) en bas (on trouverait 8 V). La branche sans pile compte toujours en bas.</p></div>
+</article>
+
+<article class="exo-p" id="s2-e2" data-id="s2-e2" data-notion="e2-thevenin" data-niv="2" data-methode="Eth = partage de tension à vide ; Rth = R₁ ∥ R₂ (pile remplacée par un fil) ; I = Eth / (Rth + R).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Thévenin</h3></header>
+  <p class="consigne">≈ 5 min.</p>
+  <div class="enonce"><figure class="schema"><!--schema ex_thevenin_s3--><svg class="schema-svg" viewBox="0 0 331.2 220.8" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice : Thévenin</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 24 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 6 Ω</text><polyline class="fil" points="142.6,27.6 234.6,27.6"/><circle class="noeud" cx="174.8" cy="27.6" r="4"/><circle class="noeud" cx="174.8" cy="165.6" r="4"/><line class="fil" x1="174.8" y1="27.6" x2="174.8" y2="73.6"/><line class="fil" x1="174.8" y1="119.6" x2="174.8" y2="165.6"/><rect class="comp fond" x="166.5" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="200.1" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 12 Ω</text><circle class="borne" cx="234.6" cy="27.6" r="5"/><text class="lbl" x="250.7" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="27.6,165.6 234.6,165.6"/><circle class="borne" cx="234.6" cy="165.6" r="5"/><text class="lbl" x="250.7" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><line class="tension" x1="262.2" y1="142.6" x2="262.2" y2="50.6"/><polygon class="tension-plein" points="262.2,50.6 267.7,61.6 256.7,61.6"/><text class="lbl-tension" x="270.5" y="96.6" text-anchor="start" dominant-baseline="middle">U<tspan dy="5" font-size="11">AB</tspan><tspan dy="-5"> </tspan></text></svg><!--/schema--></figure>
+  <p>1) \(E_{th}\) et \(R_{th}\) vus depuis A et B. 2) On branche 4 Ω entre A et B : courant ?</p></div>
+  <div class="indice"><ul><li>\(E_{th}\) = tension entre A et B quand <b>rien n'est branché</b> : ici, un partage de tension \(E \times \frac{R_2}{R_1 + R_2}\).</li><li>\(R_{th}\) = on remplace la pile par <b>un fil</b>, puis on cherche la résistance vue depuis A et B (souvent un parallèle).</li><li>Avec une charge R entre A et B : \(I = \dfrac{E_{th}}{R_{th} + R}\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>\(E_{th}\) (rien de branché) :</b> aucun courant ne part vers A, donc \(R_1\) et \(R_2\) sont en série et se partagent les 24 V. \(E_{th} = 24 \times \frac{12}{6 + 12} = 24 \times \frac{12}{18} = 16\) V.</li><li><b>\(R_{th}\) (pile remplacée par un fil) :</b> vues depuis A et B, \(R_1\) et \(R_2\) relient les deux mêmes points : parallèle. \(R_{th} = \frac{6 \times 12}{6 + 12} = \frac{72}{18} = 4\ \Omega\).</li><li><b>On branche 4 Ω :</b> le circuit est une pile de 16 V avec 4 Ω, plus la charge de 4 Ω. \(I = \frac{16}{4 + 4} = 2\) A.</li></ol><p class="res">\(E_{th} = 16\) V, \(R_{th} = 4\ \Omega\), \(I = 2\) A.</p><p class="verif">Vérification : la charge a \(4 \times 2 = 8\) V, et \(R_{th}\) « mange » les 8 V restants ✔.</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s2-t1"><ul><li>\(E_{th}\) : rien de branché entre A et B ; \(R_1\) et \(R_2\) se partagent E : \(E_{th} = E \times \frac{R_2}{R_1 + R_2}\) (si A et B sont aux bornes de \(R_2\)).</li><li>\(R_{th}\) : la pile devient un fil ; depuis A et B on voit \(R_1\) et \(R_2\) en parallèle.</li></ul></template>
+<template class="td-correction" data-pour="s2-t1"><p><b>Circuit 1</b> (\(R_1 = 5\ \Omega\), \(R_2 = 10\ \Omega\), E = 10 V)</p><ol class="etapes"><li><b>\(E_{th}\) :</b> à vide, \(R_1\) et \(R_2\) sont en série sous E, et \(U_{AB}\) est la tension de \(R_2\) : \(E_{th} = 10 \times \frac{10}{5 + 10} = \frac{100}{15} \approx 6{,}67\) V.</li><li><b>\(R_{th}\) :</b> E remplacée par un fil ; depuis A et B, \(R_1\) et \(R_2\) sont côte à côte : \(R_{th} = \frac{5 \times 10}{5 + 10} = \frac{50}{15} \approx 3{,}33\ \Omega\).</li></ol><p class="res">\(E_{th} \approx 6{,}67\) V et \(R_{th} \approx 3{,}33\ \Omega\).</p></template>
+<!--td id="s2-t1" notion="e2-thevenin" niv="2" src="electricite/02-lois-et-theoremes.html" tag="Supp. 2 · Ex. 5" consigne="≈ 6 min. Fais le circuit 1 seulement." methode="Eth = tension à vide (partage) ; Rth = résistance vue de A et B, pile remplacée par un fil." -->
+<article class="exo-p" id="s2-t1" data-id="s2-t1" data-notion="e2-thevenin" data-niv="2" data-methode="Eth = tension à vide (partage) ; Rth = résistance vue de A et B, pile remplacée par un fil.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Électricité · TD supplémentaire 2 corrigé · Ex. 5</span></div>
+  <h3>Générateur de Thévenin équivalent</h3></header>
+  <p class="consigne">≈ 6 min. Fais le circuit 1 seulement.</p>
+  <div class="enonce"><div class="cote">
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p07-1.png" alt="Thévenin 1"><figcaption>1 : R₁ = 5 Ω, R₂ = 10 Ω, E = 10 V</figcaption></figure>
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p07-2.png" alt="Thévenin 2"><figcaption>2 : R₁ = 4 Ω, R₂ = 10 Ω, E₁ = 10 V, E₂ = 8 V</figcaption></figure>
+    </div></div>
+  <div class="indice"><ul><li>\(E_{th}\) : rien de branché entre A et B ; \(R_1\) et \(R_2\) se partagent E : \(E_{th} = E \times \frac{R_2}{R_1 + R_2}\) (si A et B sont aux bornes de \(R_2\)).</li><li>\(R_{th}\) : la pile devient un fil ; depuis A et B on voit \(R_1\) et \(R_2\) en parallèle.</li></ul></div>
+  <div class="correction"><p><b>Circuit 1</b> (\(R_1 = 5\ \Omega\), \(R_2 = 10\ \Omega\), E = 10 V)</p><ol class="etapes"><li><b>\(E_{th}\) :</b> à vide, \(R_1\) et \(R_2\) sont en série sous E, et \(U_{AB}\) est la tension de \(R_2\) : \(E_{th} = 10 \times \frac{10}{5 + 10} = \frac{100}{15} \approx 6{,}67\) V.</li><li><b>\(R_{th}\) :</b> E remplacée par un fil ; depuis A et B, \(R_1\) et \(R_2\) sont côte à côte : \(R_{th} = \frac{5 \times 10}{5 + 10} = \frac{50}{15} \approx 3{,}33\ \Omega\).</li></ol><p class="res">\(E_{th} \approx 6{,}67\) V et \(R_{th} \approx 3{,}33\ \Omega\).</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>Circuit 1 :</b> \(R_{th}\) : E éteint → \(R_1 \parallel R_2 = \frac{50}{15} \approx 3{,}33\ \Omega\). \(E_{th}\) : à vide, \(R_1\) et \(R_2\) en série sous E, \(U_{AB}\) = tension sur \(R_2\) : \(\frac{10}{15} \times 10 \approx 6{,}67\) V.</li>
+      <li><b>Circuit 2 :</b> deux branches (\(E_1, R_1\)) et (\(E_2, R_2\)) entre A et B. \(R_{th} = R_1 \parallel R_2 = \frac{40}{14} \approx 2{,}86\ \Omega\). Millman : \(E_{th} = \dfrac{\frac{10}{4} + \frac{8}{10}}{\frac14 + \frac1{10}} = \dfrac{3{,}3}{0{,}35} \approx 9{,}43\) V.</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/02-lois-et-theoremes.html#td-supplementaire-2-corrige">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="e2-millman,e2-thevenin">
+<template class="td-indice" data-pour="s2-r1"><ul><li>Millman : \(V_A = \dfrac{\sum \frac{E}{R}}{\sum \frac1R}\).</li><li>Si toutes les résistances sont égales, R se simplifie : \(V_A\) est la <b>moyenne</b> des tensions.</li></ul></template>
+<template class="td-correction" data-pour="s2-r1"><ol class="etapes"><li><b>Millman en A</b> (B à la masse) : \(V_A = \dfrac{\frac6R + \frac{12}R + \frac9R}{\frac1R + \frac1R + \frac1R}\).</li><li><b>On simplifie par \(\frac1R\) :</b> \(V_A = \frac{6 + 12 + 9}{3} = \frac{27}{3} = 9\) V. Donc \(U_{AB} = V_A - V_B = 9 - 0 = 9\) V.</li><li><b>Question 2 :</b> R a disparu du calcul : le résultat ne dépend pas de R. Le circuit calcule la <b>moyenne</b> des trois tensions.</li></ol><p class="res">\(U_{AB} = 9\) V, quelle que soit R : c'est la moyenne de 6, 12 et 9.</p></template>
+<!--td id="s2-r1" notion="e2-millman" niv="1" pour="renfort" src="electricite/02-lois-et-theoremes.html" tag="TD2 · Ex. 8" consigne="Pour t'entraîner encore : questions 1) et 2) (≈ 5 min)." -->
+<article class="exo-p" id="s2-r1" data-id="s2-r1" data-notion="e2-millman" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Électricité · TD2 · Ex. 8</span></div>
+  <h3>Le moyenneur de tension</h3></header>
+  <p class="consigne">Pour t'entraîner encore : questions 1) et 2) (≈ 5 min).</p>
+  <div class="enonce"><figure><img class="petit" src="../matieres/electricite/img/td-p04-1.png" alt="Moyenneur de tension"></figure>
+    <p>\(E_1 = 6\) V, \(E_2 = 12\) V, \(E_3 = 9\) V, trois résistances \(R\). 1) \(V_A\) et \(U_{AB}\). 2) Dépend de R ? Fonction ? 3) Résistance de droite = 2R. 4) Circuit qui calcule une moyenne de notes.</p></div>
+  <div class="indice"><ul><li>Millman : \(V_A = \dfrac{\sum \frac{E}{R}}{\sum \frac1R}\).</li><li>Si toutes les résistances sont égales, R se simplifie : \(V_A\) est la <b>moyenne</b> des tensions.</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>Millman en A</b> (B à la masse) : \(V_A = \dfrac{\frac6R + \frac{12}R + \frac9R}{\frac1R + \frac1R + \frac1R}\).</li><li><b>On simplifie par \(\frac1R\) :</b> \(V_A = \frac{6 + 12 + 9}{3} = \frac{27}{3} = 9\) V. Donc \(U_{AB} = V_A - V_B = 9 - 0 = 9\) V.</li><li><b>Question 2 :</b> R a disparu du calcul : le résultat ne dépend pas de R. Le circuit calcule la <b>moyenne</b> des trois tensions.</li></ol><p class="res">\(U_{AB} = 9\) V, quelle que soit R : c'est la moyenne de 6, 12 et 9.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>Millman en A</b> (B à la masse) : \(V_A = \dfrac{\frac{E_1}{R} + \frac{E_2}{R} + \frac{E_3}{R}}{\frac3R} = \dfrac{E_1 + E_2 + E_3}{3} = \dfrac{27}{3} = 9\) V, donc \(U_{AB} = 9\) V.</li>
+      <li><b>R se simplifie</b> : le résultat ne dépend pas de R. Le circuit calcule la <strong>moyenne</strong> des tensions.</li>
+      <li><b>Avec 2R à droite :</b> \(V_A = \dfrac{\frac6R + \frac{12}R + \frac{9}{2R}}{\frac1R + \frac1R + \frac1{2R}} = \dfrac{22{,}5}{2{,}5} = 9\) V. C'est maintenant une moyenne <strong>pondérée</strong> (poids 1, 1, ½) ; ici on retrouve 9 V par coïncidence car \(E_3 = 9\) V est déjà la moyenne de 6 et 12.</li>
+      <li><b>Moyenne de notes :</b> chaque note devient une tension (14, 11, 13, 8, 12 V), et le <strong>poids</strong> d'une branche est \(1/R_i\). Coefficients : 0,2 pour les 3 CC ensemble (soit \(\frac{1}{15}\) chacun), 0,2 = \(\frac{3}{15}\) pour le TP, 0,6 = \(\frac{9}{15}\) pour le DE. Conductances proportionnelles à 1, 1, 1, 3, 9 → par exemple \(R_{CC} = 9\ \text{k}\Omega\) (×3), \(R_{TP} = 3\ \text{k}\Omega\), \(R_{DE} = 1\ \text{k}\Omega\).</li>
+    </ol>
+    <p class="res">\(V_A = \dfrac{14 + 11 + 13 + 3 \times 12 + 9 \times 8}{15} = \dfrac{146}{15} \approx 9{,}73\) V → moyenne 9,73/20.</p></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/02-lois-et-theoremes.html#exercices-du-td2-corriges">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b3">
+<h2>Complexes : distance, angle, second degré</h2>
+<p class="objectif-bloc">écrire un complexe avec sa distance et son angle, et résoudre une équation du second degré.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<p>Pour donner le chemin vers un point, on peut dire :</p>
+<ul>
+  <li>« 1 pas à droite, 1 pas en haut » : c'est \(1 + i\) ;</li>
+  <li>ou « \(\sqrt2\) pas, en direction de 45° » : c'est \(\sqrt2\,e^{i\pi/4}\). La <b>distance</b> s'appelle le module r, l'<b>angle</b> s'appelle l'argument θ.</li>
+</ul>
+<p>L'intérêt : pour <b>multiplier</b>, on multiplie les distances et on <b>additionne les angles</b>. Donc pour une puissance n : distance puissance n, angle fois n.</p>
+</div>
+
+<figure class="schema"><!--schema exp_1_i--><svg class="schema-svg" viewBox="0 0 294.4 264.5" width="294.4" role="img" xmlns="http://www.w3.org/2000/svg"><title>1 + i = √2 · e^(iπ/4)</title><line class="grille" x1="27.6" y1="236.9" x2="27.6" y2="27.6"/><line class="grille" x1="87.4" y1="236.9" x2="87.4" y2="27.6"/><line class="grille" x1="147.2" y1="236.9" x2="147.2" y2="27.6"/><line class="grille" x1="207" y1="236.9" x2="207" y2="27.6"/><line class="grille" x1="266.8" y1="236.9" x2="266.8" y2="27.6"/><line class="grille" x1="27.6" y1="236.9" x2="266.8" y2="236.9"/><line class="grille" x1="27.6" y1="177.1" x2="266.8" y2="177.1"/><line class="grille" x1="27.6" y1="117.3" x2="266.8" y2="117.3"/><line class="grille" x1="27.6" y1="57.5" x2="266.8" y2="57.5"/><line class="axe" x1="27.6" y1="177.1" x2="266.8" y2="177.1"/><line class="axe" x1="87.4" y1="236.9" x2="87.4" y2="27.6"/><polygon class="axe-plein" points="266.8,177.1 258.8,181.1 258.8,173.1"/><polygon class="axe-plein" points="87.4,27.6 91.4,35.6 83.4,35.6"/><text class="lbl-doux" x="251.8" y="198" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="114.3" y="39.6" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="72.5" y="195" text-anchor="middle" dominant-baseline="middle">O</text><circle class="cercle" cx="87.4" cy="177.1" r="84.6"/><line class="pointilles" x1="147.2" y1="177.1" x2="147.2" y2="117.3"/><line class="vecteur" x1="87.4" y1="177.1" x2="147.2" y2="117.3"/><polygon class="vecteur-plein" points="147.2,117.3 143.3,129 135.5,121.2"/><text class="lbl-vecteur" x="90.4" y="129.3" text-anchor="middle" dominant-baseline="middle">r = √2</text><circle class="point" cx="147.2" cy="117.3" r="5"/><text class="lbl-point" x="168.1" y="102.3" text-anchor="middle" dominant-baseline="middle">1 + i</text><path class="arc" d="M117.3,177.1 A29.9,29.9 0 0 0 108.5,156"/><text class="lbl-arc" x="132.7" y="158.3" text-anchor="middle" dominant-baseline="middle">π/4</text></svg><!--/schema--><figcaption>\(1 + i\) : distance \(\sqrt2\), angle 45° (\(\frac\pi4\)).</figcaption></figure>
+
+<div class="bloc methode"><h4>Trouver la distance et l'angle</h4>
+<ol>
+  <li>Distance : \(r = \sqrt{a^2 + b^2}\).</li>
+  <li>\(\cos\theta = \frac ar\) et \(\sin\theta = \frac br\), puis on lit l'angle dans le tableau.</li>
+</ol>
+<table class="tableau"><tr><th>θ</th><td>0</td><td>\(\frac\pi6\) (30°)</td><td>\(\frac\pi4\) (45°)</td><td>\(\frac\pi3\) (60°)</td><td>\(\frac\pi2\) (90°)</td></tr>
+<tr><th>cos θ</th><td>1</td><td>\(\frac{\sqrt3}{2}\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac12\)</td><td>0</td></tr>
+<tr><th>sin θ</th><td>0</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac{\sqrt3}{2}\)</td><td>1</td></tr></table>
+<p class="doux petit-texte">Points faciles à connaître par cœur : \(i\) a l'angle 90° (\(\frac\pi2\)), \(-1\) a l'angle 180° (π).</p>
+</div>
+
+<div class="exemple"><h4>une puissance sans développer</h4>
+<p>\((1 + i)^8\) ?</p>
+<ol class="etapes">
+  <li>\(1 + i\) : distance \(\sqrt{1 + 1} = \sqrt2\), angle \(\frac\pi4\).</li>
+  <li>Puissance 8 : distance \((\sqrt2)^8 = 2^4 = 16\) ; angle \(8 \times \frac\pi4 = 2\pi\) = un tour complet, on revient sur la droite.</li>
+  <li>Résultat : \(16\).</li>
+</ol>
+</div>
+
+<div class="bloc methode"><h4>Second degré quand Δ est négatif</h4>
+<p>Pour \(az^2 + bz + c = 0\) : \(\Delta = b^2 - 4ac\). Si \(\Delta \lt 0\), on remplace \(\sqrt\Delta\) par \(i\sqrt{-\Delta}\) :</p>
+<p>\[z = \dfrac{-b \pm i\sqrt{-\Delta}}{2a}\]</p>
+<p>Exemple : \(z^2 - 2z + 5 = 0\). \(\Delta = 4 - 20 = -16\), \(\sqrt{16} = 4\), donc \(z = \frac{2 \pm 4i}{2} = 1 \pm 2i\).</p>
+</div>
+
+<details class="rappels-ess"><summary>Si tu as le temps : racines carrées d'un complexe et racines n-ièmes</summary><div>
+<p><b>Racines carrées de \(3 + 4i\)</b> : on cherche \(a + ib\) avec \((a + ib)^2 = 3 + 4i\). Trois équations : \(a^2 - b^2 = 3\) ; \(a^2 + b^2 = |3 + 4i| = 5\) ; \(2ab = 4\) (positif : a et b de même signe). On additionne les deux premières : \(2a^2 = 8\), \(a^2 = 4\), puis \(b^2 = 1\). Racines : \(2 + i\) et \(-2 - i\).</p>
+<p><b>Racines n-ièmes</b> : les n solutions de \(z^n = 1\) sont sur le cercle de rayon 1, régulièrement espacées (un hexagone pour n = 6).</p>
+<figure class="schema"><!--schema racines_unite_6--><svg class="schema-svg" viewBox="0 0 320.2 320.2" width="320.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Les 6 racines 6-ièmes de 1</title><line class="grille" x1="86.5" y1="292.6" x2="86.5" y2="27.6"/><line class="grille" x1="160.1" y1="292.6" x2="160.1" y2="27.6"/><line class="grille" x1="233.7" y1="292.6" x2="233.7" y2="27.6"/><line class="grille" x1="27.6" y1="233.7" x2="292.6" y2="233.7"/><line class="grille" x1="27.6" y1="160.1" x2="292.6" y2="160.1"/><line class="grille" x1="27.6" y1="86.5" x2="292.6" y2="86.5"/><line class="axe" x1="27.6" y1="160.1" x2="292.6" y2="160.1"/><line class="axe" x1="160.1" y1="292.6" x2="160.1" y2="27.6"/><polygon class="axe-plein" points="292.6,160.1 284.6,164.1 284.6,156.1"/><polygon class="axe-plein" points="160.1,27.6 164.1,35.6 156.1,35.6"/><text class="lbl-doux" x="274.2" y="185.8" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="193.2" y="42.3" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="141.7" y="182.2" text-anchor="middle" dominant-baseline="middle">O</text><circle class="cercle" cx="160.1" cy="160.1" r="73.6"/><polygon class="polygone" points="233.7,160.1 196.9,96.3 123.3,96.3 86.5,160.1 123.3,223.8 196.9,223.8"/><circle class="point" cx="233.7" cy="160.1" r="5"/><text class="lbl-point" x="260.9" y="151.2" text-anchor="middle" dominant-baseline="middle">1</text><circle class="point" cx="196.9" cy="96.3" r="5"/><text class="lbl-point" x="212.3" y="68.4" text-anchor="middle" dominant-baseline="middle">e<tspan dy="-7" font-size="11">i1π/3</tspan><tspan dy="7"> </tspan></text><circle class="point" cx="123.3" cy="96.3" r="5"/><text class="lbl-point" x="115.2" y="68.4" text-anchor="middle" dominant-baseline="middle">e<tspan dy="-7" font-size="11">i2π/3</tspan><tspan dy="7"> </tspan></text><circle class="point" cx="86.5" cy="160.1" r="5"/><text class="lbl-point" x="66.6" y="151.2" text-anchor="middle" dominant-baseline="middle">e<tspan dy="-7" font-size="11">i3π/3</tspan><tspan dy="7"> </tspan></text><circle class="point" cx="123.3" cy="223.8" r="5"/><text class="lbl-point" x="115.2" y="251.8" text-anchor="middle" dominant-baseline="middle">e<tspan dy="-7" font-size="11">i4π/3</tspan><tspan dy="7"> </tspan></text><circle class="point" cx="196.9" cy="223.8" r="5"/><text class="lbl-point" x="212.3" y="251.8" text-anchor="middle" dominant-baseline="middle">e<tspan dy="-7" font-size="11">i5π/3</tspan><tspan dy="7"> </tspan></text></svg><!--/schema--></figure>
+</div></details>
+
+<article class="exo-p" id="s2-e3" data-id="s2-e3" data-notion="al1-exp" data-niv="1" data-methode="Distance = √(a² + b²) ; angle avec cos θ = a/r, sin θ = b/r. Fais un dessin.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Distance et angle</h3></header>
+  <p class="consigne">≈ 4 min. Fais un petit dessin à chaque fois.</p>
+  <div class="enonce"><p>Écrire sous la forme \(re^{i\theta}\) : a) \(2i\) ; b) \(-3\) ; c) \(1 + i\sqrt3\).</p></div>
+  <div class="indice"><ul><li>Distance (module) : \(r = \sqrt{a^2 + b^2}\).</li><li>Angle θ : \(\cos\theta = \dfrac ar\) et \(\sin\theta = \dfrac br\), puis le tableau : \(\frac12\) ↔ 60° pour cos, \(\frac{\sqrt3}{2}\) ↔ 60° pour sin.</li><li>Points à connaître : \(i\) est à 90° (\(\frac\pi2\)), \(-1\) est à 180° (π).</li><li>Forme : \(z = r\,e^{i\theta}\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>a) \(2i\) :</b> le point (0 ; 2) est sur l'axe vertical, en haut. Distance 2, angle \(\frac\pi2\) : \(2i = 2e^{i\pi/2}\).</li><li><b>b) \(-3\) :</b> le point (−3 ; 0) est sur l'axe horizontal, à gauche. Distance 3, angle π : \(-3 = 3e^{i\pi}\).</li><li><b>c) \(1 + i\sqrt3\) :</b> \(r = \sqrt{1^2 + (\sqrt3)^2} = \sqrt{1 + 3} = 2\).</li><li>\(\cos\theta = \frac12\) et \(\sin\theta = \frac{\sqrt3}{2}\) : c'est 60°, soit \(\theta = \frac\pi3\). Donc \(1 + i\sqrt3 = 2e^{i\pi/3}\).</li></ol><p class="res">\(2e^{i\pi/2}\) ; \(3e^{i\pi}\) ; \(2e^{i\pi/3}\).</p><p class="piege-court">la distance est toujours positive : pour −3, on écrit \(3e^{i\pi}\), pas \(-3e^{i0}\).</p></div>
+</article>
+
+<article class="exo-p" id="s2-e4" data-id="s2-e4" data-notion="al1-racines" data-niv="1" data-methode="Δ = b² − 4ac ; si Δ &lt; 0 : z = (−b ± i√(−Δ)) / 2a.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Second degré</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Résoudre \(z^2 + 4z + 13 = 0\).</p></div>
+  <div class="indice"><ul><li>\(az^2 + bz + c = 0\) : \(\Delta = b^2 - 4ac\).</li><li>Si \(\Delta \lt 0\) : \(z = \dfrac{-b \pm i\sqrt{-\Delta}}{2a}\) (deux solutions conjuguées).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>On lit</b> a = 1, b = 4, c = 13.</li><li><b>Δ :</b> \(4^2 - 4 \times 1 \times 13 = 16 - 52 = -36\). Négatif.</li><li><b>Racine :</b> \(\sqrt{-\Delta} = \sqrt{36} = 6\).</li><li><b>Solutions :</b> \(z = \frac{-4 \pm 6i}{2} = -2 \pm 3i\).</li></ol><p class="res">\(z_1 = -2 + 3i\) et \(z_2 = -2 - 3i\).</p><p class="verif">Vérification avec \(-2 + 3i\) : \((-2 + 3i)^2 = 4 - 12i - 9 = -5 - 12i\) ; \(4(-2 + 3i) = -8 + 12i\) ; total \(-5 - 12i - 8 + 12i + 13 = 0\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s2-e5" data-id="s2-e5" data-notion="al1-exp" data-niv="2" data-methode="Écrire avec distance et angle, puis distance puissance n et angle fois n.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Une puissance</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Calculer \((1 + i\sqrt3)^6\).</p></div>
+  <div class="indice"><ul><li>Écrire le nombre avec sa distance et son angle : \(re^{i\theta}\).</li><li>Puissance : \((re^{i\theta})^n = r^n e^{in\theta}\) (distance puissance n, angle fois n).</li><li>Un angle de \(2\pi\) = un tour complet : \(e^{2i\pi} = 1\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Forme exponentielle</b> (exercice précédent) : \(1 + i\sqrt3 = 2e^{i\pi/3}\).</li><li><b>Distance :</b> \(2^6 = 64\).</li><li><b>Angle :</b> \(6 \times \frac\pi3 = 2\pi\), un tour complet.</li><li>\((1 + i\sqrt3)^6 = 64e^{2i\pi} = 64 \times 1 = 64\).</li></ol><p class="res">\((1 + i\sqrt3)^6 = 64\).</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s2-t2"><ul><li>\(\Delta = b^2 - 4ac\).</li><li>Si \(\Delta \lt 0\) : \(z = \dfrac{-b \pm i\sqrt{-\Delta}}{2a}\).</li></ul></template>
+<template class="td-correction" data-pour="s2-t2"><ol class="etapes"><li><b>On lit</b> a = 1, b = −6, c = 13.</li><li><b>Δ :</b> \((-6)^2 - 4 \times 13 = 36 - 52 = -16\). Négatif.</li><li>\(\sqrt{16} = 4\), donc \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\).</li></ol><p class="res">\(z = 3 + 2i\) ou \(z = 3 - 2i\).</p><p class="verif">Vérification : \((3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i\) ; \(-6(3 + 2i) = -18 - 12i\) ; \(5 + 12i - 18 - 12i + 13 = 0\) ✔.</p><p class="piege-court">b = −6, donc \(-b = +6\).</p></template>
+<!--td id="s2-t2" notion="al1-racines" niv="1" src="algebre/01-nombres-complexes.html" tag="Ex. 11 ♦" consigne="≈ 4 min. Fais seulement a)." methode="Δ négatif : z = (−b ± i√(−Δ)) / 2a." -->
+<article class="exo-p" id="s2-t2" data-id="s2-t2" data-notion="al1-racines" data-niv="1" data-methode="Δ négatif : z = (−b ± i√(−Δ)) / 2a.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Algèbre · TD 1.2 · Ex. 11 ♦</span></div>
+  <h3>Équations du second degré a, b, c</h3></header>
+  <p class="consigne">≈ 4 min. Fais seulement a).</p>
+  <div class="enonce"><p>Résoudre dans ℂ : a) \(z^2 - 6z + 13 = 0\) ; b) \(z^2 - (1 + i)z + 3i - 6 = 0\) ; c) \(z^2 - z + i + 1 = 0\).</p></div>
+  <div class="indice"><ul><li>\(\Delta = b^2 - 4ac\).</li><li>Si \(\Delta \lt 0\) : \(z = \dfrac{-b \pm i\sqrt{-\Delta}}{2a}\).</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>On lit</b> a = 1, b = −6, c = 13.</li><li><b>Δ :</b> \((-6)^2 - 4 \times 13 = 36 - 52 = -16\). Négatif.</li><li>\(\sqrt{16} = 4\), donc \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\).</li></ol><p class="res">\(z = 3 + 2i\) ou \(z = 3 - 2i\).</p><p class="verif">Vérification : \((3 + 2i)^2 = 9 + 12i - 4 = 5 + 12i\) ; \(-6(3 + 2i) = -18 - 12i\) ; \(5 + 12i - 18 - 12i + 13 = 0\) ✔.</p><p class="piege-court">b = −6, donc \(-b = +6\).</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>a)</b> \(\Delta = 36 - 52 = -16\). Une racine de −16 est 4i. \(z = \frac{6 \pm 4i}{2} = 3 \pm 2i\). Vérif : \((3 + 2i)^2 = 5 + 12i\), \(-6(3 + 2i) = -18 - 12i\), \(5 - 18 + 13 = 0\) ✔.</li>
+      <li><b>b)</b> Exemple du cours : \(z_1 = 3\), \(z_2 = -2 + i\).</li>
+      <li><b>c)</b> \(\Delta = 1 - 4(1 + i) = -3 - 4i\). Sa racine : \(1 - 2i\) (Ex. 8 a). \(z = \frac{1 \pm (1 - 2i)}{2}\) : \(z_1 = 1 - i\) et \(z_2 = i\). Vérif : \(i^2 - i + i + 1 = 0\) ✔.</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/01-nombres-complexes.html#exercices-du-td-1-2-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b4">
+<h2>Polynômes</h2>
+<p class="objectif-bloc">trouver les racines d'un polynôme et l'écrire comme un produit.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<ul>
+  <li>Un polynôme : par exemple \(X^3 - 2X^2 - 5X + 6\).</li>
+  <li>a est une <b>racine</b> si \(P(a) = 0\). Sur le graphe : là où la courbe <b>coupe l'axe horizontal</b>.</li>
+  <li>La règle d'or : <b>si a est racine, on peut écrire \(P = (X - a) \times Q\)</b>. On trouve Q en divisant, comme une division normale.</li>
+</ul>
+</div>
+
+<div class="schemas-cote">
+  <figure class="graphe" data-x="-3,4" data-y="-10,10" data-f="x**3-2*x**2-5*x+6" data-pts="-2,0,p;1,0,p;3,0,p"></figure>
+  <figure class="graphe" data-x="-3,3" data-y="-4,6" data-f="x**3-3*x+2" data-pts="-2,0,p;1,0,p"></figure>
+</div>
+<p class="doux petit-texte">À gauche : trois racines −2, 1, 3 (la courbe traverse l'axe). À droite : la courbe <b>touche</b> l'axe en 1 sans le traverser : c'est une racine <b>double</b>.</p>
+
+<div class="exemple"><h4>factoriser en 3 étapes</h4>
+<p>\(P = X^3 - 2X^2 - 5X + 6\).</p>
+<ol class="etapes">
+  <li><b>Chercher une racine facile</b> (essayer 1, −1, 2, −2) : \(P(1) = 1 - 2 - 5 + 6 = 0\). Donc 1 est racine.</li>
+  <li><b>Diviser par \(X - 1\) (division posée) :</b><p class="doux">C'est la division de l'école. 156 ÷ 12 : « 15 ÷ 12 = 1 », on enlève 12, il reste 3 ; on descend le 6 : « 36 ÷ 12 = 3 », on enlève 36, il reste 0. Donc 156 = 12 × 13. Ici c'est pareil, avec des puissances de X à la place des chiffres.</p><p>À chaque tour, <b>3 gestes</b> : ① diviser le premier terme par X ; ② multiplier par \((X - 1)\) et l'écrire avec les <b>signes changés</b> ; ③ additionner colonne par colonne. On s'arrête quand il ne reste plus de X.</p><div class="div-posee"><table><tr><td class="n"></td><td class="t">\(X^3\)</td><td class="t">\(-2X^2\)</td><td class="t">\(-5X\)</td><td class="t">\(+6\)</td><td class="dv">\(X - 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-X^3\)</td><td class="t">\(+X^2\)</td><td></td><td></td><td class="dv q">\(X^2 - X - 6\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(-X^2\)</td><td class="t">\(-5X\)</td><td class="t">\(+6\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(+X^2\)</td><td class="t">\(-X\)</td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(-6X\)</td><td class="t">\(+6\)</td><td></td></tr><tr class="dm"><td class="n">③</td><td></td><td></td><td class="t">\(+6X\)</td><td class="t">\(-6\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td class="t"></td><td class="t">\(0\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(X^3 \div X = X^2\), on l'écrit au quotient. Puis \(X^2 \times (X - 1) = X^3 - X^2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^3 + X^2\). On additionne la colonne : \(-2X^2 + X^2 = -X^2\).</p><p><b>Tour ② :</b> \((-X^2) \div X = -X\), on l'écrit au quotient. Puis \((-X) \times (X - 1) = -X^2 + X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(X^2 - X\). On additionne la colonne : \(-5X - X = -6X\).</p><p><b>Tour ③ :</b> \((-6X) \div X = -6\), on l'écrit au quotient. Puis \((-6) \times (X - 1) = -6X + 6\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(6X - 6\). On additionne la colonne : \(6 - 6 = 0\).</p><p>Il reste <b>0</b> : plus de X, on s'arrête. La division tombe juste.</p></div><p>Quotient : \(X^2 - X - 6\). Vérification : \((X - 1)(X^2 - X - 6) = X^3 - X^2 - 6X - X^2 + X + 6 = X^3 - 2X^2 - 5X + 6\) ✔.</p></li>
+  <li><b>Le reste de degré 2 avec Δ :</b> \(\Delta = 1 + 24 = 25\), racines \(\frac{1 \pm 5}{2}\) = 3 et −2.</li>
+</ol>
+<p class="res">\(P = (X - 1)(X - 3)(X + 2)\).</p>
+</div>
+
+<div class="bloc methode"><h4>Deux choses à savoir en plus</h4>
+<ul>
+  <li><b>Racine double</b> : \(P(a) = 0\) <b>et</b> \(P'(a) = 0\).</li>
+  <li><b>Dans ℝ</b>, un morceau de degré 2 avec \(\Delta \lt 0\) <b>ne se casse pas</b> (on dit « irréductible »). <b>Dans ℂ</b>, il se casse avec i : \(X^2 + 1 = (X - i)(X + i)\).</li>
+</ul>
+</div>
+
+<article class="exo-p" id="s2-e6" data-id="s2-e6" data-notion="al2-factorisation" data-niv="1" data-methode="Racine facile, division par (X − a), puis Δ pour le morceau de degré 2.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Même chemin que l'exemple</h3></header>
+  <p class="consigne">≈ 6 min.</p>
+  <div class="enonce"><p>\(P = X^3 - 6X^2 + 11X - 6\). Trouver une racine facile, puis factoriser P.</p></div>
+  <div class="indice"><ul><li>a est racine de P si \(P(a) = 0\) ; alors \(P = (X - a) \times Q\).</li><li>On trouve Q par division posée. À chaque tour, <b>3 gestes</b> : ① diviser le premier terme par X ; ② multiplier par \((X - a)\) et l'écrire avec les <b>signes changés</b> ; ③ additionner colonne par colonne. On s'arrête quand il ne reste plus de X.</li><li>Pour le morceau de degré 2 : Δ et les racines \(\frac{-b \pm \sqrt\Delta}{2a}\).</li></ul><p class="debut">Par où commencer : essaie X = 1, puis X = −1, X = 2…</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Racine évidente :</b> \(P(1) = 1 - 6 + 11 - 6 = 0\), donc 1 est racine.</li><li><b>Division par \(X - 1\) :</b><div class="div-posee"><table><tr><td class="n"></td><td class="t">\(X^3\)</td><td class="t">\(-6X^2\)</td><td class="t">\(+11X\)</td><td class="t">\(-6\)</td><td class="dv">\(X - 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-X^3\)</td><td class="t">\(+X^2\)</td><td></td><td></td><td class="dv q">\(X^2 - 5X + 6\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(-5X^2\)</td><td class="t">\(+11X\)</td><td class="t">\(-6\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(+5X^2\)</td><td class="t">\(-5X\)</td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(6X\)</td><td class="t">\(-6\)</td><td></td></tr><tr class="dm"><td class="n">③</td><td></td><td></td><td class="t">\(-6X\)</td><td class="t">\(+6\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td class="t"></td><td class="t">\(0\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(X^3 \div X = X^2\), on l'écrit au quotient. Puis \(X^2 \times (X - 1) = X^3 - X^2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^3 + X^2\). On additionne la colonne : \(-6X^2 + X^2 = -5X^2\).</p><p><b>Tour ② :</b> \((-5X^2) \div X = -5X\), on l'écrit au quotient. Puis \((-5X) \times (X - 1) = -5X^2 + 5X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(5X^2 - 5X\). On additionne la colonne : \(11X - 5X = 6X\).</p><p><b>Tour ③ :</b> \(6X \div X = 6\), on l'écrit au quotient. Puis \(6 \times (X - 1) = 6X - 6\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-6X + 6\). On additionne la colonne : \(-6 + 6 = 0\).</p><p>Il reste <b>0</b> : plus de X, on s'arrête. La division tombe juste.</p></div><p>Quotient \(Q = X^2 - 5X + 6\).</p></li><li><b>Morceau de degré 2 :</b> \(\Delta = 25 - 24 = 1\), racines \(\frac{5 + 1}{2} = 3\) et \(\frac{5 - 1}{2} = 2\).</li></ol><p class="res">\(P = (X - 1)(X - 2)(X - 3)\).</p><p class="verif">Vérification : \(P(2) = 8 - 24 + 22 - 6 = 0\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s2-e7" data-id="s2-e7" data-notion="al2-racines" data-niv="2" data-methode="P(a) = 0 et P'(a) = 0 : racine double.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Une racine double</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>\(P = X^3 - 3X + 2\). Montrer que 1 est racine double.</p></div>
+  <div class="indice"><ul><li>a est racine <b>double</b> si \(P(a) = 0\) <b>et</b> \(P'(a) = 0\).</li><li>Dérivée : \((X^n)' = nX^{n-1}\), et un nombre seul a une dérivée nulle.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>\(P(1)\) :</b> \(1 - 3 + 2 = 0\), donc 1 est racine.</li><li><b>Dérivée :</b> \(P' = 3X^2 - 3\).</li><li><b>\(P'(1)\) :</b> \(3 - 3 = 0\). Racine de P et de P′ : 1 est racine double.</li><li><b>Bonus, factorisation :</b> on peut sortir \((X - 1)^2 = X^2 - 2X + 1\) ; il reste \(X + 2\) (le terme constant doit donner 2 : \(1 \times 2 = 2\) ✔). \(P = (X - 1)^2(X + 2)\).</li></ol><p class="res">1 est racine double et \(P = (X - 1)^2(X + 2)\).</p><p class="verif">Sur le graphe de droite plus haut, la courbe touche l'axe en 1 sans le traverser ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s2-e8" data-id="s2-e8" data-notion="al2-factorisation" data-niv="2" data-methode="Mettre en facteur par groupes ; garder X² + 1 dans ℝ, le casser avec i dans ℂ.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Dans ℝ puis dans ℂ</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>Factoriser \(P = X^3 + X^2 + X + 1\) dans ℝ, puis dans ℂ.</p></div>
+  <div class="indice"><ul><li>Mise en facteur par groupes : \(X^2(X + 1) + 1 \times (X + 1) = (X + 1)(X^2 + 1)\).</li><li>Dans ℝ : un morceau de degré 2 avec \(\Delta \lt 0\) <b>reste tel quel</b> (irréductible).</li><li>Dans ℂ : \(X^2 + 1 = (X - i)(X + i)\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Groupes :</b> \(X^3 + X^2 = X^2(X + 1)\) et \(X + 1 = 1 \times (X + 1)\).</li><li><b>On met \((X + 1)\) en facteur :</b> \(P = (X + 1)(X^2 + 1)\).</li><li><b>Dans ℝ :</b> \(X^2 + 1\) a \(\Delta = 0 - 4 = -4 \lt 0\), pas de racine réelle : on le laisse. \(P = (X + 1)(X^2 + 1)\).</li><li><b>Dans ℂ :</b> \(X^2 + 1 = 0 \iff X^2 = -1 \iff X = \pm i\). Donc \(P = (X + 1)(X - i)(X + i)\).</li></ol><p class="res">ℝ : \((X + 1)(X^2 + 1)\) ; ℂ : \((X + 1)(X - i)(X + i)\).</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s2-t3"><ul><li>Division posée. À chaque tour, <b>3 gestes</b> : ① diviser le premier terme par X ; ② multiplier par \((X - 1)\) et l'écrire avec les <b>signes changés</b> ; ③ additionner colonne par colonne. On s'arrête quand il ne reste plus de X.</li><li>Écris tous les termes, même absents : \(X^4 + 0X^3 + X^2 + 0X - 2\).</li><li>Contrôle : le reste de la division par \(X - a\) vaut \(P(a)\).</li></ul></template>
+<template class="td-correction" data-pour="s2-t3"><p>On divise \(X^4 + 0X^3 + X^2 + 0X - 2\) par \(X - 1\).</p><div class="div-posee"><table><tr><td class="n"></td><td class="t">\(X^4\)</td><td class="t">\(+0X^3\)</td><td class="t">\(+X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td class="dv">\(X - 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-X^4\)</td><td class="t">\(+X^3\)</td><td></td><td></td><td></td><td class="dv q">\(X^3 + X^2 + 2X + 2\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(X^3\)</td><td class="t">\(+X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(-X^3\)</td><td class="t">\(+X^2\)</td><td></td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(2X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">③</td><td></td><td></td><td class="t">\(-2X^2\)</td><td class="t">\(+2X\)</td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td class="t"></td><td class="t">\(2X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">④</td><td></td><td></td><td></td><td class="t">\(-2X\)</td><td class="t">\(+2\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td></td><td class="t"></td><td class="t">\(0\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(X^4 \div X = X^3\), on l'écrit au quotient. Puis \(X^3 \times (X - 1) = X^4 - X^3\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^4 + X^3\). On additionne la colonne : \(0X^3 + X^3 = X^3\).</p><p><b>Tour ② :</b> \(X^3 \div X = X^2\), on l'écrit au quotient. Puis \(X^2 \times (X - 1) = X^3 - X^2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^3 + X^2\). On additionne la colonne : \(X^2 + X^2 = 2X^2\).</p><p><b>Tour ③ :</b> \(2X^2 \div X = 2X\), on l'écrit au quotient. Puis \(2X \times (X - 1) = 2X^2 - 2X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-2X^2 + 2X\). On additionne la colonne : \(0X + 2X = 2X\).</p><p><b>Tour ④ :</b> \(2X \div X = 2\), on l'écrit au quotient. Puis \(2 \times (X - 1) = 2X - 2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-2X + 2\). On additionne la colonne : \(-2 + 2 = 0\).</p><p>Il reste <b>0</b> : plus de X, on s'arrête. La division tombe juste.</p></div><p class="res">\(Q = X^3 + X^2 + 2X + 2\) et \(R = 0\) : \(X^4 + X^2 - 2 = (X - 1)(X^3 + X^2 + 2X + 2)\).</p><p class="verif">Contrôle : \(P(1) = 1 + 1 - 2 = 0\), le reste devait bien être 0 ✔.</p></template>
+<!--td id="s2-t3" notion="al2-racines" niv="1" src="algebre/02-polynomes.html" tag="Ex. 1 ♦" consigne="≈ 5 min. Fais seulement a)." methode="Division posée : diviser le terme le plus haut, enlever, recommencer." -->
+<article class="exo-p" id="s2-t3" data-id="s2-t3" data-notion="al2-racines" data-niv="1" data-methode="Division posée : diviser le terme le plus haut, enlever, recommencer.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Algèbre · TD 2.1 · Ex. 1 ♦</span></div>
+  <h3>Divisions euclidiennes a, b, d, f, h</h3></header>
+  <p class="consigne">≈ 5 min. Fais seulement a).</p>
+  <div class="enonce"><p>Effectuer la division euclidienne de : a) \(X^4 + X^2 - 2\) par \(X - 1\) ; b) \(2X^4 + 3iX^2 - 3X + 2\) par \(X^3 - 2X^2 + 2\) ; f) \(X^7 - 1\) par \(X - 1\) ; h) \(X^6 + 1\) par \(X + 1\).</p><p>d) Soient \(A = 6X^4 - X^3 - 5X^2 - 4X + a\) et \(B = 2X^3 + X^2 - X - 2\) : déterminer a pour que B divise A.</p></div>
+  <div class="indice"><ul><li>Division posée. À chaque tour, <b>3 gestes</b> : ① diviser le premier terme par X ; ② multiplier par \((X - 1)\) et l'écrire avec les <b>signes changés</b> ; ③ additionner colonne par colonne. On s'arrête quand il ne reste plus de X.</li><li>Écris tous les termes, même absents : \(X^4 + 0X^3 + X^2 + 0X - 2\).</li><li>Contrôle : le reste de la division par \(X - a\) vaut \(P(a)\).</li></ul></div>
+  <div class="correction"><p>On divise \(X^4 + 0X^3 + X^2 + 0X - 2\) par \(X - 1\).</p><div class="div-posee"><table><tr><td class="n"></td><td class="t">\(X^4\)</td><td class="t">\(+0X^3\)</td><td class="t">\(+X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td class="dv">\(X - 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-X^4\)</td><td class="t">\(+X^3\)</td><td></td><td></td><td></td><td class="dv q">\(X^3 + X^2 + 2X + 2\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(X^3\)</td><td class="t">\(+X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(-X^3\)</td><td class="t">\(+X^2\)</td><td></td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(2X^2\)</td><td class="t">\(+0X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">③</td><td></td><td></td><td class="t">\(-2X^2\)</td><td class="t">\(+2X\)</td><td></td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td class="t"></td><td class="t">\(2X\)</td><td class="t">\(-2\)</td><td></td></tr><tr class="dm"><td class="n">④</td><td></td><td></td><td></td><td class="t">\(-2X\)</td><td class="t">\(+2\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td></td><td></td><td class="t"></td><td class="t">\(0\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(X^4 \div X = X^3\), on l'écrit au quotient. Puis \(X^3 \times (X - 1) = X^4 - X^3\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^4 + X^3\). On additionne la colonne : \(0X^3 + X^3 = X^3\).</p><p><b>Tour ② :</b> \(X^3 \div X = X^2\), on l'écrit au quotient. Puis \(X^2 \times (X - 1) = X^3 - X^2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-X^3 + X^2\). On additionne la colonne : \(X^2 + X^2 = 2X^2\).</p><p><b>Tour ③ :</b> \(2X^2 \div X = 2X\), on l'écrit au quotient. Puis \(2X \times (X - 1) = 2X^2 - 2X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-2X^2 + 2X\). On additionne la colonne : \(0X + 2X = 2X\).</p><p><b>Tour ④ :</b> \(2X \div X = 2\), on l'écrit au quotient. Puis \(2 \times (X - 1) = 2X - 2\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-2X + 2\). On additionne la colonne : \(-2 + 2 = 0\).</p><p>Il reste <b>0</b> : plus de X, on s'arrête. La division tombe juste.</p></div><p class="res">\(Q = X^3 + X^2 + 2X + 2\) et \(R = 0\) : \(X^4 + X^2 - 2 = (X - 1)(X^3 + X^2 + 2X + 2)\).</p><p class="verif">Contrôle : \(P(1) = 1 + 1 - 2 = 0\), le reste devait bien être 0 ✔.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>a)</b> Exemple de Ruffini : \(Q = X^3 + X^2 + 2X + 2\), R = 0.</li>
+      <li><b>b)</b> \(2X^4 \div X^3 = 2X\) ; on soustrait \(2X(X^3 - 2X^2 + 2) = 2X^4 - 4X^3 + 4X\) : il reste \(4X^3 + 3iX^2 - 7X + 2\). Puis \(4X^3 \div X^3 = 4\) ; on soustrait \(4X^3 - 8X^2 + 8\) : il reste \((8 + 3i)X^2 - 7X - 6\). Donc \(Q = 2X + 4\), \(R = (8 + 3i)X^2 - 7X - 6\).</li>
+      <li><b>d)</b> \(6X^4 \div 2X^3 = 3X\) ; on soustrait \(3X \cdot B = 6X^4 + 3X^3 - 3X^2 - 6X\) : il reste \(-4X^3 - 2X^2 + 2X + a\). Puis \(-4X^3 \div 2X^3 = -2\) ; on soustrait \(-2B = -4X^3 - 2X^2 + 2X + 4\) : reste \(a - 4\). B divise A si le reste est 0 : <strong>a = 4</strong>.</li>
+      <li><b>f)</b> Ruffini avec a = 1 sur 1, 0, 0, 0, 0, 0, 0, −1 : que des 1. \(X^7 - 1 = (X - 1)(X^6 + X^5 + X^4 + X^3 + X^2 + X + 1)\).</li>
+      <li><b>h)</b> Ruffini avec a = −1 : quotient \(X^5 - X^4 + X^3 - X^2 + X - 1\), reste \((-1)^6 + 1 = 2\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/02-polynomes.html#exercices-du-td-2-1-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="al2-racines,al2-factorisation">
+<template class="td-indice" data-pour="s2-r2"><ul><li>« Irréductible » = on ne peut pas le factoriser davantage.</li><li>Degré 2 : irréductible dans ℝ si \(\Delta \lt 0\) (pas de racine réelle).</li><li>Si a est racine, on peut sortir \((X - a)\) : il n'est donc pas irréductible.</li></ul></template>
+<template class="td-correction" data-pour="s2-r2"><ol class="etapes"><li><b>a)</b> \(X^2 - 2X + 6\) est de degré 2. \(\Delta = 4 - 24 = -20 \lt 0\) : aucune racine réelle, on ne peut pas le factoriser dans ℝ. Il est irréductible.</li><li><b>b)</b> \(1^7 - 1 = 0\) : 1 est racine de \(X^7 - 1\), donc \(X^7 - 1 = (X - 1) \times Q\) : il se factorise, il n'est pas irréductible.</li></ol><p class="res">a) irréductible (Δ = −20) ; b) pas irréductible (1 est racine).</p></template>
+<!--td id="s2-r2" notion="al2-factorisation" niv="1" pour="renfort" src="algebre/02-polynomes.html" tag="Ex. 4 ♦" consigne="Pour t'entraîner encore : a) et b) (≈ 5 min)." -->
+<article class="exo-p" id="s2-r2" data-id="s2-r2" data-notion="al2-factorisation" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Algèbre · TD 2.1 · Ex. 4 ♦</span></div>
+  <h3>Irréductibilité dans ℝ[X]</h3></header>
+  <p class="consigne">Pour t'entraîner encore : a) et b) (≈ 5 min).</p>
+  <div class="enonce"><p>a) Montrer que \(X^2 - 2X + 6\) est irréductible dans \(\R[X]\). b) Montrer que \(X^7 - 1\) ne l'est pas. c) Montrer qu'aucun polynôme de degré 3 de \(\R[X]\) n'est irréductible.</p></div>
+  <div class="indice"><ul><li>« Irréductible » = on ne peut pas le factoriser davantage.</li><li>Degré 2 : irréductible dans ℝ si \(\Delta \lt 0\) (pas de racine réelle).</li><li>Si a est racine, on peut sortir \((X - a)\) : il n'est donc pas irréductible.</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>a)</b> \(X^2 - 2X + 6\) est de degré 2. \(\Delta = 4 - 24 = -20 \lt 0\) : aucune racine réelle, on ne peut pas le factoriser dans ℝ. Il est irréductible.</li><li><b>b)</b> \(1^7 - 1 = 0\) : 1 est racine de \(X^7 - 1\), donc \(X^7 - 1 = (X - 1) \times Q\) : il se factorise, il n'est pas irréductible.</li></ol><p class="res">a) irréductible (Δ = −20) ; b) pas irréductible (1 est racine).</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><p>« Irréductible » = on ne peut pas le factoriser davantage.</p>
+    <ol class="etapes">
+      <li><b>a)</b> Degré 2 et Δ = 4 − 24 = −20 &lt; 0 : pas de racine réelle, donc pas factorisable dans ℝ.</li>
+      <li><b>b)</b> 1 est racine (\(1^7 - 1 = 0\)), donc on peut sortir (X − 1) : il est factorisable.</li>
+      <li><b>c)</b> Un polynôme de degré 3 (comme \(X^3\)) va de −∞ à +∞ : sa courbe coupe forcément l'axe des x (TVI). Il a donc une racine réelle a, et (X − a) se factorise.</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/02-polynomes.html#exercices-du-td-2-1-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚡ Millman et Thévenin</h3><ul><li>Millman : \(V_X = \dfrac{\text{somme des } E/R}{\text{somme des } 1/R}\). Résistances égales : la moyenne des E.</li><li>Une branche à la masse : 0 en haut, mais 1/R compte en bas.</li><li>Thévenin : \(E_{th}\) = tension entre A et B à vide (souvent un partage de tension).</li><li>\(R_{th}\) : piles remplacées par des fils, résistance vue depuis A et B.</li><li>Avec R branchée : \(I = \dfrac{E_{th}}{R_{th} + R}\).</li></ul></div><div class="resume-col"><h3>∑ Complexes et polynômes</h3><ul><li>\(z = re^{i\theta}\) : \(r = \sqrt{a^2 + b^2}\), \(\cos\theta = \frac ar\), \(\sin\theta = \frac br\). r toujours positif (−4 = \(4e^{i\pi}\)).</li><li>Valeurs : sin = \(\frac{\sqrt0}{2}, \frac{\sqrt1}{2}, \frac{\sqrt2}{2}, \frac{\sqrt3}{2}, \frac{\sqrt4}{2}\) ; cos = la même ligne à l'envers.</li><li>Multiplier : distances ×, angles + ; puissance n : \(r^n\), angle × n.</li><li>Δ &lt; 0 : \(z = \dfrac{-b \pm i\sqrt{-\Delta}}{2a}\).</li><li>Factoriser : racine facile (1, −1, 2, −2), division posée (diviser, multiplier en changeant les signes, additionner), puis Δ.</li><li>Racine double : \(P(a) = 0\) et \(P'(a) = 0\).</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> Thévenin = une pile + une résistance ; un polynôme se factorise avec racine facile → division → Δ.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Toutes les formules expliquées</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b5">
+<h2>Bilan</h2>
+<p class="objectif-bloc">noter ce qui coince pour que ça revienne au bon moment.</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s2">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s2" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+<p class="doux petit-texte">Demain : le courant alternatif (avec des complexes : tu es prêt), la puissance, l'arithmétique et la logique.</p>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 4 — Puissance électrique</title>
+<meta name="description" content="Puissance instantanée, moyenne, valeur efficace, puissances active, réactive, apparente, complexe — TD4 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Électricité générale · SP106 · Chapitre 4 · version simple</p>
+  <h1>Puissance électrique</h1>
+  <ul class="objectifs">
+    <li>Calculer la puissance consommée par chaque résistance et vérifier la conservation de l'énergie.</li>
+    <li>Utiliser les valeurs efficaces.</li>
+    <li>Calculer les puissances active P, réactive Q, apparente S et la puissance complexe.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Puissance et énergie</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La <strong>puissance</strong> (W), c'est l'énergie par seconde. L'<strong>énergie</strong> = puissance × durée. Exemple : une bouilloire de 2000 W pendant 3 min (0,05 h) consomme \(2000 \times 0{,}05 = 100\) Wh = 0,1 kWh, soit environ 2 centimes.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Définitions</h4>
+  <ul>
+    <li>Puissance instantanée : \(p(t) = u(t)\,i(t)\), en watts (W).</li>
+    <li>Énergie sur \([t_i ; t_f]\) : \(W = \displaystyle\int_{t_i}^{t_f} p(t)\,\d t\), en joules (J).</li>
+    <li>Puissance moyenne : \(\langle P\rangle = \dfrac{W}{t_f - t_i}\).</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>En régime continu</h4>
+  \[P = UI = RI^2 = \frac{U^2}{R}\]
+  <p><strong>Conservation de l'énergie</strong> : la puissance fournie par les générateurs = la somme des puissances consommées par les récepteurs. Les résistances transforment l'énergie électrique en <strong>chaleur</strong> (effet Joule).</p>
+</div>
+
+<div class="exemple">
+  <h4>Vérifier la conservation</h4>
+  <div class="enonce"><p>\(E = 12\) V alimente \(R_1 = 4\ \Omega\) et \(R_2 = 2\ \Omega\) en série. Puissance de chaque résistance et du générateur.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Courant :</b> \(I = \dfrac{12}{4 + 2} = 2\) A.</li>
+      <li><b>Résistances :</b> \(P_1 = 4 \times 2^2 = 16\) W, \(P_2 = 2 \times 2^2 = 8\) W.</li>
+      <li><b>Générateur :</b> \(P = EI = 24\) W.</li>
+    </ol>
+    <p class="res">\(16 + 8 = 24\) W ✔. Choisir \(RI^2\) quand le courant est connu, \(U^2/R\) quand c'est la tension (ex. résistances en parallèle).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Valeur efficace</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Le « 230 V » de la prise est une valeur <strong>efficace</strong> : c'est la tension continue qui chaufferait un radiateur autant que la tension alternative. Le vrai maximum est \(230 \times \sqrt2 \approx 325\) V.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Définition</h4>
+  <p>La valeur efficace d'une tension variable est la tension continue qui donnerait <strong>la même puissance moyenne</strong> dans une résistance. Pour une sinusoïde :</p>
+  \[U_{eff} = \frac{U_m}{\sqrt2} \qquad I_{eff} = \frac{I_m}{\sqrt2}\]
+  <p>On écrit donc souvent \(u(t) = U_{eff}\sqrt2\cos(\omega t + \varphi)\). Le 230 V du secteur est une valeur efficace (amplitude ≈ 325 V).</p>
+</div>
+
+<div class="bloc astuce">
+  <h4>Pourquoi le √2</h4>
+  <p>\(p(t) = \dfrac{U_m^2\cos^2(\omega t)}{R}\) et \(\cos^2 x = \dfrac{1 + \cos 2x}{2}\) : la moyenne de \(\cos 2x\) est nulle, donc \(\langle P\rangle = \dfrac{U_m^2}{2R} = \dfrac{(U_m/\sqrt2)^2}{R}\).</p>
+</div>
+</section>
+
+<section>
+<h2>Puissances en régime sinusoïdal</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Image du <strong>verre de bière</strong> : la puissance <strong>active</strong> P (W) est la bière, ce qui sert vraiment (chaleur, mouvement). La puissance <strong>réactive</strong> Q (VAr) est la mousse : elle fait des allers-retours entre la source et les bobines/condensateurs sans être consommée. La puissance <strong>apparente</strong> S (VA) est le verre entier : \(S^2 = P^2 + Q^2\).</p>
+</div>
+
+<p>Pour un dipôle avec \(u = U_{eff}\sqrt2\cos(\omega t + \varphi)\) et \(i = I_{eff}\sqrt2\cos(\omega t)\) (\(\varphi\) = avance de u sur i = \(\arg\underline Z\)) :</p>
+
+<div class="tableau"><table>
+  <tr><th>Puissance</th><th>Formule</th><th>Unité</th><th>Sens</th></tr>
+  <tr><td>Active (moyenne)</td><td>\(P = U_{eff}I_{eff}\cos\varphi\)</td><td>W</td><td>réellement consommée</td></tr>
+  <tr><td>Réactive</td><td>\(Q = U_{eff}I_{eff}\sin\varphi\)</td><td>VAr</td><td>échangée avec L et C, rendue en moyenne</td></tr>
+  <tr><td>Apparente</td><td>\(S = U_{eff}I_{eff} = \sqrt{P^2 + Q^2}\)</td><td>VA</td><td>ce que le générateur doit pouvoir fournir</td></tr>
+  <tr><td>Complexe</td><td>\(\underline S = P + \j Q = \underline U_{eff}\,\underline I_{eff}^{*}\)</td><td>—</td><td>\(\underline I^*\) = conjugué</td></tr>
+</table></div>
+<p>\(\cos\varphi\) est le <strong>facteur de puissance</strong>.</p>
+
+<div class="bloc prop">
+  <h4>Formule la plus pratique</h4>
+  \[\underline S = \underline Z\,I_{eff}^2 \quad\Longrightarrow\quad P = \text{Re}(\underline Z)\,I_{eff}^2 \qquad Q = \text{Im}(\underline Z)\,I_{eff}^2\]
+  <ul>
+    <li>Résistance : \(P = RI_{eff}^2\), \(Q = 0\).</li>
+    <li>Bobine : \(P = 0\), \(Q = L\omega I_{eff}^2 &gt; 0\).</li>
+    <li>Condensateur : \(P = 0\), \(Q = -\dfrac{I_{eff}^2}{C\omega} &lt; 0\).</li>
+  </ul>
+  <p>Seules les résistances consomment de la puissance active.</p>
+</div>
+
+<div class="exemple">
+  <h4>Une charge inductive sur le secteur</h4>
+  <div class="enonce"><p>Une charge \(\underline Z = 30 + 40\j\ \Omega\) est branchée sous \(U_{eff} = 230\) V. Calculer \(I_{eff}\), \(\cos\varphi\), P, Q, S.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Module :</b> \(|\underline Z| = \sqrt{30^2 + 40^2} = 50\ \Omega\), donc \(I_{eff} = \dfrac{230}{50} = 4{,}6\) A.</li>
+      <li><b>Facteur de puissance :</b> \(\cos\varphi = \dfrac{R}{|\underline Z|} = \dfrac{30}{50} = 0{,}6\) (et \(\sin\varphi = 0{,}8\)).</li>
+      <li><b>Puissances :</b> \(S = 230 \times 4{,}6 = 1058\) VA ; \(P = S\cos\varphi \approx 635\) W ; \(Q = S\sin\varphi \approx 846\) VAr.</li>
+      <li><b>Vérification :</b> \(P = RI_{eff}^2 = 30 \times 4{,}6^2 \approx 635\) W ✔ ; \(Q = 40 \times 4{,}6^2 \approx 846\) VAr ✔.</li>
+    </ol>
+    <p class="res">Q &gt; 0 : la charge est inductive. Le réseau doit fournir 1058 VA pour seulement 635 W utiles.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD4 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD4 · Ex. 1</span>Trois résistances en parallèle en continu</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p12-1.png" alt="Trois résistances en parallèle"></figure>
+    <p>\(E = 10\) V, \(R_1 = 120\ \Omega\), \(R_2 = 80\ \Omega\), \(R_3 = 200\ \Omega\). 1) Puissance de chaque résistance. 2) Puissance de la source via \(R_{eq}\). 3) Conservation ? Forme de l'énergie dissipée ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>En parallèle, chacune est sous E = 10 V</b> → \(P = \dfrac{E^2}{R}\) : \(P_1 = \dfrac{100}{120} \approx 0{,}833\) W, \(P_2 = \dfrac{100}{80} = 1{,}25\) W, \(P_3 = \dfrac{100}{200} = 0{,}5\) W.</li>
+      <li><b>Résistance équivalente :</b> \(\dfrac1{R_{eq}} = \dfrac1{120} + \dfrac1{80} + \dfrac1{200} \approx 0{,}02583\) ⟹ \(R_{eq} \approx 38{,}7\ \Omega\) ; \(P = \dfrac{E^2}{R_{eq}} \approx 2{,}58\) W.</li>
+      <li><b>Bilan :</b> \(0{,}833 + 1{,}25 + 0{,}5 \approx 2{,}58\) W = puissance de la source ✔. L'énergie est conservée et dissipée en <strong>chaleur</strong> (effet Joule).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD4 · Ex. 2</span>Puissance d'un réseau de résistances</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p12-2.png" alt="Réseau de résistances"></figure>
+    <p>\(E = 15\) V, \(R_1 = 100\ \Omega\), \(R_2 = 200\ \Omega\), \(R_3 = 100\ \Omega\), \(R_4 = 200\ \Omega\). 1) Puissance de chaque résistance. 2) Puissance du générateur via \(R_{eq}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>\(R_{eq}\) :</b> \(R_3 + R_4 = 300\ \Omega\) ; \(\parallel R_2\) : \(\dfrac{200 \times 300}{500} = 120\ \Omega\) ; \(+ R_1\) : \(R_{eq} = 220\ \Omega\).</li>
+      <li><b>Courant total</b> (dans \(R_1\)) : \(I = \dfrac{15}{220} \approx 68{,}2\) mA ⟹ \(P_1 = R_1I^2 \approx 0{,}465\) W.</li>
+      <li><b>Tension sur \(R_2\)</b> : \(U_2 = 120 \times I \approx 8{,}18\) V ⟹ \(P_2 = \dfrac{U_2^2}{R_2} \approx 0{,}335\) W.</li>
+      <li><b>Branche \(R_3 + R_4\)</b> : \(I_3 = \dfrac{8{,}18}{300} \approx 27{,}3\) mA ⟹ \(P_3 = 100 \times I_3^2 \approx 0{,}074\) W et \(P_4 = 200 \times I_3^2 \approx 0{,}149\) W.</li>
+      <li><b>Générateur :</b> \(P = \dfrac{E^2}{R_{eq}} = \dfrac{225}{220} \approx 1{,}023\) W.</li>
+    </ol>
+    <p class="res">\(0{,}465 + 0{,}335 + 0{,}074 + 0{,}149 \approx 1{,}023\) W ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD4 · Ex. 3</span>Puissance d'un circuit RC</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p12-3.png" alt="Circuit RC"></figure>
+    <p>\(e(t) = E_{eff}\sqrt2\cos(\omega t)\). 1) \(i(t)\). 2) \(p(t)\) et \(\langle P\rangle\) dans R. 3) \(\underline S\) du dipôle AB, P. 4) Q et S.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Courant :</b> \(\underline I = \dfrac{\underline E}{R + \frac1{\j C\omega}} = \dfrac{\j C\omega}{1 + \j RC\omega}\underline E\). Valeur efficace \(I_{eff} = \dfrac{E_{eff}C\omega}{\sqrt{1 + R^2C^2\omega^2}}\), phase \(\varphi_i = \dfrac\pi2 - \arctan(RC\omega)\) : \(i(t) = I_{eff}\sqrt2\cos(\omega t + \varphi_i)\).</li>
+      <li><b>Dans R :</b> \(p(t) = Ri^2 = 2RI_{eff}^2\cos^2(\omega t + \varphi_i) = RI_{eff}^2\left[1 + \cos(2\omega t + 2\varphi_i)\right]\). La moyenne du cosinus est nulle :
+        \[\langle P\rangle = RI_{eff}^2 = \frac{RE_{eff}^2C^2\omega^2}{1 + R^2C^2\omega^2}\]</li>
+      <li><b>Puissance complexe :</b> \(\underline S = \underline Z\,I_{eff}^2 = \left(R - \dfrac{\j}{C\omega}\right)I_{eff}^2\), donc \(P = RI_{eff}^2\) = la puissance moyenne de R (le condensateur ne consomme rien).</li>
+      <li><b>Réactive et apparente :</b> \(Q = -\dfrac{I_{eff}^2}{C\omega} &lt; 0\) (circuit capacitif) ; \(S = E_{eff}I_{eff} = \dfrac{E_{eff}^2C\omega}{\sqrt{1 + R^2C^2\omega^2}}\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD4 · Ex. 4</span>Puissance d'un circuit RL</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p13-1.png" alt="Circuit RL"></figure>
+    <p>Mêmes questions avec une bobine.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Courant :</b> \(\underline I = \dfrac{\underline E}{R + \j L\omega}\) : \(I_{eff} = \dfrac{E_{eff}}{\sqrt{R^2 + L^2\omega^2}}\), \(\varphi_i = -\arctan\dfrac{L\omega}{R}\) (le courant est en retard).</li>
+      <li><b>Dans R :</b> \(p(t) = RI_{eff}^2\left[1 + \cos(2\omega t + 2\varphi_i)\right]\), \(\langle P\rangle = RI_{eff}^2 = \dfrac{RE_{eff}^2}{R^2 + L^2\omega^2}\).</li>
+      <li><b>Complexe :</b> \(\underline S = (R + \j L\omega)I_{eff}^2\) ⟹ \(P = RI_{eff}^2\) (identique à la puissance de R).</li>
+      <li><b>Réactive et apparente :</b> \(Q = L\omega I_{eff}^2 = \dfrac{L\omega E_{eff}^2}{R^2 + L^2\omega^2} &gt; 0\) (inductif) ; \(S = E_{eff}I_{eff} = \dfrac{E_{eff}^2}{\sqrt{R^2 + L^2\omega^2}}\). On vérifie \(S^2 = P^2 + Q^2\).</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'électricité du 17/12/2025, 1 h 50, calculatrice autorisée. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="puissances-en-regime-sinusoidal valeur-efficace" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex2 B ♦</span>Transport d'énergie : Thévenin complexe et puissance reçue par \(R_0\)</summary>
+  <div class="enonce"><p>Une centrale (source \(\underline E\)) alimente un récepteur \(R_0\) à travers une ligne : \(R\) et \(L\) en série, puis un condensateur \(C\) en parallèle sur \(R_0\). On remplace tout ce qui est à gauche de \(R_0\) par un générateur de Thévenin \((\underline E_{th}, Z_{th})\).</p><p>7) Exprimer \(Z_{th}\) et \(\underline E_{th}\). 8) En déduire la tension \(\underline U\) aux bornes de \(R_0\). 9) Montrer que la puissance consommée par \(R_0\) vaut \(P = \frac{R_0}{[R_0(1 - LC\omega^2) + R]^2 + (R_0RC + L)^2\omega^2}E^2\). 10) Que se passe-t-il à haute fréquence ? Par quoi est consommée toute la puissance ?</p></div>
+  <div class="indices" hidden>
+    <p>Thévenin vu de \(R_0\) : \(\underline E_{th}\) = tension aux bornes de \(C\) quand \(R_0\) est enlevée (pont diviseur) ; \(Z_{th}\) = impédance vue des bornes, source éteinte (\(\underline E\) remplacée par un fil).</p>
+    <p>Source éteinte : \((R + jL\omega)\) se retrouve en parallèle avec \(Z_C\). Deux impédances en parallèle : \(\frac{Z_1Z_2}{Z_1 + Z_2}\).</p>
+    <p>Ensuite, simple pont diviseur : \(\underline U = \underline E_{th}\frac{R_0}{R_0 + Z_{th}}\). Les dénominateurs \(1 - LC\omega^2 + jRC\omega\) se simplifient.</p>
+    <p>Puissance moyenne dans une résistance : \(P = \frac{U_{eff}^2}{R_0}\) ; ici, avec \(E\) en valeur efficace, \(P = \frac{|\underline U|^2}{R_0}\).</p>
+    <p>Seules les résistances consomment une puissance moyenne ; une bobine ou un condensateur idéal stocke puis rend l'énergie (puissance active nulle).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une centrale alimente un récepteur \(R_0\) par une ligne (\(R\), \(L\)) avec un condensateur \(C\) en parallèle sur le récepteur. On remplace tout ce qui est à gauche de \(R_0\) par un Thévenin complexe, puis on calcule la tension et la puissance reçue par \(R_0\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Thévenin en complexe : \(\underline E_{th}\) = tension à vide (pont diviseur, \(R_0\) enlevée), \(Z_{th}\) = impédance vue, source éteinte. Ensuite pont diviseur entre \(Z_{th}\) et \(R_0\), puis \(P = \frac{|\underline U|^2}{R_0}\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Impédances \(Z_L\), \(Z_C\) ; association parallèle \(\frac{Z_1Z_2}{Z_1 + Z_2}\) ; \(|a + jb|^2 = a^2 + b^2\) ; puissance active reçue par une résistance.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>7) \(\underline E_{th}\).</b> Sans \(R_0\), \(R\), \(L\) et \(C\) sont en série : \(\underline E_{th} = \underline E\frac{Z_C}{R + jL\omega + Z_C} = \frac{\underline E}{1 - LC\omega^2 + jRC\omega}\).</li>
+      <li><b>7) \(Z_{th}\).</b> Source éteinte : \((R + jL\omega) \parallel Z_C\). \(Z_{th} = \frac{(R + jL\omega)Z_C}{R + jL\omega + Z_C} = \frac{R + jL\omega}{1 - LC\omega^2 + jRC\omega}\) (en multipliant haut et bas par \(jC\omega\)).</li>
+      <li><b>8)</b> On note \(D = 1 - LC\omega^2 + jRC\omega\). \(R_0 + Z_{th} = \frac{R_0D + R + jL\omega}D\). \(\underline U = \frac{\underline E}D \cdot \frac{R_0D}{R_0D + R + jL\omega} = \frac{R_0\underline E}{R_0(1 - LC\omega^2) + R + j(R_0RC + L)\omega}\).</li>
+      <li><b>9)</b> \(|\underline U|^2 = \frac{R_0^2E^2}{[R_0(1 - LC\omega^2) + R]^2 + (R_0RC + L)^2\omega^2}\), et \(P = \frac{|\underline U|^2}{R_0}\) donne la formule demandée. (Vérifié numériquement avec des valeurs au hasard : le calcul direct et la formule coïncident.)</li>
+      <li><b>10)</b> \(\omega \to +\infty\) : le dénominateur se comporte comme \(R_0^2L^2C^2\omega^4\), donc \(P \to 0\). Le condensateur court-circuite le récepteur : \(R_0\) ne reçoit plus rien. La seule résistance encore parcourue par du courant est celle de la ligne, \(R\) (\(L\) et \(C\) ont une puissance active nulle) : toute la puissance active fournie est perdue dans la ligne.</li>
+    </ol>
+    <p class="res">\(\underline E_{th} = \frac{\underline E}{1 - LC\omega^2 + jRC\omega}\), \(Z_{th} = \frac{R + jL\omega}{1 - LC\omega^2 + jRC\omega}\) ; \(\underline U = \frac{R_0\underline E}{R_0(1 - LC\omega^2) + R + j(R_0RC + L)\omega}\) ; à haute fréquence \(P \to 0\), la puissance est dissipée dans la résistance de la ligne.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">En régime sinusoïdal, avec les impédances complexes, le circuit est linéaire : les théorèmes du continu (Thévenin, pont diviseur) restent vrais, à condition de calculer avec des nombres complexes.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Mettre \(R_0\) dans le Thévenin : c'est la charge.</li><li>Oublier le carré du module dans \(P\).</li><li>Mélanger amplitude et valeur efficace : avec des amplitudes, il faudrait \(P = \frac{|\underline U|^2}{2R_0}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Puissance reçue par une charge : Thévenin → \(\underline U = \underline E_{th}\frac{R_0}{R_0 + Z_{th}}\) → \(P = \frac{|\underline U|^2}{R_0}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">En \(\omega = 0\) la formule donne \(P = \frac{R_0}{(R_0 + R)^2}E^2\) : c'est le cas continu, où \(C\) est un interrupteur ouvert et \(L\) un fil, donc un simple pont diviseur entre \(R\) et \(R_0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Cas continu (\(\omega = 0\)) avec \(E = 10\) V, \(R = 1\ \Omega\), \(R_0 = 9\ \Omega\). Puissance reçue par \(R_0\) et puissance perdue dans la ligne ? <i>Réponses :</i> \(P = \frac{9}{10^2} \times 100 = 9\) W ; \(I = \frac{10}{10} = 1\) A, pertes \(RI^2 = 1\) W.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité classé « 2024-2025 » sur Ef'Réussite (copie datée du 18/01/2024), 1 h 50. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="puissances-en-regime-sinusoidal valeur-efficace" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex3 ♦</span>Alimentation d'une usine : facteur de puissance et condensateur de relèvement</summary>
+  <div class="enonce"><p>Une usine est modélisée par \(R\) en série avec \(L\), alimentée par \(e(t) = E_{eff}\sqrt2\cos(\omega t)\). On note \(i(t) = I_0\cos(\omega t - \varphi)\).</p><p>1) Amplitude \(E_0\) de \(e(t)\) ? 2) Impédance complexe de l'usine ? 3) Par pont diviseur, tension complexe \(\underline U\) aux bornes de \(R\). 4) Amplitude \(I_0\) ? 5) Déphasage \(\varphi\) ? 6) Facteur de puissance (A.N. : \(R = 1\ \text{m}\Omega\), \(L = 10\ \mu\)H, \(f = 50\) Hz ; valeurs fictives). 7) (Bonus) Montrer que \(P = \frac{R}{R^2 + L^2\omega^2}E_{eff}^2\). 8) A.N. de \(P\) au dixième de MW, avec \(E_{eff} = 230\) V.</p><p>Le fournisseur exige un facteur de puissance &gt; 0,9 : on ajoute un condensateur \(C\) en parallèle sur l'usine. 9) Impédance complexe du circuit ? 10) On pose \(R = 0\) : pour quelle \(\omega\) l'impédance diverge-t-elle ? Nom du phénomène et de la fréquence associée ? 11) Montrer que \(\varphi = \arctan\frac{L\omega}R - \arctan\frac{RC\omega}{1 - LC\omega^2}\). 12) (Bonus) Trouver \(C\) pour que le facteur de puissance vaille 1.</p></div>
+  <div class="indices" hidden>
+    <p>Amplitude = valeur efficace × \(\sqrt2\). Impédances : \(R\), \(jL\omega\), \(\frac1{jC\omega}\).</p>
+    <p>\(I_0 = \frac{E_0}{|Z|}\) ; le déphasage du courant par rapport à la tension est \(\varphi = \arg Z\) (positif : le courant est en retard).</p>
+    <p>Facteur de puissance \(\cos\varphi\) ; puissance active \(P = E_{eff}I_{eff}\cos\varphi\), avec \(\cos(\arctan x) = \frac1{\sqrt{1 + x^2}}\).</p>
+    <p>Deux impédances en parallèle : \(\frac{Z_1Z_2}{Z_1 + Z_2}\). Argument d'un quotient = arg(haut) − arg(bas).</p>
+    <p>Facteur de puissance 1 ⇔ \(\varphi = 0\) ⇔ le haut et le bas de \(Z\) ont le même argument.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une usine modélisée par \(R\) en série avec \(L\). On calcule son impédance, le courant, le déphasage, le facteur de puissance et la puissance, puis on ajoute un condensateur en parallèle pour relever le facteur de puissance.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Impédances complexes : \(\varphi = \arg Z\), \(\cos\varphi\) facteur de puissance, \(P = E_{eff}I_{eff}\cos\varphi\). Avec le condensateur : impédance de deux branches en parallèle, puis argument d'un quotient.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(E_0 = E_{eff}\sqrt2\) ; module et argument de \(R + jL\omega\) ; \(\arg\frac{z_1}{z_2} = \arg z_1 - \arg z_2\) ; résonance d'un circuit LC, \(\omega_0 = \frac1{\sqrt{LC}}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1)</b> \(E_0 = E_{eff}\sqrt2\). <b>2)</b> \(Z = R + jL\omega\). <b>3)</b> \(\underline U = \underline E\frac R{R + jL\omega}\).</li>
+      <li><b>4)</b> \(I_0 = \frac{E_0}{|Z|} = \frac{E_0}{\sqrt{R^2 + L^2\omega^2}}\). <b>5)</b> \(\varphi = \arg(R + jL\omega) = \arctan\frac{L\omega}R\).</li>
+      <li><b>6)</b> \(\cos\varphi = \frac R{\sqrt{R^2 + L^2\omega^2}}\). A.N. : \(L\omega = 10^{-5} \times 2\pi \times 50 \approx 3{,}14 \times 10^{-3}\ \Omega\) ; \(\cos\varphi = \frac{10^{-3}}{\sqrt{10^{-6} + 9{,}87 \times 10^{-6}}} \approx 0{,}30\).</li>
+      <li><b>7)</b> \(P = E_{eff}I_{eff}\cos\varphi = E_{eff} \cdot \frac{E_{eff}}{\sqrt{R^2 + L^2\omega^2}} \cdot \frac R{\sqrt{R^2 + L^2\omega^2}} = \frac{R\,E_{eff}^2}{R^2 + L^2\omega^2}\).</li>
+      <li><b>8)</b> \(P = \frac{10^{-3} \times 230^2}{1{,}087 \times 10^{-5}} \approx 4{,}9 \times 10^6\) W, soit 4,9 MW.</li>
+      <li><b>9)</b> \(Z_{tot} = \frac{(R + jL\omega)\frac1{jC\omega}}{R + jL\omega + \frac1{jC\omega}} = \frac{R + jL\omega}{1 - LC\omega^2 + jRC\omega}\).</li>
+      <li><b>10)</b> \(R = 0\) : \(Z_{tot} = \frac{jL\omega}{1 - LC\omega^2}\), infinie pour \(\omega_0 = \frac1{\sqrt{LC}}\). C'est la résonance (ici du circuit LC parallèle, appelé circuit bouchon : aucun courant n'est tiré) ; \(f_0 = \frac1{2\pi\sqrt{LC}}\) est la fréquence de résonance.</li>
+      <li><b>11)</b> \(\varphi = \arg Z_{tot} = \arg(R + jL\omega) - \arg(1 - LC\omega^2 + jRC\omega) = \arctan\frac{L\omega}R - \arctan\frac{RC\omega}{1 - LC\omega^2}\) (pour \(1 - LC\omega^2 &gt; 0\)).</li>
+      <li><b>12)</b> \(\cos\varphi = 1\) ⇔ \(\varphi = 0\) ⇔ \(\frac{L\omega}R = \frac{RC\omega}{1 - LC\omega^2}\) ⇔ \(L(1 - LC\omega^2) = R^2C\) ⇔ \(C = \frac L{R^2 + L^2\omega^2}\). A.N. : \(C = \frac{10^{-5}}{1{,}087 \times 10^{-5}} \approx 0{,}92\) F (énorme, mais les valeurs sont fictives). Le corrigé officiel trouve la même formule par un calcul plus long (développement de \(\cos(a - b)\)).</li>
+    </ol>
+    <p class="res">\(\cos\varphi = \frac R{\sqrt{R^2 + L^2\omega^2}} \approx 0{,}30\) ; \(P = \frac{RE_{eff}^2}{R^2 + L^2\omega^2} \approx 4{,}9\) MW ; résonance en \(\omega_0 = \frac1{\sqrt{LC}}\) ; \(C = \frac L{R^2 + L^2\omega^2} \approx 0{,}92\) F.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La bobine consomme de la puissance réactive, ce qui déphase le courant et oblige le réseau à fournir plus de courant pour la même puissance utile. Le condensateur fournit cette puissance réactive sur place : le courant tiré au réseau se remet en phase avec la tension.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Utiliser l'amplitude \(E_0\) au lieu de \(E_{eff}\) dans \(P = E_{eff}I_{eff}\cos\varphi\) (résultat deux fois trop grand).</li><li>Additionner les arguments d'un quotient au lieu de les soustraire.</li><li>Écrire \(\arctan\frac{RC\omega}{1 - LC\omega^2}\) sans vérifier que \(1 - LC\omega^2 &gt; 0\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Relèvement du facteur de puissance : on choisit \(C\) pour annuler la partie imaginaire de l'admittance totale ; pour une charge \(R + jL\omega\), cela donne \(C = \frac{L}{R^2 + L^2\omega^2}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Avec les valeurs de l'énoncé, on a vérifié par calcul que \(C \approx 0{,}92\) F annule bien le déphasage (\(\varphi \approx 0\)). Ordre de grandeur : \(\cos\varphi \approx 0{,}30 &lt; 0{,}9\), le relèvement est bien nécessaire.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">À 50 Hz, une charge a \(R = 3\ \Omega\) et \(L\omega = 4\ \Omega\). Facteur de puissance ? Quel \(C\) en parallèle le ramène à 1 ? <i>Réponses :</i> \(|Z| = 5\ \Omega\), \(\cos\varphi = \frac35 = 0{,}6\). Admittance \(\frac{1}{3 + 4j} = \frac{3 - 4j}{25}\) : partie imaginaire \(-0{,}16\) S, donc \(C\omega = 0{,}16\), \(C = \frac{0{,}16}{100\pi} \approx 509\) µF.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité du 13 janvier 2024 (Ef'Réussite), 1 h 50. Corrections rédigées pour ce site à partir du sujet, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="puissances-en-regime-sinusoidal valeur-efficace" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex4 ♦</span>Puissance d'un circuit R en série avec C ∥ L</summary>
+  <div class="enonce"><p>Un générateur \(e(t) = E_0\cos(\omega t)\) alimente \(R\) en série avec un condensateur \(C\) en parallèle avec une bobine \(L\). Le courant dans \(R\) est \(i(t) = I_0\cos(\omega t - \varphi)\).</p><p>1) Tension efficace \(E_{eff}\) du générateur ? 2) Impédance complexe du dipôle \(R\) + \((C \parallel L)\). 3) Montrer que \(I_0 = \frac{1 - LC\omega^2}{\sqrt{R^2(1 - LC\omega^2)^2 + L^2\omega^2}}E_0\). 4) Déphasage \(\varphi\). 5) Pour quelle \(\omega_0\) ce courant s'annule-t-il ? Nom du phénomène ? 6) (Bonus) Puissances active \(P_a\) et réactive \(P_r\).</p></div>
+  <div class="indices" hidden>
+    <p>Signal sinusoïdal d'amplitude \(E_0\) : valeur efficace \(\frac{E_0}{\sqrt2}\).</p>
+    <p>Impédances : \(\underline{Z_L} = jL\omega\), \(\underline{Z_C} = \frac1{jC\omega}\). En parallèle, on additionne les admittances \(\frac1{\underline Z}\).</p>
+    <p>Amplitude : \(I_0 = \frac{E_0}{|\underline Z|}\) ; et \(|a + jb| = \sqrt{a^2 + b^2}\), \(\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\).</p>
+    <p>Si \(\underline i = \frac{\underline e}{\underline Z}\), le courant est en retard de \(\varphi = \arg\underline Z\) ; avec \(\operatorname{Re}\underline Z > 0\) : \(\varphi = \arctan\frac{\operatorname{Im}\underline Z}{\operatorname{Re}\underline Z}\).</p>
+    <p>Puissances : \(P = E_{eff}I_{eff}\cos\varphi\), \(Q = E_{eff}I_{eff}\sin\varphi\) ; avec \(I_{eff} = \frac{I_0}{\sqrt2}\), \(\cos\varphi = \frac{\operatorname{Re}\underline Z}{|\underline Z|}\), \(\sin\varphi = \frac{\operatorname{Im}\underline Z}{|\underline Z|}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> \(E_{eff} = \frac{E_0}{\sqrt2}\).</li>
+      <li><b>2) \(C \parallel L\).</b> \(\frac1{\underline{Z_{p}}} = jC\omega + \frac1{jL\omega} = \frac{jC\omega \cdot jL\omega + 1}{jL\omega} = \frac{1 - LC\omega^2}{jL\omega}\), donc \(\underline{Z_{p}} = \frac{jL\omega}{1 - LC\omega^2}\).</li>
+      <li>Avec \(R\) en série : \(\underline Z = R + \frac{jL\omega}{1 - LC\omega^2} = \frac{R(1 - LC\omega^2) + jL\omega}{1 - LC\omega^2}\).</li>
+      <li><b>3)</b> \(I_0 = \frac{E_0}{|\underline Z|} = E_0\frac{|1 - LC\omega^2|}{\sqrt{R^2(1 - LC\omega^2)^2 + L^2\omega^2}}\). Pour \(\omega < \frac1{\sqrt{LC}}\), \(1 - LC\omega^2 > 0\) et on retrouve la formule de l'énoncé (sinon, il faut la valeur absolue : une amplitude est positive).</li>
+      <li><b>4)</b> \(\operatorname{Re}\underline Z = R > 0\) et \(\operatorname{Im}\underline Z = \frac{L\omega}{1 - LC\omega^2}\), donc \(\varphi = \arctan\frac{L\omega}{R(1 - LC\omega^2)}\).</li>
+      <li><b>5)</b> \(I_0 = 0 \iff 1 - LC\omega^2 = 0 \iff \omega_0 = \frac1{\sqrt{LC}}\). Le dipôle \(C \parallel L\) a alors une impédance infinie : c'est l'<b>antirésonance</b> (circuit « bouchon »).</li>
+      <li><b>6) Active.</b> \(P_a = E_{eff}I_{eff}\cos\varphi = \frac{E_0I_0}2\cdot\frac{R}{|\underline Z|}\). Or \(\frac{I_0}{|\underline Z|}\cdot E_0 = I_0^2\), donc \(P_a = \frac{RI_0^2}2 = \frac{RE_0^2(1 - LC\omega^2)^2}{2[R^2(1 - LC\omega^2)^2 + L^2\omega^2]}\) (seule \(R\) consomme).</li>
+      <li><b>Réactive.</b> \(P_r = \frac{I_0^2}2\operatorname{Im}\underline Z = \frac{E_0^2L\omega(1 - LC\omega^2)}{2[R^2(1 - LC\omega^2)^2 + L^2\omega^2]}\) : positive (inductif) si \(\omega < \omega_0\), négative (capacitif) si \(\omega > \omega_0\).</li>
+      <li><b>Contrôle numérique.</b> \(R = 10\ \Omega\), \(L = 10\) mH, \(C = 100\ \mu\)F, \(\omega = 700\) rad/s, \(E_0 = 5\) V : \(I_0 \approx 0{,}294\) A, \(\varphi \approx 0{,}94\) rad, \(P_a \approx 0{,}433\) W, \(P_r \approx 0{,}595\) var, identiques à \(\frac12\underline E\,\underline I^*\).</li>
+    </ol>
+    <p class="res">\(\underline Z = R + \frac{jL\omega}{1 - LC\omega^2}\), \(\varphi = \arctan\frac{L\omega}{R(1 - LC\omega^2)}\), \(\omega_0 = \frac1{\sqrt{LC}}\) (antirésonance), \(P_a = \frac{RI_0^2}2\), \(P_r = \frac{I_0^2}2\cdot\frac{L\omega}{1 - LC\omega^2}\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>Continu</h4><p>\(P = UI = RI^2 = U^2/R\). Fournie = consommée.</p></div>
+  <div class="bloc def"><h4>Efficace</h4><p>\(U_{eff} = U_m/\sqrt2\).</p></div>
+  <div class="bloc prop"><h4>Sinusoïdal</h4><p>\(P = UI\cos\varphi\) (W), \(Q = UI\sin\varphi\) (VAr), \(S = UI\) (VA), \(S^2 = P^2 + Q^2\).</p></div>
+  <div class="bloc methode"><h4>Raccourci</h4><p>\(\underline S = \underline Z I_{eff}^2\) : P = Re(Z)·I², Q = Im(Z)·I².</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Mélanger amplitudes et valeurs efficaces (facteur 2 sur P) ; croire qu'un condensateur consomme de la puissance active.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 4 — Tableaux (1D et 2D)</title>
+<meta name="description" content="Déclaration, parcours, taille logique, insertion, suppression, recherche, dichotomie, matrices — CM3 + TD4 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM3 (parties 1–2) + TD4 · version simple</p>
+  <h1>Tableaux (1D et 2D)</h1>
+  <ul class="objectifs">
+    <li>Déclarer, initialiser, remplir et afficher un tableau.</li>
+    <li>Distinguer taille physique et taille logique.</li>
+    <li>Insérer et supprimer une valeur en décalant les cases.</li>
+    <li>Écrire les parcours classiques : somme, minimum, recherche, comptage, tri vérifié.</li>
+    <li>Manipuler une matrice avec deux boucles imbriquées.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Le tableau 1D</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un tableau, c'est une <strong>rangée de casiers numérotés</strong> (1, 2, 3…), tous du même type. Au lieu de 30 variables <code>note1</code>, <code>note2</code>… on a un seul tableau <code>notes</code>, et <code>notes[5]</code> est la 5<sup>e</sup> note.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Définition</h4>
+  <p>Un <strong>tableau</strong> regroupe plusieurs valeurs <strong>de même type</strong> sous un seul nom. Chaque case a un <strong>indice</strong> (sa position, <strong>à partir de 1</strong>) et un <strong>contenu</strong> (la valeur). Les cases sont rangées les unes après les autres en mémoire.</p>
+</div>
+
+<div class="cote">
+<pre class="algo">(* Déclaration : nom[taille] *)
+Variables :
+    moyennes[496] : Tableau de réel
+    Tab1[50], Tab2[32] : Tableau de entier
+
+(* Accès à une case *)
+Tab1[1] ← 3
+Lire(Tab1[2])
+Ecrire(Tab1[i + 1])
+
+(* Initialisation directe *)
+Tab ← {1, 2, -4, 78, 34}</pre>
+<pre class="algo">(* Remplir *)
+Pour i ← 1 à n Faire
+    Ecrire("Valeur ", i, " : ")
+    Lire(Tab[i])
+Fin Pour
+
+(* Afficher *)
+Pour i ← 1 à n Faire
+    Ecrire(Tab[i], " ")
+Fin Pour</pre>
+</div>
+
+<div class="bloc piege">
+  <h4>À ne jamais faire</h4>
+  <ul>
+    <li><code>Lire(Tab)</code> ou <code>Ecrire(Tab)</code> : on lit et on affiche un tableau <strong>case par case</strong>, avec une boucle.</li>
+    <li>Utiliser l'indice 0 ou un indice plus grand que la taille : la case n'existe pas.</li>
+  </ul>
+</div>
+
+<div class="bloc def">
+  <h4>Taille physique et taille logique</h4>
+  <p><strong>Taille physique</strong> = nombre de cases réservées à la déclaration (un maximum). <strong>Taille logique</strong> = nombre de cases réellement remplies. Toujours : <strong>1 ≤ taille logique ≤ taille physique</strong>. Pour passer un tableau en entrée, on donne <strong>le tableau et sa taille logique</strong> <code>n</code>.</p>
+</div>
+
+<div class="exemple">
+  <h4>Saisie sécurisée, somme et maximum</h4>
+  <div class="enonce"><p>Réserver 10 cases, demander combien de valeurs l'utilisateur veut entrer (entre 1 et 10), les lire, puis afficher leur somme et la plus grande.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Saisie de la taille logique :</b> <code>Répéter … Tant que (TLog ≤ 0 OU TLog &gt; TPHY)</code>, pour ne jamais dépasser la taille physique.</li>
+      <li><b>Somme :</b> accumulateur initialisé à 0.</li>
+      <li><b>Maximum :</b> on part de la <strong>première case</strong> (pas de 0 : toutes les valeurs pourraient être négatives), puis on compare avec les suivantes.</li>
+    </ol>
+<pre class="algo">Algorithme somme_et_max
+Constantes :
+    TPHY = 10
+Variables :
+    Tab[TPHY] : Tableau de entier
+    i, TLog, somme, max : entier
+Début
+    Répéter
+        Ecrire("Nombre de valeurs (1 à ", TPHY, ") : ")
+        Lire(TLog)
+    Tant que (TLog ≤ 0 OU TLog &gt; TPHY)
+    Pour i ← 1 à TLog Faire
+        Ecrire("Valeur ", i, " : ")
+        Lire(Tab[i])
+    Fin Pour
+    somme ← 0
+    max ← Tab[1]
+    Pour i ← 1 à TLog Faire
+        somme ← somme + Tab[i]
+        Si (Tab[i] &gt; max) alors
+            max ← Tab[i]
+        Fin Si
+    Fin Pour
+    Ecrire("Somme : ", somme, ", maximum : ", max, "\NL")
+Fin</pre>
+    <p class="res">Saisie 4 puis −3, 8, 2, 8 → somme = 15, maximum = 8.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Insérer et supprimer une valeur</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Comme dans une <strong>file d'attente</strong> : pour faire entrer quelqu'un à la 3<sup>e</sup> place, tous ceux qui sont derrière doivent reculer d'un pas (en commençant par le dernier, sinon on écrase quelqu'un). Pour enlever quelqu'un, ceux de derrière avancent d'un pas.</p>
+</div>
+
+<p>On ne peut pas « créer » une case au milieu : il faut <strong>décaler</strong> les valeurs, puis mettre à jour la taille logique <code>n</code>.</p>
+
+<div class="cote">
+<div class="bloc methode">
+  <h4>Insérer x en position p</h4>
+  <p>Décaler vers la droite <strong>en partant de la fin</strong> (sinon on écrase les valeurs) :</p>
+<pre class="algo">Pour i ← n à p [Pas -1] Faire
+    T[i + 1] ← T[i]
+Fin Pour
+T[p] ← x
+n ← n + 1</pre>
+  <p>Il faut n + 1 ≤ taille physique.</p>
+</div>
+<div class="bloc methode">
+  <h4>Supprimer la case p</h4>
+  <p>Décaler vers la gauche <strong>en partant de p</strong> :</p>
+<pre class="algo">Pour i ← p à n - 1 Faire
+    T[i] ← T[i + 1]
+Fin Pour
+n ← n - 1</pre>
+</div>
+</div>
+
+<div class="exemple">
+  <h4>Insertion pas à pas</h4>
+  <div class="enonce"><p>T = {4, 7, 9}, n = 3. Insérer 5 en position 2.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>i = 3 :</b> T[4] ← T[3] → {4, 7, 9, 9}.</li>
+      <li><b>i = 2 :</b> T[3] ← T[2] → {4, 7, 7, 9}. La case 2 est maintenant « libre » (sa valeur est copiée en 3).</li>
+      <li><b>T[2] ← 5</b> → {4, 5, 7, 9}, puis n ← 4.</li>
+    </ol>
+    <p class="res">{4, 5, 7, 9}, taille logique 4. En décalant de gauche à droite, on aurait obtenu {4, 5, 7, 7} : le 9 aurait été écrasé.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les parcours classiques</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Chercher un mot dans un dictionnaire : on ne lit pas toutes les pages ! On ouvre au milieu, on regarde si le mot est avant ou après, et on recommence dans la bonne moitié. C'est la <strong>dichotomie</strong> (elle marche seulement si le tableau est trié).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Problème</th><th>Boucle</th><th>Idée</th></tr>
+  <tr><td>Somme, moyenne, afficher, transformer chaque case</td><td>Pour (on visite tout)</td><td>accumulateur</td></tr>
+  <tr><td>Minimum / maximum</td><td>Pour</td><td>partir de T[1]</td></tr>
+  <tr><td>Compter les occurrences de x</td><td>Pour</td><td>compteur</td></tr>
+  <tr><td>Chercher si x est présent, vérifier une propriété (croissant, identiques)</td><td><strong>Tant que</strong> (on s'arrête dès qu'on sait)</td><td>drapeau booléen</td></tr>
+  <tr><td>Chercher x dans un tableau <strong>trié</strong></td><td>Tant que</td><td>dichotomie</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Recherche dichotomique</h4>
+  <div class="enonce"><p>T = {1, 3, 5, 7, 9, 11, 13} (trié), chercher x = 11.</p></div>
+  <div class="correction">
+    <p>Idée : regarder la case du <strong>milieu</strong> ; si elle est trop petite, x est à droite ; trop grande, x est à gauche. On divise la zone de recherche par 2 à chaque tour.</p>
+    <div class="tableau"><table class="centre">
+      <tr><th>deb</th><th>fin</th><th>mil = (deb + fin) / 2</th><th>T[mil]</th><th>Décision</th></tr>
+      <tr><td>1</td><td>7</td><td>4</td><td>7</td><td>7 &lt; 11 → deb ← 5</td></tr>
+      <tr><td>5</td><td>7</td><td>6</td><td>11</td><td>trouvé</td></tr>
+    </table></div>
+    <p class="res">Trouvé en 2 comparaisons au lieu de 6 en parcourant depuis le début. Au pire : environ log₂(n) + 1 comparaisons.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les tableaux 2D (matrices)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une matrice, c'est un <strong>tableau à lignes et colonnes</strong>, comme une grille de bataille navale ou un tableur Excel : <code>M[2][3]</code> = ligne 2, colonne 3. Pour tout parcourir, il faut deux boucles : une pour les lignes, une pour les colonnes.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Matrice</h4>
+  <p>Tableau à <strong>lignes</strong> (indice i) et <strong>colonnes</strong> (indice j), toutes les valeurs de même type. Déclaration : <code>mat[nb_lignes][nb_colonnes] : Tableau de type</code>. Accès : <code>mat[i][j]</code> = ligne i, colonne j.</p>
+</div>
+
+<div class="cote">
+<pre class="algo">mat ← {{1, 2, -4},
+       {78, 34, 3}}
+(* mat[2][1] vaut 78 *)</pre>
+<pre class="algo">Pour i ← 1 à nb_lig Faire
+    Pour j ← 1 à nb_col Faire
+        Ecrire(mat[i][j], " ")
+    Fin Pour
+    Ecrire("\NL")    (* fin de ligne *)
+Fin Pour</pre>
+</div>
+
+<div class="exemple">
+  <h4>Somme de chaque ligne d'une matrice</h4>
+  <div class="enonce"><p>mat = {{1, 2, 3}, {4, 5, 6}}. Afficher la somme de chaque ligne.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Boucle externe sur les lignes</b> : pour chaque ligne, on remet la somme à 0.</li>
+      <li><b>Boucle interne sur les colonnes</b> : on additionne les cases de la ligne.</li>
+    </ol>
+<pre class="algo">Pour i ← 1 à 2 Faire
+    s ← 0
+    Pour j ← 1 à 3 Faire
+        s ← s + mat[i][j]
+    Fin Pour
+    Ecrire("Ligne ", i, " : ", s, "\NL")
+Fin Pour</pre>
+    <p class="res">Ligne 1 : 6 ; Ligne 2 : 15. (Si on oublie <code>s ← 0</code> dans la boucle, la ligne 2 afficherait 21.)</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD4 corrigés</h2>
+<p>Convention : afficher les éléments sur une même ligne, séparés par un espace. Un tableau en entrée est donné avec sa taille logique <code>n</code>.</p>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Taille physique, taille logique, ajouts et suppressions</summary>
+  <div class="enonce"><p>Tableau : −12, 11, 13, 12, 23, 10, 21, 15, 32, ?, ?, ?, ?, ? (indices 1 à 14). Puis, à la suite : a) ajouter 15 à la fin ; b) ajouter 10 en 9e position ; c) supprimer la 1re valeur ; d) supprimer la 1re occurrence de 15 ; e) supprimer tous les 10 ; f) supprimer 32.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Taille physique = 14</b> (cases réservées). <b>Taille logique = 9</b> (cases remplies).</li>
+      <li><b>a)</b> {−12, 11, 13, 12, 23, 10, 21, 15, 32, <strong>15</strong>} — n = 10.</li>
+      <li><b>b)</b> on décale 32 et 15 d'un cran à droite : {−12, 11, 13, 12, 23, 10, 21, 15, <strong>10</strong>, 32, 15} — n = 11.</li>
+      <li><b>c)</b> tout se décale à gauche : {11, 13, 12, 23, 10, 21, 15, 10, 32, 15} — n = 10.</li>
+      <li><b>d)</b> le premier 15 est en position 7 : {11, 13, 12, 23, 10, 21, 10, 32, 15} — n = 9.</li>
+      <li><b>e)</b> on enlève les deux 10 : {11, 13, 12, 23, 21, 32, 15} — n = 7.</li>
+      <li><b>f)</b> {11, 13, 12, 23, 21, 15} — n = 6.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Trace de ALGO1 (dièses)</summary>
+  <div class="enonce">
+<pre class="algo">tab ← {3, 2, 1, 1, 2, 3}
+n ← 6
+Pour i ← 1 à n Faire
+    j ← 1
+    Tant que j ≤ tab[i] Faire
+        Ecrire("# ")
+        j ← j + 1
+    Fin Tant que
+    Ecrire("\NL")
+Fin Pour</pre>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Pour chaque case i</b>, la boucle interne fait <code>tab[i]</code> tours, donc affiche tab[i] dièses.</li>
+      <li><b>i = 1 :</b> tab[1] = 3 → j = 1, 2, 3 → « # # # », puis j = 4 &gt; 3 → retour à la ligne. Et ainsi de suite.</li>
+    </ol>
+<pre># # #
+# #
+#
+#
+# #
+# # #</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>Erreurs dans ALGO2 à ALGO5</summary>
+  <div class="enonce">
+    <p>ALGO2 : <code>Pour i ← 0 à n − 1 : Ecrire(tab[i])</code>. ALGO3 : <code>Pour i ← 1 à n : Ecrire(tab[i + 1], " ")</code>. ALGO4 : remplit tab puis <code>Ecrire(tab)</code>. ALGO5 : <code>Pour i ← 1 à n : Si i%2 = 0 Alors Lire(tab[i])</code>.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>ALGO2 :</b> les indices commencent à 1 : tab[0] n'existe pas et tab[6] n'est jamais affiché. → <code>Pour i ← 1 à n</code>. Ajouter aussi un espace : <code>Ecrire(tab[i], " ")</code>.</li>
+      <li><b>ALGO3 :</b> pour i = 6, on lit tab[7] qui n'existe pas, et tab[1] n'est jamais affiché. → <code>Ecrire(tab[i], " ")</code>.</li>
+      <li><b>ALGO4 :</b> on ne peut pas afficher un tableau d'un coup. → une boucle <code>Pour i ← 1 à n Faire Ecrire(tab[i], " ") Fin Pour</code>.</li>
+      <li><b>ALGO5 :</b> seules les cases d'indice pair sont lues ; les cases 1, 3, 5 restent indéterminées. → supprimer le <code>Si</code> et lire toutes les cases.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Afficher les valeurs impaires</summary>
+  <div class="enonce"><p>{1, 2, 3, 4, 5, 6, 7} → 1 3 5 7.</p></div>
+  <div class="correction">
+<pre class="algo">Algorithme afficher_impaires
+Entrées : T : Tableau de entier, n : entier (taille logique)
+Variables :
+    i : entier
+Début
+    Pour i ← 1 à n Faire
+        Si (T[i] % 2 ≠ 0) alors     (* ≠ 0 marche aussi pour les négatifs *)
+            Ecrire(T[i], " ")
+        Fin Si
+    Fin Pour
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5</span>Multiplier chaque valeur par 2</summary>
+  <div class="enonce"><p>{1, 2, 3, 4, 5} → affiche 2, 4, 6, 8, 10, une valeur par ligne.</p></div>
+  <div class="correction">
+    <p>On <strong>modifie</strong> chaque case (<code>T[i] ← T[i] * 2</code>), puis on affiche avec <code>"\NL"</code>.</p>
+<pre class="algo">Algorithme doubler
+Entrées : T : Tableau de entier, n : entier
+Variables :
+    i : entier
+Début
+    Pour i ← 1 à n Faire
+        T[i] ← T[i] * 2
+    Fin Pour
+    Pour i ← 1 à n Faire
+        Ecrire(T[i], "\NL")
+    Fin Pour
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Saisie, somme et moyenne entière</summary>
+  <div class="enonce"><p>Taille physique 20 ; l'utilisateur saisit n ≤ 20 puis les valeurs. Exemple : 5 puis 6, 2, 25, 3, 4 → « Somme : 40, Moyenne : 8 ».</p></div>
+  <div class="correction">
+<pre class="algo">Algorithme somme_moyenne
+Constantes :
+    TPHY = 20
+Variables :
+    T[TPHY] : Tableau de entier
+    n, i, somme : entier
+Début
+    Répéter
+        Ecrire("Nombre de valeurs (1 à 20) : ")
+        Lire(n)
+    Tant que (n ≤ 0 OU n &gt; TPHY)
+    Pour i ← 1 à n Faire
+        Ecrire("Valeur ", i, " : ")
+        Lire(T[i])
+    Fin Pour
+    somme ← 0
+    Pour i ← 1 à n Faire
+        somme ← somme + T[i]
+    Fin Pour
+    Ecrire("Somme : ", somme, ", Moyenne : ", somme / n, "\NL")
+Fin</pre>
+    <p class="res">6 + 2 + 25 + 3 + 4 = 40 ; 40 / 5 = 8 (division entière).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7</span>Minimum d'un tableau</summary>
+  <div class="enonce"><p>Saisie 5 puis {6, 2, 0, −1, 4} → « Le minimum est −1 ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Initialiser avec la première case</b> : <code>min ← T[1]</code> (et non 0, qui serait faux si toutes les valeurs sont positives).</li>
+      <li><b>Comparer avec les cases 2 à n</b> ; garder la plus petite.</li>
+    </ol>
+<pre class="algo">(* après la saisie de n et de T, comme à l'exercice 6 *)
+min ← T[1]
+Pour i ← 2 à n Faire
+    Si (T[i] &lt; min) alors
+        min ← T[i]
+    Fin Si
+Fin Pour
+Ecrire("Le minimum est ", min, "\NL")</pre>
+    <p class="res">min : 6 → 2 → 0 → −1 → −1. Affiche « Le minimum est −1 ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>Deux tableaux identiques ?</summary>
+  <div class="enonce"><p>Entrées : A (taille n), B (taille m). « Les tableaux sont identiques » ou « … différents ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Tailles différentes</b> → forcément différents.</li>
+      <li><b>Sinon</b>, on compare case par case et on s'arrête à la première différence → Tant que + drapeau.</li>
+    </ol>
+<pre class="algo">Algorithme identiques
+Entrées : A, B : Tableau de entier, n, m : entier
+Variables :
+    i : entier
+    egaux : booléen
+Début
+    egaux ← (n = m)
+    i ← 1
+    Tant que (egaux = Vrai ET i ≤ n) Faire
+        Si (A[i] ≠ B[i]) alors
+            egaux ← Faux
+        Fin Si
+        i ← i + 1
+    Fin Tant que
+    Si (egaux = Vrai) alors
+        Ecrire("Les tableaux sont identiques")
+    Sinon
+        Ecrire("Les tableaux sont différents")
+    Fin Si
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Tableau croissant ?</summary>
+  <div class="enonce"><p>{1, 2, 3, 4, 5} → « Croissant » ; {5, 4, 3, 2, 1} → « Non croissant ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Croissant</b> ⟺ chaque case est ≤ la suivante : T[i] ≤ T[i + 1] pour i de 1 à <strong>n − 1</strong> (pas n : T[n + 1] n'existe pas).</li>
+      <li><b>Dès qu'on trouve T[i] &gt; T[i + 1]</b>, ce n'est pas croissant : on arrête.</li>
+    </ol>
+<pre class="algo">croissant ← Vrai
+i ← 1
+Tant que (croissant = Vrai ET i ≤ n - 1) Faire
+    Si (T[i] &gt; T[i + 1]) alors
+        croissant ← Faux
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (croissant = Vrai) alors
+    Ecrire("Croissant")
+Sinon
+    Ecrire("Non croissant")
+Fin Si</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10</span>Recherche de x (Présent / Absent)</summary>
+  <div class="enonce"><p>{1, 5, 3, 9, 7} : x = 3 → Présent ; x = 6 → Absent. Nombre maximal de comparaisons ?</p></div>
+  <div class="correction">
+    <p>On ne sait pas à l'avance combien de cases il faudra regarder (on s'arrête quand on trouve) → <strong>Tant que</strong>.</p>
+<pre class="algo">trouve ← Faux
+i ← 1
+Tant que (trouve = Faux ET i ≤ n) Faire
+    Si (T[i] = x) alors
+        trouve ← Vrai
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (trouve = Vrai) alors
+    Ecrire("Présent")
+Sinon
+    Ecrire("Absent")
+Fin Si</pre>
+    <p class="res">Au pire (x absent, ou en dernière position) : <strong>n comparaisons</strong>. Pour x = 3 : 3 comparaisons (1, 5, 3).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11</span>Nombre d'occurrences de x</summary>
+  <div class="enonce"><p>{1, 0, 1, 0, 0}, x = 0 → « La valeur 0 possède 3 occurrences » ; x = 2 → « Absent ».</p></div>
+  <div class="correction">
+    <p>Ici il faut tout parcourir (on compte) → <strong>Pour</strong> + compteur.</p>
+<pre class="algo">cpt ← 0
+Pour i ← 1 à n Faire
+    Si (T[i] = x) alors
+        cpt ← cpt + 1
+    Fin Si
+Fin Pour
+Si (cpt = 0) alors
+    Ecrire("Absent")
+Sinon
+    Ecrire("La valeur ", x, " possède ", cpt, " occurrences")
+Fin Si</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 12</span>Positions des occurrences de x</summary>
+  <div class="enonce"><p>{1, 0, 1, 0, 0}, x = 0 → « 2 4 5 » ; x = 2 → « Absent ».</p></div>
+  <div class="correction">
+    <p>On affiche l'<strong>indice</strong> i (pas la valeur T[i]) et on retient si on a trouvé au moins une fois.</p>
+<pre class="algo">present ← Faux
+Pour i ← 1 à n Faire
+    Si (T[i] = x) alors
+        Ecrire(i, " ")
+        present ← Vrai
+    Fin Si
+Fin Pour
+Si (present = Faux) alors
+    Ecrire("Absent")
+Fin Si</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 13</span>Rotation à gauche</summary>
+  <div class="enonce"><p>{1, 2, 3, 4, 5} → 2 3 4 5 1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Sauvegarder T[1]</b>, sinon il sera écrasé.</li>
+      <li><b>Décaler vers la gauche</b> : T[i] ← T[i + 1] pour i de 1 à n − 1 (on avance de gauche à droite : chaque valeur est lue avant d'être écrasée).</li>
+      <li><b>Mettre l'ancien T[1] à la fin.</b></li>
+    </ol>
+<pre class="algo">tmp ← T[1]
+Pour i ← 1 à n - 1 Faire
+    T[i] ← T[i + 1]
+Fin Pour
+T[n] ← tmp
+Pour i ← 1 à n Faire
+    Ecrire(T[i], " ")
+Fin Pour</pre>
+    <p class="res">tmp = 1 ; {2, 3, 4, 5, 5} ; T[5] ← 1 → {2, 3, 4, 5, 1}.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 14</span>Recherche dans un tableau trié (dichotomie)</summary>
+  <div class="enonce"><p>T trié par ordre croissant. {1, 3, 5, 7, 9} : x = 3 → Présent ; x = 6 → Absent. Nombre maximal de comparaisons ?</p></div>
+  <div class="correction">
+<pre class="algo">Algorithme recherche_dichotomique
+Entrées : T : Tableau de entier, n, x : entier
+Variables :
+    deb, fin, mil : entier
+    trouve : booléen
+Début
+    deb ← 1
+    fin ← n
+    trouve ← Faux
+    Tant que (deb ≤ fin ET trouve = Faux) Faire
+        mil ← (deb + fin) / 2
+        Si (T[mil] = x) alors
+            trouve ← Vrai
+        Sinon
+            Si (T[mil] &lt; x) alors
+                deb ← mil + 1      (* x est à droite *)
+            Sinon
+                fin ← mil - 1      (* x est à gauche *)
+            Fin Si
+        Fin Si
+    Fin Tant que
+    Si (trouve = Vrai) alors
+        Ecrire("Présent")
+    Sinon
+        Ecrire("Absent")
+    Fin Si
+Fin</pre>
+    <ol class="etapes">
+      <li><b>x = 3 :</b> deb = 1, fin = 5, mil = 3 : T[3] = 5 &gt; 3 → fin = 2 ; mil = 1 : T[1] = 1 &lt; 3 → deb = 2 ; mil = 2 : T[2] = 3 → <strong>Présent</strong>.</li>
+      <li><b>x = 6 :</b> mil = 3 : 5 &lt; 6 → deb = 4 ; mil = 4 : 7 &gt; 6 → fin = 3 ; deb &gt; fin → <strong>Absent</strong>.</li>
+    </ol>
+    <p class="res">Chaque tour divise la zone par 2 : au plus ⌊log₂ n⌋ + 1 tours (3 pour n = 5, 10 pour n = 1000), contre n pour une recherche simple.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 15</span>Rotation à droite</summary>
+  <div class="enonce"><p>{1, 2, 3, 4, 5} → 5 1 2 3 4.</p></div>
+  <div class="correction">
+    <p>Même idée que la rotation à gauche, mais on sauvegarde T[n] et on décale vers la droite <strong>en partant de la fin</strong>.</p>
+<pre class="algo">tmp ← T[n]
+Pour i ← n à 2 [Pas -1] Faire
+    T[i] ← T[i - 1]
+Fin Pour
+T[1] ← tmp</pre>
+    <p class="res">tmp = 5 ; {1, 1, 2, 3, 4} ; T[1] ← 5 → {5, 1, 2, 3, 4}. En partant du début, on aurait recopié 1 partout.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 16</span>Début de la plus longue suite de 0</summary>
+  <div class="enonce"><p>T ne contient que des 0 et des 1 (au moins un 0). {0, 0, 0} → 1 ; {1, 0, 0, 0, 1, 0, 0, 0, 0, 1} → 6.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Longueur courante</b> <code>lg</code> : +1 sur un 0, remise à 0 sur un 1.</li>
+      <li><b>Record</b> : si lg dépasse la meilleure longueur, on la mémorise avec son début : <code>i − lg + 1</code>.</li>
+    </ol>
+<pre class="algo">lg ← 0
+meilleure ← 0
+debut ← 0
+Pour i ← 1 à n Faire
+    Si (T[i] = 0) alors
+        lg ← lg + 1
+        Si (lg &gt; meilleure) alors
+            meilleure ← lg
+            debut ← i - lg + 1
+        Fin Si
+    Sinon
+        lg ← 0
+    Fin Si
+Fin Pour
+Ecrire(debut)</pre>
+    <p class="res">{1, 0, 0, 0, 1, 0, 0, 0, 0, 1} : première suite en 2 (longueur 3), puis en i = 9 lg = 4 &gt; 3 → debut = 9 − 4 + 1 = 6.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 17</span>Intersection, concaténation, fusion</summary>
+  <div class="enonce"><p>A (taille n), B (taille m), n + m ≤ 1000. (a) C = valeurs communes. (b) C = A suivi de B. (c) A et B triés : C = fusion triée.</p></div>
+  <div class="correction">
+    <p><strong>(a) Intersection</strong> : pour chaque A[i], on cherche s'il est dans B.</p>
+<pre class="algo">k ← 0                         (* taille logique de C *)
+Pour i ← 1 à n Faire
+    j ← 1
+    trouve ← Faux
+    Tant que (j ≤ m ET trouve = Faux) Faire
+        Si (A[i] = B[j]) alors
+            trouve ← Vrai
+        Fin Si
+        j ← j + 1
+    Fin Tant que
+    Si (trouve = Vrai) alors
+        k ← k + 1
+        C[k] ← A[i]
+    Fin Si
+Fin Pour</pre>
+    <p><strong>(b) Concaténation</strong> : B[j] va dans la case n + j.</p>
+<pre class="algo">Pour i ← 1 à n Faire
+    C[i] ← A[i]
+Fin Pour
+Pour j ← 1 à m Faire
+    C[n + j] ← B[j]
+Fin Pour
+(* taille logique de C : n + m *)</pre>
+    <p><strong>(c) Fusion</strong> : deux « curseurs » i (dans A) et j (dans B) ; on prend toujours le plus petit des deux, puis on recopie ce qui reste.</p>
+<pre class="algo">i ← 1
+j ← 1
+k ← 1
+Tant que (i ≤ n ET j ≤ m) Faire
+    Si (A[i] ≤ B[j]) alors
+        C[k] ← A[i]
+        i ← i + 1
+    Sinon
+        C[k] ← B[j]
+        j ← j + 1
+    Fin Si
+    k ← k + 1
+Fin Tant que
+Tant que (i ≤ n) Faire        (* reste de A *)
+    C[k] ← A[i]
+    i ← i + 1
+    k ← k + 1
+Fin Tant que
+Tant que (j ≤ m) Faire        (* reste de B *)
+    C[k] ← B[j]
+    j ← j + 1
+    k ← k + 1
+Fin Tant que</pre>
+    <p class="res">A = {1, 3, 5}, B = {2, 4, 6} : on prend 1 (A), 2 (B), 3 (A), 4 (B), 5 (A), puis A est fini → on recopie 6 → {1, 2, 3, 4, 5, 6}.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Tableau</h4><p><code>T[taille] : Tableau de type</code>, indices de 1 à n, accès <code>T[i]</code>, parcours obligatoire avec une boucle.</p></div>
+  <div class="bloc prop"><h4>Tailles</h4><p>1 ≤ taille logique ≤ taille physique. Un tableau en entrée vient toujours avec sa taille logique.</p></div>
+  <div class="bloc methode"><h4>Insérer / supprimer</h4><p>Insérer : décaler à droite en partant de la fin, n + 1. Supprimer : décaler à gauche depuis p, n − 1.</p></div>
+  <div class="bloc methode"><h4>Choisir la boucle</h4><p>Tout visiter → Pour. S'arrêter dès qu'on sait → Tant que + drapeau. Tableau trié → dichotomie.</p></div>
+  <div class="bloc def"><h4>Matrice</h4><p><code>M[i][j]</code> : ligne i, colonne j. Deux boucles imbriquées, <code>"\NL"</code> après chaque ligne.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Indice 0 ou &gt; n ; min initialisé à 0 ; T[i + 1] avec i = n ; décalage dans le mauvais sens.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

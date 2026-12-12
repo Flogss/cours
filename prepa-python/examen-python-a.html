@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examen blanc de Python — sujet A</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="examen">
+<div class="prepa-page">
+<nav class="prepa-nav"></nav>
+<main class="examen" data-exam="python-a" data-duree="35">
+<section class="ex-intro">
+  <header class="chap">
+    <p class="surtitre">Examen blanc · Python · sujet A</p>
+    <h1>Examen blanc de Python</h1>
+  </header>
+  <div class="carte">
+    <p><b>Durée : 35 minutes.</b> Barème : <span class="bareme-total">20</span> points.</p>
+    <ul>
+      <li>Partie A — QCM : 14 questions, 1 point chacune, une seule bonne réponse, pas de points négatifs.</li>
+      <li>Partie B — Deux petits programmes à écrire (3 points chacun).</li>
+    </ul>
+    <p class="doux petit-texte">Sujet d'entraînement construit pour ce site à partir des CM1 à CM3 (sans fichiers ni turtle), comme annoncé par la coordinatrice ; ce n'est pas un sujet officiel. Toutes les réponses ont été vérifiées en exécutant le code.</p>
+    <p>Le chronomètre continue si tu fermes la page ; tes réponses sont sauvegardées.</p>
+    <div class="btns"><button type="button" class="btn ex-commencer">Commencer (35 min)</button><a class="btn sec" href="examens.html">Retour aux examens</a></div>
+    <div class="ex-historique"></div>
+  </div>
+</section>
+<section class="ex-bilan" hidden></section>
+<section class="ex-sujet" hidden>
+<div class="ex-barre"></div>
+<article class="ex-exo">
+<h2>Partie A — QCM <span class="pts-exo"></span></h2>
+<p>Une seule bonne réponse par question. Pas de points négatifs : réponds à tout.</p>
+<div class="ex-q" data-q="1" data-type="qcm" data-rep="b" data-chap="p1" data-notion="p1-operateurs" data-methode="// = quotient, % = reste.">
+  <div class="q-tete"><span><b>1.</b> Qu'affiche <code>print(7 // 2 + 7 % 2)</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-1" value="a"> 3.5</label><label><input type="radio" name="py-1" value="b"> 4</label><label><input type="radio" name="py-1" value="c"> 3</label><label><input type="radio" name="py-1" value="d"> 1</label></div>
+  <div class="ex-corr"><p class="rappel-ex">// donne le quotient entier, % le reste.</p><p>7 // 2 = 3 et 7 % 2 = 1 : 3 + 1 = 4.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+<div class="ex-q" data-q="2" data-type="qcm" data-rep="c" data-chap="p1" data-notion="p1-io" data-methode="input renvoie toujours un str.">
+  <div class="q-tete"><span><b>2.</b> <code>x = input(&quot;Âge : &quot;)</code> et l'utilisateur tape 12. Quel est le type de x ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-2" value="a"> int</label><label><input type="radio" name="py-2" value="b"> float</label><label><input type="radio" name="py-2" value="c"> str</label><label><input type="radio" name="py-2" value="d"> bool</label></div>
+  <div class="ex-corr"><p class="rappel-ex">input renvoie toujours une chaîne (str).</p><p>Pour un entier, il faut <code>int(input())</code>.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="3" data-type="qcm" data-rep="b" data-chap="p1" data-notion="p1-operateurs" data-methode="* répète une chaîne, + colle.">
+  <div class="q-tete"><span><b>3.</b> Qu'affiche <code>print(&quot;ab&quot; * 2 + &quot;c&quot;)</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-3" value="a"> ab2c</label><label><input type="radio" name="py-3" value="b"> ababc</label><label><input type="radio" name="py-3" value="c"> abcabc</label><label><input type="radio" name="py-3" value="d"> une erreur</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Sur les chaînes : * répète, + colle.</p><p>"ab" * 2 = "abab", puis + "c".</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+<div class="ex-q" data-q="4" data-type="qcm" data-rep="a" data-chap="p1" data-notion="p1-boucles" data-methode="range(a, b, pas) s&#x27;arrête avant b.">
+  <div class="q-tete"><span><b>4.</b> Qu'affiche ce code ?<pre class="python">for i in range(1, 8, 3):
+    print(i, end=&quot; &quot;)</pre></span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-4" value="a"> 1 4 7</label><label><input type="radio" name="py-4" value="b"> 1 4 7 10</label><label><input type="radio" name="py-4" value="c"> 1 3 5 7</label><label><input type="radio" name="py-4" value="d"> 3 6</label></div>
+  <div class="ex-corr"><p class="rappel-ex">range(a, b, pas) : de a à b − 1, de pas en pas.</p><p>1, 4, 7 ; 10 dépasse 8.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : a</li></ul></div>
+</div>
+<div class="ex-q" data-q="5" data-type="qcm" data-rep="b" data-chap="p2" data-notion="p2-listes" data-methode="L[-1] = dernier, L[-2] = avant-dernier.">
+  <div class="q-tete"><span><b>5.</b> <code>L = [10, 20, 30, 40]</code>. Qu'affiche <code>print(L[-2])</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-5" value="a"> 20</label><label><input type="radio" name="py-5" value="b"> 30</label><label><input type="radio" name="py-5" value="c"> 40</label><label><input type="radio" name="py-5" value="d"> une erreur</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Indices négatifs : −1 = dernier, −2 = avant-dernier.</p><p>L[-2] = 30.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+<div class="ex-q" data-q="6" data-type="qcm" data-rep="c" data-chap="p2" data-notion="p2-listes" data-methode="L[n:p] = indices n à p − 1.">
+  <div class="q-tete"><span><b>6.</b> <code>L = [5, 6, 7, 8, 9]</code>. Qu'affiche <code>print(L[1:3])</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-6" value="a"> [5, 6, 7]</label><label><input type="radio" name="py-6" value="b"> [6, 7, 8]</label><label><input type="radio" name="py-6" value="c"> [6, 7]</label><label><input type="radio" name="py-6" value="d"> [5, 6]</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Tranche L[n:p] : indices n à p − 1.</p><p>Indices 1 et 2 : [6, 7].</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="7" data-type="qcm" data-rep="b" data-chap="p2" data-notion="p2-listes" data-methode="append ajoute à la fin, del supprime.">
+  <div class="q-tete"><span><b>7.</b> Qu'affiche ce code ?<pre class="python">L = [1, 2, 3]
+L.append(4)
+del L[0]
+print(len(L))</pre></span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-7" value="a"> 2</label><label><input type="radio" name="py-7" value="b"> 3</label><label><input type="radio" name="py-7" value="c"> 4</label><label><input type="radio" name="py-7" value="d"> 5</label></div>
+  <div class="ex-corr"><p class="rappel-ex">append : +1 élément ; del : −1 élément.</p><p>[1, 2, 3, 4] puis [2, 3, 4] : 3 éléments.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+<div class="ex-q" data-q="8" data-type="qcm" data-rep="c" data-chap="p2" data-notion="p2-chaines" data-methode="Une chaîne ne se modifie pas.">
+  <div class="q-tete"><span><b>8.</b> Que fait ce code ?<pre class="python">s = &quot;chat&quot;
+s[0] = &quot;C&quot;
+print(s)</pre></span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-8" value="a"> affiche Chat</label><label><input type="radio" name="py-8" value="b"> affiche chat</label><label><input type="radio" name="py-8" value="c"> provoque une erreur (TypeError)</label><label><input type="radio" name="py-8" value="d"> affiche C</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Les chaînes sont non modifiables : s[i] = … est interdit.</p><p>Il fallait <code>s = &quot;C&quot; + s[1:]</code>.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="9" data-type="qcm" data-rep="a" data-chap="p2" data-notion="p2-chaines" data-methode="ord donne le code, chr le caractère.">
+  <div class="q-tete"><span><b>9.</b> Qu'affiche <code>print(chr(ord(&quot;a&quot;) + 2))</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-9" value="a"> c</label><label><input type="radio" name="py-9" value="b"> b</label><label><input type="radio" name="py-9" value="c"> 99</label><label><input type="radio" name="py-9" value="d"> C</label></div>
+  <div class="ex-corr"><p class="rappel-ex">ord("a") = 97 ; chr(code) donne le caractère.</p><p>97 + 2 = 99 = "c".</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : a</li></ul></div>
+</div>
+<div class="ex-q" data-q="10" data-type="qcm" data-rep="c" data-chap="p2" data-notion="p2-listes2d" data-methode="M[i][j] = ligne i, colonne j.">
+  <div class="q-tete"><span><b>10.</b> <code>M = [[1, 2], [3, 4], [5, 6]]</code>. Qu'affiche <code>print(M[2][0])</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-10" value="a"> 2</label><label><input type="radio" name="py-10" value="b"> 3</label><label><input type="radio" name="py-10" value="c"> 5</label><label><input type="radio" name="py-10" value="d"> 6</label></div>
+  <div class="ex-corr"><p class="rappel-ex">M[i][j] : d'abord la ligne i, puis la colonne j.</p><p>Ligne 2 = [5, 6], colonne 0 = 5.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="11" data-type="qcm" data-rep="b" data-chap="p3" data-notion="p3-format" data-methode="{:.2f} = 2 chiffres après la virgule.">
+  <div class="q-tete"><span><b>11.</b> Qu'affiche <code>print(&quot;{:.2f}&quot;.format(3.14159))</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-11" value="a"> 3.1</label><label><input type="radio" name="py-11" value="b"> 3.14</label><label><input type="radio" name="py-11" value="c"> 3.15</label><label><input type="radio" name="py-11" value="d"> 3.14159</label></div>
+  <div class="ex-corr"><p class="rappel-ex">{:.2f} : nombre à virgule avec 2 décimales (arrondi).</p><p>3.14159 → 3.14.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+<div class="ex-q" data-q="12" data-type="qcm" data-rep="a" data-chap="p3" data-notion="p3-format" data-methode="round arrondit, int coupe.">
+  <div class="q-tete"><span><b>12.</b> Qu'affiche <code>print(round(2.718, 1), int(2.718))</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-12" value="a"> 2.7 2</label><label><input type="radio" name="py-12" value="b"> 3 3</label><label><input type="radio" name="py-12" value="c"> 2.7 3</label><label><input type="radio" name="py-12" value="d"> 2.8 2</label></div>
+  <div class="ex-corr"><p class="rappel-ex">round(x, n) arrondit à n décimales ; int(x) coupe la partie décimale.</p><p>2.718 arrondi à 1 décimale : 2.7 ; int coupe : 2.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : a</li></ul></div>
+</div>
+<div class="ex-q" data-q="13" data-type="qcm" data-rep="c" data-chap="p3" data-notion="p3-modules" data-methode="import math → math.sqrt.">
+  <div class="q-tete"><span><b>13.</b> Lequel de ces programmes affiche 5.0 sans erreur ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-13" value="a"> <code>import math</code> puis <code>print(sqrt(25))</code></label><label><input type="radio" name="py-13" value="b"> <code>from math import sqrt</code> puis <code>print(math.sqrt(25))</code></label><label><input type="radio" name="py-13" value="c"> <code>import math</code> puis <code>print(math.sqrt(25))</code></label><label><input type="radio" name="py-13" value="d"> <code>print(math.sqrt(25))</code> sans import</label></div>
+  <div class="ex-corr"><p class="rappel-ex">import math : on écrit math.sqrt ; from math import sqrt : on écrit sqrt.</p><p>a) et d) : NameError ; b) : math n'est pas défini (seul sqrt a été importé).</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="14" data-type="qcm" data-rep="b" data-chap="p3" data-notion="p3-modules" data-methode="randint(a, b) inclut b.">
+  <div class="q-tete"><span><b>14.</b> Après <code>import random</code>, quelles valeurs peut donner <code>random.randint(1, 3)</code> ?</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="py-14" value="a"> 1 ou 2</label><label><input type="radio" name="py-14" value="b"> 1, 2 ou 3</label><label><input type="radio" name="py-14" value="c"> 0, 1 ou 2</label><label><input type="radio" name="py-14" value="d"> un réel entre 1 et 3</label></div>
+  <div class="ex-corr"><p class="rappel-ex">randint(a, b) : un entier entre a et b, les deux inclus.</p><p>Ne pas confondre avec randrange(1, 3), qui donne 1 ou 2.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Partie B — Programmes à écrire <span class="pts-exo"></span></h2>
+<p>Écris le programme sur ta feuille, puis coche la grille à la correction.</p>
+<div class="ex-q" data-q="15" data-type="libre" data-chap="p1" data-notion="p1-boucles" data-methode="range(3, n + 1, 3) pour inclure n ; end=&quot; &quot;.">
+  <div class="q-tete"><span><b>15.</b> (3 points) Écrire un programme qui lit un entier n et affiche sur <b>une seule ligne</b> les multiples de 3 de 3 à n (n compris s'il est multiple de 3). Exemple : n = 10 → 3 6 9</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">range(a, b, pas) s'arrête à b − 1 ; print(…, end=" ") reste sur la ligne.</p><pre class="python">n = int(input(&quot;n = &quot;))
+for i in range(3, n + 1, 3):
+    print(i, end=&quot; &quot;)
+print()</pre><p>Avec n = 10 :</p><pre class="sortie">n = 10
+3 6 9 </pre><ul class="grille-pts"><li data-pts="0.5">Saisie avec int(input())</li><li data-pts="1">Boucle range(3, n + 1, 3) (ou un test i % 3 == 0)</li><li data-pts="1">Affichage sur une ligne avec end</li><li data-pts="0.5">n inclus (borne n + 1)</li></ul></div>
+</div>
+<div class="ex-q" data-q="16" data-type="libre" data-chap="p3" data-notion="p3-format" data-methode="somme / len(notes) ; &quot;{:.2f}&quot;.format(…) ; un compteur.">
+  <div class="q-tete"><span><b>16.</b> (3 points) La liste <code>notes = [12.5, 8, 15.25, 9.75]</code> est déjà remplie. Écrire un programme qui affiche la moyenne avec <b>2 chiffres après la virgule</b> (avec format), puis le nombre de notes supérieures ou égales à 10.</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Moyenne = somme / nombre ; {:.2f} pour 2 décimales ; compteur : nb = 0 puis nb += 1.</p><pre class="python">notes = [12.5, 8, 15.25, 9.75]
+somme = 0
+nb = 0
+for x in notes:
+    somme += x
+    if x &gt;= 10:
+        nb += 1
+moyenne = somme / len(notes)
+print(&quot;Moyenne : {:.2f}&quot;.format(moyenne))
+print(nb, &quot;notes au moins égales à 10&quot;)</pre><pre class="sortie">Moyenne : 11.38
+2 notes au moins égales à 10</pre><ul class="grille-pts"><li data-pts="1">Somme correcte divisée par len(notes)</li><li data-pts="1">Affichage avec "{:.2f}".format(…)</li><li data-pts="1">Compteur des notes ≥ 10 juste</li></ul></div>
+</div>
+</article>
+
+</section>
+</main>
+</div>
+</body>
+</html>

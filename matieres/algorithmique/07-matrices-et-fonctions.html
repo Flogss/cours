@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 7 — Matrices et fonctions</title>
+<meta name="description" content="Parcours de matrices, diagonales, lignes, colonnes, transposée, produit, carré magique — TD7 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM3 + CM4 · TD7 · version simple</p>
+  <h1>Matrices et fonctions</h1>
+  <ul class="objectifs">
+    <li>Parcourir une matrice : tout, une ligne, une colonne, une diagonale.</li>
+    <li>Passer une matrice à une fonction avec ses tailles n et m.</li>
+    <li>Remplir une matrice résultat en paramètre modifié (transposée, produit).</li>
+    <li>Combiner plusieurs fonctions pour résoudre un problème (carré magique).</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Les parcours à connaître</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Dans une grille n × n : une <strong>ligne</strong> i, c'est i fixe et j qui bouge ; une <strong>colonne</strong> j, c'est j fixe et i qui bouge ; la <strong>diagonale</strong>, ce sont les cases où i = j (1,1), (2,2), (3,3)… ; l'<strong>anti-diagonale</strong>, celles où i + j = n + 1.</p>
+</div>
+
+<p>Pour une matrice M de n lignes et m colonnes (indices i pour les lignes, j pour les colonnes) :</p>
+
+<div class="tableau"><table>
+  <tr><th>On veut…</th><th>Cases visitées</th><th>Boucles</th></tr>
+  <tr><td>toute la matrice</td><td>M[i][j]</td><td>i de 1 à n, puis j de 1 à m (imbriquées)</td></tr>
+  <tr><td>la ligne i</td><td>M[i][j], i fixé</td><td>une boucle sur j</td></tr>
+  <tr><td>la colonne j</td><td>M[i][j], j fixé</td><td>une boucle sur i</td></tr>
+  <tr><td>la diagonale principale (matrice n × n)</td><td>M[i][i]</td><td>une boucle sur i</td></tr>
+  <tr><td>la diagonale secondaire (anti-diagonale)</td><td>M[i][n − i + 1]</td><td>une boucle sur i</td></tr>
+  <tr><td>la transposée</td><td>T[j][i] ← M[i][j]</td><td>deux boucles</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Diagonales d'un carré 3 × 3</h4>
+  <div class="enonce"><p>M = {{4, 9, 2}, {3, 5, 7}, {8, 1, 6}}. Calculer la somme de la diagonale principale et de la diagonale secondaire.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Principale</b> : M[1][1] + M[2][2] + M[3][3] = 4 + 5 + 6 = 15.</li>
+      <li><b>Secondaire</b> : pour i = 1, 2, 3, la colonne est n − i + 1 = 3, 2, 1 → M[1][3] + M[2][2] + M[3][1] = 2 + 5 + 8 = 15.</li>
+    </ol>
+    <p class="res">15 et 15. Les lignes (4 + 9 + 2, 3 + 5 + 7, 8 + 1 + 6) et les colonnes valent aussi 15 : c'est un carré magique (voir exercice 11).</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Pièges</h4>
+  <ul>
+    <li><code>Ecrire(mat[i])</code> ou <code>Ecrire(mat)</code> : interdit, il faut une boucle par dimension.</li>
+    <li>Inverser les indices : <code>mat[j][i]</code> au lieu de <code>mat[i][j]</code> sort de la matrice si elle n'est pas carrée.</li>
+    <li>Oublier <code>Ecrire("\NL")</code> après chaque ligne.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD7 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Sorties de algo1 à algo4</summary>
+  <div class="enonce"><p>mat = {{4, 9, 2}, {3, 5, 7}, {8, 1, 6}}, li = co = 3. algo1 : double boucle, Ecrire(mat[i][j], " ") sans \NL. algo2 : idem avec Ecrire("\NL") après chaque ligne. algo3 : Ecrire(mat[i][i], " "). algo4 : j ← li − i + 1 ; Ecrire(mat[i][j], " ").</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>algo1</b> : toutes les valeurs, ligne après ligne, sur une seule ligne : <code>4 9 2 3 5 7 8 1 6 </code></li>
+      <li><b>algo2</b> : un retour à la ligne après chaque ligne :
+<pre>4 9 2
+3 5 7
+8 1 6</pre></li>
+      <li><b>algo3</b> : diagonale principale : <code>4 5 6 </code></li>
+      <li><b>algo4</b> : j = 3, 2, 1 → diagonale secondaire : <code>2 5 8 </code></li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Erreurs dans algo5, algo6, algo7</summary>
+  <div class="enonce"><p>algo5 : <code>Pour i ← 1 à li : Ecrire(mat[i])</code>. algo6 : mat[2][3], li = 2, co = 3, <code>Pour i ← 1 à li, Pour j ← 1 à co : Lire(mat[j][i])</code>. algo7 : mat = {{4, 9, 2}, {3, 5, 7}}, li = 2, co = 3, <code>Pour i ← 1 à co, Pour j ← 1 à li : Ecrire(mat[i][j])</code>.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>algo5 :</b> on ne peut pas afficher une ligne entière d'un coup. → ajouter une boucle <code>Pour j ← 1 à co</code> avec <code>Ecrire(mat[i][j], " ")</code>, et <code>Ecrire("\NL")</code> après.</li>
+      <li><b>algo6 :</b> indices inversés : avec j jusqu'à 3, <code>mat[3][i]</code> n'existe pas (2 lignes). → <code>Lire(mat[i][j])</code>.</li>
+      <li><b>algo7 :</b> bornes inversées : i va jusqu'à co = 3 alors qu'il n'y a que 2 lignes. → <code>Pour i ← 1 à li</code> puis <code>Pour j ← 1 à co</code>. Ajouter aussi <code>" "</code> et <code>"\NL"</code> pour un affichage lisible.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>Procédure affiche_mat</summary>
+  <div class="enonce"><p>Écrire une procédure <code>affiche_mat</code> qui prend une matrice n × m et ses tailles n et m, et affiche ses éléments : ceux d'une même ligne séparés par un espace, une ligne par ligne de la matrice. Exemple : <code>affiche_mat({{1, 2, 3}, {4, 5, 6}}, 2, 3)</code> affiche « 1 2 3 » puis « 4 5 6 ».</p></div>
+  <div class="correction">
+<pre class="algo">Procédure affiche_mat(mat : tableau de entier, n : entier, m : entier)
+Paramètres copiés : mat, n, m
+Paramètres modifiés : aucun
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            Ecrire(mat[i][j], " ")
+        Fin Pour
+        Ecrire("\NL")
+    Fin Pour
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Fonction somme_mat</summary>
+  <div class="enonce"><p>somme_mat({{1, 2, 3}, {4, 5, 6}}, 2, 3) = 21.</p></div>
+  <div class="correction">
+<pre class="algo">Fonction somme_mat(mat : tableau de entier, n : entier, m : entier) → entier
+Paramètres copiés : mat, n, m
+Paramètres modifiés : aucun
+Variables locales :
+    i, j, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            s ← s + mat[i][j]
+        Fin Pour
+    Fin Pour
+    Retourner s
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5–6</span>somme_diag et somme_anti_diag</summary>
+  <div class="enonce"><p>Matrice carrée n × n. {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}} : diagonale 1 + 5 + 9 = 15 ; anti-diagonale 3 + 5 + 7 = 15.</p></div>
+  <div class="correction">
+    <p>Une seule boucle suffit : sur la diagonale, la colonne se déduit de la ligne.</p>
+<div class="cote">
+<pre class="algo">Fonction somme_diag(M : tableau de entier, n : entier) → entier
+Paramètres copiés : M, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + M[i][i]
+    Fin Pour
+    Retourner s
+Fin</pre>
+<pre class="algo">Fonction somme_anti_diag(M : tableau de entier, n : entier) → entier
+Paramètres copiés : M, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + M[i][n - i + 1]
+    Fin Pour
+    Retourner s
+Fin</pre>
+</div>
+    <p class="res">Identité {{1,0,0},{0,1,0},{0,0,1}} : diagonale = 3, anti-diagonale = 0 + 1 + 0 = 1.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7–8</span>somme_ligne et somme_colonne</summary>
+  <div class="enonce"><p>somme_ligne({{1, 2, 3}, {4, 5, 6}}, 2, 3, 2) = 15 ; somme_colonne(…, 2, 3, 2) = 2 + 5 = 7.</p></div>
+  <div class="correction">
+<div class="cote">
+<pre class="algo">Fonction somme_ligne(M : tableau de entier, n : entier, m : entier, i : entier) → entier
+Paramètres copiés : M, n, m, i
+Paramètres modifiés : aucun
+Variables locales :
+    j, s : entier
+Début
+    s ← 0
+    Pour j ← 1 à m Faire        (* i fixé *)
+        s ← s + M[i][j]
+    Fin Pour
+    Retourner s
+Fin</pre>
+<pre class="algo">Fonction somme_colonne(M : tableau de entier, n : entier, m : entier, j : entier) → entier
+Paramètres copiés : M, n, m, j
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire        (* j fixé *)
+        s ← s + M[i][j]
+    Fin Pour
+    Retourner s
+Fin</pre>
+</div>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Transposée</summary>
+  <div class="enonce"><p>{{1, 2, 3}, {4, 5, 6}} (2 × 3) → {{1, 4}, {2, 5}, {3, 6}} (3 × 2).</p></div>
+  <div class="correction">
+    <p>La ligne i de M devient la colonne i de la transposée : <code>transposee[j][i] ← mat[i][j]</code>. La matrice résultat est remplie → paramètre <strong>modifié</strong>.</p>
+<pre class="algo">Procédure transpose_mat(mat : tableau de entier, n : entier, m : entier, transposee : tableau de entier)
+Paramètres copiés : mat, n, m
+Paramètres modifiés : transposee
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à m Faire
+            transposee[j][i] ← mat[i][j]
+        Fin Pour
+    Fin Pour
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10</span>Produit de deux matrices</summary>
+  <div class="enonce"><p>A (n × m) × B (m × p) = C (n × p) avec \(C[i][j]=\sum_{k=1}^{m} A[i][k]\times B[k][j]\). Exemple : {{1, 2, 3}, {4, 5, 6}} × {{7, 8}, {9, 10}, {11, 12}} = {{58, 64}, {139, 154}}.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Les indices :</b> dans C[1][1] = A[1][1]·B[1][1] + A[1][2]·B[2][1] + A[1][3]·B[3][1], la <strong>ligne de A</strong> reste 1, la <strong>colonne de B</strong> reste 1, et k (colonne de A = ligne de B) va de 1 à m.</li>
+      <li><b>Une case :</b> <code>s ← 0 ; Pour k ← 1 à m : s ← s + A[i][k] * B[k][j] ; C[i][j] ← s</code>.</li>
+      <li><b>Toutes les cases :</b> on entoure par les boucles sur i (1 à n) et j (1 à p) → 3 boucles imbriquées.</li>
+    </ol>
+<pre class="algo">Procédure produit_mat(A : tableau de entier, B : tableau de entier,
+                      n : entier, m : entier, p : entier, C : tableau de entier)
+Paramètres copiés : A, B, n, m, p
+Paramètres modifiés : C
+Variables locales :
+    i, j, k, s : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à p Faire
+            s ← 0
+            Pour k ← 1 à m Faire
+                s ← s + A[i][k] * B[k][j]
+            Fin Pour
+            C[i][j] ← s
+        Fin Pour
+    Fin Pour
+Fin</pre>
+    <p class="res">C[2][2] = 4 × 8 + 5 × 10 + 6 × 12 = 32 + 50 + 72 = 154 ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11</span>Carré magique</summary>
+  <div class="enonce"><p>Carré n × n magique : toutes les lignes, colonnes et les deux diagonales ont la même somme, et il contient une fois chaque nombre de 1 à n². 1. aplatir ; 2. domaine ; 3. differents ; 4. est_carre_magique.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>aplatir :</b> la case (i, j) va à la position <code>(i − 1) × n + j</code> du tableau (ligne 1 → positions 1 à n, ligne 2 → n + 1 à 2n…).</li>
+      <li><b>domaine :</b> toutes les valeurs entre 1 et n.</li>
+      <li><b>differents :</b> comparer chaque paire (i, j) avec i &lt; j.</li>
+      <li><b>« chaque nombre de 1 à n² une fois »</b> ⟺ les n² valeurs sont dans [1, n²] <strong>et</strong> toutes différentes.</li>
+    </ol>
+<pre class="algo">Procédure aplatir(mat : tableau de entier, n : entier, T : tableau de entier)
+Paramètres copiés : mat, n
+Paramètres modifiés : T
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à n Faire
+            T[(i - 1) * n + j] ← mat[i][j]
+        Fin Pour
+    Fin Pour
+Fin
+
+Fonction domaine(T : tableau de entier, n : entier) → booléen
+Paramètres copiés : T, n
+Paramètres modifiés : aucun
+Variables locales :
+    i : entier
+Début
+    Pour i ← 1 à n Faire
+        Si (T[i] &lt; 1 OU T[i] &gt; n) Alors
+            Retourner Faux
+        Fin Si
+    Fin Pour
+    Retourner Vrai
+Fin
+
+Fonction differents(T : tableau de entier, n : entier) → booléen
+Paramètres copiés : T, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n - 1 Faire
+        Pour j ← i + 1 à n Faire
+            Si (T[i] = T[j]) Alors
+                Retourner Faux
+            Fin Si
+        Fin Pour
+    Fin Pour
+    Retourner Vrai
+Fin
+
+Fonction est_carre_magique(M : tableau de entier, n : entier) → booléen
+Paramètres copiés : M, n
+Paramètres modifiés : aucun
+Variables locales :
+    T[400] : Tableau de entier       (* n ≤ 20 *)
+    i, S : entier
+Début
+    aplatir(M, n, T)
+    Si (NON domaine(T, n * n) OU NON differents(T, n * n)) Alors
+        Retourner Faux
+    Fin Si
+    S ← somme_diag(M, n)
+    Si (somme_anti_diag(M, n) ≠ S) Alors
+        Retourner Faux
+    Fin Si
+    Pour i ← 1 à n Faire
+        Si (somme_ligne(M, n, n, i) ≠ S OU somme_colonne(M, n, n, i) ≠ S) Alors
+            Retourner Faux
+        Fin Si
+    Fin Pour
+    Retourner Vrai
+Fin</pre>
+    <p class="res">{{4, 9, 2}, {3, 5, 7}, {8, 1, 6}} : valeurs 1 à 9 toutes différentes, toutes les sommes valent 15 → Vrai.</p>
+    <p>Ici, <code>Retourner</code> dans une boucle arrête tout de suite la fonction : dès qu'un test échoue, la réponse est Faux.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Indices</h4><p>M[i][j] : ligne i, colonne j. Diagonale : M[i][i]. Anti-diagonale : M[i][n − i + 1].</p></div>
+  <div class="bloc methode"><h4>Ligne / colonne</h4><p>Ligne i : boucle sur j. Colonne j : boucle sur i.</p></div>
+  <div class="bloc prop"><h4>Transposée, produit</h4><p>T[j][i] ← M[i][j]. C[i][j] = Σₖ A[i][k]·B[k][j] (3 boucles).</p></div>
+  <div class="bloc astuce"><h4>Résultat matrice</h4><p>Procédure + matrice en paramètre modifié.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

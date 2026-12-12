@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1 — Les fonctions</title>
+<meta name="description" content="CM4 de Python : définir et appeler une fonction, print ou return, portée des variables, global, mutable / immuable, paramètres par défaut">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Programmation en Python · TI101 · CM4 · version simple</p>
+  <h1>Les fonctions</h1>
+  <ul class="objectifs">
+    <li>Écrire une fonction avec <code>def</code> et l'appeler.</li>
+    <li>Savoir quand utiliser <code>print</code> et quand utiliser <code>return</code>.</li>
+    <li>Prévoir ce que devient une variable dans et hors d'une fonction (locale, globale, <code>global</code>).</li>
+    <li>Savoir si une fonction peut modifier ce qu'on lui donne (liste : oui ; entier, chaîne : non).</li>
+  </ul>
+</header>
+<main>
+
+<section>
+  <h2>Définir et appeler une fonction</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>Une fonction, c'est une <b>recette qui porte un nom</b>. On l'écrit une seule fois (la <b>définition</b>), puis on l'utilise autant de fois qu'on veut en l'appelant par son nom (l'<b>appel</b>).</p>
+    <p>Par exemple, la recette <code>add_numbers</code> reçoit deux nombres et affiche leur somme : <code>add_numbers(1, 3)</code> affiche <code>1 + 3 = 4</code>, <code>add_numbers(10, 5)</code> affiche <code>10 + 5 = 15</code>.</p>
+  </div>
+  <div class="bloc def"><h4>Définition</h4>
+    <pre class="python">def nom_fonction(param1, param2):
+    corps de la fonction (décalé de 4 espaces)</pre>
+    <ul>
+      <li><code>def</code> annonce une fonction ; on choisit un <b>nom qui dit ce qu'elle fait</b>.</li>
+      <li>Les <b>paramètres</b> sont les informations dont la fonction a besoin, entre parenthèses (il peut n'y en avoir aucun : <code>def f():</code>).</li>
+      <li>Les <b>deux-points</b> <code>:</code> sont obligatoires après la parenthèse.</li>
+      <li>La première ligne s'appelle le <b>prototype</b> (ou la signature) de la fonction.</li>
+    </ul>
+  </div>
+  <div class="bloc def"><h4>Paramètre ou argument ?</h4>
+    <p><b>Paramètre</b> : le nom écrit dans le <code>def</code> (ici <code>a</code> et <code>b</code>). <b>Argument</b> : la valeur donnée au moment de l'appel (ici <code>1</code> et <code>3</code>). À l'appel, chaque argument est copié dans le paramètre à la même place : <code>a</code> reçoit 1, <code>b</code> reçoit 3.</p>
+  </div>
+  <div class="exemple"><h4>Une fonction sans sortie</h4>
+    <div class="enonce"><pre class="python">def add_numbers(a, b):
+    res = a + b
+    print("{} + {} = {}".format(a, b, res))
+
+add_numbers(1, 3)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Python lit le def :</b> il retient la recette, mais n'exécute rien pour l'instant.</li>
+        <li><b>Python arrive à l'appel :</b> <code>add_numbers(1, 3)</code>, donc <code>a = 1</code> et <code>b = 3</code>.</li>
+        <li><b>Il exécute le corps :</b> <code>res = 4</code>, puis il affiche.</li>
+      </ol>
+      <p>À l'écran :</p>
+      <pre>1 + 3 = 4</pre>
+    </div>
+  </div>
+  <div class="bloc piege"><h4>Pièges</h4>
+    <ul>
+      <li>On appelle une fonction <b>après</b> sa définition : un appel placé avant le <code>def</code> donne <code>NameError</code>.</li>
+      <li>Il faut <b>autant d'arguments que de paramètres</b> : <code>add_numbers(1)</code> donne une erreur (il manque <code>b</code>).</li>
+      <li>Sans parenthèses, rien ne se passe : <code>add_numbers</code> seul n'appelle pas la fonction.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Avec ou sans sortie : print ou return</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p><code>print</code>, c'est <b>dire le résultat à voix haute</b> : on l'entend, mais on ne peut plus s'en servir. <code>return</code>, c'est <b>donner le résultat dans la main</b> du programme : on peut le ranger dans une variable, le multiplier, le réutiliser.</p>
+    <p>Exemple : avec <code>return</code>, <code>add_numbers(2, 3) * add_numbers(2, 3)</code> vaut <code>5 × 5 = 25</code>. Avec <code>print</code>, ce calcul est impossible.</p>
+  </div>
+  <div class="bloc def"><h4>Fonction avec sortie</h4>
+    <pre class="python">def nom_fonction(param1, param2):
+    corps de la fonction
+    return resultat</pre>
+    <ul>
+      <li><code>return</code> <b>renvoie</b> le résultat à l'endroit de l'appel <b>et quitte</b> la fonction immédiatement (les lignes après ne sont pas exécutées).</li>
+      <li>Le résultat se récupère dans une variable : <code>res = nom_fonction(arg1, arg2)</code>, ou s'utilise directement : <code>print(nom_fonction(arg1, arg2))</code>.</li>
+      <li>Une fonction <b>sans</b> <code>return</code> renvoie quand même quelque chose : la valeur spéciale <code>None</code> (« rien »).</li>
+    </ul>
+  </div>
+  <div class="exemple"><h4>Réutiliser un résultat</h4>
+    <div class="enonce"><pre class="python">def add_numbers(a, b):
+    res = a + b
+    return res
+
+carre = add_numbers(2, 3) * add_numbers(2, 3)
+print(carre)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Premier appel :</b> <code>add_numbers(2, 3)</code> renvoie 5.</li>
+        <li><b>Deuxième appel :</b> il renvoie aussi 5.</li>
+        <li><b>Calcul :</b> <code>carre = 5 * 5 = 25</code>.</li>
+      </ol>
+      <p>À l'écran :</p>
+      <pre>25</pre>
+    </div>
+  </div>
+  <div class="exemple"><h4>Une fonction qui en appelle une autre</h4>
+    <div class="enonce"><pre class="python">def min2nb(a, b):
+    minimum = a
+    if b &lt; a:
+        minimum = b
+    return minimum
+
+def min3nb(a, b, c):
+    return min2nb(min2nb(a, b), c)
+
+print(min3nb(7, 2, 5))</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>On calcule d'abord l'appel intérieur :</b> <code>min2nb(7, 2)</code> renvoie 2.</li>
+        <li><b>Puis l'appel extérieur :</b> <code>min2nb(2, 5)</code> renvoie 2.</li>
+      </ol>
+      <p>À l'écran :</p>
+      <pre>2</pre>
+      <p>On réutilise <code>min2nb</code> au lieu de réécrire les comparaisons : c'est tout l'intérêt des fonctions.</p>
+    </div>
+  </div>
+  <div class="bloc prop"><h4>Plusieurs sorties (spécial Python)</h4>
+    <p>On peut renvoyer plusieurs valeurs en les séparant par des virgules. Elles sont renvoyées ensemble (sous la forme d'un tuple) et on les récupère dans plusieurs variables :</p>
+    <pre class="python">def min_max(a, b):
+    minimum, maximum = a, b
+    if b &lt; a:
+        minimum, maximum = b, a
+    return minimum, maximum
+
+mini, maxi = min_max(9, 4)
+print(mini, maxi)</pre>
+    <p>À l'écran :</p>
+    <pre>4 9</pre>
+  </div>
+  <div class="bloc piege"><h4>Piège : print dans la fonction, puis print du résultat</h4>
+    <pre class="python">def double(x):
+    print(x * 2)
+
+r = double(4)
+print(r)</pre>
+    <p>À l'écran :</p>
+    <pre>8
+None</pre>
+    <p>Le 8 vient du <code>print</code> dans la fonction. Ensuite <code>r</code> vaut <code>None</code>, car la fonction n'a pas de <code>return</code>. Pour récupérer 8 dans <code>r</code>, il faut écrire <code>return x * 2</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Le programme principal : if __name__ == "__main__"</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>On range le fichier en trois étages : d'abord les <b>imports</b>, puis les <b>fonctions</b>, enfin le <b>programme principal</b> (ce qui s'exécute vraiment). Le programme principal se met sous la ligne <code>if __name__ == "__main__":</code>.</p>
+  </div>
+  <pre class="python"># 1. Importations
+from math import sqrt
+
+# 2. Fonctions
+def racine(x):
+    res = sqrt(x)
+    return res
+
+# 3. Programme principal
+if __name__ == "__main__":
+    val = int(input("Saisir une valeur : "))
+    print("La racine de {} est {}".format(val, racine(val)))</pre>
+  <div class="bloc def"><h4>Ce que veut dire __name__</h4>
+    <p><code>__name__</code> est une variable spéciale remplie automatiquement par Python. Elle vaut <code>"__main__"</code> quand on <b>lance ce fichier directement</b>. Si un autre fichier fait <code>from monfichier import *</code> pour récupérer les fonctions, <code>__name__</code> vaut alors <code>"monfichier"</code> et le programme principal <b>ne s'exécute pas</b> : on récupère les fonctions sans lancer le reste.</p>
+  </div>
+</section>
+
+<section>
+  <h2>La portée des variables : locale ou globale</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>Une variable créée <b>dans</b> une fonction est <b>locale</b> : c'est un brouillon qui est jeté à la fin de l'appel. Une variable créée <b>dehors</b>, dans le programme principal, est <b>globale</b> : la fonction peut la <b>lire</b>, mais pas la <b>modifier</b> sans prévenir.</p>
+  </div>
+  <div class="exemple"><h4>Lire une variable globale : ça marche</h4>
+    <div class="enonce"><pre class="python">a = 5
+def print_a():
+    print("a =", a)
+
+print_a()
+a = 8
+print_a()</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>La fonction cherche a :</b> elle n'a pas de variable <code>a</code> à elle, donc elle lit le <code>a</code> global.</li>
+        <li><b>Elle lit la valeur du moment :</b> 5 au premier appel, 8 au second.</li>
+      </ol>
+      <p>À l'écran :</p>
+      <pre>a = 5
+a = 8</pre>
+    </div>
+  </div>
+  <div class="exemple"><h4>Modifier une variable globale : erreur</h4>
+    <div class="enonce"><pre class="python">a = 5
+def print_a():
+    a = a * 2
+    print("a =", a)
+
+print_a()</pre></div>
+    <div class="correction">
+      <p>Résultat : <b>erreur <code>UnboundLocalError</code></b>.</p>
+      <p>Pourquoi : dès qu'une fonction <b>affecte</b> une variable (<code>a = …</code>), Python considère que cette variable est locale. Pour calculer <code>a * 2</code>, il cherche donc un <code>a</code> local… qui n'a encore reçu aucune valeur.</p>
+    </div>
+  </div>
+  <div class="bloc methode"><h4>Le mot-clé global</h4>
+    <pre class="python">a = 5
+def print_a():
+    global a
+    a = a * 2
+    print("a =", a)
+
+print_a()
+print(a)</pre>
+    <p>À l'écran :</p>
+    <pre>a = 10
+10</pre>
+    <p><code>global a</code> dit à la fonction « le <code>a</code> dont je parle, c'est celui de dehors ». Elle peut alors le modifier, et le changement reste après l'appel.</p>
+  </div>
+  <div class="bloc piege"><h4>À éviter</h4>
+    <p>Les variables globales sont pratiques mais <b>dangereuses</b> : n'importe quelle fonction peut les changer, et le programme devient difficile à comprendre et à corriger. La bonne habitude : <b>donner les valeurs en paramètres et récupérer le résultat avec return</b>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Une fonction peut-elle modifier ce qu'on lui donne ?</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>Donner une <b>liste</b> à une fonction, c'est lui donner <b>l'adresse de la maison</b> : elle peut entrer et déplacer les meubles (ajouter, changer des éléments), et on le voit après. Donner un <b>entier</b> ou une <b>chaîne</b>, c'est donner quelque chose qu'on ne peut pas changer : la fonction ne pourra jamais modifier l'original.</p>
+  </div>
+  <div class="tableau"><table class="centre">
+    <thead><tr><th>Immuables (non modifiables)</th><th>Mutables (modifiables)</th></tr></thead>
+    <tbody><tr><td><code>bool</code>, <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>range</code>, <code>frozenset</code></td><td><code>list</code>, <code>dict</code>, <code>set</code></td></tr>
+    <tr><td>Une fonction ne peut pas les modifier</td><td>Une fonction peut modifier leurs éléments</td></tr></tbody>
+  </table></div>
+  <div class="exemple"><h4>Cas 1 : une liste modifiée par la fonction</h4>
+    <div class="enonce"><pre class="python">def ajouter_liste(l, val):
+    l.append(val)
+
+L = [1, 2, 3]
+ajouter_liste(L, 4)
+print(L)</pre></div>
+    <div class="correction">
+      <p><code>l</code> et <code>L</code> désignent <b>la même liste</b> ; <code>append</code> la modifie. À l'écran :</p>
+      <pre>[1, 2, 3, 4]</pre>
+    </div>
+  </div>
+  <div class="exemple"><h4>Cas 2 : remplacer la liste entière ne marche pas</h4>
+    <div class="enonce"><pre class="python">def modifier_ref_liste(l):
+    l = [4, 5, 6, 7]
+
+L = [1, 2, 3]
+modifier_ref_liste(L)
+print(L)</pre></div>
+    <div class="correction">
+      <p><code>l = [4, 5, 6, 7]</code> crée une <b>nouvelle</b> liste et colle l'étiquette locale <code>l</code> dessus. La liste de départ n'est pas touchée. À l'écran :</p>
+      <pre>[1, 2, 3]</pre>
+    </div>
+  </div>
+  <div class="exemple"><h4>Cas 3 : échanger deux entiers sans return</h4>
+    <div class="enonce"><pre class="python">def permuter(a, b):
+    a, b = b, a
+
+x, y = 4, 5
+permuter(x, y)
+print(x, y)</pre></div>
+    <div class="correction">
+      <p>Les entiers sont immuables : la fonction échange ses copies locales <code>a</code> et <code>b</code>, puis elles disparaissent. À l'écran :</p>
+      <pre>4 5</pre>
+      <p>Même chose pour une chaîne : <code>s[0] = "P"</code> dans une fonction donne <code>TypeError</code> (on ne peut pas changer une lettre d'une chaîne).</p>
+    </div>
+  </div>
+  <div class="bloc methode"><h4>La solution : renvoyer le résultat</h4>
+    <pre class="python">def permuter(a, b):
+    a, b = b, a
+    return a, b
+
+x, y = 4, 5
+x, y = permuter(x, y)
+print(x, y)</pre>
+    <p>À l'écran :</p>
+    <pre>5 4</pre>
+    <p>On récupère les nouvelles valeurs <b>dans les variables du programme principal</b> : <code>x, y = permuter(x, y)</code>. (L'autre solution du cours, <code>global x, y</code>, marche aussi mais est déconseillée.)</p>
+  </div>
+</section>
+
+<section>
+  <h2>Les paramètres par défaut</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>On peut donner une <b>valeur par défaut</b> à un paramètre. Si on ne donne pas l'argument à l'appel, la fonction prend cette valeur. Si on le donne, la valeur par défaut est ignorée.</p>
+  </div>
+  <pre class="python">def politesse(nom, titre="Monsieur"):
+    print("Veuillez agréer, {} {}, mes salutations distinguées.".format(titre, nom))
+
+politesse("Dupont")
+politesse("Dupont", "Madame")</pre>
+  <p>À l'écran :</p>
+  <pre>Veuillez agréer, Monsieur Dupont, mes salutations distinguées.
+Veuillez agréer, Madame Dupont, mes salutations distinguées.</pre>
+  <div class="bloc piege"><h4>Piège</h4>
+    <p>Les paramètres qui ont une valeur par défaut se mettent <b>à la fin</b>. <code>def f(a=1, b):</code> donne une <code>SyntaxError</code>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Exercices corrigés</h2>
+  <p class="doux">Exercices supplémentaires (créés pour ce site) dans l'esprit du TD 5 et du DE. Fais-les sur une feuille avant d'ouvrir la correction. Toutes les sorties ont été vérifiées en exécutant le code.</p>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 1</span>print ou return ? (créé pour ce site)</summary>
+    <div class="enonce"><p>Qu'affiche ce programme ?</p><pre class="python">def triple(x):
+    print(x * 3)
+
+r = triple(5)
+print(r)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Repérer ce que fait l'appel :</b> <code>triple(5)</code> exécute <code>print(15)</code>, donc 15 s'affiche.</li>
+        <li><b>Repérer ce que renvoie la fonction :</b> il n'y a pas de <code>return</code>, donc elle renvoie <code>None</code>, qui est rangé dans <code>r</code>.</li>
+        <li><b>Lire le dernier print :</b> <code>print(r)</code> affiche <code>None</code>.</li>
+      </ol>
+      <pre>15
+None</pre>
+      <p class="res">Deux lignes : 15 puis None. Piège : croire que <code>r</code> vaut 15.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 2</span>Moyenne de trois notes (créé pour ce site)</summary>
+    <div class="enonce"><p>Écrire une fonction <code>moyenne(a, b, c)</code> qui <b>renvoie</b> la moyenne de trois nombres, puis afficher la moyenne de 12, 15 et 9.</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Choisir les paramètres :</b> les trois notes <code>a</code>, <code>b</code>, <code>c</code>.</li>
+        <li><b>Calculer puis renvoyer :</b> la somme divisée par 3, avec <code>return</code> (pas <code>print</code>).</li>
+        <li><b>Appeler dans le programme principal :</b> on affiche le résultat renvoyé.</li>
+      </ol>
+      <pre class="python">def moyenne(a, b, c):
+    return (a + b + c) / 3
+
+print(moyenne(12, 15, 9))</pre>
+      <pre>12.0</pre>
+      <p class="res">Vérification : 12 + 15 + 9 = 36, et 36 / 3 = 12. Python affiche 12.0 car <code>/</code> donne toujours un float.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 3</span>Le plus petit et le plus grand d'une liste (créé pour ce site)</summary>
+    <div class="enonce"><p>Écrire une fonction <code>min_max_liste(l)</code> qui renvoie le minimum et le maximum d'une liste, sans utiliser <code>min</code> ni <code>max</code>. La tester avec <code>[12, 6, -1, 56, 21]</code>.</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Initialiser avec le premier élément :</b> <code>mini</code> et <code>maxi</code> valent <code>l[0]</code> (pas 0, sinon ça échoue avec des nombres négatifs).</li>
+        <li><b>Parcourir la liste :</b> à chaque valeur, on met à jour <code>mini</code> si elle est plus petite, <code>maxi</code> si elle est plus grande.</li>
+        <li><b>Renvoyer les deux valeurs :</b> <code>return mini, maxi</code>, puis les récupérer avec deux variables.</li>
+      </ol>
+      <pre class="python">def min_max_liste(l):
+    mini = l[0]
+    maxi = l[0]
+    for val in l:
+        if val &lt; mini:
+            mini = val
+        if val > maxi:
+            maxi = val
+    return mini, maxi
+
+L = [12, 6, -1, 56, 21]
+m, M = min_max_liste(L)
+print(m, M)</pre>
+      <pre>-1 56</pre>
+      <p class="res">Minimum −1, maximum 56.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 4</span>Locale ou globale ? (créé pour ce site)</summary>
+    <div class="enonce"><p>Qu'affiche ce programme ?</p><pre class="python">x = 10
+def f():
+    x = 3
+    return x + 1
+
+print(f(), x)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Repérer les deux variables x :</b> dans <code>f</code>, <code>x = 3</code> crée un <code>x</code> <b>local</b>, différent du <code>x</code> global.</li>
+        <li><b>Calculer le retour :</b> <code>f()</code> renvoie 3 + 1 = 4.</li>
+        <li><b>Lire le x global :</b> il n'a jamais été modifié, il vaut toujours 10.</li>
+      </ol>
+      <pre>4 10</pre>
+      <p class="res">4 10. Pour modifier le <code>x</code> global, il aurait fallu <code>global x</code>.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 5</span>Ce qui change, ce qui ne change pas (créé pour ce site)</summary>
+    <div class="enonce"><p>Qu'affiche ce programme ?</p><pre class="python">def f(l, n):
+    l.append(n)
+    n = n + 1
+
+L = [1]
+k = 5
+f(L, k)
+print(L, k)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Regarder le type de chaque argument :</b> <code>L</code> est une liste (mutable), <code>k</code> est un entier (immuable).</li>
+        <li><b>Effet sur la liste :</b> <code>l.append(5)</code> modifie la liste partagée, donc <code>L</code> devient <code>[1, 5]</code>.</li>
+        <li><b>Effet sur l'entier :</b> <code>n = n + 1</code> ne change que la copie locale <code>n</code> ; <code>k</code> reste 5.</li>
+      </ol>
+      <pre>[1, 5] 5</pre>
+      <p class="res">[1, 5] 5.</p>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 6</span>Compter les voyelles (créé pour ce site)</summary>
+    <div class="enonce"><p>Écrire une fonction <code>compter_voyelles(mot)</code> qui renvoie le nombre de voyelles (a, e, i, o, u, y) d'un mot en minuscules. Que renvoie <code>compter_voyelles("informatique")</code> ?</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Initialiser un compteur :</b> <code>nb = 0</code>.</li>
+        <li><b>Parcourir les lettres :</b> <code>for c in mot</code>, et tester <code>c in "aeiouy"</code>.</li>
+        <li><b>Renvoyer le compteur :</b> <code>return nb</code> après la boucle (pas dedans, sinon la fonction s'arrête au premier tour).</li>
+      </ol>
+      <pre class="python">def compter_voyelles(mot):
+    nb = 0
+    for c in mot:
+        if c in "aeiouy":
+            nb += 1
+    return nb
+
+print(compter_voyelles("informatique"))</pre>
+      <pre>6</pre>
+      <p class="res">6 voyelles : i, o, a, i, u, e.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>L'essentiel</h2>
+  <div class="essentiel">
+    <div class="bloc methode"><h4>Écrire et appeler</h4><p><code>def nom(p1, p2):</code> + corps décalé. On appelle après la définition : <code>nom(a1, a2)</code>, autant d'arguments que de paramètres.</p></div>
+    <div class="bloc methode"><h4>print ou return</h4><p><code>print</code> affiche, <code>return</code> renvoie (et quitte la fonction). Pas de <code>return</code> → la fonction renvoie <code>None</code>. Plusieurs sorties : <code>return a, b</code> puis <code>x, y = f()</code>.</p></div>
+    <div class="bloc methode"><h4>Portée</h4><p>Variable créée dans la fonction = locale (disparaît après). Une fonction peut lire une globale ; pour la modifier : <code>global a</code> (déconseillé).</p></div>
+    <div class="bloc methode"><h4>Mutable / immuable</h4><p>Une fonction peut modifier les éléments d'une <code>list</code>, d'un <code>dict</code>, d'un <code>set</code>, mais pas un <code>int</code>, un <code>float</code>, une <code>str</code>, un <code>tuple</code>. Solution : <code>x = f(x)</code>.</p></div>
+    <div class="bloc methode"><h4>Programme principal</h4><p>Imports, puis fonctions, puis <code>if __name__ == "__main__":</code>. Paramètres par défaut à la fin : <code>def f(a, b=2):</code>.</p></div>
+    <div class="bloc piege"><h4>Pièges</h4><p><code>r = f(x)</code> avec une fonction qui fait <code>print</code> → <code>r</code> vaut None. Modifier une globale sans <code>global</code> → UnboundLocalError. <code>return</code> dans la boucle → arrêt au premier tour.</p></div>
+  </div>
+</section>
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

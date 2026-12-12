@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision Python — tableau de bord</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="tableau">
+<div class="prepa-page">
+<nav class="prepa-nav"><a href="../index.html">⌂ Cours</a></nav>
+<header class="chap">
+  <p class="surtitre">Révision · contrôle de Python</p>
+  <h1>Tableau de bord</h1>
+  <div class="compte" id="compte"><span class="doux">Chargement…</span></div>
+</header>
+<main>
+<noscript><div class="bandeau erreur">JavaScript est désactivé : le suivi de progression et les examens chronométrés ne fonctionnent pas sans lui.</div></noscript>
+
+<div class="carte mise-en-avant" id="seance-jour"><p class="doux">Chargement de la séance du jour…</p></div>
+<div class="bandeau" id="retard" hidden></div>
+
+<h2>Ma progression</h2>
+<div class="grille-cartes" id="progression"></div>
+
+<h2>Mes notions</h2>
+<div class="grille-cartes" id="notions"></div>
+
+<h2>Accès rapides</h2>
+<div class="grille-cartes" id="acces"></div>
+
+<h2>Planning jusqu'à jeudi</h2>
+<p class="doux petit-texte">Programme léger : 55 min lundi, 1 h 20 mardi, 1 h 35 mercredi (dont un examen blanc de 35 min), et 15 minutes de relecture jeudi avant le contrôle. Chaque séance contient quelques exercices de tes TD zyBooks.</p>
+<div class="planning" id="planning"></div>
+
+<h2>Tes TD zyBooks : ce qui tombe jeudi</h2>
+<p class="doux petit-texte">D'après le mail de la coordinatrice (fichiers et turtle hors programme). Ton activité au 23 novembre : TP1 Débutant et TP4 Débutant faits à 100 %, tous les niveaux Intermédiaires à 0 % : c'est là qu'il faut s'entraîner.</p>
+<div class="tableau"><table>
+<tr><th>TP</th><th>Débutant</th><th>Intermédiaire</th><th>Avancé</th></tr>
+<tr><td><b>TP1</b> · Notions de base (CM1)</td><td>Au programme</td><td><b>Au programme, prioritaire</b></td><td>Au programme (plus difficile)</td></tr>
+<tr><td><b>TP2</b> · Listes 1D et chaînes (CM2)</td><td>Au programme</td><td><b>Au programme, prioritaire</b></td><td>Entraînement bonus</td></tr>
+<tr><td><b>TP3</b> · Listes 2D et algorithmes (CM2)</td><td>Au programme</td><td>Au programme</td><td>Bonus (tris, carré magique, listes 3D, Vigenère)</td></tr>
+<tr><td><b>TP4</b> · Fichiers et modules (CM3)</td><td>Seulement 4.1.4 (ADN, random), 4.1.5 (time.sleep), 4.1.6</td><td>Seulement 4.2.1 et 4.2.2 (deviner un nombre)</td><td>Seulement 4.3.4 (Monte-Carlo, random)</td></tr>
+</table></div>
+<p class="doux petit-texte"><b>Hors programme dans le TP4</b> : tout ce qui ouvre, lit ou écrit un fichier (4.1.1 à 4.1.3, 4.1.7, 4.2.3 à 4.2.9, 4.2.11, 4.3.1 à 4.3.3) et tout ce qui utilise turtle (4.1.8 à 4.1.10, 4.2.10).</p>
+<div class="btns"><a class="btn sec" href="https://moodle.myefrei.fr/mod/lti/view.php?id=136997" target="_blank" rel="noopener">Ouvrir zyBooks (via Moodle)</a></div>
+
+<h2>Ce que couvre ce programme</h2>
+<details class="carte">
+  <summary><b>Programme, sources et limites</b></summary>
+  <ul>
+    <li><b>Au programme</b> (mail de la coordinatrice) : CM1 (types, opérateurs, entrées / sorties, conditions, boucles), CM2 (listes 1D, chaînes, listes 2D) et CM3 <b>sauf les fichiers et le module turtle</b> : import, math, random, time, datetime, round() et format().</li>
+    <li><b>Hors programme</b> : fichiers (ouvrir, lire, écrire), turtle, CM4 et CM5.</li>
+    <li>Le QCM : une seule bonne réponse par question, pas de points négatifs. Ne laisse jamais une question sans réponse.</li>
+    <li>Les explications, exercices, la fiche et l'examen blanc sont créés pour ce site à partir de tes CM1 à CM3 (ce ne sont pas des sujets officiels). Toutes les sorties affichées ont été obtenues en exécutant réellement le code.</li>
+  </ul>
+</details>
+
+<h2>Sauvegarde</h2>
+<div class="carte" id="sauvegarde"></div>
+</main>
+</div>
+</body>
+</html>

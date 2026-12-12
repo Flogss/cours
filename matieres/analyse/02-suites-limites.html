@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 (1/2) — Suites : monotonie et limites</title>
+<meta name="description" content="Version simple : sens de variation, limite, terme qui gagne, conjuguée, gendarmes, forme 1^∞, équivalents, sous-suites — TD 2.1 + test 1 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Analyse 1 · SM101 · Chapitre 2 (partie 1) · version simple</p>
+  <h1>Suites : monotonie et limites</h1>
+  <ul class="objectifs">
+    <li>Savoir si une suite monte ou descend.</li>
+    <li>Trouver vers quoi elle se rapproche (sa limite), avec la bonne technique.</li>
+    <li>Montrer qu'une limite n'existe pas.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Une suite, c'est une liste de nombres</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une suite \((u_n)\), c'est une liste : \(u_0, u_1, u_2, \dots\) Exemple : ton argent sur un livret qui rapporte 3 % par an : \(u_0 = 100\), \(u_1 = 103\), \(u_2 = 106{,}09\)… Ici \(u_n = 100 \times 1{,}03^n\).</p>
+  <p>Deux questions : <strong>est-ce que ça monte ou descend ?</strong> et <strong>vers quoi ça va quand n devient énorme ?</strong></p>
+</div>
+
+<div class="bloc methode">
+  <h4>Monte ou descend ? Trois façons</h4>
+  <ol>
+    <li><strong>Calculer \(u_{n+1} - u_n\)</strong> : positif ⟹ ça monte ; négatif ⟹ ça descend.</li>
+    <li>Si tous les termes sont positifs, <strong>comparer \(\frac{u_{n+1}}{u_n}\) à 1</strong> : plus grand que 1 ⟹ ça monte.</li>
+    <li><strong>Réécrire la formule</strong> pour voir ce qui se passe : \(\frac{n+1}{n} = 1 + \frac1n\). Quand n grandit, \(\frac1n\) diminue, donc la suite diminue.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Monotonie avec une réécriture</h4>
+  <div class="enonce"><p>\(a_n = \dfrac{3n^2 + 15n + 7}{n^2 + 5n + 2}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Remarquer :</b> \(3 \times (n^2 + 5n + 2) = 3n^2 + 15n + 6\). Le haut, c'est ça + 1.</li>
+      <li><b>Réécrire :</b> \(a_n = \frac{3(n^2 + 5n + 2) + 1}{n^2 + 5n + 2} = 3 + \frac{1}{n^2 + 5n + 2}\).</li>
+      <li><b>Lire :</b> le bas \(n^2 + 5n + 2\) grandit, donc la fraction rapetisse : \((a_n)\) <strong>descend</strong>.</li>
+    </ol>
+    <p class="res">Plus grande valeur : le premier terme \(a_0 = \frac72\). Elle se rapproche de 3 sans l'atteindre.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Trouver la limite : la boîte à outils</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La limite, c'est la valeur dont la suite se rapproche autant qu'on veut quand n devient très grand. Pour la deviner, calcule \(u_{1000}\) à la calculatrice !</p>
+  <p>Parfois on tombe sur une <strong>forme indéterminée</strong> (« ∞ − ∞ », « ∞/∞ », « 0 × ∞ », « 1^∞ ») : on ne peut pas conclure tout de suite, il faut un outil.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 1 : le terme qui gagne</h4>
+  <p>Dans une fraction, seul le « plus gros » terme du haut et celui du bas comptent. L'ordre de force, du plus faible au plus fort :</p>
+  \[\ln n \ \lt\ n,\ n^2,\ n^3\dots\ \lt\ 2^n,\ 3^n\dots\ \lt\ n!\ \lt\ n^n\]
+  <p>Exemple : \(\frac{n^4 - 5n^3 + n}{2n^4 + n^2 + 1}\) : en haut \(n^4\) gagne, en bas \(2n^4\) : limite \(\frac{n^4}{2n^4} = \frac12\). Vérifie : n = 1000 donne 0,4975.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 2 : la quantité conjuguée (pour les racines)</h4>
+  <p>Pour \(\sqrt A - \sqrt B\), on multiplie en haut et en bas par \(\sqrt A + \sqrt B\), car \((\sqrt A - \sqrt B)(\sqrt A + \sqrt B) = A - B\) : les racines disparaissent.</p>
+</div>
+
+<div class="exemple">
+  <h4>Conjuguée</h4>
+  <div class="enonce"><p>\(\lim\limits_{n \to +\infty}\left(\sqrt{n^2 + n} - n\right)\) (forme ∞ − ∞).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Multiplier par la conjuguée :</b> \(\frac{(\sqrt{n^2 + n} - n)(\sqrt{n^2 + n} + n)}{\sqrt{n^2 + n} + n} = \frac{(n^2 + n) - n^2}{\sqrt{n^2 + n} + n} = \frac{n}{\sqrt{n^2 + n} + n}\).</li>
+      <li><b>Terme qui gagne :</b> en bas, \(\sqrt{n^2 + n} \approx n\), donc le bas ≈ 2n.</li>
+      <li><b>Conclure :</b> \(\frac{n}{2n} = \frac12\).</li>
+    </ol>
+    <p class="res">Limite \(\frac12\). (Calculatrice, n = 1000 : 0,4999.)</p>
+  </div>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 3 : les gendarmes (pour sin, cos, (−1)ⁿ)</h4>
+  <p>sin, cos et \((-1)^n\) restent entre −1 et 1. Si on les multiplie par quelque chose qui tend vers 0, le tout tend vers 0. Exemple : \(-\frac1n \leq \frac{\sin n}{n} \leq \frac1n\), et les deux côtés vont vers 0, donc \(\frac{\sin n}{n} \to 0\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 4 : les équivalents (quand quelque chose tend vers 0)</h4>
+  <p>Si u est tout petit : \(\sin u \approx u\), \(\ln(1 + u) \approx u\), \(e^u - 1 \approx u\), \(1 - \cos u \approx \frac{u^2}{2}\), \(\sqrt{1 + u} - 1 \approx \frac u2\). Calculatrice : \(\ln(1{,}001) = 0{,}0009995 \approx 0{,}001\).</p>
+  <p>On a le droit de les utiliser dans des produits et des quotients, <strong>pas dans des sommes</strong>.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 5 : la forme « 1 puissance ∞ »</h4>
+  <p>On écrit \(u^v = e^{v\ln u}\), puis on utilise \(\ln(1 + \text{petit}) \approx \text{petit}\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Forme 1^∞ : le célèbre e</h4>
+  <div class="enonce"><p>\(\lim\limits_{n \to +\infty}\left(1 + \frac2n\right)^n\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Piège :</b> \(1 + \frac2n \to 1\), mais « 1 puissance ∞ » n'est <strong>pas</strong> forcément 1 !</li>
+      <li><b>Écrire avec exp :</b> \(\left(1 + \frac2n\right)^n = e^{n\ln(1 + \frac2n)}\).</li>
+      <li><b>Équivalent :</b> \(\ln(1 + \frac2n) \approx \frac2n\), donc \(n\ln(1 + \frac2n) \approx n \times \frac2n = 2\).</li>
+    </ol>
+    <p class="res">Limite \(e^2 \approx 7{,}39\). (Calculatrice, n = 1000 : 7,374.)</p>
+  </div>
+</div>
+
+<div class="bloc methode">
+  <h4>Outil 6 : prouver qu'il n'y a PAS de limite</h4>
+  <p>On regarde les n pairs et les n impairs séparément. S'ils vont vers deux valeurs différentes, la suite n'a pas de limite. Exemple : \((-1)^n\) vaut 1 pour n pair et −1 pour n impair.</p>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD 2.1 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>Monotonie et extrema de 8 suites</summary>
+  <div class="enonce"><p>a) \(\frac{n+1}{n}\) ; b) ♦ \(\log_{1/3}\frac{2n}{n+7}\) ; c) \(-\sqrt{\frac{n^3 - 1}{n^2}}\) ; d) \(\frac{1}{2n^2 + 1}\) ; e) \(\log_{2/3}\frac{n^2 - 1}{n}\) ; f) \(\frac{\ln n^2}{1 + \ln n^2}\) ; g) \(e^{2/n}\) ; h) \(\frac{3n^2 + 15n + 7}{n^2 + 5n + 2}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Pour 8 suites, trouver le sens de variation et le plus grand ou le plus petit terme (et vers quoi la suite s'approche).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Réécrire chaque suite comme une fonction simple d'une quantité dont on connaît le sens (\(n\), \(\frac1n\), \(\frac{2n}{n + 7}\)…), puis appliquer les règles de composition : une fonction croissante garde le sens, une décroissante l'inverse.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\log_a\) est croissante si \(a &gt; 1\), décroissante si \(0 &lt; a &lt; 1\) ; \(x \mapsto \frac1x\) et \(x \mapsto -x\) inversent le sens ; \(\frac{2n}{n + 7} = 2 - \frac{14}{n + 7}\) (division pour isoler \(n\)).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>Astuce</h4><p>Un logarithme de base plus petite que 1 (comme \(\log_{1/3}\)) <strong>inverse le sens</strong> : si ce qu'il y a dedans monte, le résultat descend. Pareil pour un signe « − » devant, ou pour \(\frac{1}{\dots}\).</p></div>
+    <ol class="etapes">
+      <li><b>a)</b> \(1 + \frac1n\) : descend. Max \(a_1 = 2\). Elle s'approche de 1 sans l'atteindre.</li>
+      <li><b>b)</b> \(\frac{2n}{n + 7} = 2 - \frac{14}{n + 7}\) monte, et \(\log_{1/3}\) inverse : <strong>descend</strong>. Max \(a_1 = \log_{1/3}\frac14 = \frac{\ln 4}{\ln 3} \approx 1{,}26\) ; elle s'approche de \(\log_{1/3}2 \approx -0{,}63\).</li>
+      <li><b>c)</b> \(\frac{n^3 - 1}{n^2} = n - \frac1{n^2}\) monte, la racine aussi, et le « − » inverse : descend. Max \(a_1 = 0\), descend sans fin.</li>
+      <li><b>d)</b> Le bas grandit : descend. Max \(a_0 = 1\), s'approche de 0.</li>
+      <li><b>e)</b> \(n - \frac1n\) monte, base \(\frac23 \lt 1\) inverse : descend. Max \(a_2 = \log_{2/3}\frac32 = -1\).</li>
+      <li><b>f)</b> \(\frac{X}{1 + X}\) avec \(X = 2\ln n\) qui monte : monte. Min \(a_1 = 0\), s'approche de 1.</li>
+      <li><b>g)</b> \(\frac2n\) diminue, donc \(e^{2/n}\) diminue. Max \(e^2\), s'approche de 1.</li>
+      <li><b>h)</b> On fait apparaître 3 : \(3(n^2 + 5n + 2) = 3n^2 + 15n + 6\), donc \(3n^2 + 15n + 7 = 3(n^2 + 5n + 2) + 1\) et \(u_n = 3 + \frac{1}{n^2 + 5n + 2}\). Le bas \(n^2 + 5n + 2\) grandit quand n grandit, donc \(\frac{1}{n^2 + 5n + 2}\) diminue : la suite <b>descend</b>. Son maximum est le premier terme \(u_0 = \frac72 = 3{,}5\). Comme \(\frac{1}{n^2 + 5n + 2} \gt 0\) et tend vers 0 : \(u_n \gt 3\) et \(u_n \to 3\). Exemple : \(u_1 = \frac{25}{8} = 3{,}125\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si \(u_n = g(v_n)\) avec \((v_n)\) croissante, alors \((u_n)\) a le sens de \(g\). Une suite décroissante a pour maximum son premier terme ; une croissante a pour minimum son premier terme.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier qu'une base de logarithme plus petite que 1 inverse le sens.</li><li>Chercher le maximum d'une suite décroissante ailleurs qu'au premier terme.</li><li>Commencer à \(n = 0\) quand la suite n'y est pas définie (a), f)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Faire apparaître la quantité qui varie (souvent par une division : \(\frac{an + b}{cn + d} = \frac ac + \frac{\dots}{cn + d}\)), puis composer les sens de variation.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">h) \(u_0 = \frac72 = 3{,}5\) et \(u_1 = \frac{25}{8} = 3{,}125 &lt; u_0\) ✔ (décroissante). a) \(a_1 = 2\), \(a_2 = 1{,}5\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Sens de variation et extremum de \(u_n = \frac{2n + 1}{n + 1}\) et \(v_n = \log_{1/2}(n + 1)\). <i>Réponses :</i> \(u_n = 2 - \frac{1}{n + 1}\) croissante, minimum \(u_0 = 1\), tend vers 2 ; \(v_n\) décroissante, maximum \(v_0 = 0\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2 ♦</span>Limites a) à m)</summary>
+  <div class="enonce"><p>a) \(\frac{n - 5}{2n^4 - 6n + 1}\) ; b) \(\frac{n^4 - 5n^3 + n}{2n^4 + n^2 + 1}\) ; c) \(\frac{n^5 - 6n^4 + n - 5}{5n^2 + n + 10}\) ; d) \(\log_3(9n^4 + 2n + 4) - \log_3(n^4 + 3)\) ; e) \(\frac{n^3 - 4(-1)^n}{5n^2 + 6(-1)^n}\) ; f) \(\sqrt{n^2 + n} - n\) ; g) \(\frac{1}{n^2 + 1}\sin\ln\frac{2n^4 + 3}{4n^2 + n}\) ; h) \(\frac{(-1)^n}{n}\cos\log_{1/3}n\) ; i) \(\frac{(-1)^n}{n}\sin^4 n\) ; j) \(\frac{\cos(n^3 + n)}{\log_3(n + 1)}\) ; k) \(\left(\frac{e}{\sqrt{e^2 + 1}}\right)^n\cos(n + 1)\) ; l) \(\frac{|\cos n|}{2n^4 + n^2 + 1}\) ; m) \(\log_3(n + \sin n)\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Treize limites de suites : quotients de polynômes, logarithmes, différence de racines, et suites avec un facteur borné (\(\sin\), \(\cos\), \((-1)^n\)).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Quotient de polynômes : garder les termes de plus haut degré. Forme \(\infty - \infty\) avec racine : quantité conjuguée. Produit d'une suite bornée par une suite qui tend vers 0 : théorème des gendarmes.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Termes dominants ; \(\log a - \log b = \log\frac ab\) ; \((\sqrt A - B)(\sqrt A + B) = A - B^2\) ; \(-1 \le \sin, \cos \le 1\) ; \(q^n \to 0\) si \(|q| &lt; 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Terme qui gagne :</b> \(\frac{n}{2n^4} = \frac{1}{2n^3} \to 0\).</li>
+      <li><b>b)</b> \(\frac{n^4}{2n^4} = \frac12\).</li>
+      <li><b>c)</b> \(\frac{n^5}{5n^2} = \frac{n^3}{5} \to +\infty\).</li>
+      <li><b>d)</b> Règle \(\log a - \log b = \log\frac ab\) : \(\log_3\frac{9n^4 + \dots}{n^4 + \dots}\), et la fraction tend vers 9. \(\log_3 9 = 2\) (car \(3^2 = 9\)).</li>
+      <li><b>e)</b> \((-1)^n\) vaut juste ±1, c'est minuscule à côté de \(n^3\) et \(n^2\) : \(\frac{n^3}{5n^2} = \frac n5 \to +\infty\).</li>
+      <li><b>f)</b> Forme « \(\infty - \infty\) » : on multiplie haut et bas par la quantité conjuguée \(\sqrt{n^2 + n} + n\). Haut : \((\sqrt{n^2 + n})^2 - n^2 = n^2 + n - n^2 = n\). Donc \(u_n = \frac{n}{\sqrt{n^2 + n} + n}\). On met n en facteur en bas : \(\sqrt{n^2 + n} = n\sqrt{1 + \frac1n}\), donc \(u_n = \frac{n}{n\left(\sqrt{1 + \frac1n} + 1\right)} = \frac{1}{\sqrt{1 + \frac1n} + 1}\). Quand \(n \to +\infty\), \(\frac1n \to 0\) : \(u_n \to \frac{1}{1 + 1} = \frac12\). (Vérif : pour \(n = 10^6\), on trouve 0,4999999.)</li>
+      <li><b>g), h), i), l) Gendarmes :</b> un sin ou un cos (entre −1 et 1) multiplié par quelque chose qui tend vers 0 → <strong>0</strong>.</li>
+      <li><b>j)</b> cos entre −1 et 1, divisé par \(\log_3(n + 1)\) qui devient énorme → 0.</li>
+      <li><b>k)</b> Le nombre \(\frac{e}{\sqrt{e^2 + 1}}\) est plus petit que 1 (≈ 0,94), et un nombre &lt; 1 puissance n tend vers 0. Fois un cos (borné) : 0.</li>
+      <li><b>m)</b> \(n + \sin n \geq n - 1\) devient énorme, son log aussi : \(+\infty\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Quand \(n\) est grand, chaque somme se comporte comme son terme le plus fort. Une quantité bornée multipliée par une quantité qui tend vers 0 est coincée entre \(-\varepsilon_n\) et \(\varepsilon_n\), qui tendent vers 0.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Faire « \(\infty - \infty = 0\) » en f) (la limite est \(\frac12\)).</li><li>Dire que \(\sin n\) ou \(\cos n\) tend vers quelque chose : ces suites n'ont pas de limite, on les encadre.</li><li>Garder \((-1)^n\) comme s'il pouvait changer la limite d'un terme qui tend vers l'infini.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Qui gagne ? (termes dominants) ; si \(\infty - \infty\) avec racine : conjuguée ; si un facteur oscille mais reste borné : gendarmes.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">f) pour \(n = 10^6\), \(\sqrt{n^2 + n} - n \approx 0{,}4999999\) ✔. d) \(\frac{9n^4}{n^4} = 9\) et \(\log_3 9 = 2\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites de \(\frac{3n^2 - 1}{n^2 + n}\), \(\sqrt{n^2 + 3n} - n\) et \(\frac{\sin n}{n}\). <i>Réponses :</i> 3 ; \(\frac32\) (conjuguée : \(\frac{3n}{\sqrt{n^2 + 3n} + n}\)) ; 0 (gendarmes).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2 ♦</span>Limites n) à z) : racines n-ièmes et « qui gagne »</summary>
+  <div class="enonce"><p>n) \((2 - |\sin n|)^{1/n}\) ; o) \(\frac{5^{n+1} - 7^{n+1}}{2^n}\) ; p) \(\sqrt[n]{2^n + 3^n}\) ; q) \(\sqrt[n]{e^n + 5^n + (\frac12)^n}\) ; r) \(\sqrt[n]{2^n + 5^n + 7^n}\) ; s) \(\frac{n^23^n + n^9 - 5^n}{n^25^n + 10^n}\) ; t) \(\frac{3^n + 2^n + 300n}{n^3 + 2\ln n}\) ; u) \(\frac{2^n + 3^n}{5^n + 7^n}\) ; v) \(\frac{e^n - 2^n}{3n! + n^n}\) ; w) \(\frac{\ln(n+1)}{\ln n}\) ; x) \(\frac{2^n + n^5 + 124\ln n}{3^n - n^2 + n!}\) ; y) \(\frac{3^n}{(n + 3)^n}\) ; z) \(\frac{5^n + n^3 - \cos(n!)}{6^n - n! + \ln(\sin^2 n + n^3)}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Treize limites où se battent des puissances \(a^n\), des factorielles, des \(n^n\) et des racines \(n\)-ièmes.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Mettre en facteur le terme le plus fort en haut et en bas ; pour une racine \(n\)-ième d'une somme, factoriser la plus grande puissance ; utiliser l'échelle de croissance.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Échelle : \(\ln n \ll n^k \ll a^n \ll n! \ll n^n\) ; \(q^n \to 0\) si \(0 \le q &lt; 1\) ; \(a^{1/n} \to 1\) pour \(a &gt; 0\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>Racine n-ième d'une somme de puissances</h4><p>\(\sqrt[n]{2^n + 3^n + \dots}\) tend vers le <strong>plus grand nombre</strong> dont on prend la puissance. Calculatrice : \(\sqrt[100]{2^{100} + 3^{100}} = 3{,}0000…\)</p></div>
+    <ol class="etapes">
+      <li><b>n)</b> \(2 - |\sin n|\) est entre 1 et 2. Or \(1^{1/n} = 1\) et \(2^{1/n} \to 1\). Coincé entre deux choses qui vont vers 1 : limite <strong>1</strong>.</li>
+      <li><b>o)</b> \(7^{n+1}\) gagne contre \(5^{n+1}\), avec un signe − : le haut est très négatif, et diviser par \(2^n\) ne suffit pas (7 &gt; 2) : <strong>−∞</strong>.</li>
+      <li><b>p) q) r)</b> Le plus grand nombre : <strong>3</strong>, <strong>5</strong> (e ≈ 2,7 &lt; 5), <strong>7</strong>.</li>
+      <li><b>s)</b> En haut \(5^n\) gagne, en bas \(10^n\) gagne : \(\frac{5^n}{10^n} = \left(\frac12\right)^n \to 0\).</li>
+      <li><b>t)</b> \(3^n\) contre \(n^3\) : l'exponentielle gagne : \(+\infty\).</li>
+      <li><b>u)</b> \(\frac{3^n}{7^n} = \left(\frac37\right)^n \to 0\).</li>
+      <li><b>v)</b> En bas, \(n^n\) écrase tout : 0.</li>
+      <li><b>w)</b> \(\ln(n + 1)\) et \(\ln n\) sont presque égaux quand n est grand : 1.</li>
+      <li><b>x)</b> En bas, n! gagne contre \(3^n\) : 0.</li>
+      <li><b>y)</b> \(\frac{3}{n + 3}\) devient plus petit que \(\frac12\), puissance n : 0.</li>
+      <li><b>z)</b> En bas, n! gagne contre \(6^n\) : 0.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(\sqrt[n]{2^n + 3^n} = 3\sqrt[n]{1 + (2/3)^n}\), et la racine \(n\)-ième d'un nombre entre 1 et 2 tend vers 1 : il ne reste que le plus grand nombre, 3.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Comparer \(5^{n+1}\) et \(7^{n+1}\) en oubliant le signe − (o) tend vers \(-\infty\)).</li><li>Croire que \(\sqrt[n]{2^n + 3^n} \to 2 + 3\).</li><li>Classer \(n!\) en dessous de \(a^n\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Chercher le terme le plus fort en haut et en bas avec l'échelle \(\ln n \ll n^k \ll a^n \ll n! \ll n^n\), puis simplifier le quotient de ces deux termes.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">p) \(\sqrt[100]{2^{100} + 3^{100}} = 3{,}0000…\) ✔. u) \(\left(\frac37\right)^{10} \approx 0{,}0002\) : tend bien vers 0.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites de \(\sqrt[n]{3^n + 4^n}\), \(\frac{2^n + 5^n}{3^n + 6^n}\) et \(\frac{n!}{n^n}\). <i>Réponses :</i> 4 ; 0 (\(\left(\frac56\right)^n\)) ; 0 (\(n^n\) gagne).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3 ♦</span>Montrer qu'une suite est bornée</summary>
+  <div class="enonce"><p>a) \((-1)^n\frac{2n}{n+1}\sin n^2\) ; b) \(\frac{5n^3}{n^3 + 7}\) ; c) \(\frac{\sqrt[n]n}{3^n}\) ; d) \(\frac{3 + 4^n}{4^n}\) ; e) ♦ \(5^{\frac{n+1}{2n}}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Prouver que cinq suites sont bornées, c'est-à-dire trouver deux nombres fixes \(m\) et \(M\) avec \(m \le u_n \le M\) pour tout \(n\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Encadrer chaque morceau séparément (facteurs bornés, fractions comparées à leur limite, exposants encadrés), puis combiner les encadrements.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(|(-1)^n| = 1\), \(|\sin| \le 1\) ; diminuer un dénominateur positif augmente la fraction ; \(x \mapsto 5^x\) est croissante.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>« Bornée » = coincée entre deux nombres fixes.</p>
+    <ol class="etapes">
+      <li><b>a)</b> \((-1)^n\) et sin sont entre −1 et 1, et \(\frac{2n}{n + 1} \lt 2\) : la suite est entre −2 et 2.</li>
+      <li><b>b)</b> Le bas est plus grand que \(n^3\), donc la fraction est plus petite que \(\frac{5n^3}{n^3} = 5\) : entre 0 et 5.</li>
+      <li><b>c)</b> \(\sqrt[n]n \leq 2\) et \(3^n \geq 3\) : entre 0 et \(\frac23\).</li>
+      <li><b>d)</b> \(1 + \frac{3}{4^n}\) : entre 1 et 4.</li>
+      <li><b>e)</b> L'exposant \(\frac{n+1}{2n} = \frac12 + \frac1{2n}\) est entre ½ et 1, donc la suite est entre \(5^{1/2} = \sqrt5\) et \(5^1 = 5\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Il n'est pas nécessaire de trouver les meilleures bornes : n'importe quels nombres fixes conviennent, pourvu que l'encadrement soit juste pour tout \(n\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Donner une borne qui dépend de \(n\) (ce n'est plus une borne).</li><li>Encadrer seulement pour les grandes valeurs de \(n\).</li><li>Oublier la borne inférieure.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Bornée = un encadrement par deux constantes ; encadrer morceau par morceau puis multiplier ou composer avec des fonctions monotones.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">e) \(n = 1\) donne \(5^1 = 5\) ; \(n = 1000\) donne \(5^{0{,}5005} \approx 2{,}24\), proche de \(\sqrt5\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer que \(u_n = \frac{3n + (-1)^n}{n + 1}\) et \(v_n = 2^{1/n}\) (\(n \ge 1\)) sont bornées. <i>Réponses :</i> \(\frac{3n - 1}{n + 1} \le u_n \le \frac{3n + 1}{n + 1}\), donc \(-1 \le u_n &lt; 3\) ; \(0 &lt; \frac1n \le 1\), donc \(1 &lt; v_n \le 2\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4 ♦</span>Avec \(1 + 2 + \dots + n = \frac{n(n+1)}{2}\)</summary>
+  <div class="enonce"><p>a) \(\lim\limits_{n \to +\infty}\frac{1 + 2 + \dots + n}{n^3 - 2n + 5}\) ; b) \(\lim\limits_{n \to +\infty}\frac{\sqrt[n]{2 \cdot 2^2 \cdot 2^3 \cdots 2^n}}{\sqrt{3^n}}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux limites où apparaît la somme \(1 + 2 + \dots + n\), directement ou dans un exposant.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Remplacer la somme par sa formule fermée \(\frac{n(n+1)}{2}\), puis appliquer les méthodes habituelles (termes dominants, puissances).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(1 + 2 + \dots + n = \frac{n(n+1)}{2}\) ; \(a^p \cdot a^q = a^{p+q}\) ; \(\sqrt[n]{a^k} = a^{k/n}\) ; \(q^n \to 0\) si \(|q| &lt; 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> Le haut vaut \(\frac{n(n+1)}{2} \approx \frac{n^2}{2}\), le bas ≈ \(n^3\) : \(\frac{n^2}{2n^3} = \frac{1}{2n} \to 0\).</li>
+      <li><b>b)</b> Quand on multiplie des puissances de 2, on additionne les exposants : \(2^{1 + 2 + \dots + n} = 2^{n(n+1)/2}\). Racine n-ième : on divise l'exposant par n : \(2^{(n+1)/2}\). En bas, \(\sqrt{3^n} = 3^{n/2}\). On obtient \(\sqrt2 \times \left(\frac{2}{3}\right)^{n/2} \to 0\) (car \(\frac23 \lt 1\)).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une somme de \(n\) termes qui grandissent ne se manipule pas directement ; sa formule fermée transforme le problème en une limite de polynômes ou de puissances.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(1 + 2 + \dots + n \approx n\).</li><li>Multiplier les exposants au lieu de les additionner.</li><li>Oublier de diviser l'exposant par \(n\) pour la racine \(n\)-ième.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Somme de \(n\) termes ⟶ formule fermée d'abord ; produit de puissances ⟶ somme des exposants.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \(n = 1000\) : \(\frac{500500}{10^9 - 1995} \approx 0{,}0005 \approx \frac{1}{2000}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites de \(\frac{1 + 2 + \dots + n}{n^2}\) et \(\frac{\sqrt[n]{3 \cdot 3^2 \cdots 3^n}}{3^{n/2}}\). <i>Réponses :</i> \(\frac12\) ; \(3^{\frac{n+1}{2} - \frac n2} = \sqrt3\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5 ♦</span>Limite qui dépend d'un paramètre α</summary>
+  <div class="enonce"><p>Selon α, trouver \(\lim\limits_{n \to +\infty}\frac{n^\alpha - 2n + 1}{n^2 + 2}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une limite qui contient un paramètre \(\alpha\) : la réponse change selon la valeur de \(\alpha\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Comparer le terme dominant du haut au \(n^2\) du bas, en séparant les cas \(\alpha &gt; 2\), \(\alpha = 2\), \(\alpha &lt; 2\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Limite d'un quotient de puissances de \(n\) : \(\frac{n^a}{n^b} = n^{a - b}\), qui tend vers \(+\infty\), 1 ou 0 selon le signe de \(a - b\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>Tout dépend de qui gagne en haut, comparé au \(n^2\) du bas.</p>
+    <ol class="etapes">
+      <li><b>α &gt; 2</b> (par exemple \(n^3\)) : le haut est plus fort que le bas : \(+\infty\).</li>
+      <li><b>α = 2</b> : \(\frac{n^2}{n^2} = 1\).</li>
+      <li><b>α &lt; 2</b> : le haut est plus faible que \(n^2\) : 0.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le haut est dominé par \(n^\alpha\) si \(\alpha &gt; 1\), par \(-2n\) sinon ; dans tous les cas où \(\alpha &lt; 2\), il reste négligeable devant \(n^2\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le cas \(\alpha = 2\), où la limite vaut 1.</li><li>Dire que la limite est \(-\infty\) quand \(\alpha &lt; 1\) (le bas \(n^2\) gagne : 0).</li><li>Ne traiter qu'une valeur de \(\alpha\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Paramètre : faire la liste des cas selon la comparaison avec l'exposant de référence, et conclure dans chaque cas.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(\alpha = 3\), \(n = 1000\) : \(\frac{10^9}{10^6} = 1000\), ça grandit ✔. \(\alpha = 2\) : \(\frac{n^2 - 2n + 1}{n^2 + 2} \to 1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Selon \(\alpha &gt; 0\), limite de \(\frac{n^\alpha + n}{n^3 + 1}\). <i>Réponse :</i> \(+\infty\) si \(\alpha &gt; 3\), 1 si \(\alpha = 3\), 0 si \(\alpha &lt; 3\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6 ♦</span>Formes 1^∞</summary>
+  <div class="enonce"><p>a) \(\frac{(n+1)^n}{n^{n+1}}\) ; b) ♦ \(\left(\frac{3^{n-1} - 2}{3^{n-1}}\right)^{3^n}\) ; c) \(\left(\frac{4^n + 2}{4^n}\right)^n\) ; d) ♦ \(\left(1 + \frac{n^2 + 3}{n^3 + 1}\right)^{\ln n}\) ; e) \(\left(\frac{(n!)^2 + 3}{(n!)^2 + 1}\right)^{n^n}\) ; f) \(\left(\frac{n^3 + 2n^2 + 4}{n^3 + 2n^2 + 2}\right)^{n-1}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Six limites de la forme indéterminée \(1^\infty\) : une base qui tend vers 1, élevée à une puissance qui tend vers l'infini.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Écrire la base sous la forme \(1 + \varepsilon_n\) avec \(\varepsilon_n \to 0\), puis utiliser \((1 + \varepsilon_n)^{p_n} = e^{p_n\ln(1 + \varepsilon_n)} \approx e^{p_n\varepsilon_n}\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(a^b = e^{b\ln a}\) ; \(\ln(1 + \varepsilon) \approx \varepsilon\) quand \(\varepsilon \to 0\) ; \(\left(1 + \frac1n\right)^n \to e\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc methode"><h4>La recette</h4><p>On écrit la parenthèse sous la forme \(1 + \text{petit}\). Alors \((1 + \text{petit})^{\text{exposant}} \approx e^{\text{exposant} \times \text{petit}}\). Il suffit de calculer la limite de « exposant × petit ».</p></div>
+    <ol class="etapes">
+      <li><b>a)</b> \(\frac{(n+1)^n}{n^n \times n} = \frac{(1 + \frac1n)^n}{n}\). En haut ça tend vers e (≈ 2,7), en bas n devient énorme : <strong>0</strong>.</li>
+      <li><b>b)</b> Parenthèse = \(1 - \frac{2}{3^{n-1}}\). Exposant × petit = \(3^n \times \left(-\frac{2}{3^{n-1}}\right) = -2 \times 3 = -6\). Limite <strong>\(e^{-6}\)</strong>.</li>
+      <li><b>c)</b> Petit = \(\frac{2}{4^n}\), exposant n : \(\frac{2n}{4^n} \to 0\). Limite \(e^0 = 1\).</li>
+      <li><b>d)</b> Petit ≈ \(\frac{n^2}{n^3} = \frac1n\), exposant ln n : \(\frac{\ln n}{n} \to 0\). Limite <strong>1</strong>.</li>
+      <li><b>e)</b> Petit = \(\frac{2}{(n!)^2 + 1}\), exposant \(n^n\) : \(\frac{2n^n}{(n!)^2}\). Or \((n!)^2\) grandit beaucoup plus vite que \(n^n\), donc ça tend vers 0. Limite <strong>1</strong>.</li>
+      <li><b>f)</b> Petit ≈ \(\frac{2}{n^3}\), exposant n − 1 : ≈ \(\frac{2}{n^2} \to 0\). Limite <strong>1</strong>.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(\ln(1 + \varepsilon_n)\) se comporte comme \(\varepsilon_n\) : la limite ne dépend que du produit « exposant × petit ». S'il tend vers \(\ell\), la suite tend vers \(e^\ell\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(1^\infty = 1\) : c'est une forme indéterminée (\(\left(1 + \frac1n\right)^n \to e\)).</li><li>Oublier le signe de \(\varepsilon_n\) (b) donne \(e^{-6}\)).</li><li>Mal comparer \(n^n\) et \((n!)^2\) en e).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Forme \(1^\infty\) : base \(= 1 + \varepsilon_n\), calculer \(\lim p_n\varepsilon_n = \ell\), réponse \(e^\ell\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">b) \(n = 10\) : \(\left(1 - \frac{2}{3^9}\right)^{3^{10}} \approx e^{-6}\) (≈ 0,0025) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites de \(\left(1 + \frac2n\right)^n\), \(\left(1 - \frac1{n^2}\right)^n\) et \(\left(\frac{n + 3}{n + 1}\right)^n\). <i>Réponses :</i> \(e^2\) ; \(e^0 = 1\) ; \(e^2\) (car \(\frac{n + 3}{n + 1} = 1 + \frac{2}{n + 1}\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7 ♦</span>Limites avec des équivalents</summary>
+  <div class="enonce"><p>a) \(\frac{\log_2(n+1) - \log_2 n}{(3^{1/n} - 1)\sin\frac1n}\) ; b) \(\frac{\ln(n^2 + n + 1) - 2\ln n}{n(e^{1/n^2} - 1)}\) ; c) \(n(\sqrt[n]4 - \sqrt[n]2)\) ; d) \(\frac{\sqrt{\frac{n^2 + 1}{n^2}} - 1}{\log_{1/3}\frac{n^2 + 1}{n^2}}\) ; e) \(n^2(\sqrt{n^2 + 1} - n)\ln(1 - \frac1n)\) ; f) \(n\left(\sqrt{1 + \frac3{n^2}} - \sqrt{1 - \frac9n}\right)\) ; g) \(n\left(\sqrt{\frac{4n + 5}{n + 1}} - 2\right)\) ; h) \(\frac{\sin\frac1n(\log_2 n)^2}{(n+1)^2}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Huit limites où \(\frac1n\) est petit et où chaque morceau peut être remplacé par un équivalent simple.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Repérer dans chaque morceau une quantité \(u \to 0\), remplacer par l'équivalent usuel, puis simplifier le produit ou le quotient (jamais une somme).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Quand \(u \to 0\) : \(\ln(1 + u) \sim u\), \(e^u - 1 \sim u\), \(a^u - 1 \sim u\ln a\), \(\sin u \sim u\), \(\sqrt{1 + u} - 1 \sim \frac u2\) ; \(\log_a x = \frac{\ln x}{\ln a}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>Partout, \(\frac1n\) est « petit » : on remplace chaque morceau par son équivalent.</p>
+    <ol class="etapes">
+      <li><b>a)</b> Haut : \(\log_2(1 + \frac1n) \approx \frac{1}{n\ln 2}\). Bas : \((3^{1/n} - 1) \approx \frac{\ln 3}{n}\) et \(\sin\frac1n \approx \frac1n\), soit \(\frac{\ln 3}{n^2}\). Quotient \(\approx \frac{n}{\ln 2 \ln 3} \to +\infty\).</li>
+      <li><b>b)</b> Haut : \(\ln\frac{n^2 + n + 1}{n^2} = \ln(1 + \frac1n + \dots) \approx \frac1n\). Bas : \(n \times \frac{1}{n^2} = \frac1n\). Limite <strong>1</strong>.</li>
+      <li><b>c)</b> \(\sqrt[n]4 = (\sqrt[n]2)^2\), donc on factorise : \(\sqrt[n]2(\sqrt[n]2 - 1) \approx 1 \times \frac{\ln 2}{n}\). Fois n : <strong>ln 2</strong>.</li>
+      <li><b>d)</b> Avec \(u = \frac{1}{n^2}\) : haut \(\sqrt{1 + u} - 1 \approx \frac u2\) ; bas \(\frac{\ln(1 + u)}{\ln(1/3)} \approx -\frac{u}{\ln 3}\). Quotient : \(-\frac{\ln 3}{2}\).</li>
+      <li><b>e)</b> \(\sqrt{n^2 + 1} - n \approx \frac{1}{2n}\) (conjuguée) et \(\ln(1 - \frac1n) \approx -\frac1n\). Produit : \(n^2 \times \frac{1}{2n} \times (-\frac1n) = -\frac12\).</li>
+      <li><b>f)</b> \(\sqrt{1 - \frac9n} \approx 1 - \frac{9}{2n}\) et \(\sqrt{1 + \frac{3}{n^2}} \approx 1\) (encore plus petit). Différence ≈ \(\frac{9}{2n}\), fois n : <strong>\(\frac92\)</strong>.</li>
+      <li><b>g)</b> \(\frac{4n + 5}{n + 1} = 4 + \frac{1}{n + 1}\). \(\sqrt{4 + h} - 2 \approx \frac h4\) avec \(h \approx \frac1n\). Fois n : <strong>\(\frac14\)</strong>.</li>
+      <li><b>h)</b> ≈ \(\frac{(\log n)^2}{n^3} \to 0\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un équivalent garde l'essentiel d'une quantité qui tend vers 0 ; dans un produit ou un quotient, les erreurs relatives se compensent et disparaissent à la limite.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Remplacer par des équivalents dans une somme ou une différence (risque de tout simplifier à 0).</li><li>Oublier le facteur \(\ln a\) dans \(a^u - 1\).</li><li>Oublier le signe de \(\ln\frac13 &lt; 0\) en d).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Équivalents : uniquement dans des produits et des quotients ; pour une différence de racines, factoriser ou utiliser la conjuguée d'abord.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">c) \(n = 10^6\) : \(n(4^{1/n} - 2^{1/n}) \approx 0{,}6931 = \ln 2\) ✔. g) \(\frac14\) se retrouve avec \(n = 10^6\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Limites de \(n(e^{1/n} - 1)\), \(n^2\left(1 - \cos\frac1n\right)\) et \(n\ln\left(1 + \frac3n\right)\). <i>Réponses :</i> 1 ; \(\frac12\) ; 3.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>La limite existe-t-elle ?</summary>
+  <div class="enonce"><p>a) ♦ \(n\ln\frac{7 + n}{n}[1 - (-1)^n] + \frac{3^n + \cos n}{5^n}[1 + (-1)^n]\) ; b) \(n^2(\cos n - 1)\) ; c) ♦ \(3 + n^{\cos(\pi n)}\) ; d) \((-1)^n - (-1)^{n^2}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> n impair : \(1 - (-1)^n = 2\) et \(1 + (-1)^n = 0\), il reste \(2n\ln(1 + \frac7n) \approx 2n \times \frac7n = 14\). n pair : il reste \(2 \times \frac{3^n + \cos n}{5^n} \to 0\). 14 ≠ 0 : <strong>pas de limite</strong>.</li>
+      <li><b>b)</b> C'est toujours ≤ 0. Quand cos n est négatif, ça vaut au moins \(-n^2\) : très négatif. Mais pour certains n, cos n est extrêmement proche de 1, et la suite reste petite. Elle ne se stabilise jamais : <strong>pas de limite</strong>.</li>
+      <li><b>c)</b> \(\cos(\pi n) = 1\) si n pair, −1 si n impair. n pair : \(3 + n \to \infty\). n impair : \(3 + \frac1n \to 3\). <strong>Pas de limite</strong>.</li>
+      <li><b>d)</b> \(n^2\) est pair si n est pair, impair si n est impair, donc \((-1)^{n^2} = (-1)^n\) et la suite vaut toujours 0 : limite <strong>0</strong>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Quatorze limites rapides</summary>
+  <div class="enonce"><p>a) \(\frac{2n^3 + n - 1}{n^3 + 1}\) ; b) \(\frac{3^n - 2^n}{3^n + 2^n}\) ; c) \(\frac{\sin n}{n}\) ; d) \(n^2e^{-\sqrt n}\) ; e) \(\frac{\ln n}{\sqrt n}\) ; f) \(\sum_{k=0}^n e^{-k}\) ; g) \(\frac{1}{n^\alpha}\sqrt[n]{\frac{(2n)!}{n!}}\), α &gt; 1 ; h) \(\sqrt{n + 1} - \sqrt n\) ; i) \(\frac{(-3)^n}{4^n - 1}\) ; j) \(\frac{2n + \sin(2n + 1)}{n + 1}\) ; k) \(\sin\left(\frac{n^2 + 2n + 3}{n + 1}\pi\right)\) ; l) \(\ln\left(1 + \frac{(-1)^n}{n}\right)\) ; m) \(\frac{n^2 + 1}{\sqrt{n^4 + 1}}\) ; n) \(\sqrt[n]{n^2}\).</p></div>
+  <div class="correction">
+    <div class="tableau"><table>
+      <tr><th></th><th>Limite</th><th>Pourquoi</th></tr>
+      <tr><td>a)</td><td>2</td><td>\(\frac{2n^3}{n^3}\)</td></tr>
+      <tr><td>b)</td><td>1</td><td>\(3^n\) gagne en haut et en bas</td></tr>
+      <tr><td>c)</td><td>0</td><td>sin borné, divisé par n</td></tr>
+      <tr><td>d)</td><td>0</td><td>l'exponentielle écrase \(n^2\)</td></tr>
+      <tr><td>e)</td><td>0</td><td>ln est plus faible que \(\sqrt n\)</td></tr>
+      <tr><td>f)</td><td>\(\frac{e}{e - 1}\)</td><td>somme géométrique de raison \(\frac1e\)</td></tr>
+      <tr><td>g)</td><td>0</td><td>la racine est entre n et 2n, divisée par \(n^\alpha\) avec α &gt; 1</td></tr>
+      <tr><td>h)</td><td>0</td><td>conjuguée : \(\frac{1}{\sqrt{n+1} + \sqrt n}\)</td></tr>
+      <tr><td>i)</td><td>0</td><td>taille ≈ \((\frac34)^n\)</td></tr>
+      <tr><td>j)</td><td>2</td><td>\(\frac{2n}{n}\), le sin ne compte pas</td></tr>
+      <tr><td>k)</td><td>0</td><td>\(\frac{n^2 + 2n + 3}{n + 1} = n + 1 + \frac{2}{n + 1}\), et \(\sin((n + 1)\pi + \text{petit}) = \pm\sin(\text{petit}) \to 0\)</td></tr>
+      <tr><td>l)</td><td>0</td><td>\(\ln(1 + \text{petit}) \to \ln 1 = 0\)</td></tr>
+      <tr><td>m)</td><td>1</td><td>\(\sqrt{n^4} = n^2\)</td></tr>
+      <tr><td>n)</td><td>1</td><td>\(\sqrt[n]{n} \to 1\), au carré</td></tr>
+    </table></div>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Test 1 du chapitre 2 corrigé</h2>
+
+<details class="exo">
+  <summary><span class="tag">Test 1 · Ex. I</span>Bornée et limite</summary>
+  <div class="enonce"><p>\(a_n = \dfrac{2\ln n}{1 + 3n^2\ln n}\sin\left(\dfrac{(-1)^nn^3}{n^2 + 1}\right)\). 1. Montrer que \((a_n)\) est bornée. 2. Sa limite.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Le sin est entre −1 et 1</b>, donc \(|a_n| \leq \frac{2\ln n}{1 + 3n^2\ln n}\).</li>
+      <li><b>On enlève le « 1 + » du bas</b> (ça rend la fraction plus grande) : \(\leq \frac{2\ln n}{3n^2\ln n} = \frac{2}{3n^2}\).</li>
+      <li><b>Bornée :</b> \(\frac{2}{3n^2} \leq \frac23\). <b>Limite :</b> \(\frac{2}{3n^2} \to 0\), donc \(a_n \to 0\) (gendarmes).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Test 1 · Ex. II</span>Six limites</summary>
+  <div class="enonce"><p>1) \(\left(\frac{n^n + 5n!}{n^n}\right)^{n^{2n}}\) ; 2) \(\sqrt[n]{5n! + n^{234} + 300\ln n^{24} + 3n^n + \sin(n!)}\) ; 3) \(\frac{(n+1)! - 2n}{(-3n - \sin n)n!}\) ; 4) \(\frac{n!\sin\frac5n}{4^n - 4(n-1)!}\) ; 5) \((-1)^n\left(\frac{5 + \ln n}{\ln n}\right)^{\ln n^2}\) ; 6) \(\frac{\sin\frac2n}{\sqrt[3]{1 + \frac{(-1)^n}{n}} - 1}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Forme \(1^\infty\) : petit = \(\frac{5n!}{n^n}\), exposant \(n^{2n}\). Exposant × petit = \(5n^n n!\), énorme : <strong>+∞</strong>.</li>
+      <li><b>2)</b> Sous la racine, \(3n^n\) gagne. \(\sqrt[n]{3n^n} = \sqrt[n]3 \times n \approx n\) : <strong>+∞</strong>.</li>
+      <li><b>3)</b> \((n + 1)! = (n + 1) \times n!\). On simplifie par n! : ≈ \(\frac{n + 1}{-3n} \to -\frac13\).</li>
+      <li><b>4)</b> \(\sin\frac5n \approx \frac5n\), donc le haut ≈ \(\frac{5n!}{n} = 5(n - 1)!\). En bas, \((n - 1)!\) gagne contre \(4^n\) : ≈ \(-4(n - 1)!\). Limite <strong>\(-\frac54\)</strong>.</li>
+      <li><b>5)</b> Sans le \((-1)^n\), c'est une forme \(1^\infty\) : exposant × petit = \(2\ln n \times \frac{5}{\ln n} = 10\), donc ça tend vers \(e^{10}\). Avec le \((-1)^n\), ça alterne entre \(e^{10}\) et \(-e^{10}\) : <strong>pas de limite</strong>.</li>
+      <li><b>6)</b> Haut ≈ \(\frac2n\) ; bas ≈ \(\frac13 \times \frac{(-1)^n}{n}\). Quotient ≈ \(6(-1)^n\) : alterne entre 6 et −6, <strong>pas de limite</strong>.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc astuce"><h4>Deviner</h4><p>Calcule \(u_{1000}\) à la calculatrice : tu sauras quoi démontrer.</p></div>
+  <div class="bloc prop"><h4>Qui gagne</h4><p>ln &lt; puissances de n &lt; \(a^n\) &lt; n! &lt; \(n^n\).</p></div>
+  <div class="bloc methode"><h4>Outils</h4><p>Racines → conjuguée. sin, cos → gendarmes. \(1^\infty\) → exponentielle.</p></div>
+  <div class="bloc def"><h4>Pas de limite</h4><p>n pair et n impair donnent deux limites différentes.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>\(1^\infty \neq 1\). Ne jamais additionner des équivalents.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

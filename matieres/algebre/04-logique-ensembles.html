@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 4 — Logique, ensembles et applications</title>
+<meta name="description" content="Version simple : et, ou, implication, contraposée, tables de vérité, ∀ et ∃, négation, ensembles, injective, surjective, bijective — TD 4.1 (♦) corrigé pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algèbre générale · SM102 · Chapitre 4 · version simple</p>
+  <h1>Logique, ensembles et applications</h1>
+  <ul class="objectifs">
+    <li>Comprendre « si… alors » et ne pas le confondre avec sa réciproque.</li>
+    <li>Lire et écrire des phrases avec ∀ (« pour tout ») et ∃ (« il existe »), et les nier.</li>
+    <li>Dire si une fonction est injective, surjective, bijective.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>« Et », « ou », « si… alors »</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une proposition est une phrase vraie (V) ou fausse (F). On les combine :</p>
+  <ul>
+    <li><strong>P et Q</strong> : vrai seulement si les deux sont vrais.</li>
+    <li><strong>P ou Q</strong> : vrai si au moins un est vrai (le « ou » maths n'est pas exclusif : les deux à la fois, ça compte).</li>
+    <li><strong>P ⇒ Q</strong> (« si P alors Q ») : c'est une <strong>promesse</strong>. « S'il pleut, je prends mon parapluie. » La promesse n'est rompue que s'il pleut et que je n'ai pas de parapluie. S'il ne pleut pas, la promesse tient quoi que je fasse.</li>
+  </ul>
+</div>
+
+<div class="tableau"><table class="centre">
+  <tr><th>P</th><th>Q</th><th>non P</th><th>P et Q</th><th>P ou Q</th><th>P ⇒ Q</th><th>P ⟺ Q</th></tr>
+  <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+  <tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td><strong>F</strong></td><td>F</td></tr>
+  <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td></tr>
+  <tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Réciproque et contraposée</h4>
+  <p>Avec « Si c'est un chat, alors c'est un animal » (vrai) :</p>
+  <ul>
+    <li><strong>Réciproque</strong> « Si c'est un animal, alors c'est un chat » : <strong>fausse</strong> (un chien). La réciproque n'a rien à voir.</li>
+    <li><strong>Contraposée</strong> « Si ce n'est pas un animal, alors ce n'est pas un chat » : <strong>vraie</strong>. La contraposée dit toujours la même chose que l'original.</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Montrer que « P ⇒ Q » est fausse</h4>
+  <p>Un seul <strong>contre-exemple</strong> suffit : un cas où P est vrai et Q faux. Exemple : « \(x^2 = 16 \Rightarrow x = 4\) » est fausse, car x = −4.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Nier (dire le contraire)</h4>
+  <ul>
+    <li>non(P et Q) = (non P) <strong>ou</strong> (non Q). « Pas (grand et blond) » = « petit ou brun ».</li>
+    <li>non(P ou Q) = (non P) <strong>et</strong> (non Q).</li>
+    <li>non(P ⇒ Q) = <strong>P et non Q</strong> (il pleut et je n'ai pas de parapluie).</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>∀ « pour tout » et ∃ « il existe »</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <ul>
+    <li>\(\forall x\) : « pour tout x », « tous les x ». Exemple : \(\forall x \in \R,\ x^2 \geq 0\) (tous les carrés sont positifs).</li>
+    <li>\(\exists x\) : « il existe au moins un x ». Exemple : \(\exists x \in \R,\ x^2 = 4\) (oui : x = 2).</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>L'ordre compte !</h4>
+  <ul>
+    <li>« \(\forall\) personne, \(\exists\) une mère » : chaque personne a une mère (vrai, chacun la sienne).</li>
+    <li>« \(\exists\) une mère, \(\forall\) personne » : une même mère pour tout le monde (faux).</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Nier une phrase avec ∀ et ∃</h4>
+  <ol>
+    <li>Changer chaque ∀ en ∃ et chaque ∃ en ∀ (sans changer l'ordre).</li>
+    <li>Nier la fin (≥ devient &lt;, = devient ≠, « A ⇒ B » devient « A et non B »).</li>
+  </ol>
+  <p>Exemple : « Tous les élèves ont réussi » (∀ élève, réussi). Le contraire : « Il existe un élève qui n'a pas réussi » (∃ élève, pas réussi).</p>
+</div>
+
+<div class="exemple">
+  <h4>Nier une phrase complète</h4>
+  <div class="enonce"><p>« \(\forall M \in \N,\ \exists N \in \N,\ (n \gt N) \Rightarrow (n^2 \gt M)\) »</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Les quantificateurs :</b> ∀M devient ∃M, ∃N devient ∀N.</li>
+      <li><b>L'implication :</b> « A ⇒ B » devient « A et non B » : \(n \gt N\) et \(n^2 \leq M\).</li>
+    </ol>
+    <p class="res">\(\exists M \in \N,\ \forall N \in \N,\ n \gt N \text{ et } n^2 \leq M\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Ensembles et applications</h2>
+
+<div class="bloc def">
+  <h4>Ensembles en bref</h4>
+  <p>Avec A = {1, 2, 3} et B = {2, 3, 4} : <strong>union</strong> \(A \cup B\) = {1, 2, 3, 4} (dans l'un ou l'autre) ; <strong>intersection</strong> \(A \cap B\) = {2, 3} (dans les deux) ; <strong>différence</strong> \(A \setminus B\) = {1}. \(\mathcal P(A)\) = toutes les parties de A : il y en a \(2^3 = 8\).</p>
+</div>
+
+<div class="bloc astuce">
+  <h4>L'idée : injective, surjective, bijective</h4>
+  <p>Une application f : A → B, c'est comme attribuer à chaque élève (A) une place (B).</p>
+  <ul>
+    <li><strong>Injective</strong> : jamais deux élèves sur la même place. (Deux départs différents ⟹ deux arrivées différentes.)</li>
+    <li><strong>Surjective</strong> : aucune place vide. (Chaque élément de B est atteint au moins une fois.)</li>
+    <li><strong>Bijective</strong> : les deux à la fois : chaque place a exactement un élève.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>La fonction carré</h4>
+  <div class="enonce"><p>\(f(x) = x^2\). Injective ? Surjective ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>De ℝ dans ℝ :</b> pas injective (f(2) = f(−2) = 4) ; pas surjective (−1 n'est jamais atteint).</li>
+      <li><b>De ℝ dans [0, +∞[ :</b> toujours pas injective, mais surjective (tout y ≥ 0 est \(f(\sqrt y)\)).</li>
+      <li><b>De [0, +∞[ dans [0, +∞[ :</b> injective (pas de négatifs au départ) et surjective : bijective.</li>
+    </ol>
+    <p class="res">La réponse dépend des ensembles de départ et d'arrivée !</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 4.1 corrigés pas à pas</h2>
+
+<details class="exo" data-notions="et-ou-si-alors">
+  <summary><span class="tag">Ex. 1 ♦</span>Implications et équivalences</summary>
+  <div class="enonce"><p>A-t-on \(P \Rightarrow Q\), \(Q \Rightarrow P\), \(P \iff Q\) ou aucun des trois ?</p><p>a) P : « \(x^2 = 16\) », Q : « \(\sqrt x = 2\) » ; b) P : « \(\sin x = \frac{\sqrt2}2\) », Q : « \(\cos x = \frac{\sqrt2}2\) » ; c) P : « \(\sin x = 0\) », Q : « \(\tan x = 0\) » ; d) P : « \(x \in [1, +\infty[\) », Q : « \(x^2 \in [1, +\infty[\) » ; e) P : « \(x \in [4, +\infty[\) », Q : « \((x - 4)(x - 1) \geq 0\) » ; g) P : « \(\text{Re}(z) = 0\) », Q : « \(\text{Im}(z^2) = 0\) ».</p></div>
+  <div class="indices" hidden>
+    <p>\(P \Rightarrow Q\) : chaque fois que P est vraie, Q est vraie. \(P \iff Q\) : les deux sens. Pour montrer qu'un sens est faux, UN contre-exemple suffit.</p>
+    <p>Prouver \(P \Rightarrow Q\) : on suppose P, on en déduit Q. Le réfuter : trouver un \(x\) où P est vraie et Q fausse. Utile : \(\sqrt x\) n'existe que pour \(x \ge 0\) ; \(\tan x = \frac{\sin x}{\cos x}\) ; si \(z = x + iy\), \(\text{Im}(z^2) = 2xy\).</p>
+    <p>Pour chaque question, traiter les deux sens séparément : essayer de prouver ; si ça bloque, chercher un contre-exemple parmi des valeurs simples (négatives, 0, −4, \(\frac{3\pi}{4}\)…).</p>
+    <p>a) Si \(\sqrt x = 2\), alors \(x = 4\) : a-t-on \(x^2 = 16\) ? Dans l'autre sens, essaie \(x = -4\). d) Dans l'autre sens, essaie un \(x\) négatif comme −2.</p>
+    <p>a) Q ⇒ P (\(x = 4\) donne 16), mais P ⇏ Q : \(x = -4\) vérifie \(x^2 = 16\) et \(\sqrt{-4}\) n'existe pas. g) \(\text{Im}(z^2) = 2xy\) : si \(x = 0\), \(2xy = 0\), donc P ⇒ Q ; dans l'autre sens, \(z = 1\) donne \(\text{Im}(z^2) = 0\) mais \(\text{Re}(z) = 1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Pour plusieurs paires de propositions \(P\), \(Q\) (sur des réels ou des complexes), dire si \(P \Rightarrow Q\), \(Q \Rightarrow P\), les deux, ou aucune.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Traiter chaque sens séparément : soit le démontrer (en partant de l'hypothèse), soit le réfuter par un contre-exemple précis.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(P \Rightarrow Q\) : chaque fois que \(P\) est vraie, \(Q\) l'est ; \(P \iff Q\) : les deux sens ; un seul contre-exemple suffit à montrer qu'une implication est fausse.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc methode"><h4>Méthode</h4><p>Pour chaque sens, soit on le prouve, soit on trouve un contre-exemple.</p></div>
+    <ol class="etapes">
+      <li><b>a)</b> Si \(\sqrt x = 2\), alors x = 4 et \(x^2 = 16\) : <strong>Q ⇒ P</strong>. L'autre sens est faux : x = −4 donne \(x^2 = 16\) mais \(\sqrt{-4}\) n'existe pas.</li>
+      <li><b>b) Aucune.</b> \(x = \frac{3\pi}{4}\) : sin = \(\frac{\sqrt2}{2}\) mais cos = \(-\frac{\sqrt2}{2}\). Et \(x = -\frac\pi4\) : cos = \(\frac{\sqrt2}{2}\) mais sin négatif.</li>
+      <li><b>c)</b> \(\tan x = \frac{\sin x}{\cos x}\). Si sin x = 0 (x = 0, π, 2π…), cos x = ±1 et tan x = 0. Si tan x = 0, le haut sin x = 0. <strong>P ⟺ Q</strong>.</li>
+      <li><b>d)</b> x ≥ 1 ⟹ x² ≥ 1 : <strong>P ⇒ Q</strong>. Réciproque fausse : x = −2 donne x² = 4 ≥ 1 mais −2 &lt; 1.</li>
+      <li><b>e)</b> Si x ≥ 4, les deux parenthèses sont positives : <strong>P ⇒ Q</strong>. Réciproque fausse : x = 0 donne (−4)(−1) = 4 ≥ 0.</li>
+      <li><b>g)</b> z = x + iy, \(z^2 = x^2 - y^2 + 2ixy\), donc Im(z²) = 2xy. Si x = 0, alors 2xy = 0 : <strong>P ⇒ Q</strong>. Réciproque fausse : z = 1 (Im(1) = 0 mais Re = 1).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une implication parle de tous les cas où \(P\) est vraie : pour la prouver il faut un raisonnement général, pour la réfuter un seul cas suffit.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Confondre \(P \Rightarrow Q\) et sa réciproque.</li><li>« Prouver » une implication avec un seul exemple.</li><li>Oublier les valeurs négatives (\(x = -4\) en a), \(x = -2\) en d)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Pour chaque sens : preuve générale ou contre-exemple concret.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">e) \(x = 0\) : \((0 - 4)(0 - 1) = 4 \ge 0\) mais \(0 \notin [4, +\infty[\) ✔ (la réciproque est bien fausse).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Quelles implications ? \(P\) : « \(x^2 = 9\) », \(Q\) : « \(x = 3\) » ; \(P\) : « \(x &gt; 2\) », \(Q\) : « \(x^2 &gt; 4\) ». <i>Réponses :</i> \(Q \Rightarrow P\) seulement (\(x = -3\)) ; \(P \Rightarrow Q\) seulement (\(x = -3\) donne \(x^2 = 9 &gt; 4\) mais \(x &lt; 2\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="pour-tout-et-il-existe">
+  <summary><span class="tag">Ex. 2 ♦</span>Traduire avec des quantificateurs</summary>
+  <div class="enonce"><p>f et g sont deux fonctions définies sur ℝ. Écrire avec des quantificateurs : a) f est majorée ; b) f est paire ; c) f est impaire ; d) f ne s'annule pas ; f) f est constante ; h) f est plus petite que g.</p></div>
+  <div class="indices" hidden>
+    <p>∀ = « pour tout », ∃ = « il existe ». L'ordre compte : « ∃M, ∀x » (le même M pour tous les x) n'est pas « ∀x, ∃M ».</p>
+    <p>On traduit la définition en français mot à mot : « il y a un nombre … qui marche pour tous les x » → ∃ … ∀x … ; « pour tout x, … » → ∀x ….</p>
+    <p>1) Dire la définition en une phrase complète ; 2) repérer « il existe » (un nombre fixé à l'avance : M, c) et « pour tout » (x) ; 3) écrire les quantificateurs dans l'ordre de la phrase, puis la condition.</p>
+    <p>a) Majorée = « il existe un plafond M tel que, pour tout x, \(f(x) \le M\) ». f) Constante = « il existe c tel que, pour tout x, \(f(x) = c\) ».</p>
+    <p>a) \(\exists M \in \R,\ \forall x \in \R,\ f(x) \le M\). b) Paire : \(\forall x \in \R,\ f(-x) = f(x)\). d) \(\forall x \in \R,\ f(x) \ne 0\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Écrire avec \(\forall\) et \(\exists\) des propriétés de fonctions : majorée, paire, impaire, ne s'annule pas, constante, plus petite qu'une autre.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Traduire la phrase mot à mot : « il existe un nombre fixe » = \(\exists\) écrit en premier ; « pour tout \(x\) » = \(\forall x\) ; puis la condition.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">L'ordre des quantificateurs compte : \(\exists M, \forall x\) (un seul \(M\) pour tous les \(x\)) n'est pas \(\forall x, \exists M\) (un \(M\) différent pour chaque \(x\), toujours vrai).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Majorée</b> = il y a un plafond M qui marche pour tous les x : \(\exists M \in \R,\ \forall x \in \R,\ f(x) \leq M\).</li>
+      <li><b>b) Paire</b> (symétrique / axe y) : \(\forall x \in \R,\ f(-x) = f(x)\). <b>c) Impaire</b> : \(\forall x \in \R,\ f(-x) = -f(x)\).</li>
+      <li><b>d) Ne s'annule pas</b> : \(\forall x \in \R,\ f(x) \neq 0\).</li>
+      <li><b>f) Constante</b> = il y a un nombre c, le même pour tous les x : \(\exists c \in \R,\ \forall x \in \R,\ f(x) = c\).</li>
+      <li><b>h) Plus petite que g</b> : \(\forall x \in \R,\ f(x) \leq g(x)\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Quand une même quantité doit marcher pour tous les \(x\) (un plafond \(M\), une valeur \(c\)), son \(\exists\) se place avant le \(\forall x\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(\forall x, \exists M, f(x) \le M\) pour « majorée » (c'est toujours vrai, il suffit de \(M = f(x)\)).</li><li>Écrire « \(f \ne 0\) » au lieu de \(\forall x, f(x) \ne 0\) pour « ne s'annule pas ».</li><li>Oublier l'ensemble après chaque quantificateur.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Quantificateurs : repérer ce qui est fixe (\(\exists\) en premier) et ce qui varie (\(\forall\)).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \(f = \sin\) est majorée : \(M = 1\) marche pour tout \(x\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Écrire : \(f\) est minorée ; \(f\) est croissante ; \(f\) s'annule. <i>Réponses :</i> \(\exists m \in \R, \forall x \in \R, f(x) \ge m\) ; \(\forall x, y \in \R, x \le y \Rightarrow f(x) \le f(y)\) ; \(\exists x \in \R, f(x) = 0\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="pour-tout-et-il-existe">
+  <summary><span class="tag">Ex. 3 ♦</span>Vrai ou faux ? a, c, d, g, i</summary>
+  <div class="enonce"><p>Vraie ou fausse ? a) \(\forall x \gt 0, \exists y \gt 0, x \gt y\) ; c) \(\exists y \in \N, \forall x \in \N, x \lt y\) ; d) \(\forall x \in \N^*, \exists y \in \N, x \gt y\) ; g) \(\exists x \in ]0, +\infty[, \forall k \in \N^*, \cos(kx) = 0\) ; i) \(\exists y \in \R, \forall x \in \R, x^2 \gt y\).</p></div>
+  <div class="indices" hidden>
+    <p>On lit l'énoncé de gauche à droite, en français. « ∀x, ∃y » : y peut dépendre de x. « ∃y, ∀x » : un seul y doit marcher pour tous les x.</p>
+    <p>Prouver « ∀x, ∃y… » : pour un x quelconque, donner un y (une formule en x). Prouver « ∃y, ∀x… » : donner un y et le vérifier pour tous les x. Montrer « faux » : prouver la négation (∀ ↔ ∃, on nie la fin).</p>
+    <p>1) Traduire en phrase ; 2) tester avec des valeurs simples ; 3) si c'est vrai, donner le y explicite ; si c'est faux, donner le contre-exemple.</p>
+    <p>a) Pour \(x \gt 0\), quel \(y \gt 0\) est plus petit que x ? Essaie \(y = \frac x2\). c) Si un tel y existait, que se passe-t-il pour \(x = y\) ?</p>
+    <p>a) Vrai avec \(y = \frac x2\) (\(0 \lt \frac x2 \lt x\)). c) Faux : \(x = y\) donnerait \(y \lt y\). i) Vrai avec \(y = -1\), car \(x^2 \ge 0 \gt -1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Décider si des phrases avec plusieurs quantificateurs sont vraies ou fausses, sur \(\N\), \(\R\) ou \(]0, +\infty[\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Traduire en français ; pour \(\forall x, \exists y\) : construire \(y\) en fonction de \(x\) ; pour \(\exists y, \forall x\) : trouver un \(y\) qui marche pour tous, ou montrer qu'aucun ne marche.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Négation : \(\text{non}(\forall x, P) = \exists x, \text{non }P\) et \(\text{non}(\exists x, P) = \forall x, \text{non }P\) ; \(\N\) a un plus petit élément (0) mais pas de plus grand.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Vrai.</b> En français : « pour tout x &gt; 0, il y a un y &gt; 0 plus petit ». Oui, on prend \(y = \frac x2\).</li>
+      <li><b>c) Faux.</b> « Il y a un entier y plus grand que tous les entiers. » Non : si on prend x = y, on n'a pas y &lt; y.</li>
+      <li><b>d) Vrai.</b> Pour tout x ≥ 1, on prend y = 0 &lt; x.</li>
+      <li><b>g) Faux.</b> Pour avoir cos x = 0 (k = 1), il faut \(x = \frac\pi2 + n\pi\). Mais alors \(\cos 2x = \cos(\pi + 2n\pi) = -1 \neq 0\) (k = 2 rate).</li>
+      <li><b>i) Vrai.</b> On prend y = −1 : tous les carrés sont &gt; −1.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Dans \(\forall x, \exists y\), \(y\) peut dépendre de \(x\) (\(y = \frac x2\)) ; dans \(\exists y, \forall x\), \(y\) est choisi une fois pour toutes, ce qui est bien plus exigeant.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Lire \(\exists y, \forall x\) comme \(\forall x, \exists y\).</li><li>Oublier que \(0 \in \N\) (d) demande \(\N^*\) pour être vrai).</li><li>Conclure « faux » sans contre-exemple explicite.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Vrai : exhiber le \(y\) (formule en \(x\)) ; faux : écrire la négation et donner le contre-exemple.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">g) \(x = \frac\pi2\) : \(\cos\frac\pi2 = 0\) mais \(\cos\pi = -1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Vrai ou faux : \(\forall x \in \R, \exists y \in \R, y &gt; x\) ; \(\exists y \in \R, \forall x \in \R, y &gt; x\) ; \(\forall x \in \N, \exists y \in \N, y &lt; x\). <i>Réponses :</i> vrai (\(y = x + 1\)) ; faux (\(x = y\) donne \(y &gt; y\)) ; faux (\(x = 0\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="pour-tout-et-il-existe et-ou-si-alors">
+  <summary><span class="tag">Ex. 4 ♦</span>Négations a, b, d, e</summary>
+  <div class="enonce"><p>Écrire la négation de : a) \(\forall x \in \R, (x^2 \geq 1) \Rightarrow (x \geq 1)\) ; b) \(\forall m \in \C, \exists z \in \C, z^2 + mz + 1 = 0\) ; d) \(\forall x \gt 0, \exists n \in \N, nx \gt 1\) ; e) \(\forall x \in \R, \forall\varepsilon \gt 0, \exists\delta \gt 0, |e^x - e^{x+\delta}| \lt \varepsilon\).</p></div>
+  <div class="indices" hidden>
+    <p>La négation d'une phrase est la phrase qui est vraie exactement quand l'originale est fausse.</p>
+    <p>non(∀x, P) = ∃x, non P ; non(∃x, P) = ∀x, non P. non(A ⇒ B) = A et non B. non(\(\lt\)) = \(\ge\), non(=) = ≠. Le domaine (\(x \gt 0\), ℂ…) ne change pas.</p>
+    <p>Avancer de gauche à droite : échanger chaque ∀ ↔ ∃ (en gardant les domaines), puis nier la condition finale.</p>
+    <p>a) « ∀x ∈ ℝ » devient « ∃x ∈ ℝ » ; la négation de « \((x^2 \ge 1) \Rightarrow (x \ge 1)\) » est « \(x^2 \ge 1\) et \(x \lt 1\) ».</p>
+    <p>a) \(\exists x \in \R,\ x^2 \ge 1 \text{ et } x \lt 1\) (vraie : \(x = -2\)). d) \(\exists x \gt 0,\ \forall n \in \N,\ nx \le 1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">On demande la négation de quatre phrases avec quantificateurs. Pas besoin de savoir si elles sont vraies : il faut écrire correctement la phrase contraire (bonus : dire laquelle des deux est vraie).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Une règle mécanique : ∀ ↔ ∃ de gauche à droite, domaines inchangés, puis on nie la dernière condition (une implication devient « et non »).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Quantificateurs ∀, ∃ ; négation de « et », « ou », « ⇒ » ; négation des inégalités (non(\(a \lt b\)) est \(a \ge b\)).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>Recette : ∀ ↔ ∃, puis on nie la fin.</p>
+    <ol class="etapes">
+      <li><b>a)</b> \(\exists x \in \R,\ x^2 \geq 1 \text{ et } x \lt 1\). (C'est la négation qui est vraie : x = −2.)</li>
+      <li><b>b)</b> \(\exists m \in \C,\ \forall z \in \C,\ z^2 + mz + 1 \neq 0\). (Fausse : dans ℂ une équation du 2e degré a toujours une solution.)</li>
+      <li><b>d)</b> \(\exists x \gt 0,\ \forall n \in \N,\ nx \leq 1\). (Fausse : en ajoutant x assez de fois, on dépasse 1.)</li>
+      <li><b>e)</b> \(\exists x \in \R,\ \exists\varepsilon \gt 0,\ \forall\delta \gt 0,\ |e^x - e^{x+\delta}| \geq \varepsilon\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">« Pour tout x, P » est faux dès qu'UN x ne marche pas : c'est « ∃x, non P ». « Il existe x, P » est faux quand aucun x ne marche : « ∀x, non P ». A ⇒ B n'est faux que si A est vraie et B fausse : non(A ⇒ B) = A et non B.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Changer le domaine : « ∀x &gt; 0 » devient « ∃x &gt; 0 », pas « ∃x ≤ 0 ».</li><li>Écrire non(A ⇒ B) = (non A ⇒ non B) : faux.</li><li>Oublier d'inverser un des quantificateurs (le e) en a quatre).</li><li>Nier \(\lt\) en \(\gt\) au lieu de \(\ge\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">1) Recopier les quantificateurs en inversant chacun (mêmes domaines) ; 2) nier la fin : ⇒ → « et non », et ↔ ou, \(\lt\) ↔ \(\ge\), = ↔ ≠ ; 3) relire en français pour vérifier que c'est bien le contraire.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Une phrase et sa négation : une seule des deux est vraie. a) La négation est vraie : \(x = -2\) donne \(x^2 = 4 \ge 1\) et \(-2 \lt 1\). Donc la phrase de départ est fausse : c'est cohérent.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Écrire la négation de \(\forall \varepsilon \gt 0,\ \exists N \in \N,\ \forall n \ge N,\ |u_n| \lt \varepsilon\), puis de \(\forall x \in \R,\ (x \gt 2 \Rightarrow x^2 \gt 4)\). <i>Réponses :</i> \(\exists \varepsilon \gt 0,\ \forall N \in \N,\ \exists n \ge N,\ |u_n| \ge \varepsilon\) ; \(\exists x \in \R,\ x \gt 2 \text{ et } x^2 \le 4\) (cette négation est fausse, donc la phrase de départ est vraie).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="et-ou-si-alors">
+  <summary><span class="tag">Ex. 5 ♦</span>Tables de vérité</summary>
+  <div class="enonce"><p>Compléter les tables de vérité : a) non P, non Q, \(P \vee (\text{non }Q)\), \(\text{non}(Q \wedge \text{non }P)\) ; b) \((P \vee \text{non }Q) \vee \text{non}(Q \wedge \text{non }P)\).</p></div>
+  <div class="indices" hidden>
+    <p>Une table de vérité liste tous les cas (V/F) de P et Q : 4 lignes. ∨ = « ou » (vrai si au moins un des deux est vrai), ∧ = « et » (vrai si les deux le sont).</p>
+    <p>non P est le contraire de P. De Morgan : non(A ∧ B) = (non A) ∨ (non B). P ⇒ Q a la même table que (non P) ∨ Q.</p>
+    <p>Remplir colonne par colonne, de la plus simple à la plus compliquée, en se servant des colonnes déjà remplies.</p>
+    <p>Ligne P = F, Q = V : non P = V, non Q = F, donc P ∨ non Q = F ∨ F = F, et Q ∧ non P = V ∧ V = V.</p>
+    <p>Sur cette ligne, non(Q ∧ non P) = F et (b) = F ∨ F = F. C'est la seule ligne où (b) est fausse : même table que Q ⇒ P.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Remplir des tables de vérité avec non, ou, et, puis comparer des colonnes.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Lister les 4 cas \((P, Q)\), calculer les colonnes intermédiaires une par une, en réutilisant celles déjà faites.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(P \vee Q\) faux seulement si les deux sont faux ; \(P \wedge Q\) vrai seulement si les deux sont vrais ; De Morgan : \(\text{non}(A \wedge B) = \text{non }A \vee \text{non }B\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>On remplit colonne par colonne, en se servant des colonnes déjà faites (∨ = ou, ∧ = et).</p>
+    <div class="tableau"><table class="centre">
+      <tr><th>P</th><th>Q</th><th>non P</th><th>non Q</th><th>P ∨ non Q</th><th>Q ∧ non P</th><th>non(Q ∧ non P)</th><th>(b)</th></tr>
+      <tr><td>V</td><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+      <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td></tr>
+      <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+      <tr><td>F</td><td>F</td><td>V</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+    </table></div>
+    <p class="res">Les colonnes « P ∨ non Q » et « non(Q ∧ non P) » sont identiques (De Morgan). C'est la table de Q ⇒ P.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Deux formules qui ont la même colonne dans tous les cas sont équivalentes : ici \(\text{non}(Q \wedge \text{non }P) = \text{non }Q \vee P\), qui est aussi \(Q \Rightarrow P\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier une des 4 lignes.</li><li>Calculer \(\text{non}(Q \wedge \text{non }P)\) comme \(\text{non }Q \wedge P\) (il faut changer et ↔ ou).</li><li>Mélanger l'ordre des lignes entre deux colonnes.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Table de vérité : 4 lignes fixes (VV, VF, FV, FF), colonnes intermédiaires, puis comparer.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Ligne \(P\) = F, \(Q\) = V : \(P \vee \text{non }Q\) = F ∨ F = F, et \(Q \Rightarrow P\) = V ⇒ F = F ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Comparer les tables de \(P \Rightarrow Q\) et de \(\text{non }P \vee Q\). <i>Réponse :</i> pour (V,V), (V,F), (F,V), (F,F) : V, F, V, V dans les deux cas : elles sont équivalentes.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="ensembles-et-applications">
+  <summary><span class="tag">Ex. 9–10 ♦</span>Injective, surjective, bijective ?</summary>
+  <div class="enonce"><p>Pour chaque application, dire si elle est injective, surjective, bijective ou aucune des trois : \(\cos : \R \to \R\) ; \(\cos : \R \to [-1, 1]\) ; \(\cos : [0, \pi] \to [-1, 1]\) ; \((x, y) \mapsto x^2 - y^2\) de ℝ² dans ℝ ; \((x, y) \mapsto \sqrt{x^2 + y^2}\) de ℝ² dans ℝ ; \((r, \theta) \mapsto (r\cos\theta, r\sin\theta)\) de \(\R^+ \times [0, 2\pi[\) dans ℝ² ; \(z \mapsto |z|\) de ℂ dans ℝ⁺ ; \(z \mapsto \text{Arg}(z)\) de ℂ dans \([0, 2\pi[\) ; \(z \mapsto \bar z\) de ℂ dans ℂ.</p></div>
+  <div class="indices" hidden>
+    <p>\(f : E \to F\). Injective : deux départs différents n'ont jamais la même arrivée. Surjective : chaque élément de F est atteint. Bijective : les deux.</p>
+    <p>Pas injective : trouver \(a \ne b\) avec \(f(a) = f(b)\). Pas surjective : trouver un y de F jamais atteint. Les ensembles E et F comptent : cos n'est pas surjective sur ℝ, mais l'est sur [−1, 1].</p>
+    <p>Pour chaque application : 1) chercher deux départs de même arrivée (symétrie, périodicité, carrés, modules) ; 2) chercher une arrivée jamais atteinte (négative, &gt; 1…) ; 3) si on n'en trouve pas, le démontrer.</p>
+    <p>cos : ℝ → ℝ : compare cos 0 et cos 2π ; cos x peut-il valoir 2 ? cos : [0, π] → [−1, 1] : sur cet intervalle, cos descend de 1 à −1.</p>
+    <p>cos : ℝ → ℝ : ni l'un ni l'autre (cos 0 = cos 2π = 1, et 2 n'est jamais atteint). \((x, y) \mapsto x^2 - y^2\) : (1, 1) et (0, 0) donnent 0 (pas injective) ; \(t \ge 0\) vient de \((\sqrt t, 0)\), \(t \lt 0\) de \((0, \sqrt{-t})\) : surjective.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Pour une série d'applications (cosinus, applications de \(\R^2\), module, argument…), dire si elles sont injectives, surjectives, bijectives.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Pas injective : deux départs différents avec la même arrivée. Pas surjective : une valeur d'arrivée jamais atteinte. Pour prouver « injective » ou « surjective », un raisonnement général.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Injective : \(f(x) = f(x') \Rightarrow x = x'\) ; surjective : \(\forall y, \exists x, f(x) = y\) ; bijective = les deux ; une fonction strictement monotone sur un intervalle est injective.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc methode"><h4>Méthode</h4><p>Pas injective : trouver 2 départs avec la même arrivée. Pas surjective : trouver une arrivée jamais atteinte.</p></div>
+    <div class="tableau"><table>
+      <tr><th>Application</th><th>Injective</th><th>Surjective</th><th>Pourquoi</th></tr>
+      <tr><td>cos : ℝ → ℝ</td><td>non</td><td>non</td><td>cos 0 = cos 2π = 1 ; 2 n'est jamais atteint</td></tr>
+      <tr><td>cos : ℝ → [−1, 1]</td><td>non</td><td>oui</td><td>toutes les valeurs de −1 à 1 sont atteintes</td></tr>
+      <tr><td>cos : [0, π] → [−1, 1]</td><td>oui</td><td>oui</td><td>cos descend de 1 à −1 sans revenir : <strong>bijective</strong></td></tr>
+      <tr><td>\((x, y) \mapsto x^2 - y^2\)</td><td>non</td><td>oui</td><td>(1, 1) et (0, 0) donnent 0 ; t ≥ 0 vient de (√t, 0), t &lt; 0 de (0, √−t)</td></tr>
+      <tr><td>\((x, y) \mapsto \sqrt{x^2 + y^2}\)</td><td>non</td><td>non</td><td>(1, 0) et (0, 1) donnent 1 ; jamais négatif</td></tr>
+      <tr><td>\((r, \theta) \mapsto (r\cos\theta, r\sin\theta)\)</td><td>non</td><td>oui</td><td>tout point a une distance et un angle ; mais r = 0 donne l'origine pour tous les θ</td></tr>
+      <tr><td>\(z \mapsto |z|\), ℂ → ℝ⁺</td><td>non</td><td>oui</td><td>|1| = |−1| ; r ≥ 0 est le module de r</td></tr>
+      <tr><td>\(z \mapsto \text{Arg}(z)\)</td><td colspan="2">pas définie en 0</td><td>sur ℂ* : surjective, pas injective (1 et 2 ont le même angle 0)</td></tr>
+      <tr><td>\(z \mapsto \bar z\)</td><td>oui</td><td>oui</td><td>bijective (le symétrique du symétrique, c'est z)</td></tr>
+    </table></div>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La même formule peut être bijective ou non selon les ensembles de départ et d'arrivée : réduire le départ aide l'injectivité, réduire l'arrivée aide la surjectivité.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier que l'ensemble d'arrivée change la réponse (\(\cos : \R \to \R\) contre \(\R \to [-1, 1]\)).</li><li>Prouver l'injectivité avec deux exemples seulement.</li><li>Oublier le cas \(r = 0\) dans les coordonnées polaires.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Contre-exemple pour « non » ; raisonnement général pour « oui » ; toujours regarder départ et arrivée.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\((1, 1)\) et \((0, 0)\) : \(1 - 1 = 0 = 0 - 0\) ✔ (\((x, y) \mapsto x^2 - y^2\) n'est pas injective).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Injective, surjective ? \(x \mapsto x^2\) de \(\R\) dans \(\R\), puis de \(\R^+\) dans \(\R^+\) ; \(x \mapsto e^x\) de \(\R\) dans \(\R\). <i>Réponses :</i> ni l'un ni l'autre (\(\pm1\), −1 jamais atteint) ; bijective ; injective, pas surjective (−1 jamais atteint).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'algèbre du 11/12/2023, 1 h 50, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="et-ou-si-alors pour-tout-et-il-existe" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Q2 ♦</span>Réciproque, contraposée, négation</summary>
+  <div class="enonce"><p>Soit \((a, b) \in \N^2\) et \(P : \big(\exists (k, l) \in \Z^2,\ ak = 1 + lb\big) \Rightarrow (a \wedge b) = 1\), où \(a \wedge b\) est le PGCD. Écrire la réciproque, la contraposée et la négation de \(P\).</p></div>
+  <div class="indices" hidden>
+    <p>Pour \(A \Rightarrow B\) : la réciproque est \(B \Rightarrow A\) ; la contraposée est \(\text{non } B \Rightarrow \text{non } A\) (elle a la même valeur de vérité que \(A \Rightarrow B\)).</p>
+    <p>La négation de \(A \Rightarrow B\) n'est PAS une implication : c'est « \(A\) et non \(B\) ».</p>
+    <p>Nier un quantificateur : non(\(\exists x, Q(x)\)) = \(\forall x\), non \(Q(x)\).</p>
+    <p>Ici \(A\) = « \(\exists (k, l) \in \Z^2, ak = 1 + lb\) » et \(B\) = « \(a \wedge b = 1\) ».</p>
+    <p>non \(B\) = « \(a \wedge b \ne 1\) » ; non \(A\) = « \(\forall (k, l) \in \Z^2, ak \ne 1 + lb\) ».</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Pour une implication \(P : A \Rightarrow B\) écrite avec des quantificateurs, écrire sa réciproque, sa contraposée et sa négation.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Identifier \(A\) et \(B\), puis appliquer les définitions : réciproque \(B \Rightarrow A\), contraposée \(\text{non }B \Rightarrow \text{non }A\), négation \(A \wedge \text{non }B\), en niant correctement les quantificateurs.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\text{non}(A \Rightarrow B) = A \text{ et non }B\) ; \(\text{non}(\exists x, P(x)) = \forall x, \text{non }P(x)\) ; la contraposée est équivalente à l'implication, la réciproque non.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Repérer A et B.</b> \(A\) : « \(\exists (k, l) \in \Z^2,\ ak = 1 + lb\) » ; \(B\) : « \(a \wedge b = 1\) ». \(P\) s'écrit \(A \Rightarrow B\).</li>
+      <li><b>Réciproque (B ⇒ A) :</b> \(a \wedge b = 1 \Rightarrow \exists (k, l) \in \Z^2,\ ak = 1 + lb\).</li>
+      <li><b>Contraposée (non B ⇒ non A) :</b> \(a \wedge b \ne 1 \Rightarrow \forall (k, l) \in \Z^2,\ ak \ne 1 + lb\).</li>
+      <li><b>Négation (A et non B) :</b> \(\big(\exists (k, l) \in \Z^2,\ ak = 1 + lb\big)\) et \(a \wedge b \ne 1\).</li>
+      <li><b>Pour aller plus loin.</b> \(ak = 1 + lb\) s'écrit \(ak - lb = 1\) : c'est Bézout. \(P\) et sa réciproque sont vraies toutes les deux (théorème de Bézout), donc la négation est fausse.</li>
+    </ol>
+    <p class="res">Réciproque : \(a \wedge b = 1 \Rightarrow \exists (k, l),\ ak = 1 + lb\). Contraposée : \(a \wedge b \ne 1 \Rightarrow \forall (k, l),\ ak \ne 1 + lb\). Négation : \(\exists (k, l),\ ak = 1 + lb\) et \(a \wedge b \ne 1\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(A \Rightarrow B\) n'est faux que dans un seul cas : \(A\) vrai et \(B\) faux. C'est pourquoi la négation est un « et », pas une implication.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire la négation sous la forme d'une implication.</li><li>Oublier de changer \(\exists\) en \(\forall\) dans la contraposée.</li><li>Confondre contraposée et réciproque.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(A \Rightarrow B\) : réciproque \(B \Rightarrow A\), contraposée \(\text{non }B \Rightarrow \text{non }A\), négation \(A\) et \(\text{non }B\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(a = 3\), \(b = 5\) : \(3 \times 2 = 1 + 1 \times 5\) et \(3 \wedge 5 = 1\) ✔ (cohérent avec Bézout).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(P : (\exists k \in \Z, n = 2k) \Rightarrow (\exists m \in \Z, n^2 = 2m)\). Réciproque, contraposée, négation ? <i>Réponses :</i> \((\exists m, n^2 = 2m) \Rightarrow (\exists k, n = 2k)\) ; \((\forall m, n^2 \ne 2m) \Rightarrow (\forall k, n \ne 2k)\) ; \((\exists k, n = 2k)\) et \((\forall m, n^2 \ne 2m)\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : RAT 2023-2024 corrigé</h2>
+<p class="intro">Sujet du rattrapage (RAT) d'algèbre du 16/02/2024, 1 h, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="ensembles-et-applications" data-niveau="6">
+  <summary><span class="tag">RAT 23-24 B ♦</span>Si \(g \circ f = \mathrm{id}_E\) : \(f\) injective, \(g\) surjective</summary>
+  <div class="enonce"><p>(Question de cours e) Donner, en le justifiant, une application de ℕ dans ℕ injective mais pas surjective.</p><p>(Partie B) \(E\) et \(F\) sont deux ensembles finis, \(\mathrm{id}_E : x \mapsto x\) sur \(E\), \(f : E \to F\) et \(g : F \to E\). a) Démontrer que si \(g \circ f = \mathrm{id}_E\), alors \(g\) est surjective et \(f\) injective. b) Donner un exemple avec \(g \circ f = \mathrm{id}_E\) où \(g\) n'est pas injective et \(f\) n'est pas surjective.</p></div>
+  <div class="indices" hidden>
+    <p>Injective : \(f(x) = f(x') \Rightarrow x = x'\) (deux éléments différents ont des images différentes).</p>
+    <p>Surjective : tout élément \(y\) de l'ensemble d'arrivée a au moins un antécédent : \(\exists x,\ f(x) = y\).</p>
+    <p>e) Penser à \(n \mapsto n + 1\) : qui n'est jamais atteint ?</p>
+    <p>a) Pour \(f\) injective : appliquer \(g\) des deux côtés de \(f(x) = f(x')\). Pour \(g\) surjective : pour \(x \in E\), on a \(x = g(f(x))\) ; quel est l'antécédent ?</p>
+    <p>b) Prendre \(E\) avec 1 élément et \(F\) avec 2 éléments.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Donner une application de \(\N\) dans \(\N\) injective non surjective, puis montrer que \(g \circ f = \mathrm{id}_E\) entraîne \(f\) injective et \(g\) surjective, avec un exemple où ce n'est pas plus.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Injectivité de \(f\) : partir de \(f(x) = f(x')\) et appliquer \(g\). Surjectivité de \(g\) : pour \(x \in E\), l'antécédent est \(f(x)\). Exemple : un \(F\) plus grand que \(E\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((g \circ f)(x) = g(f(x))\) ; \(\mathrm{id}_E(x) = x\) ; injective : \(f(x) = f(x') \Rightarrow x = x'\) ; surjective : tout élément a un antécédent.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>e)</b> \(s : \N \to \N\), \(s(n) = n + 1\). Injective : \(n + 1 = m + 1 \Rightarrow n = m\). Pas surjective : 0 n'a pas d'antécédent, car \(n + 1 = 0\) n'a pas de solution dans ℕ. (Autre exemple : \(n \mapsto 2n\) ; 1 n'est pas atteint.)</li>
+      <li><b>a) f injective.</b> Soient \(x, x' \in E\) avec \(f(x) = f(x')\). On applique \(g\) : \(g(f(x)) = g(f(x'))\), c'est-à-dire \(\mathrm{id}_E(x) = \mathrm{id}_E(x')\), donc \(x = x'\).</li>
+      <li><b>a) g surjective.</b> Soit \(x \in E\). On pose \(y = f(x) \in F\). Alors \(g(y) = g(f(x)) = x\) : \(x\) a un antécédent par \(g\).</li>
+      <li><b>b) Exemple.</b> \(E = \{1\}\), \(F = \{1, 2\}\), \(f(1) = 1\), \(g(1) = 1\), \(g(2) = 1\). Alors \(g(f(1)) = g(1) = 1\), donc \(g \circ f = \mathrm{id}_E\).</li>
+      <li><b>b) Vérifications.</b> \(g\) n'est pas injective : \(g(1) = g(2)\) avec \(1 \ne 2\). \(f\) n'est pas surjective : 2 n'a pas d'antécédent.</li>
+      <li><b>À retenir.</b> \(g \circ f = \mathrm{id}\) donne seulement « la première appliquée (\(f\)) est injective, la dernière (\(g\)) est surjective ».</li>
+    </ol>
+    <p class="res">e) \(n \mapsto n + 1\). a) \(f(x) = f(x') \Rightarrow x = g(f(x)) = g(f(x')) = x'\) ; tout \(x\) vaut \(g(f(x))\). b) \(E = \{1\}\), \(F = \{1, 2\}\), \(f(1) = 1\), \(g \equiv 1\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(g\) « défait » ce que fait \(f\) : si \(f\) envoyait deux éléments au même endroit, \(g\) ne pourrait pas les retrouver tous les deux.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Conclure que \(f\) et \(g\) sont bijectives (faux, voir b)).</li><li>Inverser les rôles (dire \(f\) surjective).</li><li>Proposer \(n \mapsto n - 1\) de \(\N\) dans \(\N\) (non défini en 0).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(g \circ f = \mathrm{id}\) : \(f\) injective (appliquer \(g\)), \(g\) surjective (antécédent \(f(x)\)).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">b) \(g(f(1)) = g(1) = 1\) ✔ ; \(g(1) = g(2)\) : \(g\) non injective ✔ ; 2 n'est pas atteint par \(f\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(n) = 2n\) et \(g(n) = \lfloor\frac n2\rfloor\) sur \(\N\) : calculer \(g \circ f\) ; propriétés de \(f\) et \(g\) ? <i>Réponses :</i> \(g(2n) = n\), donc \(g \circ f = \mathrm{id}_\N\) ; \(f\) injective non surjective (1 non atteint) ; \(g\) surjective non injective (\(g(0) = g(1) = 0\)).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>P ⇒ Q</h4><p>Une promesse : fausse seulement si P vrai et Q faux. Contraposée = même sens ; réciproque ≠.</p></div>
+  <div class="bloc methode"><h4>Nier</h4><p>∀ ↔ ∃, garder l'ordre, nier la fin. non(A ⇒ B) = A et non B.</p></div>
+  <div class="bloc def"><h4>Applications</h4><p>Injective : pas deux sur la même place. Surjective : pas de place vide. Bijective : les deux.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Confondre réciproque et contraposée ; oublier que la réponse dépend des ensembles.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

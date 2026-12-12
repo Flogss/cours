@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les bases : variables, conditions, boucles — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s1">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle d'algo · Séance 1 · lundi 9 novembre · 1 h 40</p>
+  <h1>Les bases : variables, conditions, boucles</h1>
+  <ul class="objectifs"><li>Suivre un algorithme ligne par ligne (trace) sans se tromper.</li><li>Écrire un Si / Sinon, une boucle Pour, Tant que et Répéter.</li><li>Reconnaître les schémas classiques : somme, compteur, chiffres, drapeau.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes » et l'exemple, puis fais les exercices sur une feuille. Bloqué ? Ouvre l'indice (rappel de cours) avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s1-b1">
+<h2>Variables, affectation, / et %</h2>
+<p class="objectif-bloc">comprendre ce que fait chaque ligne d'un algorithme.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Une <b>variable</b> est une boîte avec un nom, un type et une valeur. Les 5 types : <b>entier</b> (7), <b>réel</b> (3,5), <b>caractère</b> ('a'), <b>chaîne</b> ("bonjour"), <b>booléen</b> (vrai / faux).</li><li><code>x ← 5</code> : on range 5 dans la boîte x. <code>x ← x + 1</code> : on calcule d'abord à droite avec l'ancienne valeur (5 + 1 = 6), puis on range le résultat : x vaut 6. <b>L'ancienne valeur est perdue.</b></li><li>Entre deux entiers, <code>/</code> donne le <b>quotient</b> et <code>%</code> le <b>reste</b> : 17 / 5 = 3 et 17 % 5 = 2, car 17 = 5 × 3 + 2.</li><li>Trois usages à connaître : <code>n % 2 = 0</code> veut dire « n est pair » ; <code>n % 10</code> donne le dernier chiffre (472 % 10 = 2) ; <code>n / 10</code> enlève le dernier chiffre (472 / 10 = 47).</li><li><code>Ecrire("Total : ", x, "\NL")</code> : le texte entre guillemets s'affiche tel quel, la variable s'affiche par sa valeur. <code>"\NL"</code> = retour à la ligne. <code>Lire(x)</code> range dans x ce que tape l'utilisateur.</li></ul></div><div class="exemple"><h4>suivre un algorithme avec une trace</h4><pre class="algo">Variables :
+    a, b : entier
+Début
+    a ← 7
+    b ← a / 2
+    a ← a % 2 + b
+Fin</pre><p>On fait un tableau : une colonne par variable, une ligne par instruction. « ? » = pas encore de valeur.</p><div class="tableau"><table class="centre trace"><tr><th>Ligne</th><th>a</th><th>b</th><th>Explication</th></tr><tr><td>a ← 7</td><td>7</td><td>?</td><td></td></tr><tr><td>b ← a / 2</td><td>7</td><td>3</td><td>7 / 2 = 3 (quotient entier)</td></tr><tr><td>a ← a % 2 + b</td><td>4</td><td>3</td><td>7 % 2 = 1, puis 1 + 3 = 4</td></tr></table></div><p class="res">À la fin : a = 4 et b = 3.</p></div><div class="bloc methode"><h4>Échanger deux variables</h4><p>Il faut une 3ᵉ boîte, sinon on perd une valeur :</p><pre class="algo">tmp ← a
+a ← b
+b ← tmp</pre><p>Sans <code>tmp</code> : <code>a ← b</code> puis <code>b ← a</code> donne deux fois la valeur de b.</p></div><article class="exo-p" id="s1-e1" data-id="s1-e1" data-notion="a2-variables" data-niv="1" data-methode="Trace : une ligne par instruction, on calcule à droite avec les valeurs du moment.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD2 Ex. 1</span></div>
+  <h3>Valeurs finales</h3></header>
+  <p class="consigne">≈ 5 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Donner les valeurs de x, y et z à la fin de cet algorithme.</p><pre class="algo">Variables :
+    x, y, z : entier
+Début
+    x ← 4
+    y ← x * 3
+    z ← y - x
+    x ← z + y
+    y ← y % 5
+Fin</pre></div>
+  <div class="indice"><ul><li>On exécute les lignes <b>dans l'ordre</b>, une par une.</li><li><code>v ← expression</code> : on calcule la droite avec les valeurs <b>actuelles</b>, puis on remplace la valeur de v.</li><li><code>%</code> donne le reste : 12 % 5 = 2 car 12 = 5 × 2 + 2.</li></ul><p class="debut">Par où commencer : fais un tableau avec les colonnes x, y, z et remplis une ligne par instruction.</p></div><!--/indice-->
+  <div class="correction"><div class="tableau"><table class="centre trace"><tr><th>Ligne</th><th>x</th><th>y</th><th>z</th><th>Calcul</th></tr><tr><td>x ← 4</td><td>4</td><td>?</td><td>?</td><td></td></tr><tr><td>y ← x * 3</td><td>4</td><td>12</td><td>?</td><td>4 × 3 = 12</td></tr><tr><td>z ← y - x</td><td>4</td><td>12</td><td>8</td><td>12 − 4 = 8</td></tr><tr><td>x ← z + y</td><td>20</td><td>12</td><td>8</td><td>8 + 12 = 20 (l'ancien 4 est perdu)</td></tr><tr><td>y ← y % 5</td><td>20</td><td>2</td><td>8</td><td>12 = 5 × 2 + 2, reste 2</td></tr></table></div><p class="res">x = 20, y = 2, z = 8.</p><p class="piege-court">à la ligne 4, x change : on utilise bien z = 8 et y = 12, les valeurs du moment.</p></div>
+</article>
+<article class="exo-p" id="s1-e2" data-id="s1-e2" data-notion="a2-variables" data-niv="2" data-methode="Quotient avec /, reste avec % : d&#x27;abord les heures (3600), puis les minutes (60) dans le reste.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD2 Ex. 10</span></div>
+  <h3>Secondes → heures, minutes, secondes</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire un algorithme qui lit un nombre de secondes (entier) et affiche le temps en heures, minutes et secondes. Exemple : 3725 → « 1 h 2 min 5 s ».</p></div>
+  <div class="indice"><ul><li>1 h = 3600 s et 1 min = 60 s.</li><li><code>/</code> donne le quotient (combien de fois ça rentre), <code>%</code> donne ce qui reste.</li><li>Structure : <code>Algorithme Nom</code>, <code>Variables :</code> (avec les types), <code>Début</code> … <code>Fin</code>.</li></ul><p class="debut">Par où commencer : combien d'heures entières dans 3725 s ? Puis que reste-t-il ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Les heures :</b> <code>h ← total / 3600</code> (3725 / 3600 = 1).</li><li><b>Ce qui reste après les heures :</b> <code>reste ← total % 3600</code> (3725 − 3600 = 125).</li><li><b>Les minutes et les secondes :</b> <code>m ← reste / 60</code> (125 / 60 = 2) et <code>s ← reste % 60</code> (125 − 120 = 5).</li></ol><pre class="algo">Algorithme Conversion
+Variables :
+    total, h, m, s, reste : entier
+Début
+    Ecrire(&quot;Nombre de secondes : &quot;)
+    Lire(total)
+    h ← total / 3600
+    reste ← total % 3600
+    m ← reste / 60
+    s ← reste % 60
+    Ecrire(h, &quot; h &quot;, m, &quot; min &quot;, s, &quot; s&quot;, &quot;\NL&quot;)
+Fin</pre><p class="res">Avec 3725 : h = 1, reste = 125, m = 2, s = 5. Affiche « 1 h 2 min 5 s ».</p><p class="verif">Vérification : 1 × 3600 + 2 × 60 + 5 = 3725 ✔.</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b2">
+<h2>Conditions : Si, Sinon, Selon</h2>
+<p class="objectif-bloc">choisir entre plusieurs cas.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>Si (condition) alors … Sinon … Fin Si</code> : si la condition est vraie on fait le premier bloc, sinon le second. Le <code>Sinon</code> est facultatif.</li><li>Une condition est vraie ou fausse. Comparaisons : <code>=</code>, <code>≠</code>, <code>&lt;</code>, <code>&gt;</code>, <code>≤</code>, <code>≥</code>.</li><li>On combine avec <b>ET</b> (les deux doivent être vraies), <b>OU</b> (au moins une vraie), <b>NON</b> (le contraire). « x entre 1 et 10 » : <code>(x ≥ 1 ET x ≤ 10)</code>.</li><li>Plus de 2 cas : un <code>Si</code> à l'intérieur du <code>Sinon</code> (Si imbriqués).</li><li><code>Selon (variable)</code> avec <code>cas 1 :</code>, <code>cas 2 :</code>…, <code>Sinon :</code> : quand on compare une variable à des <b>valeurs exactes</b> (jour 1 = lundi…).</li></ul></div><div class="exemple"><h4>pair ou impair</h4><pre class="algo">Algorithme PairImpair
+Variables :
+    n : entier
+Début
+    Ecrire(&quot;Entier : &quot;)
+    Lire(n)
+    Si (n % 2 = 0) alors
+        Ecrire(n, &quot; est pair&quot;, &quot;\NL&quot;)
+    Sinon
+        Ecrire(n, &quot; est impair&quot;, &quot;\NL&quot;)
+    Fin Si
+Fin</pre><p>Avec n = 7 : 7 % 2 = 1, la condition est fausse, on passe dans le Sinon : « 7 est impair ».</p></div><article class="exo-p" id="s1-e3" data-id="s1-e3" data-notion="a2-conditions" data-niv="1" data-methode="Trois cas : Si … Sinon (Si … Sinon … Fin Si) Fin Si.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD2 Ex. 9</span></div>
+  <h3>Qui est le plus âgé ?</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire un algorithme qui lit l'âge d'Alice et l'âge de Bob, puis affiche qui est le plus âgé, ou « Même âge ».</p></div>
+  <div class="indice"><ul><li>3 cas possibles : Alice plus âgée, Bob plus âgé, égalité.</li><li>Pour 3 cas : un <code>Si</code>, et dans son <code>Sinon</code> un deuxième <code>Si</code>.</li><li>Chaque <code>Si</code> se ferme par <code>Fin Si</code>.</li></ul><p class="debut">Par où commencer : écris d'abord le test « alice &gt; bob ».</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Lire les deux âges</b> dans deux variables entières.</li><li><b>Premier test :</b> alice &gt; bob → Alice.</li><li><b>Sinon, deuxième test :</b> bob &gt; alice → Bob ; sinon, il reste l'égalité.</li></ol><pre class="algo">Algorithme PlusAge
+Variables :
+    alice, bob : entier
+Début
+    Ecrire(&quot;Âge d&#x27;Alice : &quot;)
+    Lire(alice)
+    Ecrire(&quot;Âge de Bob : &quot;)
+    Lire(bob)
+    Si (alice &gt; bob) alors
+        Ecrire(&quot;Alice est la plus âgée&quot;, &quot;\NL&quot;)
+    Sinon
+        Si (bob &gt; alice) alors
+            Ecrire(&quot;Bob est le plus âgé&quot;, &quot;\NL&quot;)
+        Sinon
+            Ecrire(&quot;Même âge&quot;, &quot;\NL&quot;)
+        Fin Si
+    Fin Si
+Fin</pre><p class="verif">Teste les 3 cas : (20, 18) → Alice ; (18, 20) → Bob ; (19, 19) → Même âge ✔.</p></div>
+</article>
+<article class="exo-p" id="s1-e4" data-id="s1-e4" data-notion="a2-conditions" data-niv="2" data-methode="Traduire la phrase : « mais » = ET, « ou » = OU, avec des parenthèses.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD2 Ex. 6</span></div>
+  <h3>Année bissextile</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Une année est bissextile si elle est divisible par 4 mais pas par 100, <b>ou</b> si elle est divisible par 400. Écrire un algorithme qui lit une année et dit si elle est bissextile. Tester avec 2024, 1900, 2000 et 2023.</p></div>
+  <div class="indice"><ul><li>« a divisible par 4 » s'écrit <code>a % 4 = 0</code> ; « pas par 100 » : <code>a % 100 ≠ 0</code>.</li><li>« mais » = ET ; « ou » = OU. Mets des parenthèses autour de chaque morceau.</li></ul><p class="debut">Par où commencer : traduis la phrase morceau par morceau : (divisible par 4 ET pas par 100) OU (divisible par 400).</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Traduire la phrase :</b> <code>(a % 4 = 0 ET a % 100 ≠ 0) OU (a % 400 = 0)</code>.</li><li><b>Un seul Si / Sinon</b> avec cette condition.</li></ol><pre class="algo">Algorithme Bissextile
+Variables :
+    a : entier
+Début
+    Ecrire(&quot;Année : &quot;)
+    Lire(a)
+    Si ((a % 4 = 0 ET a % 100 ≠ 0) OU (a % 400 = 0)) alors
+        Ecrire(a, &quot; est bissextile&quot;, &quot;\NL&quot;)
+    Sinon
+        Ecrire(a, &quot; n&#x27;est pas bissextile&quot;, &quot;\NL&quot;)
+    Fin Si
+Fin</pre><div class="tableau"><table class="centre trace"><tr><th>Année</th><th>% 4 = 0 ?</th><th>% 100 ≠ 0 ?</th><th>% 400 = 0 ?</th><th>Résultat</th></tr><tr><td>2024</td><td>vrai</td><td>vrai</td><td>faux</td><td>bissextile</td></tr><tr><td>1900</td><td>vrai</td><td>faux</td><td>faux</td><td>non</td></tr><tr><td>2000</td><td>vrai</td><td>faux</td><td>vrai</td><td>bissextile</td></tr><tr><td>2023</td><td>faux</td><td>vrai</td><td>faux</td><td>non</td></tr></table></div><p class="piege-court">1900 est divisible par 4 mais aussi par 100 : la première parenthèse est fausse. Et 1900 % 400 = 300 : pas bissextile.</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b3">
+<h2>Boucles et trace d'exécution</h2>
+<p class="objectif-bloc">répéter des instructions et suivre une boucle tour par tour.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>Pour i ← 1 à n Faire … Fin Pour</code> : quand on connaît le <b>nombre de tours</b>. i avance tout seul de 1 à chaque tour. Après la boucle, i vaut n + 1.</li><li><code>Tant que (condition) Faire … Fin Tant que</code> : on teste <b>avant</b> chaque tour, donc il peut y avoir 0 tour. Il faut <b>initialiser</b> avant la boucle et <b>mettre à jour</b> dedans, sinon la boucle ne s'arrête jamais.</li><li><code>Répéter … Tant que (condition)</code> : on teste <b>après</b>, donc au moins 1 tour. Parfait pour une saisie qu'on redemande tant qu'elle est fausse.</li><li>Choisir : nombre de tours connu → <b>Pour</b> ; on s'arrête quand quelque chose arrive → <b>Tant que</b> ; au moins une fois (saisie) → <b>Répéter</b>.</li><li><b>Trace</b> d'une boucle : une ligne par tour, avec la valeur de chaque variable à la fin du tour.</li></ul></div><div class="exemple"><h4>la somme 1 + 2 + 3 + 4</h4><pre class="algo">s ← 0
+Pour i ← 1 à 4 Faire
+    s ← s + i
+Fin Pour
+Ecrire(&quot;Somme : &quot;, s)</pre><div class="tableau"><table class="centre trace"><tr><th>Tour</th><th>i</th><th>s</th></tr><tr><td>avant</td><td>?</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0 + 1 = 1</td></tr><tr><td>2</td><td>2</td><td>1 + 2 = 3</td></tr><tr><td>3</td><td>3</td><td>3 + 3 = 6</td></tr><tr><td>4</td><td>4</td><td>6 + 4 = 10</td></tr></table></div><p class="res">Affiche « Somme : 10 ».</p></div><div class="bloc methode"><h4>Les schémas classiques (à reconnaître dans tous les exercices)</h4><ul><li><b>Somme</b> : <code>s ← 0</code> avant, <code>s ← s + valeur</code> dans la boucle. <b>Produit</b> : <code>p ← 1</code> avant, <code>p ← p * valeur</code>.</li><li><b>Compteur</b> : <code>nb ← 0</code> avant, <code>nb ← nb + 1</code> quand la condition est vraie.</li><li><b>Chiffres d'un nombre</b> : <code>Tant que (n &gt; 0)</code> : <code>n % 10</code> = dernier chiffre, puis <code>n ← n / 10</code>.</li><li><b>Drapeau</b> (booléen) : <code>trouve ← faux</code> avant ; il passe à vrai quand on trouve ; on peut arrêter la boucle avec <code>Tant que (… ET NON trouve)</code>.</li></ul></div><article class="exo-p" id="s1-e5" data-id="s1-e5" data-notion="a3-trace" data-niv="1" data-methode="Tant que : tester avant chaque tour ; une ligne de trace par tour.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD3 Ex. 1</span></div>
+  <h3>Trace d'une boucle Tant que</h3></header>
+  <p class="consigne">≈ 5 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Faire la trace de cet algorithme. Qu'affiche-t-il ?</p><pre class="algo">Variables :
+    n, c : entier
+Début
+    n ← 1
+    c ← 0
+    Tant que (n &lt; 20) Faire
+        n ← n * 3
+        c ← c + 1
+    Fin Tant que
+    Ecrire(n, &quot; &quot;, c)
+Fin</pre></div>
+  <div class="indice"><ul><li>Tant que : on teste la condition <b>avant</b> chaque tour. Si elle est fausse, on sort et on passe à la ligne après <code>Fin Tant que</code>.</li><li>Une ligne de trace par tour : valeurs de n et c à la fin du tour.</li></ul><p class="debut">Par où commencer : n vaut 1 : est-ce que 1 &lt; 20 ? Alors on fait le 1er tour.</p></div><!--/indice-->
+  <div class="correction"><div class="tableau"><table class="centre trace"><tr><th>Test</th><th>n</th><th>c</th></tr><tr><td>(départ)</td><td>1</td><td>0</td></tr><tr><td>1 &lt; 20 vrai</td><td>3</td><td>1</td></tr><tr><td>3 &lt; 20 vrai</td><td>9</td><td>2</td></tr><tr><td>9 &lt; 20 vrai</td><td>27</td><td>3</td></tr><tr><td>27 &lt; 20 <b>faux</b> → sortie</td><td>27</td><td>3</td></tr></table></div><p class="res">Affiche « 27 3 ».</p><p class="piege-court">n dépasse 20 pendant le dernier tour : la boucle ne s'arrête qu'au test suivant, donc n = 27 (pas 9).</p></div>
+</article>
+<article class="exo-p" id="s1-e6" data-id="s1-e6" data-notion="a3-boucles" data-niv="1" data-methode="Saisie contrôlée : Répéter … Tant que (valeur fausse), avec OU.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Saisie contrôlée</h3></header>
+  <p class="consigne">≈ 4 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui lit une note et la redemande tant qu'elle n'est pas entre 0 et 20.</p></div>
+  <div class="indice"><ul><li><code>Répéter … Tant que (condition)</code> : au moins un tour, on recommence tant que la condition est vraie.</li><li>La condition doit décrire une note <b>fausse</b> : plus petite que 0 <b>OU</b> plus grande que 20.</li></ul><p class="debut">Par où commencer : quelle condition dit que la note est fausse ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Au moins une lecture</b> → Répéter.</li><li><b>On recommence si la note est fausse :</b> <code>note &lt; 0 OU note &gt; 20</code>.</li></ol><pre class="algo">Répéter
+    Ecrire(&quot;Note (entre 0 et 20) : &quot;)
+    Lire(note)
+Tant que (note &lt; 0 OU note &gt; 20)</pre><p class="piege-court">écrire ET à la place de OU : une note ne peut pas être à la fois &lt; 0 et &gt; 20, la boucle ne recommencerait jamais.</p></div>
+</article>
+<article class="exo-p" id="s1-e7" data-id="s1-e7" data-notion="a3-schemas" data-niv="2" data-methode="Lire avant la boucle et à la fin de chaque tour ; Tant que (x ≠ 0).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD3 Ex. 8</span></div>
+  <h3>Somme jusqu'à 0</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire un algorithme qui lit des entiers jusqu'à ce que l'utilisateur tape 0, puis affiche leur somme. Exemple : 5, 3, −2, 0 → « Somme : 6 ».</p></div>
+  <div class="indice"><ul><li>On ne sait pas combien de nombres seront tapés : boucle <b>Tant que</b>.</li><li>Schéma somme : <code>s ← 0</code> avant, <code>s ← s + x</code> dans la boucle.</li><li>Il faut une valeur de x avant le premier test : on lit une première fois <b>avant</b> la boucle, puis à la <b>fin</b> de chaque tour.</li></ul><p class="debut">Par où commencer : que doit contenir x au moment du test <code>x ≠ 0</code> ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Initialiser</b> la somme à 0 et lire le premier nombre.</li><li><b>Tant que x ≠ 0</b> : ajouter x, puis lire le suivant.</li><li><b>Après la boucle</b> : afficher s.</li></ol><pre class="algo">Algorithme SommeJusquaZero
+Variables :
+    x, s : entier
+Début
+    s ← 0
+    Lire(x)
+    Tant que (x ≠ 0) Faire
+        s ← s + x
+        Lire(x)
+    Fin Tant que
+    Ecrire(&quot;Somme : &quot;, s, &quot;\NL&quot;)
+Fin</pre><div class="tableau"><table class="centre trace"><tr><th>x lu</th><th>test x ≠ 0</th><th>s</th></tr><tr><td>5</td><td>vrai</td><td>5</td></tr><tr><td>3</td><td>vrai</td><td>8</td></tr><tr><td>−2</td><td>vrai</td><td>6</td></tr><tr><td>0</td><td>faux → sortie</td><td>6</td></tr></table></div><p class="res">Affiche « Somme : 6 ».</p><p class="piege-court">mettre <code>Lire(x)</code> seulement avant la boucle : x ne change jamais, la boucle tourne à l'infini.</p></div>
+</article>
+<article class="exo-p" id="s1-e8" data-id="s1-e8" data-notion="a3-schemas" data-niv="2" data-methode="Chiffres : n % 10 puis n ← n / 10, Tant que (n &gt; 0).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Les chiffres d'un nombre</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire un algorithme qui lit un entier n &gt; 0 et affiche son nombre de chiffres et la somme de ses chiffres. Exemple : 4072 → 4 chiffres, somme 13.</p></div>
+  <div class="indice"><ul><li>Dernier chiffre : <code>n % 10</code>. Enlever le dernier chiffre : <code>n ← n / 10</code>.</li><li>On recommence <code>Tant que (n &gt; 0)</code> : quand n vaut 0, il n'y a plus de chiffre.</li><li>Deux schémas en même temps : un compteur (<code>nb</code>) et une somme (<code>s</code>).</li></ul><p class="debut">Par où commencer : que donnent 4072 % 10 et 4072 / 10 ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Initialiser</b> nb ← 0 et s ← 0.</li><li><b>À chaque tour</b> : ajouter le dernier chiffre à s, l'enlever de n, compter 1.</li></ol><pre class="algo">Algorithme Chiffres
+Variables :
+    n, nb, s : entier
+Début
+    Lire(n)
+    nb ← 0
+    s ← 0
+    Tant que (n &gt; 0) Faire
+        s ← s + n % 10
+        n ← n / 10
+        nb ← nb + 1
+    Fin Tant que
+    Ecrire(nb, &quot; chiffres, somme &quot;, s, &quot;\NL&quot;)
+Fin</pre><div class="tableau"><table class="centre trace"><tr><th>Tour</th><th>n % 10</th><th>s</th><th>n</th><th>nb</th></tr><tr><td>1</td><td>2</td><td>2</td><td>407</td><td>1</td></tr><tr><td>2</td><td>7</td><td>9</td><td>40</td><td>2</td></tr><tr><td>3</td><td>0</td><td>9</td><td>4</td><td>3</td></tr><tr><td>4</td><td>4</td><td>13</td><td>0</td><td>4</td></tr></table></div><p class="res">Affiche « 4 chiffres, somme 13 ».</p></div>
+</article>
+<article class="exo-p" id="s1-e9" data-id="s1-e9" data-notion="a3-schemas" data-niv="3" data-methode="Drapeau booléen + Tant que (d &lt; n ET premier).">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">D'après TD3 Ex. 10</span></div>
+  <h3>Nombre premier</h3></header>
+  <p class="consigne">≈ 10 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Un entier n ≥ 2 est premier s'il n'est divisible que par 1 et par lui-même. Écrire un algorithme qui lit n et dit s'il est premier. Tester avec 7 et 9.</p></div>
+  <div class="indice"><ul><li>On essaie les diviseurs d = 2, 3, …, n − 1. « d divise n » : <code>n % d = 0</code>.</li><li>Drapeau : <code>premier ← vrai</code> au départ ; il passe à faux dès qu'on trouve un diviseur.</li><li>Pour s'arrêter dès qu'on a trouvé : <code>Tant que (d &lt; n ET premier)</code>.</li></ul><p class="debut">Par où commencer : écris l'initialisation : premier ← vrai et d ← 2.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Drapeau</b> à vrai, premier diviseur à tester d = 2.</li><li><b>Tant que</b> d &lt; n et qu'on n'a pas trouvé de diviseur : tester <code>n % d = 0</code>, puis passer à d + 1.</li><li><b>Après la boucle</b>, le drapeau donne la réponse.</li></ol><pre class="algo">Algorithme Premier
+Variables :
+    n, d : entier
+    premier : booléen
+Début
+    Lire(n)
+    premier ← vrai
+    d ← 2
+    Tant que (d &lt; n ET premier) Faire
+        Si (n % d = 0) alors
+            premier ← faux
+        Fin Si
+        d ← d + 1
+    Fin Tant que
+    Si (premier) alors
+        Ecrire(n, &quot; est premier&quot;, &quot;\NL&quot;)
+    Sinon
+        Ecrire(n, &quot; n&#x27;est pas premier&quot;, &quot;\NL&quot;)
+    Fin Si
+Fin</pre><p>Trace avec n = 9 : d = 2 → 9 % 2 = 1 ; d = 3 → 9 % 3 = 0, premier devient faux ; d = 4, le test <code>premier</code> est faux : sortie. « 9 n'est pas premier ».</p><p>Avec n = 7 : 7 % 2, 7 % 3, 7 % 4, 7 % 5, 7 % 6 ne valent jamais 0 ; la boucle s'arrête à d = 7. « 7 est premier ».</p></div>
+</article>
+
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚙ À retenir</h3><ul><li><code>x ← expr</code> : calculer à droite avec les valeurs du moment, puis ranger. L'ancienne valeur est perdue.</li><li><code>/</code> = quotient, <code>%</code> = reste. Pair : <code>n % 2 = 0</code>. Chiffres : <code>n % 10</code> et <code>n / 10</code>.</li><li>Si / Sinon / Fin Si ; ET = les deux, OU = au moins un ; Selon pour des valeurs exactes.</li><li>Pour = nombre de tours connu ; Tant que = test avant ; Répéter = au moins un tour (saisie contrôlée).</li><li>Schémas : somme (0), produit (1), compteur (0, +1), drapeau (booléen).</li><li>Trace : une ligne par instruction (ou par tour), une colonne par variable.</li></ul></div><div class="resume-col"><h3>⚠ Pièges à éviter</h3><ul><li>Échanger deux variables sans variable temporaire.</li><li>Tant que : oublier d'initialiser avant, ou de mettre à jour dedans (boucle infinie).</li><li>Saisie contrôlée avec ET au lieu de OU.</li><li>Oublier les guillemets autour du texte dans Ecrire.</li><li>Oublier un Fin Si, Fin Pour ou Fin Tant que.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> faire la trace : suivre l'algorithme ligne par ligne, en notant chaque variable. C'est la base de tout le contrôle.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche méthodes complète</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b4">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir demain.</p>
+<p>Relis les corrections des exercices ratés. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s1">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s1" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

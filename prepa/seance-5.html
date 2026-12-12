@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision finale — samedi (facultative)</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s5">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · Séance 5 · samedi 7 novembre · 20 min (facultative)</p>
+  <h1>Révision finale</h1>
+  <ul class="objectifs">
+    <li>Relire tes propres erreurs et les formules clés, sans apprendre de nouvelle notion.</li>
+    <li>Arriver au contrôle reposé, avec une méthode pour gérer le temps.</li>
+  </ul>
+  <p class="doux petit-texte">À faire seulement si tu as un moment calme avant les contrôles. Si tu n'as pas le temps, ce n'est pas grave : le travail de la semaine compte bien plus.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s5-b1">
+<h2>Mes erreurs à revoir</h2>
+<p class="objectif-bloc">relire la méthode à retenir de chaque erreur encore ouverte.</p>
+<div class="carte" id="finale-erreurs"></div>
+<p><a class="btn sec" href="erreurs.html">Ouvrir Mes erreurs (mini-exercices)</a></p>
+</section>
+
+<section class="bloc-seance" data-bloc="s5-b2">
+<h2>Formules flash</h2>
+<p class="objectif-bloc">réciter chaque ligne, cache la partie droite si tu veux te tester.</p>
+<p>Chaque formule est expliquée en détail (exemple + piège) sur la page <a href="formules.html">Toutes les formules</a>.</p>
+<div class="tableau"><table>
+  <tr><th>Électronique</th><th>À savoir</th></tr>
+  <tr><td>Loi d'Ohm, unités</td><td>\(U = RI\) ; I en A (ampèremètre en série), U en V (voltmètre en parallèle), R en Ω</td></tr>
+  <tr><td>Conventions</td><td>Récepteur : flèches U et I opposées ; générateur : même sens</td></tr>
+  <tr><td>Série / parallèle</td><td>\(R_1 + R_2\) ; \(\frac{R_1R_2}{R_1 + R_2}\) (n résistances R égales en parallèle : \(\frac Rn\))</td></tr>
+  <tr><td>Générateur réel</td><td>\(U = E - rI\)</td></tr>
+  <tr><td>Kirchhoff</td><td>Nœud : entrées = sorties ; maille : somme des tensions orientées = 0</td></tr>
+  <tr><td>Diviseurs</td><td>Tension (série) : \(U_2 = E\frac{R_2}{R_1 + R_2}\) ; courant (parallèle) : \(I_1 = I\frac{R_2}{R_1 + R_2}\)</td></tr>
+  <tr><td>Millman</td><td>\(V_X = \frac{\sum E_k/R_k}{\sum 1/R_k}\) (branche à la masse : 0 en haut)</td></tr>
+  <tr><td>Superposition, Thévenin</td><td>Générateur éteint = fil ; \(E_{th}\) = \(U_{AB}\) à vide, \(R_{th}\) = résistance vue de AB sources éteintes ; \(I = \frac{E_{th}}{R_{th} + R}\)</td></tr>
+  <tr><td>Sinusoïdal</td><td>\(\omega = 2\pi f = \frac{2\pi}{T}\) ; \(\underline Z_R = R\), \(\underline Z_L = \j L\omega\), \(\underline Z_C = \frac{1}{\j C\omega}\) ; en série on additionne</td></tr>
+  <tr><td>Loi d'Ohm complexe</td><td>\(\underline U = \underline Z\,\underline I\) ; en amplitudes \(U_m = |\underline Z|\,I_m\)</td></tr>
+</table></div>
+<div class="tableau"><table>
+  <tr><th>Algèbre</th><th>À savoir</th></tr>
+  <tr><td>Calcul dans ℂ</td><td>\(i^2 = -1\) ; quotient : multiplier par le conjugué du bas ; \(|a + ib| = \sqrt{a^2 + b^2}\)</td></tr>
+  <tr><td>Forme exponentielle</td><td>\(r = |z|\), \(\cos\theta = \frac ar\), \(\sin\theta = \frac br\) ; produit : distances × , angles + ; \((re^{i\theta})^n = r^ne^{in\theta}\)</td></tr>
+  <tr><td>Second degré, Δ &lt; 0</td><td>\(z = \frac{-b \pm i\sqrt{-\Delta}}{2a}\)</td></tr>
+  <tr><td>Racines carrées de x + iy</td><td>\(a^2 - b^2 = x\), \(a^2 + b^2 = |w|\), signe de \(2ab\) = signe de y</td></tr>
+  <tr><td>Racines n-ièmes</td><td>Cercle de rayon \(\sqrt[n]{r}\), angles \(\frac{\theta}{n} + \frac{2k\pi}{n}\), k = 0 … n − 1</td></tr>
+  <tr><td>Polynômes</td><td>a racine ⟺ \((X - a)\) divise P ; double : \(P(a) = P'(a) = 0\) ; dans ℝ, degré 2 avec Δ &lt; 0 irréductible</td></tr>
+  <tr><td>Éléments simples</td><td>Factoriser le bas ; \((X - a)\) → \(\frac{A}{X - a}\) ; A : cacher \((X - a)\) et mettre X = a ; \((X - a)^2\) → deux fractions</td></tr>
+  <tr><td>Arithmétique (jusqu'au 3.3)</td><td>\(a = bq + r\) avec \(0 \le r \lt b\) ; décomposer en nombres premiers ; nombre de diviseurs = produit des (exposant + 1) ; PGCD : premiers communs au plus petit exposant, ou Euclide (dernier reste non nul)</td></tr>
+</table></div>
+<div class="bloc astuce"><h4>Pendant les contrôles</h4>
+<ul>
+  <li>Lis tout le sujet (2 min), commence par l'exercice le plus sûr.</li>
+  <li>Électronique : redessine le circuit simplifié avant de calculer. Écris chaque formule avant de remplacer par les nombres ; garde les unités.</li>
+  <li>Bloqué plus de 5 min : passe à la question suivante en admettant le résultat.</li>
+  <li>Garde 5 min à la fin pour vérifier signes, unités et ordres de grandeur.</li>
+</ul></div>
+<div class="carte bilan-auto" hidden></div>
+<div class="btns"><button type="button" class="btn btn-fini">J'ai terminé</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

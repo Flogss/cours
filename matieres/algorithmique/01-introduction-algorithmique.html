@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1 — Introduction à la logique algorithmique</title>
+<meta name="description" content="Algorithme, règles de conception, organigramme, pseudo-code, fonctions — CM1 + TD1 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM1 + TD1 · version simple</p>
+  <h1>Introduction à la logique algorithmique</h1>
+  <ul class="objectifs">
+    <li>Dire si une suite d'instructions est un algorithme (finie, claire, non ambiguë).</li>
+    <li>Repérer une étape oubliée, trop vague ou mal placée.</li>
+    <li>Lire et dessiner un organigramme.</li>
+    <li>Écrire la structure d'un algorithme en pseudo-code.</li>
+    <li>Découper un problème en sous-problèmes avec une entrée et une sortie.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Qu'est-ce qu'un algorithme ?</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un algorithme, c'est une <strong>recette de cuisine</strong> : des ingrédients (les entrées), des étapes précises dans un ordre précis, et un plat à la fin (la sortie). Si une étape est floue (« ajouter un peu de sel »), deux cuisiniers obtiendront deux plats différents : ce n'est plus un algorithme.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Définition</h4>
+  <p>Un <strong>algorithme</strong> est une <strong>suite finie d'instructions</strong> qui résout un problème donné ou réalise une tâche précise.</p>
+  <p>Il doit être :</p>
+  <ul>
+    <li><strong>fini</strong> : il se termine ;</li>
+    <li><strong>clair, précis, non ambigu</strong> : on peut l'exécuter sans deviner ce que l'auteur voulait dire.</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>Entrées → Algorithme → Sorties</h4>
+  <p>Un algorithme transforme des <strong>données d'entrée</strong> en <strong>données de sortie</strong>. Les entrées sont le <strong>contexte</strong> : ce qu'on suppose disponible au départ. (Un algorithme peut aussi n'avoir aucune entrée ou aucune sortie.)</p>
+</div>
+
+<div class="exemple">
+  <h4>« J'ai soif » est-il un algorithme ?</h4>
+  <div class="enonce">
+    <p>1. Prendre un verre — 2. Ouvrir le robinet — 3. Remplir le verre — 4. Fermer le robinet — 5. Boire l'eau.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Finie ?</b> Oui : 5 étapes, puis c'est terminé.</li>
+      <li><b>Résout le problème ?</b> Oui : à la fin, j'ai bu, donc j'ai moins soif.</li>
+      <li><b>Claire et non ambiguë ?</b> Oui, <em>à condition</em> d'avoir un verre et un robinet. Ce sont les <strong>entrées</strong> (le contexte).</li>
+    </ol>
+    <p class="res">C'est un algorithme. Entrées : un verre, un robinet. Sortie : la soif est étanchée.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Concevoir un algorithme</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Avant d'écrire, on se demande : <strong>qu'est-ce que je reçois ? qu'est-ce que je dois rendre ?</strong> Exemple « calculer la moyenne de 3 notes » : je reçois 3 nombres, je rends 1 nombre. Ensuite seulement : comment (additionner puis diviser par 3).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Les 4 questions à se poser</h4>
+  <ol>
+    <li><strong>QUOI ?</strong> Quel problème, quelles entrées, quel résultat attendu ?</li>
+    <li><strong>COMMENT ?</strong> Quelles étapes, dans quel ordre ?</li>
+    <li><strong>POURQUOI ?</strong> L'algorithme résout-il vraiment le problème ?</li>
+    <li><strong>EFFICACE ?</strong> Combien d'étapes faut-il ? (vu plus tard, en complexité)</li>
+  </ol>
+</div>
+
+<div class="bloc prop">
+  <h4>Les 2 règles</h4>
+  <p><strong>Règle 1 :</strong> chaque instruction doit être précise. <br><strong>Règle 2 :</strong> l'ordre des instructions doit être précis.</p>
+</div>
+
+<div class="exemple">
+  <h4>Appliquer les deux règles</h4>
+  <div class="enonce">
+    <p>(a) Assembler un robot (tête, 2 bras, 2 jambes, corps) : « 1. Attacher les pièces au corps ».<br>
+       (b) Se préparer pour sortir : « 1. Mettre son manteau — 2. Mettre son bonnet — 3. Mettre ses chaussettes et ses chaussures ».</p>
+    <p>Qu'est-ce qui ne va pas ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a) Règle 1 non respectée.</b> « Les pièces » est trop vague : lesquelles, où, dans quel ordre ? Version précise : attacher la tête au corps, puis le bras gauche, le bras droit, la jambe gauche, la jambe droite.</li>
+      <li><b>(b) Règle 2 non respectée.</b> Chaque étape est claire, mais l'ordre ne précise pas qu'il faut mettre les chaussettes <em>avant</em> les chaussures. Il faut écrire : 3. Mettre ses chaussettes — 4. Mettre ses chaussures.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Représenter un algorithme</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Le même algorithme peut s'écrire de trois façons, comme un itinéraire peut se donner en phrases, sur une carte ou en liste d'étapes : <strong>texte</strong>, <strong>organigramme</strong> (dessin avec des boîtes et des flèches) ou <strong>pseudo-code</strong> (presque du code, en français).</p>
+</div>
+
+<p>Trois façons : <strong>texte</strong> (langage naturel), <strong>organigramme</strong> (dessin), <strong>pseudo-code</strong> (écriture formelle, celle qu'on utilise toute l'année).</p>
+
+<h3>L'organigramme</h3>
+<div class="tableau">
+<table>
+  <tr><th>Forme</th><th>Sens</th><th>Exemple</th></tr>
+  <tr><td>Ovale</td><td>Début / Fin</td><td>Début</td></tr>
+  <tr><td>Rectangle</td><td>Action</td><td>Mettre une laisse</td></tr>
+  <tr><td>Losange</td><td>Décision (question oui / non) : deux flèches sortent</td><td>Est-il fatigué ?</td></tr>
+  <tr><td>Flèche</td><td>Ordre d'exécution. Une flèche qui remonte = on <strong>recommence</strong> (boucle)</td><td></td></tr>
+</table>
+</div>
+
+<h3>Le pseudo-code</h3>
+<div class="cote">
+<pre class="algo">(* En-tête *)
+Algorithme Nom_de_l_algorithme
+Entrées : liste des entrées
+Sorties : liste des sorties
+
+(* Partie déclarative *)
+Constantes :
+    NOM_CONSTANTE = valeur
+Variables :
+    nom_variable : type (rôle)
+
+(* Corps *)
+Début
+    Action 1
+    Action 2
+    ...
+Fin</pre>
+<pre class="algo">Algorithme carre_entier
+Entrées : entier x
+Sorties : le carré de x
+Variables :
+    res : entier
+Début
+    res ← x * x
+    Retourner res
+Fin</pre>
+</div>
+<p>On peut omettre les parties inutiles (pas de constante, pas d'entrée…).</p>
+</section>
+
+<section>
+<h2>La notion de fonction</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une fonction, c'est une <strong>machine</strong> : on met quelque chose dedans, elle renvoie un résultat. Comme une machine à café : tu mets une capsule (entrée), tu récupères un café (sortie). On peut la réutiliser autant de fois qu'on veut sans la reconstruire.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Définition</h4>
+  <p>Une <strong>fonction</strong> est un ensemble d'instructions <strong>nommé</strong>, qui prend des <strong>entrées</strong>, produit une <strong>sortie</strong> et réalise une tâche précise. On l'écrit une fois et on la <strong>réutilise</strong> avec des entrées différentes.</p>
+</div>
+
+<div class="exemple">
+  <h4>Le robot, version « fonction »</h4>
+  <div class="enonce"><p>Les 5 actions du robot ont toutes la même forme. Comment les écrire une seule fois ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Repérer ce qui se répète :</b> « attacher <em>une pièce</em> au corps ». Seule la pièce change.</li>
+      <li><b>Nommer l'action et mettre ce qui change en entrée :</b> <code>Attacher_piece(piece, corps)</code>.</li>
+      <li><b>Réutiliser :</b> <code>Attacher_piece(tête, corps)</code>, <code>Attacher_piece(bras gauche, corps)</code>, … 5 appels.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="cote">
+<pre class="algo">Algorithme carre_entier
+Entrées : entier x
+Sorties : le carré de x
+Variables :
+    res : entier
+Début
+    res ← x * x
+    Retourner res
+Fin</pre>
+<pre class="algo">Fonction carre_entier(x : entier) → entier
+Paramètres copiés : x
+Paramètres modifiés : aucun
+Variables locales :
+    res : entier
+Début
+    res ← x * x
+    Retourner res
+Fin</pre>
+</div>
+<p>Pas de différence de fond : un <strong>algorithme</strong> résout un problème, une <strong>fonction</strong> est une étape de cette résolution. Le détail des fonctions arrive au chapitre 6.</p>
+</section>
+
+<section>
+<h2>Exercices du TD1 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Distributeur de billets : quel est l'oubli ?</summary>
+  <div class="enonce"><p>1. Introduire la carte — 2. Choisir « retrait » — 3. Taper le code — 4. Valider — 5. Taper le montant — 6. Valider — 7. Reprendre la carte.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Se demander quelle est la sortie attendue.</b> On veut retirer de l'argent : la sortie, ce sont les billets.</li>
+      <li><b>Chercher l'étape qui produit cette sortie.</b> Aucune étape ne parle des billets.</li>
+    </ol>
+    <p class="res">Il manque « Prendre les billets » (après la validation du montant, avant ou après la reprise de la carte).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Se préparer pour l'école : que manque-t-il ?</summary>
+  <div class="enonce"><p>1. Se réveiller — 2. Sortir du lit — 3. Petit déjeuner — 4. Se laver le visage, se brosser les dents — 5. Quitter la maison — 6. Prendre le chemin de l'école.</p></div>
+  <div class="correction">
+    <p>On « exécute » mentalement chaque étape : après l'étape 4, on quitte la maison… en pyjama.</p>
+    <p class="res">Il manque « S'habiller » (entre 4 et 5), et aussi « Prendre son sac ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>Fort Boyard : la boîte de clés</summary>
+  <div class="enonce">
+    <p>Stratégie : prendre une clé ; si elle ne rentre pas, la reposer ; sinon essayer de la tourner ; si elle ne tourne pas, la reposer ; sinon la tourner puis la reposer ; recommencer à l'étape 1.</p>
+    <p>1. Qu'a-t-il oublié de vérifier ? 2. Comment améliorer la stratégie ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Question 1 : chercher la condition d'arrêt.</b> L'algorithme recommence toujours à l'étape 1, même quand la clé a tourné : il ne s'arrête jamais. Il manque : <strong>vérifier si la porte s'ouvre</strong> (pousser la porte) après avoir tourné la clé, et dans ce cas sortir et s'arrêter.</li>
+      <li><b>Question 2 : repérer le travail inutile.</b> Les clés essayées sont <em>reposées dans la boîte</em> : on peut retomber dix fois sur la même mauvaise clé. Il faut <strong>mettre de côté</strong> chaque clé essayée.</li>
+    </ol>
+<pre class="algo">1. Prendre une clé dans la boîte
+2. Essayer de la rentrer dans la serrure et de la tourner
+3. Si elle rentre ET tourne : ouvrir la porte, sortir → FIN
+4. Sinon : poser la clé À CÔTÉ de la boîte (pas dedans)
+5. Recommencer à l'étape 1 tant qu'il reste des clés dans la boîte</pre>
+    <p class="res">Chaque clé est testée une seule fois, et on s'arrête dès que la porte s'ouvre.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Compléter la description de l'organigramme du parking</summary>
+  <div class="enonce"><p>L'organigramme : Introduire le ticket → « Ticket valide et dans le bon sens ? » → OUI : voyant vert + ouvrir la barrière → maintenir la barrière ouverte → « Voiture passée ? » (NON : on reste ouvert, OUI : fermer la barrière). NON : voyant rouge + barrière fermée → ressortir le ticket → retour au début.</p></div>
+  <div class="correction">
+    <p>On lit l'organigramme de haut en bas en suivant les flèches :</p>
+    <ol>
+      <li><strong>Introduire le ticket.</strong></li>
+      <li>Si le ticket est valide et introduit dans le bon sens, alors <strong>on allume le voyant vert et on ouvre la barrière</strong>. Dans le cas contraire, <strong>on allume le voyant rouge et on maintient la barrière fermée</strong>. Il faut alors ressortir le ticket et recommencer l'étape 1.</li>
+      <li>Avec la barrière ouverte, la voiture peut passer. Si elle n'est pas passée, il faut <strong>maintenir la barrière ouverte</strong> (et tester à nouveau). Une fois la voiture passée, <strong>on ferme la barrière</strong>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5</span>Organigramme du distributeur de boissons</summary>
+  <div class="enonce"><p>On choisit une boisson, le prix (1 €) s'affiche, on insère une pièce ; si c'est 1 € la boisson est distribuée, sinon la pièce est rejetée. Événements : « Pièce = 1 € ? », « Boisson sélectionnée ? ». Actions : distribuer, rejeter la pièce, afficher le prix.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Mettre les étapes dans l'ordre.</b> Sélection → affichage du prix → insertion de la pièce → vérification → distribution.</li>
+      <li><b>Chaque événement devient un losange.</b> « Boisson sélectionnée ? » : tant que non, on attend (flèche qui remonte). « Pièce = 1 € ? » : si non, on rejette la pièce et on attend une nouvelle pièce.</li>
+    </ol>
+    <figure>
+      <svg class="organi" viewBox="0 0 460 456" width="420" role="img" aria-label="Organigramme du distributeur de boissons">
+        <defs><marker id="fl5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="extremite" x="130" y="10" width="100" height="32" rx="16"/><text x="180" y="26">Début</text>
+        <path d="M180,42 V62" marker-end="url(#fl5)"/>
+        <polygon points="180,64 275,100 180,136 85,100"/><text x="180" y="93">Boisson</text><text x="180" y="108">sélectionnée ?</text>
+        <path d="M85,100 H40 V52 H176" marker-end="url(#fl5)"/><text class="lbl" x="62" y="91">non</text>
+        <path d="M180,136 V158" marker-end="url(#fl5)"/><text class="lbl" x="194" y="147">oui</text>
+        <rect x="95" y="160" width="170" height="34"/><text x="180" y="177">Afficher le prix : 1 €</text>
+        <path d="M180,194 V212" marker-end="url(#fl5)"/>
+        <rect x="95" y="214" width="170" height="34"/><text x="180" y="231">Insérer une pièce</text>
+        <path d="M180,248 V266" marker-end="url(#fl5)"/>
+        <polygon points="180,268 265,304 180,340 95,304"/><text x="180" y="304">Pièce = 1 € ?</text>
+        <path d="M265,304 H308" marker-end="url(#fl5)"/><text class="lbl" x="286" y="295">non</text>
+        <rect x="310" y="287" width="130" height="34"/><text x="375" y="304">Rejeter la pièce</text>
+        <path d="M375,287 V231 H267" marker-end="url(#fl5)"/>
+        <path d="M180,340 V360" marker-end="url(#fl5)"/><text class="lbl" x="194" y="350">oui</text>
+        <rect x="95" y="362" width="170" height="34"/><text x="180" y="379">Distribuer la boisson</text>
+        <path d="M180,396 V414" marker-end="url(#fl5)"/>
+        <rect class="extremite" x="130" y="416" width="100" height="32" rx="16"/><text x="180" y="432">Fin</text>
+      </svg>
+    </figure>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Organigramme du chauffage intelligent (17 °C / 20 °C)</summary>
+  <div class="enonce"><p>Chauffage arrêté ; s'il fait moins de 17 °C, il s'allume ; il reste allumé tant qu'il fait moins de 20 °C ; au-dessus de 20 °C, il s'arrête et on revient à « chauffage arrêté ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Les deux cases vides.</b> Le rectangle = « <strong>Chauffage en marche</strong> ». Le losange = « <strong>Température supérieure à 20 °C ?</strong> ».</li>
+      <li><b>Les flèches.</b> T &lt; 17 ? NON → on reste arrêté (retour à « Chauffage arrêté »). T &gt; 20 ? NON → on reste en marche (retour à « Chauffage en marche ») ; OUI → retour à « Chauffage arrêté ».</li>
+    </ol>
+    <figure>
+      <svg class="organi" viewBox="0 0 400 440" width="380" role="img" aria-label="Organigramme du chauffage">
+        <defs><marker id="fl6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="extremite" x="150" y="10" width="100" height="32" rx="16"/><text x="200" y="26">Début</text>
+        <path d="M200,42 V60" marker-end="url(#fl6)"/>
+        <rect x="80" y="62" width="240" height="34"/><text x="200" y="79">Mise sous tension du dispositif</text>
+        <path d="M200,96 V124" marker-end="url(#fl6)"/>
+        <rect x="110" y="126" width="180" height="34"/><text x="200" y="143">Chauffage arrêté</text>
+        <path d="M200,160 V178" marker-end="url(#fl6)"/>
+        <polygon points="200,180 285,216 200,252 115,216"/><text x="200" y="216">T &lt; 17 °C ?</text>
+        <path d="M285,216 H345 V112 H204" marker-end="url(#fl6)"/><text class="lbl" x="306" y="207">non</text>
+        <path d="M200,252 V280" marker-end="url(#fl6)"/><text class="lbl" x="214" y="264">oui</text>
+        <rect x="110" y="282" width="180" height="34"/><text x="200" y="299">Chauffage en marche</text>
+        <path d="M200,316 V334" marker-end="url(#fl6)"/>
+        <polygon points="200,336 285,372 200,408 115,372"/><text x="200" y="372">T &gt; 20 °C ?</text>
+        <path d="M285,372 H345 V268 H204" marker-end="url(#fl6)"/><text class="lbl" x="306" y="363">non</text>
+        <path d="M200,408 V428 H50 V112 H196" marker-end="url(#fl6)"/><text class="lbl" x="214" y="419">oui</text>
+      </svg>
+    </figure>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7</span>Distributeur de billets : sous-problèmes</summary>
+  <div class="enonce"><p>Étapes : introduire la carte, saisir le code, vérifier le code, saisir le montant, distribuer les billets, reprendre les billets, reprendre la carte. (a) Quels sous-problèmes réutilisables ? (b) Nom, entrée, sortie de chacun. (c) Que faire si le code est faux (sans « Si – Sinon ») ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a) Garder les étapes faites par la machine</b> (pas les gestes de l'utilisateur) et utiles ailleurs : saisir le code, vérifier le code, saisir le montant, distribuer les billets.</li>
+      <li><b>(b) Donner un nom, une entrée, une sortie :</b>
+        <div class="tableau"><table>
+          <tr><th>Nom</th><th>Entrée</th><th>Sortie</th></tr>
+          <tr><td><code>saisir_code</code></td><td>rien (l'utilisateur tape)</td><td>le code tapé (entier à 4 chiffres)</td></tr>
+          <tr><td><code>verifier_code</code></td><td>code tapé, code de la carte</td><td>booléen : Vrai si identiques</td></tr>
+          <tr><td><code>saisir_montant</code></td><td>rien</td><td>le montant (entier)</td></tr>
+          <tr><td><code>distribuer_billets</code></td><td>le montant</td><td>les billets</td></tr>
+        </table></div>
+      </li>
+      <li><b>(c) Décrire avec une répétition :</b> tant que le code est faux, la machine redemande le code. On compte les essais : après 3 codes faux, la machine garde la carte et l'opération s'arrête.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>Équation du second degré par étapes</summary>
+  <div class="enonce"><p>Résoudre \(ax^2+bx+c=0\) (\(a\neq 0\)) : calculer \(\Delta=b^2-4ac\), déterminer le nombre de solutions, calculer les solutions. (a) Nom, entrée, sortie de chaque étape. (b) Pourquoi séparer ? (c) Nombre de solutions selon \(\Delta\), sans « Si – Sinon ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a)</b>
+        <div class="tableau"><table>
+          <tr><th>Nom</th><th>Entrée</th><th>Sortie</th></tr>
+          <tr><td><code>calculer_delta</code></td><td>a, b, c (réels)</td><td>\(\Delta\) (réel)</td></tr>
+          <tr><td><code>nombre_solutions</code></td><td>\(\Delta\)</td><td>0, 1 ou 2 (entier)</td></tr>
+          <tr><td><code>calculer_solutions</code></td><td>a, b, \(\Delta\)</td><td>la ou les solutions (réels)</td></tr>
+        </table></div>
+      </li>
+      <li><b>(b) Intérêt du découpage :</b> chaque étape est courte, donc facile à écrire et à vérifier ; on peut tester chaque morceau séparément ; on peut réutiliser une étape ailleurs (ex. <code>calculer_delta</code>) ; une erreur est plus facile à localiser.</li>
+      <li><b>(c)</b> Le nombre de solutions réelles vaut 2 quand \(\Delta\) est strictement positif, 1 quand \(\Delta\) est nul, et 0 quand \(\Delta\) est strictement négatif. Avec \(\Delta \geq 0\) : \(x_{1,2}=\dfrac{-b\pm\sqrt{\Delta}}{2a}\).</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Algorithme</h4><p>Suite <strong>finie</strong>, <strong>claire</strong>, <strong>précise</strong>, <strong>non ambiguë</strong> : entrées → sorties.</p></div>
+  <div class="bloc methode"><h4>Concevoir</h4><p>QUOI, COMMENT, POURQUOI, EFFICACE ?</p></div>
+  <div class="bloc prop"><h4>2 règles</h4><p>Précis sur chaque instruction. Précis sur leur ordre.</p></div>
+  <div class="bloc astuce"><h4>3 représentations</h4><p>Texte, organigramme (ovale, rectangle, losange), pseudo-code.</p></div>
+  <div class="bloc def"><h4>Fonction</h4><p>Bloc nommé, entrées → une sortie, réutilisable.</p></div>
+  <div class="bloc piege"><h4>Pièges fréquents</h4><p>Étape oubliée (la sortie !), boucle sans condition d'arrêt, ordre ambigu.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

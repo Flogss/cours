@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 — Variables, opérateurs et conditions</title>
+<meta name="description" content="Types, affectation, opérateurs, Lire/Ecrire, Si, Selon — CM2 + TD2 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM2 (partie 1) + TD2 · version simple</p>
+  <h1>Variables, opérateurs et conditions</h1>
+  <ul class="objectifs">
+    <li>Déclarer des variables et des constantes avec le bon type.</li>
+    <li>Calculer la valeur des variables après une suite d'affectations.</li>
+    <li>Prévoir exactement ce qu'affiche un <code>Ecrire</code>.</li>
+    <li>Écrire des conditions avec <code>Si</code>, <code>Si – Sinon</code>, <code>Selon</code>, <code>ET</code>, <code>OU</code>, <code>NON</code>.</li>
+    <li>Distinguer erreur de syntaxe et erreur sémantique.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Variables, types et constantes</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une variable, c'est une <strong>boîte avec une étiquette</strong> : le nom est l'étiquette (<code>age</code>), le contenu est la valeur (<code>19</code>), et le type dit ce qu'on a le droit de mettre dedans (un entier, un texte…). Une constante est une boîte scellée : on ne change jamais son contenu.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Variable</h4>
+  <p>Une <strong>variable</strong> est une boîte qui contient une valeur. Elle a un <strong>nom</strong>, un <strong>type</strong> et une <strong>valeur</strong> (qui peut changer pendant l'exécution).</p>
+  <p>On la <strong>déclare</strong> dans la partie <code>Variables :</code> sous la forme <code>nom : type (rôle)</code>, puis on lui donne une première valeur (<strong>initialisation</strong>) dans le corps.</p>
+</div>
+
+<div class="tableau">
+<table>
+  <tr><th>Type</th><th>Contient</th><th>Exemples</th></tr>
+  <tr><td>entier</td><td>nombre entier</td><td>1, 3200, −450</td></tr>
+  <tr><td>réel</td><td>nombre à virgule</td><td>0.245, −123.65</td></tr>
+  <tr><td>caractère</td><td>une seule touche, entre <code>'</code></td><td>'A', ':', '@'</td></tr>
+  <tr><td>chaîne de caractères</td><td>mot ou phrase, entre <code>"</code></td><td>"hello world"</td></tr>
+  <tr><td>booléen</td><td>vrai ou faux</td><td>Vrai, Faux</td></tr>
+</table>
+</div>
+
+<div class="bloc prop">
+  <h4>Règles de nommage et constantes</h4>
+  <ul>
+    <li>Nom qui a du sens, commence par une lettre, pas d'espace ni de caractère spécial (sauf <code>_</code>).</li>
+    <li>Plusieurs variables du même type sur une ligne : <code>a, b, c : entier</code>.</li>
+    <li>Une <strong>constante</strong> ne change jamais, s'écrit en MAJUSCULES et reçoit sa valeur dès la déclaration : <code>PI = 3.14</code>.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>L'affectation ←</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><code>x ← 5</code> veut dire « mets 5 dans la boîte x ». L'ancien contenu est <strong>jeté</strong>. Et <code>x ← x + 1</code> veut dire : « prends ce qu'il y a dans x, ajoute 1, et remets le résultat dans x ». Si x valait 5, il vaut maintenant 6.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Syntaxe</h4>
+  <p><code>variable ← valeur ou expression</code> : on <strong>calcule d'abord la partie droite</strong>, puis on range le résultat dans la variable de gauche. L'ancienne valeur est <strong>écrasée</strong>.</p>
+</div>
+
+<div class="bloc piege">
+  <h4>Règles à ne pas oublier</h4>
+  <ul>
+    <li>À gauche, toujours <strong>une seule variable</strong> : <code>a + b ← c</code> est interdit.</li>
+    <li>Le type doit correspondre : <code>a ← "hello"</code> est interdit si <code>a</code> est un entier.</li>
+    <li><strong>Exceptions autorisées :</strong> réel → entier : la valeur est <strong>tronquée</strong> (7.9 devient 7) ; entier → réel : 3 devient 3.0 ; caractère → entier : on obtient le <strong>code ASCII</strong> ('c' devient 99) ; entier → caractère : on obtient le caractère de ce code (65 devient 'A').</li>
+  </ul>
+</div>
+
+<div class="bloc astuce">
+  <h4>Codes ASCII utiles</h4>
+  <p>'A'…'Z' : 65…90 · 'a'…'z' : 97…122 · écart majuscule/minuscule : <strong>32</strong> · '0'…'9' : 48…57.</p>
+</div>
+
+<div class="exemple">
+  <h4>Suivre des affectations</h4>
+  <div class="enonce">
+<pre class="algo">Variables :
+    a, b : entier
+Début
+    a ← 3
+    b ← 1
+    a ← 2
+    b ← a + 1
+    a ← a * b
+Fin</pre>
+    <p>Que valent <code>a</code> et <code>b</code> à la fin ?</p>
+  </div>
+  <div class="correction">
+    <p>On fait un tableau, une ligne par instruction ; on recopie la valeur des variables qui ne changent pas.</p>
+    <div class="tableau"><table class="centre">
+      <tr><th>Instruction</th><th>a</th><th>b</th></tr>
+      <tr><td>début</td><td>?</td><td>?</td></tr>
+      <tr><td>a ← 3</td><td>3</td><td>?</td></tr>
+      <tr><td>b ← 1</td><td>3</td><td>1</td></tr>
+      <tr><td>a ← 2</td><td>2</td><td>1</td></tr>
+      <tr><td>b ← a + 1</td><td>2</td><td>3</td></tr>
+      <tr><td>a ← a * b</td><td>6</td><td>3</td></tr>
+    </table></div>
+    <p class="res">a = 6, b = 3. Pour <code>a ← a * b</code>, on utilise l'ancienne valeur de a (2) : 2 × 3 = 6.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les opérateurs</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Avec des entiers, <code>/</code> donne le quotient et <code>%</code> le reste, comme à l'école primaire : 17 bonbons pour 5 enfants : <code>17 / 5 = 3</code> bonbons chacun, et il en reste <code>17 % 5 = 2</code>.</p>
+</div>
+
+<div class="cote">
+<div class="tableau"><table>
+  <tr><th colspan="3">Arithmétiques (x vaut 7)</th></tr>
+  <tr><td><code>+ - *</code></td><td>addition, soustraction, produit</td><td>x*3 = 21</td></tr>
+  <tr><td><code>/</code></td><td><strong>division entière</strong> (entre entiers)</td><td>x/3 = 2</td></tr>
+  <tr><td><code>%</code></td><td><strong>modulo</strong> = reste</td><td>x%3 = 1</td></tr>
+  <tr><td><code>√</code></td><td>racine carrée (réel)</td><td>√7 ≈ 2.64</td></tr>
+</table></div>
+<div class="tableau"><table>
+  <tr><th colspan="2">Comparaison → booléen (x vaut 3)</th></tr>
+  <tr><td><code>=</code> <code>≠</code></td><td>x = 3 → Vrai ; x ≠ 3 → Faux</td></tr>
+  <tr><td><code>&lt;</code> <code>≤</code></td><td>x &lt; 3 → Faux ; x ≤ 3 → Vrai</td></tr>
+  <tr><td><code>&gt;</code> <code>≥</code></td><td>x &gt; 3 → Faux ; x ≥ 3 → Vrai</td></tr>
+</table></div>
+</div>
+
+<div class="tableau"><table class="centre">
+  <tr><th>A</th><th>B</th><th>A ET B</th><th>A OU B</th><th>NON A</th></tr>
+  <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>V</td></tr>
+  <tr><td>F</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+  <tr><td>V</td><td>F</td><td>F</td><td>V</td><td>F</td></tr>
+  <tr><td>V</td><td>V</td><td>V</td><td>V</td><td>F</td></tr>
+</table></div>
+<p><strong>ET</strong> : vrai seulement si les deux sont vrais. <strong>OU</strong> : vrai si au moins un est vrai. Le <code>+</code> entre deux chaînes <strong>concatène</strong> (colle) : <code>"Hello" + " " + "World"</code> donne <code>"Hello World"</code>.</p>
+
+<div class="bloc methode">
+  <h4>Méthode : tester la parité et la divisibilité</h4>
+  <p><code>n % 2 = 0</code> ⟺ n est pair. <code>n % 2 = 1</code> ⟺ n est impair (n positif). <code>n % k = 0</code> ⟺ n est divisible par k.</p>
+</div>
+
+<div class="exemple">
+  <h4>Division entière et modulo</h4>
+  <div class="enonce"><p>Calculer <code>17 / 5</code>, <code>17 % 5</code>, <code>4 / 7</code>, <code>4 % 7</code>.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Écrire la division euclidienne.</b> 17 = 5 × <strong>3</strong> + <strong>2</strong>. Donc <code>17 / 5 = 3</code> (quotient) et <code>17 % 5 = 2</code> (reste).</li>
+      <li><b>Cas où le diviseur est plus grand.</b> 4 = 7 × <strong>0</strong> + <strong>4</strong>. Donc <code>4 / 7 = 0</code> et <code>4 % 7 = 4</code>.</li>
+    </ol>
+    <p class="res">Toujours : a = b × (a / b) + (a % b), avec 0 ≤ a % b &lt; b.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Lire et Ecrire</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><code>Lire</code> = l'ordinateur <strong>demande</strong> une valeur à l'utilisateur (au clavier). <code>Ecrire</code> = l'ordinateur <strong>affiche</strong> quelque chose à l'écran. Ce qui est entre guillemets s'affiche tel quel ; une variable sans guillemets affiche sa valeur.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Entrées / sorties</h4>
+  <ul>
+    <li><code>Lire(x)</code> : l'utilisateur tape une valeur au clavier, elle est rangée dans <code>x</code>. <strong>Une seule variable</strong> par <code>Lire</code>.</li>
+    <li><code>Ecrire(...)</code> : affiche à l'écran une suite d'éléments séparés par des virgules : <strong>texte entre guillemets</strong> (affiché tel quel), <strong>variable ou expression sans guillemets</strong> (on affiche sa valeur).</li>
+  </ul>
+</div>
+
+<div class="bloc piege">
+  <h4>Pièges d'affichage</h4>
+  <ul>
+    <li><code>Ecrire</code> ne va <strong>pas</strong> à la ligne tout seul : il faut écrire <code>"\NL"</code>.</li>
+    <li>Les espaces ne sont affichés que s'ils sont dans les guillemets.</li>
+    <li><code>Ecrire(a + b = a + b)</code> affiche un <strong>booléen</strong> (Vrai), car <code>a + b = a + b</code> est une comparaison.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Prévoir un affichage</h4>
+  <div class="enonce">
+<pre class="algo">X ← 3
+Y ← 4
+Ecrire("Le produit de ", X, " et ", Y, " est ")
+Ecrire(X * Y, "\NL")
+Ecrire("X", "+", Y)</pre>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1er Ecrire :</b> texte, valeur de X, texte, valeur de Y, texte → <code>Le produit de 3 et 4 est </code>, sans retour à la ligne.</li>
+      <li><b>2e Ecrire :</b> l'expression X * Y vaut 12, puis retour à la ligne → la ligne devient <code>Le produit de 3 et 4 est 12</code>.</li>
+      <li><b>3e Ecrire :</b> <code>"X"</code> est entre guillemets → on affiche la lettre X, pas sa valeur. Puis <code>+</code>, puis la valeur de Y.</li>
+    </ol>
+<pre>Le produit de 3 et 4 est 12
+X+4</pre>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les conditions : Si, Si – Sinon, Selon</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une condition, c'est un <strong>carrefour</strong> : « S'il pleut, je prends le bus, sinon je marche. » L'ordinateur teste la condition (vraie ou fausse) et prend un seul des deux chemins.</p>
+</div>
+
+<div class="cote">
+<pre class="algo">Si (condition) alors
+    action(s)
+Fin Si</pre>
+<pre class="algo">Si (condition) alors
+    action(s) si vrai
+Sinon
+    action(s) si faux
+Fin Si</pre>
+</div>
+
+<div class="cote">
+<pre class="algo">Selon (jour)
+    cas 1 : Ecrire("Lundi")
+    cas 2 : Ecrire("Mardi")
+    ...
+    Sinon : Ecrire("Entier invalide !")
+Fin Selon</pre>
+<div class="bloc methode"><h4>Quand utiliser quoi ?</h4>
+  <p><strong>Si</strong> : une action seulement dans un cas. <strong>Si – Sinon</strong> : deux cas. <strong>Si imbriqués</strong> : 3 cas ou plus avec des conditions (&lt;, &gt;…). <strong>Selon</strong> : une variable comparée à une liste de <strong>valeurs exactes</strong>.</p></div>
+</div>
+
+<div class="exemple">
+  <h4>Positif, négatif ou nul (Si imbriqués)</h4>
+  <div class="enonce"><p>Écrire un algorithme qui lit un entier et affiche s'il est négatif, positif ou nul.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Lister les cas :</b> X &lt; 0, X &gt; 0, X = 0. Trois cas → deux tests suffisent : si ce n'est ni négatif ni positif, c'est nul.</li>
+      <li><b>Écrire le premier test, puis le second dans le Sinon.</b></li>
+    </ol>
+<pre class="algo">Algorithme positif_negatif_nul
+Variables :
+    X : entier
+Début
+    Ecrire("Entrez un entier : ")
+    Lire(X)
+    Si (X &lt; 0) alors
+        Ecrire(X, " est négatif")
+    Sinon
+        Si (X &gt; 0) alors
+            Ecrire(X, " est positif")
+        Sinon
+            Ecrire(X, " est nul")
+        Fin Si
+    Fin Si
+Fin</pre>
+    <p class="res">Test : X = −4 → « −4 est négatif » ; X = 7 → « 7 est positif » ; X = 0 → « 0 est nul ».</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Syntaxe ou sémantique ?</h4>
+  <p><strong>Erreur de syntaxe</strong> : l'algorithme est mal écrit et ne peut pas être exécuté (guillemets oubliés, variable non déclarée, <code>Fin Si</code> manquant…). <br><strong>Erreur sémantique</strong> : l'algorithme s'exécute mais fait autre chose que ce qu'on veut (mauvaise condition, mauvais type, message inversé…).</p>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD2 corrigés</h2>
+
+<details class="exo" data-notions="variables-types-et-constantes l-affectation les-operateurs">
+  <summary><span class="tag">Ex. 1</span>Valeurs finales des variables (Algo1, Algo2)</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* Algo1 *)
+a ← 5
+b ← 3
+c ← a + b
+a ← 2
+c ← b − a</pre>
+<pre class="algo">(* Algo2 *)
+a ← 2
+h ← 'c'
+b ← 3 * a
+b ← b % 2
+c ← 10
+i ← 'r'
+d ← (b − c) = a
+e ← NON d
+c ← b − c
+f ← (c ≠ 12) ET e
+y ← c
+x ← b
+g ← h &gt; i</pre>
+</div>
+  </div>
+  <div class="correction">
+    <p><strong>Algo1.</strong> c ← 5 + 3 = 8, puis a ← 2, puis c ← 3 − 2 = 1.</p>
+    <p class="res">a = 2, b = 3, c = 1.</p>
+    <p><strong>Algo2</strong>, ligne par ligne :</p>
+    <ol class="etapes">
+      <li><b>b ← 3 * a = 6</b>, puis <b>b ← 6 % 2 = 0</b> (6 est pair, reste 0).</li>
+      <li><b>d ← (b − c) = a</b> : b − c = 0 − 10 = −10, et −10 = 2 est faux → d = Faux.</li>
+      <li><b>e ← NON d</b> = Vrai.</li>
+      <li><b>c ← b − c</b> = 0 − 10 = −10.</li>
+      <li><b>f ← (c ≠ 12) ET e</b> : (−10 ≠ 12) est Vrai, e est Vrai → f = Vrai.</li>
+      <li><b>y ← c = −10, x ← b = 0.</b></li>
+      <li><b>g ← h &gt; i</b> : on compare les codes ASCII : 'c' = 99, 'r' = 114 ; 99 &gt; 114 est faux → g = Faux.</li>
+    </ol>
+    <p class="res">a = 2, b = 0, c = −10, x = 0, y = −10, z = ? (jamais affecté), d = Faux, e = Vrai, f = Vrai, g = Faux, h = 'c', i = 'r'.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Échanger deux variables (Algo3)</summary>
+  <div class="enonce">
+<pre class="algo">Lire(a)            (* 1 : l'utilisateur tape 5 *)
+Lire(b)            (* 2 : l'utilisateur tape 2 *)
+Ecrire(a, "\NL")   (* 3 *)
+Ecrire(b, "\NL")   (* 4 *)
+a ← b              (* 5 *)
+b ← a              (* 6 *)
+Ecrire(a, "\NL")   (* 7 *)
+Ecrire(b, "\NL")   (* 8 *)</pre>
+    <p>Compléter la trace. 1. Les deux affectations échangent-elles a et b ? 2. Et si on les inverse ? 3. Proposer un échange correct.</p>
+  </div>
+  <div class="correction">
+    <div class="tableau"><table class="centre">
+      <tr><th>Ligne</th><th>a</th><th>b</th><th>Sortie</th></tr>
+      <tr><td>1</td><td>5</td><td>?</td><td></td></tr>
+      <tr><td>2</td><td>5</td><td>2</td><td></td></tr>
+      <tr><td>3</td><td>5</td><td>2</td><td>5</td></tr>
+      <tr><td>4</td><td>5</td><td>2</td><td>2</td></tr>
+      <tr><td>5</td><td>2</td><td>2</td><td></td></tr>
+      <tr><td>6</td><td>2</td><td>2</td><td></td></tr>
+      <tr><td>7</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>8</td><td>2</td><td>2</td><td>2</td></tr>
+    </table></div>
+    <ol class="etapes">
+      <li><b>Non.</b> À la ligne 5, <code>a ← b</code> écrase le 5 : il est perdu. Ensuite <code>b ← a</code> remet 2 dans b. Les deux valent 2.</li>
+      <li><b>Inversées</b> (<code>b ← a</code> puis <code>a ← b</code>) : b prend 5, puis a reprend 5. Les deux valent 5.</li>
+      <li><b>Solution : une variable temporaire</b> qui garde l'ancienne valeur de a.</li>
+    </ol>
+<pre class="algo">tmp ← a     (* tmp = 5 : on sauvegarde a *)
+a ← b       (* a = 2 *)
+b ← tmp     (* b = 5 *)</pre>
+    <p class="res">Échange réussi : a = 2, b = 5. (Variante sans tmp, pour des nombres : a ← a + b ; b ← a − b ; a ← a − b.)</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>QCM sur Algo4 et Algo5</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* Algo4 *)
+Lire(N)
+a ← 3 * N
+b ← a + 2
+Ecrire(b)</pre>
+<pre class="algo">(* Algo5 *)
+Lire(N)
+Si N &lt; 10 Alors
+    a ← 5 * N
+Sinon
+    a ← 5 * N − 10
+Fin Si
+Ecrire(a)</pre>
+</div>
+    <p>Algo4 : a) entrée 2 → 8 ; b) entrée −4 → 14 ; c) pour obtenir 11, entrer 3 ; d) pour obtenir −5, entrer −1.<br>
+       Algo5 : a) entrée 5 → 25 ; b) entrée 12 → 60 ; c) pour obtenir 45, entrer 9 ou 11 ; d) pour obtenir 50, entrer 12 ou 50.</p>
+  </div>
+  <div class="correction">
+    <p><strong>Algo4 calcule b = 3N + 2.</strong></p>
+    <ol class="etapes">
+      <li><b>a)</b> 3 × 2 + 2 = 8 → <strong>vrai</strong>.</li>
+      <li><b>b)</b> 3 × (−4) + 2 = −10, pas 14 → <strong>faux</strong>.</li>
+      <li><b>c)</b> 3N + 2 = 11 ⟹ N = 3 → <strong>vrai</strong>.</li>
+      <li><b>d)</b> 3 × (−1) + 2 = −1, pas −5 (il faudrait N = −7/3, pas entier) → <strong>faux</strong>.</li>
+    </ol>
+    <p><strong>Algo5 : si N &lt; 10, a = 5N ; sinon a = 5N − 10.</strong></p>
+    <ol class="etapes">
+      <li><b>a)</b> 5 &lt; 10 → 5 × 5 = 25 → <strong>vrai</strong>.</li>
+      <li><b>b)</b> 12 ≥ 10 → 60 − 10 = 50, pas 60 → <strong>faux</strong>.</li>
+      <li><b>c)</b> N = 9 : 9 &lt; 10 → 45 ✔. N = 11 : 55 − 10 = 45 ✔ → <strong>vrai</strong>.</li>
+      <li><b>d)</b> N = 12 → 50 ✔ mais N = 50 → 250 − 10 = 240 ✘ → <strong>faux</strong>.</li>
+    </ol>
+    <p class="res">Bonnes réponses : Algo4 → a, c. Algo5 → a, c.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Affichages en sortie (Algo6 à Algo9)</summary>
+  <div class="enonce">
+<pre class="algo">(* Algo6 : l'utilisateur tape 5 puis 3 *)
+Ecrire("Entrez un entier")
+Lire(a)
+Ecrire("Entrez un autre entier")
+Lire(b)
+Ecrire(" a + b = ", a + b, "\NL")
+Ecrire(a + b = a + b, "\NL")
+Ecrire(a, "+", b, "=", a + b, "\NL")
+Ecrire("a" + " + b =", a + b, "\NL")</pre>
+    <p>Algo7 : x ← 3, y ← 5 ; Si x &lt; 0 OU y &gt; 3 → « Bonjour » sinon « Hello ». Algo8 : même test sans Sinon, puis Ecrire("Hello") hors du Si. Algo9 : c ← "cours", y ← 5 ; Si c = "cours" OU y &gt; 3 → « Bonjour » ; Si c ≠ "cours" → « Hello ».</p>
+  </div>
+  <div class="correction">
+    <p><strong>Algo6</strong> (a = 5, b = 3) :</p>
+    <ol class="etapes">
+      <li><b>Les deux messages</b> s'affichent sans retour à la ligne (pas de \NL).</li>
+      <li><b><code>" a + b = ", a + b</code></b> → texte puis 8.</li>
+      <li><b><code>a + b = a + b</code></b> est une comparaison : 8 = 8 → <strong>Vrai</strong>.</li>
+      <li><b><code>a, "+", b, "=", a + b</code></b> → 5+3=8 (aucun espace, car aucun dans les guillemets).</li>
+      <li><b><code>"a" + " + b ="</code></b> est une concaténation → <code>a + b =</code>, puis 8 collé.</li>
+    </ol>
+<pre>Entrez un entierEntrez un autre entier a + b = 8
+Vrai
+5+3=8
+a + b =8</pre>
+    <p><strong>Algo7</strong> : x &lt; 0 est Faux, y &gt; 3 est Vrai → Faux OU Vrai = Vrai → <code>Bonjour</code>.</p>
+    <p><strong>Algo8</strong> : le test est vrai → <code>Bonjour</code> ; puis <code>Hello</code> s'affiche dans tous les cas (il est après le Fin Si).</p>
+<pre>Bonjour
+Hello</pre>
+    <p><strong>Algo9</strong> : c = "cours" est Vrai → <code>Bonjour</code>. Ensuite c ≠ "cours" est Faux → rien.</p>
+    <p class="res">Algo7 : Bonjour. Algo8 : Bonjour puis Hello. Algo9 : Bonjour.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5</span>Trouver les erreurs (syntaxe ou sémantique)</summary>
+  <div class="enonce">
+    <p>(a) a, b : Réel ; c : Entier ; Lire(a) ; Lire(b) ; c ← a + b.<br>
+    (b) Si x%2 = 1 Alors Ecrire(x, " est un nombre pair") Sinon Ecrire(x, " est un nombre impair").<br>
+    (c) rayon, aire_cercle : Réel ; aire_cercle ← PI * rayon * rayon (PI non déclarée).<br>
+    (d) Ecrire(Votre nom est :, nom, "\NL").</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a) Sémantique.</b> a + b est un réel rangé dans un entier : il est <strong>tronqué</strong> (2.5 + 1.2 donne 3 au lieu de 3.7). Correction : <code>c : Réel</code>.</li>
+      <li><b>(b) Sémantique.</b> x % 2 = 1 signifie que x est <strong>impair</strong> : les messages sont inversés. Correction : échanger les deux messages (ou tester <code>x % 2 = 0</code>).</li>
+      <li><b>(c) Syntaxe.</b> PI est utilisée sans être déclarée. Correction : ajouter <code>Constantes : PI = 3.14</code>.</li>
+      <li><b>(d) Syntaxe.</b> Le texte n'est pas entre guillemets. Correction : <code>Ecrire("Votre nom est : ", nom, "\NL")</code>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Année bissextile (corriger Alice + autre solution)</summary>
+  <div class="enonce">
+    <p>Une année est bissextile si elle est divisible par 4 et pas par 100, <strong>ou</strong> si elle est divisible par 400. Alice a écrit : <code>Si annee%4 ≠ 0 … annee%100 = 0 Alors</code> « bissextile », <code>Sinon Si … Alors</code> « bissextile », <code>Sinon Ecrire(…)</code>.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Traduire la règle.</b> « divisible par 4 » ↔ <code>annee % 4 = 0</code> ; « pas par 100 » ↔ <code>annee % 100 ≠ 0</code> ; les deux en même temps → <strong>ET</strong>.</li>
+      <li><b>Corriger les erreurs d'Alice :</b> les tests étaient inversés (≠ 0 au lieu de = 0, et = 0 au lieu de ≠ 0) ; il faut <strong>ET</strong> ; la variable <code>annee</code> n'était pas déclarée.</li>
+      <li><b>Le Sinon</b> teste le 2e cas : divisible par 400. Le dernier Sinon affiche « n'est pas bissextile ».</li>
+    </ol>
+<pre class="algo">Algorithme annee_bissextile
+Variables :
+    annee : entier
+Début
+    Ecrire("Entrez une année : ")
+    Lire(annee)
+    Si (annee % 4 = 0 ET annee % 100 ≠ 0) Alors
+        Ecrire("L'année ", annee, " est une année bissextile \NL")
+    Sinon
+        Si (annee % 400 = 0) Alors
+            Ecrire("L'année ", annee, " est une année bissextile \NL")
+        Sinon
+            Ecrire("L'année ", annee, " n'est pas une année bissextile \NL")
+        Fin Si
+    Fin Si
+Fin</pre>
+    <p><strong>Solution alternative</strong> : une seule condition avec OU.</p>
+<pre class="algo">Si ((annee % 4 = 0 ET annee % 100 ≠ 0) OU annee % 400 = 0) Alors
+    Ecrire("L'année ", annee, " est bissextile \NL")
+Sinon
+    Ecrire("L'année ", annee, " n'est pas bissextile \NL")
+Fin Si</pre>
+    <figure>
+      <svg class="organi" viewBox="0 0 520 330" width="480" role="img" aria-label="Organigramme année bissextile">
+        <defs><marker id="flb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="extremite" x="210" y="8" width="100" height="32" rx="16"/><text x="260" y="24">Début</text>
+        <path d="M260,40 V58" marker-end="url(#flb)"/>
+        <rect x="190" y="60" width="140" height="32"/><text x="260" y="76">Lire annee</text>
+        <path d="M260,92 V108" marker-end="url(#flb)"/>
+        <polygon points="260,110 440,160 260,210 80,160"/>
+        <text x="260" y="150">(annee%4 = 0 ET annee%100 ≠ 0)</text><text x="260" y="170">OU annee%400 = 0 ?</text>
+        <path d="M80,160 H40 V238" marker-end="url(#flb)"/><text class="lbl" x="58" y="150">oui</text>
+        <path d="M440,160 H480 V238" marker-end="url(#flb)"/><text class="lbl" x="462" y="150">non</text>
+        <rect x="0" y="240" width="140" height="34"/><text x="70" y="257">Écrire « bissextile »</text>
+        <rect x="370" y="240" width="150" height="34"/><text x="445" y="257">Écrire « non bissextile »</text>
+        <path d="M70,274 V300 H208" marker-end="url(#flb)"/>
+        <path d="M445,274 V300 H312" marker-end="url(#flb)"/>
+        <rect class="extremite" x="210" y="284" width="100" height="32" rx="16"/><text x="260" y="300">Fin</text>
+      </svg>
+    </figure>
+    <p class="res">Vérification : 2024 → oui (÷4, pas ÷100) ; 1900 → non (÷100 mais pas ÷400) ; 2000 → oui (÷400) ; 2023 → non.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7</span>Traduire l'organigramme « multiple de 3 » en pseudo-code</summary>
+  <div class="enonce"><p>Lire x → « x%3 = 0 ? » oui : Multiple de 3 = Vrai, non : Multiple de 3 = Faux → « Multiple de 3 = Vrai ? » oui : Ecrire x « est un multiple de 3 », non : Ecrire x « n'est pas un multiple de 3 ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Chaque losange devient un Si – Sinon</b>, chaque rectangle une instruction.</li>
+      <li><b>« Multiple de 3 » devient une variable booléenne</b> (pas d'espace dans un nom : <code>multiple3</code>).</li>
+    </ol>
+<pre class="algo">Algorithme multiple_de_3
+Variables :
+    x : entier
+    multiple3 : booléen
+Début
+    Lire(x)
+    Si (x % 3 = 0) alors
+        multiple3 ← Vrai
+    Sinon
+        multiple3 ← Faux
+    Fin Si
+    Si (multiple3 = Vrai) alors
+        Ecrire(x, " est un multiple de 3")
+    Sinon
+        Ecrire(x, " n'est pas un multiple de 3")
+    Fin Si
+Fin</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>Message de bienvenue avec l'âge</summary>
+  <div class="enonce"><p>Lire nom, prénom, année de naissance ; afficher « Bonjour Alice Alisson, vous avez 35 ans » (année en cours : 2025, anniversaire passé).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Entrées :</b> 2 chaînes + 1 entier. <b>Calcul :</b> âge = 2025 − année de naissance (2025 en constante).</li>
+      <li><b>Affichage :</b> attention aux espaces dans les guillemets.</li>
+    </ol>
+<pre class="algo">Algorithme bienvenue
+Constantes :
+    ANNEE_COURANTE = 2025
+Variables :
+    nom, prenom : chaîne de caractères
+    annee_naissance, age : entier
+Début
+    Ecrire("Entrez votre nom : ")
+    Lire(nom)
+    Ecrire("Entrez votre prénom : ")
+    Lire(prenom)
+    Ecrire("Entrez votre année de naissance : ")
+    Lire(annee_naissance)
+    age ← ANNEE_COURANTE − annee_naissance
+    Ecrire("Bonjour ", nom, " ", prenom, ", vous avez ", age, " ans\NL")
+Fin</pre>
+    <p class="res">« Alice », « Alisson », 1990 → âge = 2025 − 1990 = 35 → « Bonjour Alice Alisson, vous avez 35 ans ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Alice ou Bob : qui est le plus âgé ?</summary>
+  <div class="enonce"><p>Lire jour, mois, année d'Alice puis de Bob. Sans calculer d'âge, afficher qui est le plus âgé (ou « même âge »).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Idée :</b> le plus âgé est celui qui est <strong>né le plus tôt</strong>. On compare d'abord les années ; si elles sont égales, les mois ; si eux aussi sont égaux, les jours.</li>
+      <li><b>« Alice est née avant Bob »</b> s'écrit : <code>aa &lt; ab</code> OU (<code>aa = ab</code> ET <code>ma &lt; mb</code>) OU (<code>aa = ab</code> ET <code>ma = mb</code> ET <code>ja &lt; jb</code>).</li>
+    </ol>
+<pre class="algo">Algorithme plus_age
+Variables :
+    ja, ma, aa, jb, mb, ab : entier
+Début
+    Ecrire("Date de naissance d'Alice (jour, mois, année) : ")
+    Lire(ja)
+    Lire(ma)
+    Lire(aa)
+    Ecrire("Date de naissance de Bob (jour, mois, année) : ")
+    Lire(jb)
+    Lire(mb)
+    Lire(ab)
+    Si (aa = ab ET ma = mb ET ja = jb) alors
+        Ecrire("Alice et Bob ont le même âge")
+    Sinon
+        Si (aa &lt; ab OU (aa = ab ET ma &lt; mb) OU (aa = ab ET ma = mb ET ja &lt; jb)) alors
+            Ecrire("Alice est plus âgée que Bob")
+        Sinon
+            Ecrire("Bob est plus âgé que Alice")
+        Fin Si
+    Fin Si
+Fin</pre>
+    <p class="res">Exemple : Alice 1/1/1990, Bob 1/1/1991 → aa &lt; ab → « Alice est plus âgée que Bob ». (L'énoncé affiche « Bob… » dans son exemple, mais Alice, née en 1990, est bien la plus âgée.)</p>
+    <p>Astuce : on peut aussi comparer les nombres <code>aa * 10000 + ma * 100 + ja</code> (ex. 19900101) : le plus petit est le plus âgé.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10</span>Secondes → H:M:S</summary>
+  <div class="enonce"><p>Lire un nombre de secondes <code>sec</code> et afficher « H:M:S ». Exemple : 2548 → 0:42:28.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Heures :</b> 1 h = 3600 s → <code>h ← sec / 3600</code> (division entière). Ce qui reste : <code>reste ← sec % 3600</code>.</li>
+      <li><b>Minutes :</b> <code>m ← reste / 60</code>. <b>Secondes :</b> <code>s ← reste % 60</code>.</li>
+    </ol>
+<pre class="algo">Algorithme conversion_hms
+Variables :
+    sec, h, m, s, reste : entier
+Début
+    Ecrire("Nombre de secondes : ")
+    Lire(sec)
+    h ← sec / 3600
+    reste ← sec % 3600
+    m ← reste / 60
+    s ← reste % 60
+    Ecrire(h, ":", m, ":", s, "\NL")
+Fin</pre>
+    <p class="res">2548 : h = 2548 / 3600 = 0 ; reste = 2548 ; m = 2548 / 60 = 42 ; s = 2548 % 60 = 28 → « 0:42:28 ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11</span>Jours → années, mois, jours</summary>
+  <div class="enonce"><p>Lire <code>jours</code> et afficher « A - M - J » (1 an = 365 jours, 1 mois = 30 jours). Exemple : 1000 → 2 - 9 - 0.</p></div>
+  <div class="correction">
+    <p>Même méthode que l'exercice 10 : division entière puis modulo, de la plus grande unité à la plus petite.</p>
+<pre class="algo">Algorithme conversion_jours
+Variables :
+    jours, a, m, j, reste : entier
+Début
+    Ecrire("Nombre de jours : ")
+    Lire(jours)
+    a ← jours / 365
+    reste ← jours % 365
+    m ← reste / 30
+    j ← reste % 30
+    Ecrire(a, " - ", m, " - ", j, "\NL")
+Fin</pre>
+    <p class="res">1000 : a = 2 (730 jours) ; reste = 270 ; m = 270 / 30 = 9 ; j = 270 % 30 = 0 → « 2 - 9 - 0 ».</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Variable</h4><p>Nom + type + valeur. 5 types : entier, réel, caractère, chaîne, booléen. Constante = MAJUSCULES, jamais modifiée.</p></div>
+  <div class="bloc prop"><h4>Affectation</h4><p><code>x ← expr</code> : on calcule à droite, on range à gauche, l'ancienne valeur est perdue.</p></div>
+  <div class="bloc methode"><h4>/ et %</h4><p>a = b × (a / b) + a % b. Pair : <code>n % 2 = 0</code>. Conversions : <code>/3600</code>, <code>%3600</code>, <code>/60</code>, <code>%60</code>.</p></div>
+  <div class="bloc astuce"><h4>Ecrire</h4><p>Texte entre guillemets, valeurs sans. Pas de retour à la ligne sans <code>"\NL"</code>.</p></div>
+  <div class="bloc def"><h4>Conditions</h4><p>Si / Si – Sinon / Si imbriqués / Selon (valeurs exactes). ET, OU, NON.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Échange sans variable temporaire ; réel tronqué dans un entier ; guillemets oubliés ; variable non déclarée.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

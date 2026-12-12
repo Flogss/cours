@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 8 — Problèmes : découper en fonctions</title>
+<meta name="description" content="Chemins dans une grille, sommes préfixes, scrutin de Condorcet, rendu de monnaie — TD8 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · TD8 · version simple</p>
+  <h1>Problèmes : découper en fonctions</h1>
+  <ul class="objectifs">
+    <li>Découper un gros problème en petites fonctions qui s'appellent.</li>
+    <li>Trouver une relation de récurrence et remplir un tableau dans l'ordre (programmation dynamique).</li>
+    <li>Utiliser un tableau ou une matrice en paramètre modifié pour produire un résultat.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>La méthode</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un gros problème se mange <strong>en petits morceaux</strong>, comme un déménagement : on ne porte pas tout d'un coup, on fait des cartons. On écrit d'abord de petites fonctions simples (chacune fait une seule chose), puis une grosse fonction qui les appelle dans l'ordre.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Résoudre un problème « long »</h4>
+  <ol>
+    <li><strong>Lire les exemples</strong> et les refaire à la main.</li>
+    <li><strong>Écrire les prototypes</strong> imposés (ou les inventer) : entrées, sortie, copié/modifié.</li>
+    <li><strong>Coder les petites fonctions d'abord</strong>, puis les grosses qui les appellent : on ne réécrit jamais ce qu'une fonction fait déjà.</li>
+    <li><strong>Tester sur l'exemple de l'énoncé.</strong></li>
+  </ol>
+</div>
+
+<div class="bloc methode">
+  <h4>Programmation dynamique (escalier, tige, grille, monnaie)</h4>
+  <ol>
+    <li>Définir ce que contient une case : « T[i] = la réponse pour la taille i ».</li>
+    <li>Trouver les <strong>cas de base</strong> (petites tailles, réponse évidente).</li>
+    <li>Trouver la <strong>relation</strong> : T[i] en fonction de cases plus petites (« d'où peut-on venir ? »).</li>
+    <li>Remplir le tableau <strong>dans l'ordre</strong> (les petites cases d'abord) et renvoyer la case finale.</li>
+  </ol>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD8 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Chemins dans une grille</summary>
+  <div class="enonce"><p>Un robot part de (1, 1) et va en (r, c) en ne se déplaçant que vers la droite ou vers le bas. C(i, j) = nombre de façons d'atteindre (i, j).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1a) C(1, 1) = 1</b> (rester sur place).</li>
+      <li><b>1b)</b> Sur la première ligne, on ne peut venir que de la gauche : <b>C(1, j) = 1</b>. Sur la première colonne, que du haut : <b>C(i, 1) = 1</b>.</li>
+      <li><b>1c) C(r, c)</b> est la réponse cherchée.</li>
+      <li><b>2)</b> On arrive en (i, j) depuis le haut (i − 1, j) ou depuis la gauche (i, j − 1) : <b>C(i, j) = C(i − 1, j) + C(i, j − 1)</b>.</li>
+    </ol>
+<pre class="algo">Fonction nb_chemins(r : entier, c : entier) → entier
+Paramètres copiés : r, c
+Paramètres modifiés : aucun
+Variables locales :
+    C[20][20] : Tableau de entier       (* r, c ≤ 20 *)
+    i, j : entier
+Début
+    Pour i ← 1 à r Faire
+        C[i][1] ← 1
+    Fin Pour
+    Pour j ← 1 à c Faire
+        C[1][j] ← 1
+    Fin Pour
+    Pour i ← 2 à r Faire
+        Pour j ← 2 à c Faire
+            C[i][j] ← C[i - 1][j] + C[i][j - 1]
+        Fin Pour
+    Fin Pour
+    Retourner C[r][c]
+Fin</pre>
+    <div class="tableau"><table class="centre">
+      <tr><th></th><th>j = 1</th><th>j = 2</th><th>j = 3</th></tr>
+      <tr><th>i = 1</th><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>i = 2</th><td>1</td><td>2</td><td>3</td></tr>
+      <tr><th>i = 3</th><td>1</td><td>3</td><td>6</td></tr>
+    </table></div>
+    <p class="res">Grille 2 × 2 → 2 chemins ; grille 3 × 3 → 6 chemins.</p>
+  </div>
+</details>
+
+<details class="exo" data-notions="la-methode">
+  <summary><span class="tag">Ex. 2</span>Somme des préfixes et indice d'équilibre</summary>
+  <div class="enonce"><p>pre[1] = tab[1], pre[2] = tab[1] + tab[2]… 1. somme_prefixe ; 2. somme_sous_tableau(tab, n, i, j) ; 3. somme(tab, n) sans boucle ; 4. indice_equilibre : {1, 2, 1, 2, 1} → 3 ; {3, −1, −5, 8} → 2 ; {1, 2, 3, 4} → −1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Chaque préfixe = le précédent + la nouvelle valeur : <code>pre[i] ← pre[i − 1] + tab[i]</code>.</li>
+      <li><b>2)</b> tab[i] + … + tab[j] = (tab[1] + … + tab[j]) − (tab[1] + … + tab[i − 1]) = <code>pre[j] − pre[i − 1]</code> (et simplement pre[j] si i = 1).</li>
+      <li><b>3)</b> La somme totale est le sous-tableau de 1 à n.</li>
+      <li><b>4)</b> Pour chaque position i : gauche = somme de 1 à i − 1, droite = somme de i + 1 à n (0 si vide). Si égales, on renvoie i.</li>
+    </ol>
+<pre class="algo">Procédure somme_prefixe(tab : tableau de entier, n : entier, pre : tableau de entier)
+Paramètres copiés : tab, n
+Paramètres modifiés : pre
+Variables locales :
+    i : entier
+Début
+    pre[1] ← tab[1]
+    Pour i ← 2 à n Faire
+        pre[i] ← pre[i - 1] + tab[i]
+    Fin Pour
+Fin
+
+Fonction somme_sous_tableau(tab : tableau de entier, n : entier, i : entier, j : entier) → entier
+Paramètres copiés : tab, n, i, j
+Paramètres modifiés : aucun
+Variables locales :
+    pre[1000] : Tableau de entier
+Début
+    somme_prefixe(tab, n, pre)
+    Si (i = 1) Alors
+        Retourner pre[j]
+    Sinon
+        Retourner pre[j] - pre[i - 1]
+    Fin Si
+Fin
+
+Fonction somme(tab : tableau de entier, n : entier) → entier
+Paramètres copiés : tab, n
+Paramètres modifiés : aucun
+Début
+    Retourner somme_sous_tableau(tab, n, 1, n)
+Fin
+
+Fonction indice_equilibre(tab : tableau de entier, n : entier) → entier
+Paramètres copiés : tab, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, gauche, droite : entier
+Début
+    Pour i ← 1 à n Faire
+        gauche ← 0
+        droite ← 0
+        Si (i &gt; 1) Alors
+            gauche ← somme_sous_tableau(tab, n, 1, i - 1)
+        Fin Si
+        Si (i &lt; n) Alors
+            droite ← somme_sous_tableau(tab, n, i + 1, n)
+        Fin Si
+        Si (gauche = droite) Alors
+            Retourner i
+        Fin Si
+    Fin Pour
+    Retourner -1
+Fin</pre>
+    <div class="tableau"><table class="centre">
+      <tr><th>{3, −1, −5, 8}</th><th>gauche</th><th>droite</th></tr>
+      <tr><td>i = 1</td><td>0</td><td>−1 − 5 + 8 = 2</td></tr>
+      <tr><td>i = 2</td><td>3</td><td>−5 + 8 = 3 ✔</td></tr>
+    </table></div>
+    <p class="res">Renvoie 2. Pour {1, 2, 3, 4} : (0, 9), (1, 7), (3, 4), (6, 0) → jamais égal → −1.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>Scrutin de Condorcet</summary>
+  <div class="enonce"><p>Un bulletin = tableau des n candidats dans l'ordre de préférence. resultats[i][j] = nombre de bulletins qui préfèrent i à j. Le gagnant i bat chaque autre j : resultats[i][j] &gt; resultats[j][i].</p></div>
+  <div class="correction">
+    <p><strong>1. Bulletin valide</strong> = chaque candidat 1 à n apparaît exactement une fois ⟺ valeurs dans [1, n] et toutes différentes.</p>
+<pre class="algo">Fonction differents(b : tableau de entier, n : entier) → booléen
+Paramètres copiés : b, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, j : entier
+Début
+    Pour i ← 1 à n - 1 Faire
+        Pour j ← i + 1 à n Faire
+            Si (b[i] = b[j]) Alors
+                Retourner Faux
+            Fin Si
+        Fin Pour
+    Fin Pour
+    Retourner Vrai
+Fin
+
+Fonction domaine(b : tableau de entier, n : entier) → booléen
+Paramètres copiés : b, n
+Paramètres modifiés : aucun
+Variables locales :
+    i : entier
+Début
+    Pour i ← 1 à n Faire
+        Si (b[i] &lt; 1 OU b[i] &gt; n) Alors
+            Retourner Faux
+        Fin Si
+    Fin Pour
+    Retourner Vrai
+Fin
+
+Fonction est_valide(b : tableau de entier, n : entier) → booléen
+Paramètres copiés : b, n
+Paramètres modifiés : aucun
+Début
+    Retourner differents(b, n) ET domaine(b, n)
+Fin</pre>
+    <p><strong>2a. prefere</strong> : on cherche la position de i et celle de j dans le bulletin ; i est préféré si sa position est plus petite.</p>
+<pre class="algo">Fonction prefere(b : tableau de entier, n : entier, i : entier, j : entier) → booléen
+Paramètres copiés : b, n, i, j
+Paramètres modifiés : aucun
+Variables locales :
+    k, pos_i, pos_j : entier
+Début
+    Si (NON est_valide(b, n)) Alors
+        Retourner Faux
+    Fin Si
+    Pour k ← 1 à n Faire
+        Si (b[k] = i) Alors
+            pos_i ← k
+        Fin Si
+        Si (b[k] = j) Alors
+            pos_j ← k
+        Fin Si
+    Fin Pour
+    Retourner pos_i &lt; pos_j
+Fin</pre>
+    <p><strong>2b. decompte</strong> : remettre resultats à 0, puis pour chaque bulletin et chaque couple (i, j), ajouter 1 si le bulletin préfère i à j. <code>scrutin[k]</code> est la ligne k (un bulletin).</p>
+<pre class="algo">Procédure decompte(scrutin : tableau de entier, nb : entier, n : entier, resultats : tableau de entier)
+Paramètres copiés : scrutin, nb, n
+Paramètres modifiés : resultats
+Variables locales :
+    i, j, k : entier
+Début
+    Pour i ← 1 à n Faire
+        Pour j ← 1 à n Faire
+            resultats[i][j] ← 0
+        Fin Pour
+    Fin Pour
+    Pour k ← 1 à nb Faire
+        Pour i ← 1 à n Faire
+            Pour j ← 1 à n Faire
+                Si (prefere(scrutin[k], n, i, j)) Alors
+                    resultats[i][j] ← resultats[i][j] + 1
+                Fin Si
+            Fin Pour
+        Fin Pour
+    Fin Pour
+Fin</pre>
+    <p><strong>3. Gagnant</strong> :</p>
+<pre class="algo">Fonction est_gagnant(scrutin : tableau de entier, nb : entier, n : entier, i : entier) → booléen
+Paramètres copiés : scrutin, nb, n, i
+Paramètres modifiés : aucun
+Variables locales :
+    R[20][20] : Tableau de entier
+    j : entier
+Début
+    decompte(scrutin, nb, n, R)
+    Pour j ← 1 à n Faire
+        Si (j ≠ i ET R[i][j] ≤ R[j][i]) Alors
+            Retourner Faux
+        Fin Si
+    Fin Pour
+    Retourner Vrai
+Fin
+
+Fonction gagnant(scrutin : tableau de entier, nb : entier, n : entier) → entier
+Paramètres copiés : scrutin, nb, n
+Paramètres modifiés : aucun
+Variables locales :
+    i : entier
+Début
+    Pour i ← 1 à n Faire
+        Si (est_gagnant(scrutin, nb, n, i)) Alors
+            Retourner i
+        Fin Si
+    Fin Pour
+    Retourner -1
+Fin</pre>
+    <p class="res">Bulletins {3,1,2}, {3,2,1}, {3,1,2} : R = {{0,2,0},{1,0,0},{3,3,0}}. Candidat 3 : R[3][1] = 3 &gt; R[1][3] = 0 et R[3][2] = 3 &gt; R[2][3] = 0 → gagnant 3.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Rendu de monnaie (nombre minimum de pièces)</summary>
+  <div class="enonce"><p>Pièces V (V[1] = 1), somme S. m(s) = nombre minimum de pièces pour rendre s. L'approche gloutonne (toujours la plus grosse pièce) n'est pas toujours optimale.</p></div>
+  <div class="correction">
+    <p><strong>1. Cas de base</strong></p>
+    <ol class="etapes">
+      <li><b>(a) m(0) = 0</b> : pour rendre 0, on ne donne aucune pièce.</li>
+      <li><b>(b)</b> Avec seulement des pièces de 1 : <b>m(s) = s</b>.</li>
+      <li><b>(c) V = [1, 2, 5]</b> : m(1) = 1 (1) ; m(2) = 1 (2) ; m(3) = 2 (2 + 1) ; m(4) = 2 (2 + 2) ; m(5) = 1 (5) ; m(6) = 2 (5 + 1).</li>
+      <li><b>(d) V = [1, 3, 4], s = 6</b> : 1×6 (6 pièces), 3 + 1 + 1 + 1 (4), 4 + 1 + 1 (3), <strong>3 + 3 (2)</strong>. Minimum 2, alors que le glouton prend 4 puis 1 + 1 : 3 pièces → pas optimal.</li>
+    </ol>
+    <p><strong>2. Récurrence</strong> : on choisit une première pièce, puis on rend le reste au mieux.</p>
+    <ol class="etapes">
+      <li><b>(a) s = 7, V = [1, 2, 5]</b> : pièce 1 → 1 + m(6) = 3 ; pièce 2 → 1 + m(5) = 2 ; pièce 5 → 1 + m(2) = 2. Minimum : <strong>2 pièces</strong> (2 + 5).</li>
+      <li><b>(b)</b> Avec la pièce V[j] : <b>1 + m(s − V[j])</b>.</li>
+      <li><b>(c)</b> \(m(s)=\min\limits_{j\ :\ V[j]\le s}\big(1+m(s-V[j])\big)\) pour s ≥ 1.</li>
+    </ol>
+    <p><strong>3. Tableau pour V = [1, 3, 4]</strong> (on teste les pièces 1, 3, 4 qui ne dépassent pas s) :</p>
+    <div class="tableau"><table class="centre">
+      <tr><th>s</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>m(s)</th><td>0</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td></tr>
+    </table></div>
+    <p>Exemples de calcul : m(5) = min(1 + m(4), 1 + m(2), 1 + m(1)) = min(2, 3, 2) = 2 ; m(6) = min(1 + m(5), 1 + m(3), 1 + m(2)) = min(3, <strong>2</strong>, 3) = 2 (3 + 3) ; m(9) = min(1 + m(8), 1 + m(6), 1 + m(5)) = 3.</p>
+    <p><strong>4. Fonction</strong> : M[s + 1] contient m(s) (les indices commencent à 1).</p>
+<pre class="algo">Fonction rendu_monnaie(V : tableau de entier, n : entier, S : entier) → entier
+Paramètres copiés : V, n, S
+Paramètres modifiés : aucun
+Variables locales :
+    M[1001] : Tableau de entier       (* S ≤ 1000 *)
+    s, j : entier
+Début
+    M[1] ← 0                            (* m(0) = 0 *)
+    Pour s ← 2 à S + 1 Faire
+        M[s] ← s - 1                    (* que des pièces de 1 *)
+    Fin Pour
+    Pour s ← 1 à S Faire
+        Pour j ← 1 à n Faire
+            Si (V[j] ≤ s) Alors
+                Si (1 + M[s - V[j] + 1] &lt; M[s + 1]) Alors
+                    M[s + 1] ← 1 + M[s - V[j] + 1]
+                Fin Si
+            Fin Si
+        Fin Pour
+    Fin Pour
+    Retourner M[S + 1]
+Fin</pre>
+    <p><strong>5. Bonus : retrouver les pièces.</strong> On mémorise dans P[s + 1] la pièce qui a donné le minimum, puis on « remonte » depuis S.</p>
+<pre class="algo">Procédure rendu_monnaie_complet(V : tableau de entier, n : entier, S : entier,
+                                pieces : tableau de entier, k : entier)
+Paramètres copiés : V, n, S
+Paramètres modifiés : pieces, k
+Variables locales :
+    M[1001], P[1001] : Tableau de entier
+    s, j : entier
+Début
+    M[1] ← 0
+    Pour s ← 2 à S + 1 Faire
+        M[s] ← s - 1
+        P[s] ← 1                        (* par défaut : une pièce de 1 *)
+    Fin Pour
+    Pour s ← 1 à S Faire
+        Pour j ← 1 à n Faire
+            Si (V[j] ≤ s) Alors
+                Si (1 + M[s - V[j] + 1] &lt; M[s + 1]) Alors
+                    M[s + 1] ← 1 + M[s - V[j] + 1]
+                    P[s + 1] ← V[j]
+                Fin Si
+            Fin Si
+        Fin Pour
+    Fin Pour
+    k ← 0
+    s ← S
+    Tant que (s &gt; 0) Faire
+        k ← k + 1
+        pieces[k] ← P[s + 1]
+        s ← s - P[s + 1]
+    Fin Tant que
+Fin</pre>
+    <p class="res">V = {1, 3, 4}, S = 6 : P pour s = 6 vaut 3 → reste 3 ; P pour s = 3 vaut 3 → reste 0. pieces = {3, 3}, k = 2.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc methode"><h4>Découper</h4><p>Petites fonctions d'abord, grosses ensuite ; chaque fonction a un seul rôle.</p></div>
+  <div class="bloc prop"><h4>Récurrences du TD</h4><p>Grille : C(i, j) = C(i − 1, j) + C(i, j − 1). Préfixes : pre[i] = pre[i − 1] + tab[i]. Monnaie : m(s) = min(1 + m(s − V[j])).</p></div>
+  <div class="bloc astuce"><h4>Somme entre i et j</h4><p>pre[j] − pre[i − 1].</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Décalage d'indice (M[s + 1] pour m(s)) ; oublier de remettre un tableau de comptage à 0.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

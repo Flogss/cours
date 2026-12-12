@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 (2/2) — Suites récurrentes et adjacentes</title>
+<meta name="description" content="Version simple : récurrence, suites arithmétiques et géométriques, au+b, u(n+1) = f(u(n)), suites adjacentes — TD 2.2 + test 2 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Analyse 1 · SM101 · Chapitre 2 (partie 2) · version simple</p>
+  <h1>Suites récurrentes et adjacentes</h1>
+  <ul class="objectifs">
+    <li>Faire une démonstration par récurrence (l'effet domino).</li>
+    <li>Trouver la formule de \(u_n\) quand on connaît seulement « le suivant en fonction du précédent ».</li>
+    <li>Montrer qu'une suite se rapproche d'un nombre, et lequel.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Arithmétique et géométrique : les deux suites de base</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><strong>Arithmétique</strong> = on <strong>ajoute</strong> toujours le même nombre r. Tirelire : 50 € au départ, +10 € par semaine : 50, 60, 70… donc \(u_n = 50 + 10n\).</p>
+  <p><strong>Géométrique</strong> = on <strong>multiplie</strong> toujours par le même nombre q. Une balle qui rebondit à 80 % de sa hauteur : 2 m, 1,6 m, 1,28 m… donc \(u_n = 2 \times 0{,}8^n\).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th></th><th>Arithmétique (raison r)</th><th>Géométrique (raison q)</th></tr>
+  <tr><td>Passage</td><td>\(u_{n+1} = u_n + r\)</td><td>\(u_{n+1} = q \times u_n\)</td></tr>
+  <tr><td>Formule</td><td>\(u_n = u_0 + nr\)</td><td>\(u_n = u_0 \times q^n\)</td></tr>
+  <tr><td>Somme \(u_0 + \dots + u_n\)</td><td>\((n + 1) \times \frac{u_0 + u_n}{2}\)</td><td>\(u_0 \times \frac{1 - q^{n+1}}{1 - q}\)</td></tr>
+  <tr><td>Exemple</td><td>\(50 + 60 + 70 = 3 \times \frac{50 + 70}{2} = 180\)</td><td>\(1 + 2 + 4 + 8 = \frac{1 - 2^4}{1 - 2} = 15\)</td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>À retenir</h4>
+  <p>Si q est entre −1 et 1 (par exemple 0,8), alors \(q^n \to 0\). Si q &gt; 1, \(q^n \to +\infty\).</p>
+</div>
+</section>
+
+<section>
+<h2>La récurrence : l'effet domino</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Pour faire tomber une file de dominos, il faut deux choses : <strong>le premier tombe</strong>, et <strong>chaque domino qui tombe fait tomber le suivant</strong>. Alors ils tombent tous.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Les 3 étapes</h4>
+  <ol>
+    <li><strong>Initialisation</strong> : on vérifie que c'est vrai pour le premier n (le premier domino).</li>
+    <li><strong>Hérédité</strong> : on suppose que c'est vrai pour un n, et on montre que c'est vrai pour n + 1.</li>
+    <li><strong>Conclusion</strong> : c'est vrai pour tous les n.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Récurrence pas à pas</h4>
+  <div class="enonce"><p>\(u_0 = 1\), \(u_{n+1} = u_n + 2n + 3\). Trouver une formule pour \(u_n\) et la prouver.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Calculer quelques termes :</b> \(u_1 = 1 + 0 + 3 = 4\), \(u_2 = 4 + 2 + 3 = 9\), \(u_3 = 9 + 4 + 3 = 16\).</li>
+      <li><b>Deviner :</b> 1, 4, 9, 16 : ce sont les carrés 1², 2², 3², 4². On devine \(u_n = (n + 1)^2\).</li>
+      <li><b>Initialisation :</b> \((0 + 1)^2 = 1 = u_0\) ✔.</li>
+      <li><b>Hérédité :</b> on suppose \(u_n = (n + 1)^2 = n^2 + 2n + 1\). Alors \(u_{n+1} = n^2 + 2n + 1 + 2n + 3 = n^2 + 4n + 4 = (n + 2)^2\). C'est bien la formule au rang n + 1 ✔.</li>
+    </ol>
+    <p class="res">\(u_n = (n + 1)^2\) pour tout n. Vérif : \(u_{10} = 121\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les suites \(u_{n+1} = au_n + b\)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Exemple : un club garde 80 % de ses abonnés chaque année et en gagne 4000 nouveaux : \(a_{n+1} = 0{,}8\,a_n + 4000\). Ce n'est ni arithmétique (on multiplie) ni géométrique (on ajoute). L'astuce : trouver le nombre où « ça ne bouge plus », puis regarder l'<strong>écart</strong> à ce nombre. Cet écart est géométrique !</p>
+</div>
+
+<div class="bloc methode">
+  <h4>La recette en 3 étapes</h4>
+  <ol>
+    <li><strong>Le point fixe</strong> : résoudre \(\ell = a\ell + b\). (C'est la valeur qui ne change plus.)</li>
+    <li><strong>L'écart</strong> \(v_n = u_n - \ell\) est géométrique de raison a.</li>
+    <li>Donc \(u_n = \ell + (u_0 - \ell) \times a^n\).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Le club de foot</h4>
+  <div class="enonce"><p>\(a_0 = 7000\), \(a_{n+1} = 0{,}8\,a_n + 4000\). Formule et limite.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Point fixe :</b> \(\ell = 0{,}8\ell + 4000\) ⟹ \(0{,}2\ell = 4000\) ⟹ \(\ell = 20000\).</li>
+      <li><b>L'écart :</b> \(v_n = a_n - 20000\). Alors \(v_{n+1} = 0{,}8a_n + 4000 - 20000 = 0{,}8a_n - 16000 = 0{,}8(a_n - 20000) = 0{,}8\,v_n\). Géométrique de raison 0,8 ✔, avec \(v_0 = 7000 - 20000 = -13000\).</li>
+      <li><b>Formule :</b> \(v_n = -13000 \times 0{,}8^n\), donc \(a_n = 20000 - 13000 \times 0{,}8^n\).</li>
+      <li><b>Limite :</b> \(0{,}8^n \to 0\), donc \(a_n \to 20000\).</li>
+    </ol>
+    <p class="res">Vérif : \(a_1 = 0{,}8 \times 7000 + 4000 = 9600\) et la formule donne \(20000 - 13000 \times 0{,}8 = 9600\) ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Montrer qu'une suite converge</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une suite qui <strong>monte toujours</strong> mais qui <strong>ne peut pas dépasser un plafond</strong> finit forcément par se « coller » quelque part. Comme quelqu'un qui monte un escalier vers un plafond : il ne peut pas monter à l'infini.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Les théorèmes</h4>
+  <ul>
+    <li><strong>Monte + plafond</strong> (croissante majorée) ⟹ converge. Pareil pour <strong>descend + plancher</strong>.</li>
+    <li><strong>Monte sans plafond</strong> ⟹ tend vers \(+\infty\).</li>
+    <li><strong>Suites adjacentes</strong> : une monte, l'autre descend, et l'écart entre elles tend vers 0 ⟹ elles se rejoignent au même nombre ℓ (elles l'encadrent comme une pince).</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Pour \(u_{n+1} = f(u_n)\)</h4>
+  <ol>
+    <li>Trouver un intervalle I tel que « si \(u_n\) est dans I, \(u_{n+1}\) aussi » (intervalle stable).</li>
+    <li>Si f est croissante, il suffit de comparer \(u_1\) et \(u_0\) : si \(u_1 \geq u_0\), toute la suite monte.</li>
+    <li>Monte + bornée ⟹ converge, et la limite vérifie \(\ell = f(\ell)\).</li>
+  </ol>
+</div>
+
+<div class="bloc piege">
+  <h4>Attention</h4>
+  <p>On n'écrit \(\ell = f(\ell)\) <strong>qu'après</strong> avoir prouvé que la suite converge. Sinon, on peut « trouver » une limite qui n'existe pas.</p>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD 2.2 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10 ♦</span>Suite périodique : \(u_0 = 2\), \(u_{n+1} = 1 - \frac{1}{u_n}\)</summary>
+  <div class="enonce"><p>\(u_0 = 2\), \(u_{n+1} = 1 - \frac{1}{u_n}\). a) Calculer les quatre premiers termes. b) Montrer que la suite est périodique et en déduire \(u_{2022}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une suite définie par récurrence dont on demande les premiers termes, puis un terme très lointain \(u_{2022}\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer les termes jusqu'à retomber sur une valeur déjà vue : la suite se répète alors, et un reste de division euclidienne donne n'importe quel terme.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Calcul de fractions (\(\frac{1}{1/2} = 2\)) ; division euclidienne \(n = 3q + r\) avec \(0 \le r &lt; 3\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>On calcule :</b> \(u_1 = 1 - \frac12 = \frac12\) ; \(u_2 = 1 - \frac{1}{1/2} = 1 - 2 = -1\) ; \(u_3 = 1 - \frac{1}{-1} = 1 + 1 = 2\). On est revenu à 2 !</li>
+      <li><b>Ça tourne en rond :</b> comme \(u_3 = u_0\), la suite recommence : 2, ½, −1, 2, ½, −1… Elle est périodique de période 3.</li>
+      <li><b>\(u_{2022}\) :</b> on regarde le reste de 2022 divisé par 3. \(2022 = 3 \times 674\), reste 0, donc \(u_{2022} = u_0 = 2\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Chaque terme ne dépend que du précédent : dès que \(u_3 = u_0\), le calcul suivant redonne \(u_1\), puis \(u_2\)… La suite recommence le même cycle pour toujours.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Chercher une limite : une suite périodique non constante n'en a pas.</li><li>Se tromper de reste : \(u_n = u_r\) où \(r\) est le reste de \(n\) divisé par la période.</li><li>Mal inverser \(\frac{1}{-1}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Calculer quelques termes ; si une valeur revient, période \(p\) trouvée, et \(u_n = u_{n \bmod p}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(2022 = 3 \times 674 + 0\) ✔ ; \(u_6\) doit aussi valoir 2 : 2, ½, −1, 2, ½, −1, 2 ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_0 = 3\), \(u_{n+1} = \frac{1}{1 - u_n}\). Calculer \(u_1, u_2, u_3\) et \(u_{100}\). <i>Réponses :</i> \(-\frac12\), \(\frac23\), \(3\) : période 3 ; \(100 = 3 \times 33 + 1\), donc \(u_{100} = u_1 = -\frac12\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11</span>\(u_0 = 1\), \(u_{n+1} = u_n + n^2 - 1\)</summary>
+  <div class="enonce"><p>\(u_0 = 1\), \(u_{n+1} = u_n + n^2 - 1\). Calculer les trois premiers termes.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>n = 0 :</b> \(u_1 = u_0 + 0^2 - 1 = 1 + 0 - 1 = 0\).</li>
+      <li><b>n = 1 :</b> \(u_2 = u_1 + 1^2 - 1 = 0\).</li>
+      <li><b>n = 2 :</b> \(u_3 = u_2 + 2^2 - 1 = 3\).</li>
+    </ol>
+    <div class="bloc piege"><h4>Piège</h4><p>Pour calculer \(u_1\), on prend n = 0 (pas n = 1).</p></div>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 12 ♦</span>\(u_0 = 8\), \(u_{n+1} = \frac34u_n + 3\), \(v_n = u_n - 12\)</summary>
+  <div class="enonce"><p>\(u_0 = 8\), \(u_{n+1} = \frac34u_n + 3\) et \(v_n = u_n - 12\). a) Montrer que \((v_n)\) est géométrique. b) En déduire \(v_n\) puis \(u_n\) en fonction de n. c) Calculer \(S_n = \sum_{k=0}^n u_k\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Suite « \(au_n + b\) » : on donne la suite auxiliaire \(v_n = u_n - 12\) ; il faut sa nature, les formules explicites et une somme.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Montrer que \(v_{n+1} = \frac34 v_n\) (géométrique), écrire \(v_n\) puis \(u_n = v_n + 12\), et couper la somme en « constante + géométrique ».</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Point fixe : \(\ell = a\ell + b\) ; suite géométrique \(v_n = v_0q^n\) ; \(1 + q + \dots + q^n = \frac{1 - q^{n+1}}{1 - q}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>C'est exactement la recette « au + b » (12 est le point fixe : \(12 = \frac34 \times 12 + 3\) ✔).</p>
+    <ol class="etapes">
+      <li><b>a) Calculer \(v_{n+1}\) :</b> \(v_{n+1} = u_{n+1} - 12 = \frac34u_n + 3 - 12 = \frac34u_n - 9\). On factorise par \(\frac34\) : \(\frac34(u_n - 12) = \frac34v_n\). Géométrique de raison \(\frac34\), premier terme \(v_0 = 8 - 12 = -4\).</li>
+      <li><b>b) Formules :</b> \(v_n = -4 \times \left(\frac34\right)^n\), et \(u_n = v_n + 12 = 12 - 4\left(\frac34\right)^n\).</li>
+      <li><b>c) Couper la somme en deux :</b> \(S_n = \underbrace{12 + 12 + \dots + 12}_{n+1 \text{ fois}} - 4\left(1 + \frac34 + \dots + \left(\frac34\right)^n\right)\).</li>
+      <li><b>Somme géométrique :</b> \(1 + \frac34 + \dots = \frac{1 - (3/4)^{n+1}}{1 - 3/4} = 4\left(1 - (\tfrac34)^{n+1}\right)\).</li>
+      <li><b>Assembler :</b> \(S_n = 12(n + 1) - 16 + 16(\tfrac34)^{n+1} = 12n - 4 + 16\left(\frac34\right)^{n+1}\).</li>
+    </ol>
+    <p class="res">Vérif n = 0 : \(-4 + 16 \times 0{,}75 = 8 = u_0\) ✔.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">En retirant le point fixe 12, le « + 3 » disparaît : \(u_{n+1} - 12 = \frac34(u_n - 12)\). L'écart au point fixe est multiplié par \(\frac34\) à chaque étape.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(v_{n+1} = \frac34u_n - 9\) et s'arrêter sans factoriser par \(\frac34\).</li><li>Oublier qu'il y a \(n + 1\) termes de 0 à \(n\).</li><li>Se tromper de signe : \(v_0 = 8 - 12 = -4\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Suite \(au_n + b\) : trouver le point fixe \(\ell\), poser \(v_n = u_n - \ell\) (géométrique de raison \(a\)), puis revenir à \(u_n = \ell + v_0a^n\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(u_1 = \frac34 \times 8 + 3 = 9\) et la formule donne \(12 - 4 \times \frac34 = 9\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_0 = 1\), \(u_{n+1} = \frac12u_n + 3\). Trouver \(u_n\) et \(S_n = \sum_{k=0}^n u_k\). <i>Réponses :</i> point fixe 6, \(u_n = 6 - 5\left(\frac12\right)^n\) ; \(S_n = 6(n + 1) - 10\left(1 - \left(\frac12\right)^{n+1}\right)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 13</span>\(u_n = \sum_{k=1}^n \frac{1}{k(k+1)}\) et \(v_n = \sum_{k=1}^n \frac{n}{n^2 + k}\)</summary>
+  <div class="enonce"><p>Soit \(n \geq 1\). Étudier la nature des suites \(u_n = \sum_{k=1}^n \frac{1}{k(k+1)}\) et \(v_n = \sum_{k=1}^n \frac{n}{n^2 + k}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Astuce pour u :</b> \(\frac{1}{k(k+1)} = \frac1k - \frac{1}{k+1}\) (vérifie : \(\frac12 - \frac13 = \frac16\) ✔).</li>
+      <li><b>Tout s'annule (télescopage) :</b> \(u_n = (1 - \frac12) + (\frac12 - \frac13) + \dots + (\frac1n - \frac{1}{n+1}) = 1 - \frac{1}{n+1} \to 1\).</li>
+      <li><b>Pour v :</b> le plus petit des n termes est \(\frac{n}{n^2 + n}\), le plus grand \(\frac{n}{n^2 + 1}\). Donc \(n \times \frac{n}{n^2 + n} \leq v_n \leq n \times \frac{n}{n^2 + 1}\).</li>
+      <li><b>Gendarmes :</b> \(\frac{n^2}{n^2 + n} \to 1\) et \(\frac{n^2}{n^2 + 1} \to 1\), donc \(v_n \to 1\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 14 ♦</span>\(u_{n+1} = \frac{u_n + v_n}{2}\), \(v_{n+1} = \frac{u_n + 2v_n}{3}\), \(u_0 = 0\), \(v_0 = 4\)</summary>
+  <div class="enonce"><p>\(u_0 = 0\), \(v_0 = 4\), \(u_{n+1} = \frac{u_n + v_n}{2}\), \(v_{n+1} = \frac{u_n + 2v_n}{3}\). a) Montrer que \((v_n - u_n)\) est géométrique. b) En déduire que \((u_n)\) et \((v_n)\) sont adjacentes. c) Que dire de \((3v_n + 2u_n)\) ? En déduire la limite commune.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux suites liées : chacune se calcule avec les deux termes précédents. Il faut montrer qu'elles sont adjacentes et trouver leur limite commune.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Étudier l'écart \(w_n = v_n - u_n\) (géométrique), en déduire le sens de chaque suite, puis trouver une combinaison \(3v_n + 2u_n\) qui ne change pas.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Adjacentes : une croissante, une décroissante, écart qui tend vers 0 ; alors elles ont la même limite. Suite géométrique de raison \(\frac16\) : tend vers 0.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>Premiers termes pour voir : u = 0 ; 2 ; 2,33… et v = 4 ; 2,67 ; 2,44… u monte, v descend, elles se rapprochent.</p>
+    <ol class="etapes">
+      <li><b>a) L'écart \(w_n = v_n - u_n\) :</b> \(w_{n+1} = \frac{u_n + 2v_n}{3} - \frac{u_n + v_n}{2}\). Même dénominateur 6 : \(\frac{2u_n + 4v_n - 3u_n - 3v_n}{6} = \frac{v_n - u_n}{6} = \frac16w_n\). Géométrique, \(w_0 = 4\), donc \(w_n = 4 \times \left(\frac16\right)^n\).</li>
+      <li><b>b) u monte :</b> \(u_{n+1} - u_n = \frac{v_n - u_n}{2} = \frac{w_n}{2} \gt 0\). <b>v descend :</b> \(v_{n+1} - v_n = \frac{u_n - v_n}{3} = -\frac{w_n}{3} \lt 0\). <b>L'écart</b> \(w_n \to 0\). Donc adjacentes.</li>
+      <li><b>c) Un nombre qui ne change jamais :</b> \(3v_{n+1} + 2u_{n+1} = (u_n + 2v_n) + (u_n + v_n) = 2u_n + 3v_n\). Toujours la même valeur : \(3 \times 4 + 2 \times 0 = 12\).</li>
+      <li><b>À la limite</b> les deux suites valent ℓ : \(3\ell + 2\ell = 12\), donc \(5\ell = 12\).</li>
+    </ol>
+    <p class="res">\(\ell = \frac{12}{5} = 2{,}4\) (cohérent avec 2,33 &lt; ℓ &lt; 2,44).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une quantité constante le reste à la limite : si \(u_n\) et \(v_n\) tendent vers \(\ell\), alors \(3\ell + 2\ell\) vaut la constante, d'où \(\ell\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Mettre au même dénominateur trop vite et se tromper de signe dans \(w_{n+1}\).</li><li>Conclure « adjacentes » sans vérifier les sens de variation.</li><li>Chercher la limite en résolvant \(\ell = \frac{\ell + \ell}{2}\) (toujours vrai, ça ne donne rien).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Deux suites couplées : écart \(v_n - u_n\) ⟶ sens de variation ⟶ adjacentes ; limite par un invariant \(\alpha u_n + \beta v_n\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(u_2 = \frac{2 + \frac83}{2} = \frac73 \approx 2{,}33 &lt; 2{,}4 &lt; v_2 \approx 2{,}44\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_0 = 0\), \(v_0 = 6\), \(u_{n+1} = \frac{u_n + v_n}{2}\), \(v_{n+1} = \frac{u_n + 3v_n}{4}\). Écart, invariant, limite. <i>Réponses :</i> \(v_{n+1} - u_{n+1} = \frac14(v_n - u_n)\) ; \(u_n + 2v_n = 12\) toujours ; \(3\ell = 12\), \(\ell = 4\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 15</span>\(u_n = \sum_{k=n+1}^{2n}\frac1k\), \(v_n = \sum_{k=n}^{2n-1}\frac1k\) sont adjacentes</summary>
+  <div class="enonce"><p>Pour \(n \geq 1\) : \(u_n = \frac{1}{n+1} + \frac{1}{n+2} + \dots + \frac{1}{2n}\) et \(v_n = \frac1n + \frac{1}{n+1} + \dots + \frac{1}{2n - 1}\). Montrer qu'elles sont adjacentes.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>u monte :</b> passer de \(u_n\) à \(u_{n+1}\), c'est ajouter \(\frac{1}{2n+1} + \frac{1}{2n+2}\) et enlever \(\frac{1}{n+1} = \frac{2}{2n+2}\). Bilan : \(\frac{1}{2n+1} - \frac{1}{2n+2} \gt 0\).</li>
+      <li><b>v descend :</b> on ajoute \(\frac{1}{2n} + \frac{1}{2n+1}\) et on enlève \(\frac1n = \frac{2}{2n}\). Bilan : \(\frac{1}{2n+1} - \frac{1}{2n} \lt 0\).</li>
+      <li><b>L'écart :</b> v a le terme \(\frac1n\) en plus, u a \(\frac{1}{2n}\) en plus : \(v_n - u_n = \frac1n - \frac{1}{2n} = \frac{1}{2n} \to 0\).</li>
+    </ol>
+    <p class="res">Adjacentes. (Leur limite est ln 2 ≈ 0,693.)</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 16 ♦</span>\(u_0 = 1\), \(u_{n+1} = \frac{5u_n}{2u_n + 5}\), \(v_n = \frac{1}{u_n}\)</summary>
+  <div class="enonce"><p>\(u_0 = 1\), \(u_{n+1} = \frac{5u_n}{2u_n + 5}\). a) Montrer que \(u_n \gt 0\). b) Soit \(v_n = \frac{1}{u_n}\) : montrer qu'elle est arithmétique, en déduire \(v_n\) puis \(u_n\), et étudier la monotonie de \((u_n)\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une suite homographique \(u_{n+1} = \frac{5u_n}{2u_n + 5}\) : prouver qu'elle est positive, puis l'étudier via \(v_n = \frac1{u_n}\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Récurrence pour le signe ; puis retourner la fraction : \(\frac1{u_{n+1}}\) se sépare en deux morceaux et fait apparaître \(v_n\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Récurrence (initialisation + hérédité) ; suite arithmétique \(v_n = v_0 + nr\) ; \(\frac{a + b}{c} = \frac ac + \frac bc\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Récurrence :</b> \(u_0 = 1 \gt 0\). Si \(u_n \gt 0\), le haut \(5u_n\) et le bas \(2u_n + 5\) sont positifs, donc \(u_{n+1} \gt 0\).</li>
+      <li><b>b) Retourner la fraction :</b> \(v_{n+1} = \frac{1}{u_{n+1}} = \frac{2u_n + 5}{5u_n} = \frac{2u_n}{5u_n} + \frac{5}{5u_n} = \frac25 + v_n\). On ajoute toujours \(\frac25\) : arithmétique, \(v_0 = 1\).</li>
+      <li><b>Formules :</b> \(v_n = 1 + \frac25n = \frac{5 + 2n}{5}\), donc \(u_n = \frac{5}{5 + 2n}\).</li>
+      <li><b>Sens :</b> le bas \(5 + 2n\) grandit, donc \(u_n\) diminue (et tend vers 0).</li>
+    </ol>
+    <p class="res">Vérif : \(u_1 = \frac{5}{7}\) ; avec la récurrence : \(\frac{5 \times 1}{2 + 5} = \frac57\) ✔.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Inverser transforme la division compliquée en une addition simple : \(v_{n+1} = v_n + \frac25\). Il faut \(u_n \ne 0\) pour inverser, d'où la question a).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Inverser sans avoir montré \(u_n \ne 0\).</li><li>Écrire \(\frac{2u_n + 5}{5u_n} = \frac{2 + 5}{5}\).</li><li>Conclure le sens de \(u_n\) à partir de celui de \(v_n\) sans dire que \(x \mapsto \frac1x\) est décroissante sur \(]0, +\infty[\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Suite \(\frac{au_n}{bu_n + c}\) : essayer \(v_n = \frac1{u_n}\), qui est souvent arithmétique.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(u_2 = \frac{5 \times \frac57}{\frac{10}7 + 5} = \frac{25}{45} = \frac59\) et la formule donne \(\frac{5}{9}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_0 = 1\), \(u_{n+1} = \frac{u_n}{u_n + 1}\). Trouver \(u_n\). <i>Réponses :</i> \(v_{n+1} = 1 + v_n\), \(v_n = n + 1\), \(u_n = \frac1{n + 1}\) (décroissante, tend vers 0).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 17 ♦</span>Méthode de Héron : \(u_{n+1} = \frac12\left(u_n + \frac{a}{u_n}\right)\)</summary>
+  <div class="enonce"><p>\(a \gt 1\), \(u_0 = a\), \(v_n = \frac{u_n - \sqrt a}{u_n + \sqrt a}\). a) \(v_n = v_{n-1}^2\). b) \(v_n\). c) lim \(v_n\). d) lim \(u_n\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">La méthode de Héron pour approcher \(\sqrt a\) ; on l'étudie grâce à la suite \(v_n = \frac{u_n - \sqrt a}{u_n + \sqrt a}\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer \(u_{n+1} - \sqrt a\) et \(u_{n+1} + \sqrt a\) au même dénominateur \(2u_n\) : on reconnaît deux carrés, d'où \(v_{n+1} = v_n^2\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((x - y)^2 = x^2 - 2xy + y^2\) ; \((q^2)^2 = q^4\) ; \(q^{2^n} \to 0\) si \(0 \le q &lt; 1\) ; isoler une inconnue dans une égalité de fractions.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>L'idée concrète</h4><p>C'est comme ça qu'une calculatrice trouve \(\sqrt2\). Avec a = 2 : \(u_0 = 2\), \(u_1 = \frac12(2 + 1) = 1{,}5\), \(u_2 = \frac12(1{,}5 + \frac{2}{1{,}5}) = 1{,}4167\), \(u_3 = 1{,}41421\). Déjà 5 bons chiffres !</p></div>
+    <ol class="etapes">
+      <li><b>a) Le haut de \(v_{n+1}\) :</b> \(u_{n+1} - \sqrt a = \frac{u_n^2 + a}{2u_n} - \sqrt a = \frac{u_n^2 - 2\sqrt a\,u_n + a}{2u_n} = \frac{(u_n - \sqrt a)^2}{2u_n}\) (identité remarquable).</li>
+      <li><b>Le bas, pareil :</b> \(u_{n+1} + \sqrt a = \frac{(u_n + \sqrt a)^2}{2u_n}\). En divisant, les \(2u_n\) s'en vont : \(v_{n+1} = v_n^2\).</li>
+      <li><b>b)</b> On met au carré à chaque fois : \(v_1 = v_0^2\), \(v_2 = v_0^4\), \(v_3 = v_0^8\)… donc \(v_n = v_0^{2^n}\), avec \(v_0 = \frac{a - \sqrt a}{a + \sqrt a} = \frac{\sqrt a - 1}{\sqrt a + 1}\).</li>
+      <li><b>c)</b> \(v_0\) est entre 0 et 1 (le haut est plus petit que le bas). Un nombre entre 0 et 1 mis à une puissance énorme tend vers 0.</li>
+      <li><b>d)</b> On isole \(u_n\) dans la définition de \(v_n\) : \(u_n = \sqrt a\,\frac{1 + v_n}{1 - v_n}\). Quand \(v_n \to 0\) : \(u_n \to \sqrt a \times \frac11 = \sqrt a\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">L'écart relatif est mis au carré à chaque étape : si \(v_n \approx 10^{-3}\), alors \(v_{n+1} \approx 10^{-6}\). Le nombre de bons chiffres double à chaque fois.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(v_n = v_0^{2n}\) au lieu de \(v_0^{2^n}\).</li><li>Oublier de vérifier \(0 \le v_0 &lt; 1\) (il faut \(a &gt; 1\)).</li><li>Mal isoler \(u_n\) : \(u_n = \sqrt a\,\frac{1 + v_n}{1 - v_n}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Pour une récurrence non linéaire, chercher une quantité auxiliaire qui vérifie une relation simple (\(v_{n+1} = v_n^2\)), puis revenir à \(u_n\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(a = 2\) : \(u_3 = 1{,}41421…\) et \(\sqrt2 = 1{,}41421…\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Avec \(a = 3\), \(u_0 = 3\) : calculer \(u_1, u_2, u_3\). <i>Réponses :</i> \(u_1 = 2\), \(u_2 = 1{,}75\), \(u_3 \approx 1{,}73214\) (et \(\sqrt3 \approx 1{,}73205\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 18 ♦</span>\(u_1 = 0\), \(u_{n+1} = \frac{2n}{n+3}u_n + \frac{1}{n(n+1)}\) tend vers \(+\infty\)</summary>
+  <div class="enonce"><p>\(u_1 = 0\), \(u_{n+1} = \frac{2n}{n+3}u_n + \frac{1}{n(n+1)}\). a) Montrer que \(u_n \gt 0\) pour \(n \geq 2\). b) Montrer que \((u_n)\) est croissante à partir d'un certain rang. c) En déduire (par l'absurde) que \(u_n \to +\infty\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une récurrence dont les coefficients dépendent de \(n\) : signe, croissance à partir d'un rang, puis limite infinie par l'absurde.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Récurrence pour le signe ; signe de \(u_{n+1} - u_n\) pour le sens ; si la suite était majorée elle convergerait, et passer à la limite dans la relation mène à une contradiction.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Une suite croissante majorée converge ; une suite croissante non majorée tend vers \(+\infty\) ; \(\frac{2n}{n+3} \to 2\), \(\frac1{n(n+1)} \to 0\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(u_2 = 0 + \frac{1}{1 \times 2} = \frac12 \gt 0\). Si \(u_n \gt 0\), alors \(u_{n+1}\) = (positif) + (positif) &gt; 0.</li>
+      <li><b>b) Calculer la différence :</b> \(u_{n+1} - u_n = \left(\frac{2n}{n+3} - 1\right)u_n + \frac{1}{n(n+1)} = \frac{n - 3}{n + 3}u_n + \frac{1}{n(n+1)}\).</li>
+      <li><b>Signe :</b> dès que n ≥ 3, \(n - 3 \geq 0\), donc tout est positif : la suite monte à partir de n = 3.</li>
+      <li><b>c) Par l'absurde :</b> supposons qu'elle ait un plafond. Elle monte, donc elle converge vers un ℓ &gt; 0. Quand n est grand, \(\frac{2n}{n+3} \approx 2\) et \(\frac{1}{n(n+1)} \approx 0\), donc \(\ell = 2\ell\), ce qui donne ℓ = 0. Contradiction !</li>
+      <li><b>Conclusion :</b> pas de plafond + elle monte ⟹ \(u_n \to +\infty\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si \(u_n \to \ell\), la relation devient \(\ell = 2\ell + 0\), donc \(\ell = 0\). Or la suite est positive et croissante dès \(n = 3\), avec \(u_3 &gt; 0\) : sa limite serait \(\ge u_3 &gt; 0\). Impossible.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le terme \(\frac1{n(n+1)}\) dans le signe de \(u_{n+1} - u_n\).</li><li>Conclure \(+\infty\) juste parce que la suite est croissante.</li><li>S'arrêter à \(\ell = 0\) sans voir la contradiction avec \(\ell \ge u_3 &gt; 0\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Prouver \(u_n \to +\infty\) : croissante + « si elle convergeait, la limite serait impossible » ⟹ non majorée ⟹ \(+\infty\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(u_3 = \frac25 \times \frac12 + \frac16 = \frac{11}{30}\), \(u_4 = u_3 + \frac1{12}\) (car \(\frac{6}{6} = 1\)) : ça monte ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_1 = 1\), \(u_{n+1} = \frac{3n}{n + 4}u_n + \frac1{n^2}\). Sens et limite ? <i>Réponses :</i> \(u_{n+1} - u_n = \frac{2n - 4}{n + 4}u_n + \frac1{n^2} &gt; 0\) dès \(n \ge 2\) ; une limite \(\ell\) vérifierait \(\ell = 3\ell\), donc \(\ell = 0\), impossible : \(u_n \to +\infty\) (1 ; 1,6 ; 1,85 ; 2,49…).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 19</span>Abonnements : \(a_{n+1} = 0{,}8a_n + 4000\)</summary>
+  <div class="enonce"><p>Fin 2020, un club compte 7000 abonnés. Chaque année, 20 % ne se réabonnent pas et 4000 nouveaux arrivent. Le stade a 19000 places. \(a_n\) = abonnés fin \(2020 + n\). a) Justifier \(a_{n+1} = 0{,}8a_n + 4000\). b) Avec \(b_n = a_n - 20000\) (géométrique), trouver la limite. c) Autre méthode : majorée par 20000, croissante, limite. d) Faut-il agrandir le stade ? Quand (algorithme Python) ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> Perdre 20 %, c'est garder 80 %, donc \(0{,}8\,a_n\) ; plus 4000 nouveaux.</li>
+      <li><b>b)</b> \(b_{n+1} = a_{n+1} - 20000 = 0{,}8a_n + 4000 - 20000 = 0{,}8a_n - 16000 = 0{,}8(a_n - 20000) = 0{,}8\,b_n\) : \((b_n)\) est géométrique de raison 0,8. Premier terme \(b_0 = a_0 - 20000 = 7000 - 20000 = -13000\). Donc \(b_n = -13000 \times 0{,}8^n\) et \(a_n = b_n + 20000 = 20000 - 13000 \times 0{,}8^n\). Comme \(0 \lt 0{,}8 \lt 1\), \(0{,}8^n \to 0\) : \(a_n \to 20000\). Vérif : \(a_1 = 0{,}8 \times 7000 + 4000 = 9600\) et \(20000 - 13000 \times 0{,}8 = 9600\) ✔.</li>
+      <li><b>c) Plafond 20000 (récurrence) :</b> si \(a_n \leq 20000\), alors \(a_{n+1} \leq 0{,}8 \times 20000 + 4000 = 20000\). <b>Ça monte :</b> \(a_{n+1} - a_n = 4000 - 0{,}2a_n \geq 0\) car \(0{,}2a_n \leq 4000\). Monte + plafond ⟹ converge, et \(\ell = 0{,}8\ell + 4000\) donne 20000.</li>
+      <li><b>d)</b> La limite (20000) dépasse 19000 : oui, il faudra agrandir. On cherche n avec \(20000 - 13000 \times 0{,}8^n \gt 19000\), soit \(0{,}8^n \lt \frac{1}{13}\). Avec ln : \(n \gt \frac{\ln 13}{\ln 1{,}25} \approx 11{,}5\), donc n = 12 : <strong>fin 2032</strong>.</li>
+    </ol>
+<pre><code>a, n = 7000, 0
+while a &lt;= 19000:
+    a = 0.8 * a + 4000
+    n += 1
+print("Agrandissement nécessaire fin", 2020 + n)   # 2032</code></pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 20</span>\(u_n = \sum_{k=0}^n\frac{1}{k!}\), \(v_n = u_n + \frac{1}{n\cdot n!}\) : e est irrationnel</summary>
+  <div class="enonce"><p>\(u_n = \sum_{k=0}^n\frac{1}{k!}\) et \(v_n = u_n + \frac{1}{n\cdot n!}\). a) Montrer qu'elles convergent vers la même limite e. b) Montrer \(n!\,u_n \lt n!\,e \lt n!\,u_n + \frac1n\), puis que e est irrationnel (par l'absurde, \(e = \frac pq\)). c) Écrire une fonction Python <code>approx(ecart)</code> qui encadre e à moins de <code>ecart</code>.</p></div>
+  <div class="correction">
+    <p>Concrètement : \(u_3 = 1 + 1 + \frac12 + \frac16 = 2{,}667\) et \(v_3 = 2{,}667 + \frac{1}{18} = 2{,}722\). Et e ≈ 2,718 est bien entre les deux.</p>
+    <ol class="etapes">
+      <li><b>u monte :</b> on ajoute \(\frac{1}{(n+1)!} \gt 0\) à chaque fois.</li>
+      <li><b>v descend :</b> \(v_{n+1} - v_n = \frac{1}{(n+1)!} + \frac{1}{(n+1)(n+1)!} - \frac{1}{n\,n!}\). Au même dénominateur \(n(n+1)(n+1)!\), le haut vaut \(n(n+1) + n - (n+1)^2 = -1\) : négatif.</li>
+      <li><b>L'écart</b> \(\frac{1}{n\,n!} \to 0\) : adjacentes, même limite e, et \(u_n \lt e \lt v_n\).</li>
+      <li><b>b)</b> On multiplie \(u_n \lt e \lt v_n\) par n! : \(n!\,u_n \lt n!\,e \lt n!\,u_n + \frac1n\).</li>
+      <li><b>Absurde :</b> si \(e = \frac pq\), prenons n = q. Alors \(q!\,e\) est un entier, \(q!\,u_q\) aussi (chaque \(\frac{q!}{k!}\) est entier). On aurait un entier coincé strictement entre N et \(N + \frac1q\) : impossible, il n'y a aucun entier entre N et N + 1. Donc e n'est pas une fraction.</li>
+    </ol>
+<pre><code>def approx(ecart):
+    n, fact, u = 0, 1, 1.0
+    while True:
+        n += 1
+        fact *= n
+        u += 1 / fact
+        v = u + 1 / (n * fact)
+        if v - u &lt; ecart:
+            return (u, v)        # u &lt; e &lt; v</code></pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 21</span>\(u_n = \binom{2n}{n}/4^n\) et \(v_n = u_n\sqrt n\)</summary>
+  <div class="enonce"><p>\(u_n = \binom{2n}{n}/4^n\) et \(v_n = u_n\sqrt n\) (\(n \geq 1\)). a) Montrer que \((u_n)\) décroît et \((v_n)\) croît (étudier \((u_{n+1}/u_n)^2\)). b) Montrer par récurrence \(v_n \leq \sqrt{\frac{n}{2n+1}}\). c) Montrer que \((v_n)\) converge et encadrer sa limite ; limite de \((u_n)\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a) Quotient :</b> \(\frac{u_{n+1}}{u_n} = \frac{(2n+2)(2n+1)}{4(n+1)^2} = \frac{2n+1}{2n+2}\), plus petit que 1 : u descend.</li>
+      <li><b>v :</b> \(\left(\frac{v_{n+1}}{v_n}\right)^2 = \frac{(2n+1)^2}{(2n+2)^2} \times \frac{n+1}{n} = \frac{4n^2 + 4n + 1}{4n^2 + 4n}\), plus grand que 1 : v monte.</li>
+      <li><b>b) Récurrence :</b> \(v_1 = \frac12 \leq \frac{1}{\sqrt3} \approx 0{,}577\) ✔. Si \(v_n^2 \leq \frac{n}{2n+1}\), alors \(v_{n+1}^2 \leq \frac{2n+1}{4(n+1)}\), et ceci est \(\leq \frac{n+1}{2n+3}\) car en croisant : \(4n^2 + 8n + 3 \leq 4n^2 + 8n + 4\) ✔.</li>
+      <li><b>c)</b> \(\frac{n}{2n+1} \lt \frac12\), donc v a un plafond \(\frac{1}{\sqrt2}\). v monte + plafond ⟹ converge vers ℓ entre \(\frac12\) et \(\frac{1}{\sqrt2}\). Et \(u_n = \frac{v_n}{\sqrt n} \to 0\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 22</span>\(u_{n+1} = e^{u_n}\)</summary>
+  <div class="enonce"><p>Soit \((u_n)\) telle que \(u_{n+1} = e^{u_n}\). a) Montrer qu'elle est strictement croissante. b) Montrer que \(u_n \to +\infty\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> La courbe de \(e^x\) est toujours au-dessus de la droite y = x (\(e^x \geq 1 + x \gt x\)). Donc \(u_{n+1} = e^{u_n} \gt u_n\) : ça monte.</li>
+      <li><b>b) Par l'absurde :</b> si elle avait un plafond, elle convergerait vers ℓ avec \(\ell = e^\ell\). Impossible, car \(e^\ell \gt \ell\) toujours. Donc pas de plafond : \(+\infty\).</li>
+    </ol>
+    <p class="res">Avec \(u_0 = 0\) : 0 ; 1 ; 2,72 ; 15,2 ; 3,9 millions… ça explose.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Test 2 du chapitre 2 corrigé</h2>
+
+<details class="exo">
+  <summary><span class="tag">Test 2 · Ex. I</span>\(u_0 = 1\), \(u_{n+1} = u_n + 2n + 3\)</summary>
+  <div class="enonce"><p>\(u_0 = 1\), \(u_{n+1} = u_n + 2n + 3\). 1. Calculer les premiers termes et conjecturer \(u_n\). 2. Démontrer la conjecture.</p></div>
+  <div class="correction">
+    <p>C'est l'exemple de la partie « récurrence » : \(u_1 = 4\), \(u_2 = 9\), \(u_3 = 16\), donc \(u_n = (n + 1)^2\). Hérédité : \((n + 1)^2 + 2n + 3 = n^2 + 4n + 4 = (n + 2)^2\) ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Test 2 · Ex. II</span>\(u_{n+1} = \frac{u_n + v_n}{2}\), \(v_{n+1} = \sqrt{u_{n+1}v_n}\), \(u_0 = 1\), \(v_0 = 4\)</summary>
+  <div class="enonce"><p>\(u_0 = 1\), \(v_0 = 4\), \(u_{n+1} = \frac{u_n + v_n}{2}\), \(v_{n+1} = \sqrt{u_{n+1}v_n}\). Montrer que \((u_n)\) et \((v_n)\) sont adjacentes.</p></div>
+  <div class="correction">
+    <p>Concrètement : \(u_1 = 2{,}5\), \(v_1 = \sqrt{2{,}5 \times 4} = 3{,}16\) ; \(u_2 = 2{,}83\), \(v_2 = 2{,}99\). u monte, v descend, elles se rapprochent.</p>
+    <ol class="etapes">
+      <li><b>u reste sous v (récurrence) :</b> si \(u_n \leq v_n\), la moyenne \(u_{n+1}\) est \(\leq v_n\). Puis \(v_{n+1} = \sqrt{u_{n+1}v_n} \geq \sqrt{u_{n+1} \times u_{n+1}} = u_{n+1}\).</li>
+      <li><b>u monte :</b> \(u_{n+1} - u_n = \frac{v_n - u_n}{2} \geq 0\). <b>v descend :</b> \(v_{n+1} = \sqrt{u_{n+1}v_n} \leq \sqrt{v_n \times v_n} = v_n\).</li>
+      <li><b>L'écart se divise au moins par 2 :</b> \(v_{n+1} - u_{n+1} \leq v_n - u_{n+1} = \frac{v_n - u_n}{2}\). Donc \(v_n - u_n \leq \frac{3}{2^n} \to 0\).</li>
+    </ol>
+    <p class="res">Adjacentes.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Test 2 · Ex. III</span>\(u_{n+1} = f(u_n)\) avec \(f(x) = \frac x2 + \sqrt x\)</summary>
+  <div class="enonce"><p>\(f(x) = \frac x2 + \sqrt x\) sur \([0, +\infty[\), \(u_0 \geq 0\), \(u_{n+1} = f(u_n)\). 1. Limites possibles de \((u_n)\) ? 2. Vérifier que \(f([0, 4]) \subset [0, 4]\). 3. Avec \(u_0 = 1\), montrer que \((u_n)\) converge et trouver sa limite.</p></div>
+  <div class="correction">
+    <figure class="graphe" data-x="-0.3,6" data-y="-0.3,6" data-f="x>=0 ? x/2+sqrt(x) : NaN ; x" data-noms="f ; y = x" data-pts="0,0,p ; 4,4,p"></figure>
+    <p>Les limites possibles sont là où la courbe de f croise la droite y = x (les points marqués).</p>
+    <ol class="etapes">
+      <li><b>1) Points fixes :</b> \(\ell = \frac\ell2 + \sqrt\ell\) ⟹ \(\frac\ell2 = \sqrt\ell\). On met au carré : \(\frac{\ell^2}{4} = \ell\), donc \(\ell = 0\) ou \(\ell = 4\).</li>
+      <li><b>2) Stable :</b> f est croissante, \(f(0) = 0\) et \(f(4) = 2 + 2 = 4\). Donc si x est entre 0 et 4, f(x) aussi.</li>
+      <li><b>3) Avec \(u_0 = 1\) :</b> \(u_1 = 0{,}5 + 1 = 1{,}5 \geq u_0\) et f croissante ⟹ la suite monte. Elle reste sous 4 (plafond). Elle converge, vers 0 ou 4. Elle part de 1 et monte, donc ce n'est pas 0.</li>
+    </ol>
+    <p class="res">\(u_n \to 4\). (Termes : 1 ; 1,5 ; 1,97 ; 2,39 ; …)</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2024-2025 (énoncés repris du corrigé officiel). Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="la-recurrence-l-effet-domino" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex1 ♦</span>\(u_{n+1} = \frac{3u_n - 4}{u_n - 1}\) : formule explicite et limite</summary>
+  <div class="enonce"><p>\(u_1 = 3\) et, pour \(n \ge 1\), \(u_{n+1} = \frac{3u_n - 4}{u_n - 1}\). 1) Démontrer que \(u_n = \frac{2n + 1}n\) pour tout \(n \in \N^*\). 2) En déduire la limite de \((u_n)\).</p></div>
+  <div class="indices" hidden>
+    <p>Récurrence : 1) initialisation (vérifier pour \(n = 1\)) ; 2) hérédité (supposer la formule vraie au rang \(n\), la prouver au rang \(n + 1\)) ; 3) conclure.</p>
+    <p>Au rang \(n + 1\), la formule à atteindre est \(\frac{2(n + 1) + 1}{n + 1} = \frac{2n + 3}{n + 1}\).</p>
+    <p>Remplacer \(u_n\) par \(\frac{2n + 1}n\) dans \(\frac{3u_n - 4}{u_n - 1}\), puis multiplier en haut et en bas par \(n\).</p>
+    <p>\(3(2n + 1) - 4n = 2n + 3\) et \((2n + 1) - n = n + 1\).</p>
+    <p>Limite d'un quotient de polynômes en \(+\infty\) : quotient des termes de plus haut degré.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une suite récurrente homographique dont on donne la formule explicite à démontrer, puis sa limite.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Récurrence : vérifier au rang 1, puis remplacer \(u_n\) par la formule dans la relation et simplifier jusqu'à obtenir la formule au rang \(n + 1\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Récurrence (initialisation, hérédité, conclusion) ; multiplier haut et bas d'une fraction par \(n\) ; \(\frac1n \to 0\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Initialisation.</b> \(\frac{2 \times 1 + 1}1 = 3 = u_1\) ✔.</li>
+      <li><b>Hérédité.</b> Supposons \(u_n = \frac{2n + 1}n\) pour un \(n \ge 1\). Alors \(u_{n+1} = \frac{3\frac{2n + 1}n - 4}{\frac{2n + 1}n - 1}\). On multiplie en haut et en bas par \(n\) : \(u_{n+1} = \frac{6n + 3 - 4n}{2n + 1 - n} = \frac{2n + 3}{n + 1}\), c'est la formule au rang \(n + 1\).</li>
+      <li><b>Conclusion.</b> Par récurrence, \(u_n = \frac{2n + 1}n\) pour tout \(n \ge 1\). (Contrôle : \(u_2 = \frac{9 - 4}{3 - 1} = \frac52\) et \(\frac{2 \times 2 + 1}2 = \frac52\) ✔.)</li>
+      <li><b>2) Limite.</b> \(u_n = \frac{2n + 1}n = 2 + \frac1n \to 2\).</li>
+    </ol>
+    <p class="res">\(u_n = \frac{2n + 1}n = 2 + \frac1n\) ; \(\lim u_n = 2\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La récurrence transporte la formule de proche en proche : vraie en 1, et « vraie en \(n\) ⟹ vraie en \(n + 1\) », donc vraie partout.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Partir de la formule au rang \(n + 1\) pour remonter (on doit y arriver, pas en partir).</li><li>Oublier l'initialisation.</li><li>Erreur dans \(3(2n + 1) - 4n = 2n + 3\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Formule donnée par l'énoncé ⟹ récurrence ; la limite se lit ensuite sur la formule.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(u_3 = \frac{3 \times \frac52 - 4}{\frac52 - 1} = \frac{3{,}5}{1{,}5} = \frac73\) et \(\frac{2 \times 3 + 1}{3} = \frac73\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_1 = 2\), \(u_{n+1} = 2 - \frac1{u_n}\). Montrer que \(u_n = \frac{n + 1}{n}\), puis la limite. <i>Réponses :</i> \(2 - \frac{n}{n + 1} = \frac{n + 2}{n + 1}\) ✔ ; limite 1.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2023-2024. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="montrer-qu-une-suite-converge la-recurrence-l-effet-domino" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex1 ♦</span>\(f(x) = \frac{5x^4}{8(x^2 + 1)}\) : bijection, intégrale, suite \(u_{n+1} = f(u_n)\)</summary>
+  <div class="enonce"><p><b>Partie A.</b> \(f(x) = \frac{5x^4}{8(x^2 + 1)}\) sur \([0, +\infty[\). 1) Montrer que \(f\) est une bijection de \([0, +\infty[\) sur un intervalle \(I\) à déterminer. 2) Calculer \(\int_0^1 f(t)\,dt\).</p><p><b>Partie B.</b> \(u_0 = 1\) et \(u_{n+1} = f(u_n)\). 1) Montrer que \(0 \le u_{n+1} \le u_n \le 2\) pour tout \(n\). 2) En déduire que \((u_n)\) converge. 3) Déterminer sa limite.</p></div>
+  <div class="indices" hidden>
+    <p>Bijection : continue + strictement monotone sur un intervalle ⇒ bijection sur l'intervalle [image du début, limite à la fin[.</p>
+    <p>Intégrale d'une fraction dont le haut a un degré ≥ au bas : division euclidienne d'abord. Ici \(x^4 = (x^2 + 1)(x^2 - 1) + 1\). Et \(\int\frac{dx}{1 + x^2} = \arctan x\).</p>
+    <p>B1) Récurrence sur la propriété « \(0 \le u_{n+1} \le u_n \le 2\) ». Pour l'hérédité, appliquer \(f\) croissante aux inégalités ; calculer \(f(0)\) et \(f(2)\).</p>
+    <p>B2) Une suite décroissante et minorée converge.</p>
+    <p>B3) \(f\) continue ⇒ la limite \(\ell\) vérifie \(f(\ell) = \ell\). Résoudre, puis éliminer les solutions impossibles (la suite décroît à partir de \(u_0 = 1\)).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Partie A : étude d'une fonction \(f\) (bijection, intégrale). Partie B : la suite \(u_{n+1} = f(u_n)\), encadrée, monotone, puis sa limite.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">A : signe de \(f'\) et limites ; division polynomiale pour intégrer. B : récurrence en utilisant que \(f\) est croissante, théorème de la limite monotone, points fixes.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\left(\frac uv\right)' = \frac{u'v - uv'}{v^2}\) ; \(\int \frac{1}{1 + x^2} = \arctan x\) ; si \(u_n \to \ell\) et \(f\) continue, alors \(f(\ell) = \ell\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>A1)</b> \(f\) est dérivable (quotient, dénominateur \(&gt; 0\)). \(f'(x) = \frac58 \cdot \frac{4x^3(x^2 + 1) - 2x \cdot x^4}{(x^2 + 1)^2} = \frac58 \cdot \frac{2x^5 + 4x^3}{(x^2 + 1)^2}\), \(&gt; 0\) pour \(x &gt; 0\) : \(f\) est strictement croissante sur \([0, +\infty[\). \(f(0) = 0\) et \(f(x) \sim \frac{5x^4}{8x^2} = \frac{5x^2}8 \to +\infty\). Bijection de \([0, +\infty[\) sur \(I = [0, +\infty[\).</li>
+      <li><b>A2)</b> \(\frac{x^4}{x^2 + 1} = x^2 - 1 + \frac1{x^2 + 1}\). \(\int_0^1 f = \frac58\left[\frac{x^3}3 - x + \arctan x\right]_0^1 = \frac58\left(\frac13 - 1 + \frac\pi4\right) = \frac58\left(\frac\pi4 - \frac23\right) \approx 0{,}074\).</li>
+      <li><b>B1) Initialisation.</b> \(u_1 = f(1) = \frac5{16}\), donc \(0 \le u_1 \le u_0 = 1 \le 2\) ✔.</li>
+      <li><b>B1) Hérédité.</b> Si \(0 \le u_{n+1} \le u_n \le 2\), comme \(f\) est croissante : \(f(0) \le f(u_{n+1}) \le f(u_n) \le f(2)\). Or \(f(0) = 0\) et \(f(2) = \frac{80}{40} = 2\). Donc \(0 \le u_{n+2} \le u_{n+1} \le 2\).</li>
+      <li><b>B2)</b> \((u_n)\) est décroissante et minorée par 0 : elle converge vers \(\ell \ge 0\), et \(\ell \le u_0 = 1\).</li>
+      <li><b>B3) Points fixes.</b> \(f(x) = x\) ⇔ \(5x^4 = 8x^3 + 8x\) ⇔ \(x(5x^3 - 8x^2 - 8) = 0\). 2 est racine de \(5x^3 - 8x^2 - 8\) (\(40 - 32 - 8 = 0\)) : \(5x^3 - 8x^2 - 8 = (x - 2)(5x^2 + 2x + 4)\), et \(5x^2 + 2x + 4\) a \(\Delta = 4 - 80 &lt; 0\). Points fixes : 0 et 2.</li>
+      <li><b>B3) Conclusion.</b> \(\ell \le 1\), donc \(\ell \ne 2\) : \(\ell = 0\). (Numériquement, \(u_n\) tombe très vite à 0.)</li>
+    </ol>
+    <p class="res">A : bijection de \([0, +\infty[\) sur \([0, +\infty[\) ; \(\int_0^1 f = \frac58\left(\frac\pi4 - \frac23\right)\). B : \((u_n)\) décroît vers \(\ell = 0\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fonction croissante conserve l'ordre : appliquer \(f\) à \(0 \le u_{n+1} \le u_n \le 2\) donne la même chaîne au rang suivant, car \(f(0) = 0\) et \(f(2) = 2\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Intégrer \(\frac{x^4}{x^2 + 1}\) sans la division polynomiale.</li><li>Prendre \(\ell = 2\) comme limite alors que \(\ell \le u_0 = 1\).</li><li>Oublier de justifier la continuité de \(f\) pour passer à la limite.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Suite \(u_{n+1} = f(u_n)\) avec \(f\) croissante : encadrer par récurrence entre deux points fixes, conclure par la limite monotone, puis choisir le bon point fixe.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(\frac58\left(\frac\pi4 - \frac23\right) \approx 0{,}0742\) ✔ (calcul numérique de l'intégrale identique).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(g(x) = \frac{x^3}{x^2 + 1}\), \(u_0 = 1\), \(u_{n+1} = g(u_n)\). \(\int_0^1 g\) et limite de \((u_n)\) ? <i>Réponses :</i> \(\frac{x^3}{x^2 + 1} = x - \frac{x}{x^2 + 1}\), intégrale \(\frac12 - \frac{\ln 2}2 \approx 0{,}153\) ; \(g(x) = x\) seulement en 0, \(u_n\) décroît (\(u_1 = \frac12\)) vers 0.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="la-recurrence-l-effet-domino montrer-qu-une-suite-converge" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex1-2 ♦</span>Suite récurrente u(n+1) = 6u(n)/(u(n)+2)</summary>
+  <div class="enonce"><p><b>Exercice 1 (cours).</b> 1) Définition de deux suites adjacentes. 2) Énoncer le théorème des suites adjacentes.</p><p><b>Exercice 2.</b> \(f(x) = \frac{6x}{x + 2}\) sur \(]-2 ; +\infty[\), \(u_0 = 1\) et \(u_{n+1} = f(u_n)\).</p><p>1) Étudier les variations de \(f\). 2) Montrer que pour tout \(n\), \(1 \le u_n \le u_{n+1} \le 4\). 3) Que peut-on en déduire sur la convergence de \((u_n)\) ? 4) Déterminer sa limite.</p></div>
+  <div class="indices" hidden>
+    <p>Suites adjacentes : l'une croissante, l'autre décroissante, et leur différence tend vers 0. Théorème : elles convergent vers la même limite.</p>
+    <p>Dérivée d'un quotient : \(\left(\frac uv\right)' = \frac{u'v - uv'}{v^2}\).</p>
+    <p>Récurrence : on vérifie au rang 0, puis on suppose la propriété vraie au rang \(n\) et on la montre au rang \(n + 1\). Une fonction croissante conserve l'ordre : \(a \le b \Rightarrow f(a) \le f(b)\).</p>
+    <p>Théorème de la limite monotone : une suite croissante et majorée converge.</p>
+    <p>Si \(u_n \to \ell\) et \(f\) est continue en \(\ell\), alors \(\ell = f(\ell)\) (point fixe).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Ex 1.</b> \((a_n)\) et \((b_n)\) sont adjacentes si \((a_n)\) est croissante, \((b_n)\) décroissante et \(b_n - a_n \to 0\). Théorème : deux suites adjacentes convergent et ont la même limite \(\ell\), avec \(a_n \le \ell \le b_n\) pour tout \(n\).</li>
+      <li><b>1)</b> \(f'(x) = \frac{6(x + 2) - 6x}{(x + 2)^2} = \frac{12}{(x + 2)^2} > 0\) : \(f\) est strictement croissante sur \(]-2 ; +\infty[\).</li>
+      <li><b>2) Initialisation.</b> \(u_0 = 1\), \(u_1 = \frac6{3} = 2\) : \(1 \le 1 \le 2 \le 4\) ✔.</li>
+      <li><b>Hérédité.</b> Si \(1 \le u_n \le u_{n+1} \le 4\), comme \(f\) est croissante : \(f(1) \le f(u_n) \le f(u_{n+1}) \le f(4)\), soit \(2 \le u_{n+1} \le u_{n+2} \le 4\), donc \(1 \le u_{n+1} \le u_{n+2} \le 4\) ✔ (\(f(1) = 2\), \(f(4) = \frac{24}6 = 4\)).</li>
+      <li><b>3)</b> \((u_n)\) est croissante et majorée par 4 : elle converge (théorème de la limite monotone) vers \(\ell \in [1 ; 4]\).</li>
+      <li><b>4)</b> \(f\) est continue, donc \(\ell = \frac{6\ell}{\ell + 2}\), soit \(\ell^2 + 2\ell = 6\ell\), \(\ell(\ell - 4) = 0\) : \(\ell = 0\) ou \(\ell = 4\). Comme \(\ell \ge 1\), \(\ell = 4\).</li>
+      <li><b>Contrôle.</b> \(u_0 = 1\), \(u_1 = 2\), \(u_2 = 3\), \(u_3 = 3{,}6\), \(u_4 \approx 3{,}86\)… → 4.</li>
+    </ol>
+    <p class="res">\(f' = \frac{12}{(x + 2)^2} > 0\) ; \(1 \le u_n \le u_{n+1} \le 4\) par récurrence ; \((u_n)\) croissante majorée, \(\lim u_n = 4\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Formules</h4><p>Ajouter r : \(u_0 + nr\). Multiplier par q : \(u_0q^n\).</p></div>
+  <div class="bloc methode"><h4>au + b</h4><p>Point fixe ℓ, puis l'écart \(u_n - \ell\) est géométrique.</p></div>
+  <div class="bloc prop"><h4>Converge</h4><p>Monte + plafond ⟹ converge. Une monte, une descend, écart → 0 ⟹ même limite.</p></div>
+  <div class="bloc astuce"><h4>Deux suites liées</h4><p>Cherche une combinaison \(\alpha u_n + \beta v_n\) qui ne change pas.</p></div>
+  <div class="bloc piege"><h4>Piège</h4><p>Écrire \(\ell = f(\ell)\) sans avoir prouvé que la suite converge.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

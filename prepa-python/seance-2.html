@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conditions, boucles, listes — révision Python</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s2">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle de Python · Séance 2 · mardi 24 novembre · 1 h</p>
+  <h1>Conditions, boucles, listes</h1>
+  <ul class="objectifs"><li>Écrire un if / elif / else et une boucle for ou while.</li><li>Prévoir les valeurs de range.</li><li>Manipuler une liste : indices, len, append, del, tranches.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes », puis fais les questions et les exercices sur une feuille avant de regarder la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s2-b1">
+<h2>Rappel d'hier</h2>
+<p class="objectif-bloc">vérifier que lundi est encore là (5 minutes).</p>
+<div class="rappels">
+<div class="rappel-q" id="q-s2-q1" data-id="s2-q1" data-notion="p1-operateurs"><p class="q">Que vaut <code>20 // 6</code> ? et <code>20 % 6</code> ?</p><div class="rep">3 et 2.</div></div>
+<div class="rappel-q" id="q-s2-q2" data-id="s2-q2" data-notion="p1-io"><p class="q"><code>x = input()</code>, on tape 3. Que vaut <code>x + x</code> ?</p><div class="rep">"33" : x est un str.</div></div>
+<div class="rappel-q" id="q-s2-q3" data-id="s2-q3" data-notion="p1-types"><p class="q">Que vaut <code>int(5.99)</code> ?</p><div class="rep">5 (on coupe).</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b2">
+<h2>Conditions et boucles</h2>
+<p class="objectif-bloc">choisir entre des cas et répéter des instructions.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>if condition:</code> puis les actions <b>indentées</b> (décalées). Le <b>deux-points</b> et l'indentation sont obligatoires.</li><li><code>if … elif … else</code> : Python teste dans l'ordre et exécute <b>un seul</b> bloc, le premier dont la condition est vraie. Jamais de condition après <code>else</code>.</li><li><code>while condition:</code> : on répète tant que c'est vrai (test avant chaque tour). Il faut faire changer la variable dans la boucle, sinon elle ne s'arrête jamais.</li><li><code>for i in range(n)</code> : i = 0, 1, …, n − 1. <code>range(a, b)</code> : de a à <b>b − 1</b>. <code>range(a, b, pas)</code> : de pas en pas. <code>for c in &quot;abc&quot;</code> : une lettre par tour.</li><li><code>break</code> arrête la boucle tout de suite (vu dans l'activité du CM2).</li></ul></div><div class="exemple"><h4>range et for sur une chaîne</h4><div class="correction"><pre class="python">for i in range(2, 10, 3):
+    print(i, end=&quot; &quot;)
+print()
+for lettre in &quot;Py&quot;:
+    print(lettre * 2)</pre><p>range(2, 10, 3) : 2, 5, 8 (11 dépasserait 10, on s'arrête).</p><pre class="sortie">2 5 8 
+PP
+yy</pre></div></div><article class="exo-p" id="s2-e1" data-id="s2-e1" data-notion="p1-conditions" data-niv="1" data-methode="if / elif / else : du plus exigeant au moins exigeant.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Mention selon la note</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Écrire un programme qui lit une note et affiche « Très bien » (≥ 16), « Bien » (≥ 12), « Passable » (≥ 10) ou « Ajourné ». Tester avec 13 et 9.5.</p></div>
+  <div class="indice"><ul><li>Plusieurs cas : <code>if … elif … elif … else</code>.</li><li>Ordre des tests : du plus grand au plus petit, car Python s'arrête au premier vrai.</li><li>Note décimale possible : <code>float(input())</code>.</li></ul><p class="debut">Par où commencer : écris le test « note ≥ 16 ».</p></div><!--/indice-->
+  <div class="correction"><pre class="python">note = float(input(&quot;Note : &quot;))
+if note &gt;= 16:
+    print(&quot;Très bien&quot;)
+elif note &gt;= 12:
+    print(&quot;Bien&quot;)
+elif note &gt;= 10:
+    print(&quot;Passable&quot;)
+else:
+    print(&quot;Ajourné&quot;)</pre><p>Avec 13 :</p><pre class="sortie">Note : 13
+Bien</pre><p>Avec 9.5 :</p><pre class="sortie">Note : 9.5
+Ajourné</pre><p class="piege-court">commencer par <code>if note &gt;= 10</code> : une note de 17 afficherait « Passable », car c'est le premier test vrai.</p></div>
+</article>
+<article class="exo-p" id="s2-e2" data-id="s2-e2" data-notion="p1-boucles" data-niv="1" data-methode="range(a, b) s&#x27;arrête à b − 1 ; une ligne de trace par tour.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Trace d'une boucle for</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Qu'affiche ce code ?</p><pre class="python">s = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        s = s + i
+    else:
+        s = s - 1
+print(s)</pre></div>
+  <div class="indice"><ul><li><code>range(1, 6)</code> : i = 1, 2, 3, 4, 5 (6 exclu).</li><li>Fais un petit tableau : i, pair ?, s.</li></ul><p class="debut">Par où commencer : liste les valeurs de i.</p></div><!--/indice-->
+  <div class="correction"><div class="tableau"><table class="centre"><tr><th>i</th><th>i % 2 == 0 ?</th><th>s</th></tr><tr><td>1</td><td>non</td><td>-1</td></tr><tr><td>2</td><td>oui</td><td>1</td></tr><tr><td>3</td><td>non</td><td>0</td></tr><tr><td>4</td><td>oui</td><td>4</td></tr><tr><td>5</td><td>non</td><td>3</td></tr></table></div><pre class="sortie">3</pre></div>
+</article>
+<article class="exo-p" id="s2-e3" data-id="s2-e3" data-notion="p1-boucles" data-niv="2" data-methode="while : test avant chaque tour ; la dernière valeur dépasse la limite.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Combien de tours ?</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Qu'affiche ce code ?</p><pre class="python">n = 1
+tours = 0
+while n &lt; 100:
+    n = n * 3
+    tours += 1
+print(n, tours)</pre></div>
+  <div class="indice"><ul><li>while teste <b>avant</b> chaque tour.</li><li>La boucle s'arrête au premier test faux : n a alors déjà dépassé 100.</li></ul><p class="debut">Par où commencer : n = 1 < 100, donc premier tour.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>n : 1 → 3 → 9 → 27 → 81 → 243 (5 tours).</li><li>Test 243 < 100 faux : on sort.</li></ol><pre class="sortie">243 5</pre></div>
+</article>
+<article class="exo-p" id="s2-e4" data-id="s2-e4" data-notion="p1-boucles" data-niv="2" data-methode="range(1, n + 1) pour inclure n ; somme initialisée à 0.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Somme de 1 à n</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Écrire un programme qui lit n et affiche 1 + 2 + … + n. Tester avec n = 5 (réponse 15).</p></div>
+  <div class="indice"><ul><li>Somme : <code>somme = 0</code> avant la boucle, <code>somme += i</code> dedans.</li><li>Pour aller jusqu'à n inclus : <code>range(1, n + 1)</code>.</li></ul><p class="debut">Par où commencer : quelles valeurs doit prendre i ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;n = &quot;))
+somme = 0
+for i in range(1, n + 1):
+    somme += i
+print(&quot;Somme :&quot;, somme)</pre><pre class="sortie">n = 5
+Somme : 15</pre><p class="piege-court"><code>range(1, n)</code> oublie n : on trouverait 10.</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b3">
+<h2>Listes</h2>
+<p class="objectif-bloc">créer, lire, modifier et parcourir une liste.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>L = [4, 8, 15]</code> ; liste vide : <code>L = []</code>. Les indices commencent à <b>0</b> : L[0] = 4, L[2] = 15. Le dernier : <code>L[-1]</code>, l'avant-dernier : <code>L[-2]</code>.</li><li><code>len(L)</code> = nombre d'éléments. Indices valides : 0 à len(L) − 1. <code>L[len(L)]</code> → <b>IndexError</b>.</li><li><code>L.append(v)</code> ajoute à la fin ; <code>del L[i]</code> supprime la case i (les suivantes reculent) ; <code>L[i] = v</code> modifie.</li><li>Tranches (slices) : <code>L[n:p]</code> = indices n à p − 1 ; <code>L[:p]</code> = du début à p − 1 ; <code>L[p:]</code> = de p à la fin.</li><li><code>L1 + L2</code> colle deux listes ; <code>[0] * 5</code> = [0, 0, 0, 0, 0] ; <code>x in L</code> teste la présence.</li><li>Parcours : par indice <code>for i in range(len(L)):</code> (on a i et L[i]) ou par valeur <code>for v in L:</code>.</li></ul></div><div class="exemple"><h4>les opérations de base</h4><div class="correction"><pre class="python">fruits = [&quot;banane&quot;, &quot;poire&quot;, &quot;fraise&quot;, &quot;pomme&quot;]
+fruits.append(&quot;kiwi&quot;)
+del fruits[1]
+fruits[0] = &quot;melon&quot;
+print(fruits)
+print(fruits[1:3], fruits[-1], len(fruits))</pre><ol class="etapes"><li><b>append</b> : on ajoute "kiwi" à la fin (5 éléments).</li><li><b>del fruits[1]</b> : on enlève "poire", les autres reculent.</li><li><b>fruits[0] = "melon"</b> : on remplace "banane".</li></ol><pre class="sortie">[&#x27;melon&#x27;, &#x27;fraise&#x27;, &#x27;pomme&#x27;, &#x27;kiwi&#x27;]
+[&#x27;fraise&#x27;, &#x27;pomme&#x27;] kiwi 4</pre></div></div><article class="exo-p" id="s2-e5" data-id="s2-e5" data-notion="p2-listes" data-niv="1" data-methode="Tranche [n:p] : de n à p − 1.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Qu'affiche ce code ?</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><pre class="python">L = [3, 7, 1, 9, 4]
+print(L[0] + L[-1])
+print(L[1:4])
+print(L[:2] + L[3:])
+print(9 in L, len(L * 2))</pre></div>
+  <div class="indice"><ul><li>Indices : 0, 1, 2, 3, 4. <code>L[-1]</code> = le dernier.</li><li><code>L[1:4]</code> : indices 1, 2, 3 (4 exclu).</li><li><code>L * 2</code> : la liste répétée deux fois.</li></ul><p class="debut">Par où commencer : écris les indices sous chaque valeur.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>L[0] + L[-1] = 3 + 4 = 7.</li><li>L[1:4] = indices 1 à 3 : [7, 1, 9].</li><li>L[:2] = [3, 7] et L[3:] = [9, 4] : collés, [3, 7, 9, 4].</li><li>9 est dans L : True ; L * 2 a 10 éléments.</li></ol><pre class="sortie">7
+[7, 1, 9]
+[3, 7, 9, 4]
+True 10</pre></div>
+</article>
+<article class="exo-p" id="s2-e6" data-id="s2-e6" data-notion="p2-listes" data-niv="1" data-methode="Liste vide + append dans une boucle for.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Activité du CM2 (question 1)</span></div>
+  <h3>Remplir une liste</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Écrire un programme qui demande N, puis N entiers, les range dans une liste et l'affiche. Exemple : N = 3, puis 4, 7, 2 → [4, 7, 2].</p></div>
+  <div class="indice"><ul><li>Liste vide au départ : <code>valeurs = []</code>.</li><li>On répète N fois : <code>for i in range(n):</code>.</li><li>Ajouter : <code>valeurs.append(v)</code>.</li></ul><p class="debut">Par où commencer : crée la liste vide.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Combien de valeurs ? &quot;))
+valeurs = []
+for i in range(n):
+    v = int(input(&quot;Valeur : &quot;))
+    valeurs.append(v)
+print(valeurs)</pre><pre class="sortie">Combien de valeurs ? 3
+Valeur : 4
+Valeur : 7
+Valeur : 2
+[4, 7, 2]</pre></div>
+</article>
+<article class="exo-p" id="s2-e7" data-id="s2-e7" data-notion="p2-listes" data-niv="2" data-methode="Maximum : partir de L[0], parcourir par indice, &gt; strict.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Le maximum et sa position</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Sans utiliser max(), trouver le plus grand élément de <code>L = [12, 5, 31, 8, 31, 2]</code> et son indice (le premier s'il y en a plusieurs).</p></div>
+  <div class="indice"><ul><li>On part de la première case : <code>grand = L[0]</code> (pas 0 !).</li><li>On a besoin de l'indice : parcours avec <code>for i in range(len(L))</code>.</li><li><code>&gt;</code> strict garde le premier maximum.</li></ul><p class="debut">Par où commencer : initialise grand et pos.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">L = [12, 5, 31, 8, 31, 2]
+grand = L[0]
+pos = 0
+for i in range(len(L)):
+    if L[i] &gt; grand:
+        grand = L[i]
+        pos = i
+print(&quot;Maximum :&quot;, grand, &quot;à l&#x27;indice&quot;, pos)</pre><pre class="sortie">Maximum : 31 à l&#x27;indice 2</pre><p class="piege-court">avec <code>&gt;=</code>, on garderait le dernier 31 (indice 4).</p></div>
+</article>
+<article class="exo-p" id="s2-e8" data-id="s2-e8" data-notion="p2-listes" data-niv="3" data-methode="Boucle jusqu&#x27;à len − 1 avec end, puis le dernier élément seul.">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">Activité du CM2 (question 3)</span></div>
+  <h3>Afficher avec des points-virgules</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Afficher les valeurs d'une liste séparées par « ; », sans « ; » après la dernière. Exemple : [4, 7, 2] → 4; 7; 2</p></div>
+  <div class="indice"><ul><li>print avec <code>end=&quot;; &quot;</code> pour rester sur la ligne.</li><li>Toutes les valeurs sauf la dernière dans la boucle : <code>range(len(L) - 1)</code>, puis la dernière seule : <code>L[-1]</code>.</li></ul><p class="debut">Par où commencer : que doit-on afficher après chaque valeur, sauf la dernière ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">valeurs = [4, 7, 2]
+for i in range(len(valeurs) - 1):
+    print(valeurs[i], end=&quot;; &quot;)
+print(valeurs[-1])</pre><pre class="sortie">4; 7; 2</pre></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s2-td">
+<h2>Exercices de ton TD (zyBooks)</h2>
+<p class="objectif-bloc">les exercices de tes TP1 et TP2 les plus proches du contrôle (20 minutes ; le dernier est un bonus).</p>
+<p class="doux petit-texte">Énoncés reformulés d'après tes TP zyBooks. Tu peux aussi les refaire directement sur <a href="https://moodle.myefrei.fr/mod/lti/view.php?id=136997" target="_blank" rel="noopener">zyBooks (via Moodle)</a> pour avoir la correction automatique.</p><article class="exo-p" id="td-1-2-2" data-id="td-1-2-2" data-notion="p1-conditions" data-niv="1" data-methode="(a % 4 == 0 and a % 100 != 0) or a % 400 == 0.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP1 Intermédiaire · Ex. 1.2.2</span></div>
+  <h3>Année bissextile</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire une année et dire si elle est bissextile : divisible par 4 et pas par 100, <b>ou</b> divisible par 400. Tester 2024, 1900 et 2000.</p></div>
+  <div class="indice"><ul><li>« divisible par 4 » : <code>annee % 4 == 0</code> ; « pas par 100 » : <code>annee % 100 != 0</code>.</li><li>« et » → <code>and</code>, « ou » → <code>or</code> ; mets des parenthèses.</li></ul><p class="debut">Par où commencer : traduis la phrase morceau par morceau.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">annee = int(input(&quot;Saisir une année : &quot;))
+if (annee % 4 == 0 and annee % 100 != 0) or annee % 400 == 0:
+    print(annee, &quot;est bissextile&quot;)
+else:
+    print(annee, &quot;n&#x27;est pas bissextile&quot;)</pre><pre class="sortie">Saisir une année : 2024
+2024 est bissextile</pre><pre class="sortie">Saisir une année : 1900
+1900 n&#x27;est pas bissextile</pre><pre class="sortie">Saisir une année : 2000
+2000 est bissextile</pre></div>
+</article>
+<article class="exo-p" id="td-1-1-12" data-id="td-1-1-12" data-notion="p1-boucles" data-niv="1" data-methode="Répétition de chaîne : &quot;*&quot; * i, avec i de 1 à n.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP1 Débutant · Ex. 1.1.12</span></div>
+  <h3>Triangle d'étoiles</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire un nombre de lignes n et afficher un triangle d'étoiles : 1 étoile sur la 1ʳᵉ ligne, 2 sur la 2ᵉ… jusqu'à n.</p></div>
+  <div class="indice"><ul><li><code>&quot;*&quot; * 3</code> donne "***".</li><li>La ligne i (de 1 à n) contient i étoiles : <code>range(1, n + 1)</code>.</li></ul><p class="debut">Par où commencer : combien d'étoiles sur la ligne i ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Saisir un nombre de lignes : &quot;))
+for i in range(1, n + 1):
+    print(&quot;*&quot; * i)</pre><pre class="sortie">Saisir un nombre de lignes : 4
+*
+**
+***
+****</pre><p>Triangle inversé (Ex. 1.1.13) : <code>for i in range(n, 0, -1):</code>.</p></div>
+</article>
+<article class="exo-p" id="td-1-2-9" data-id="td-1-2-9" data-notion="p1-boucles" data-niv="2" data-methode="while pour redemander ; produit initialisé à 1.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">TD zyBooks · TP1 Intermédiaire · Ex. 1.2.9</span></div>
+  <h3>Factorielle avec saisie contrôlée</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire un entier n ≥ 0 (le redemander tant qu'il est négatif), puis afficher n! = 1 × 2 × … × n (avec 0! = 1). Exemple : 5 → 120.</p></div>
+  <div class="indice"><ul><li>Redemander tant que c'est faux : <code>while n &lt; 0:</code> avec un nouvel input dans la boucle.</li><li>Produit : on part de <code>f = 1</code> (pas 0 !), puis <code>f = f * i</code>.</li><li>Si n = 0, la boucle ne tourne pas : f reste 1.</li></ul><p class="debut">Par où commencer : écris la saisie contrôlée.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Saisir un entier : &quot;))
+while n &lt; 0:
+    n = int(input(&quot;Saisir un entier : &quot;))
+f = 1
+for i in range(1, n + 1):
+    f = f * i
+print(&quot;La factorielle de&quot;, n, &quot;est :&quot;, f)</pre><p>L'utilisateur tape −3, puis 5 :</p><pre class="sortie">Saisir un entier : -3
+Saisir un entier : 5
+La factorielle de 5 est : 120</pre></div>
+</article>
+<article class="exo-p" id="td-2-1-6" data-id="td-2-1-6" data-notion="p2-listes" data-niv="1" data-methode="Tranches : L[1:] et L[1:5].">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP2 Débutant · Ex. 2.1.6</span></div>
+  <h3>Les jours de la semaine avec des tranches</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Avec la liste des 7 jours (lundi à dimanche) et <b>sans boucle</b> : créer <code>hors_visio</code> (tous les jours sauf lundi) et <code>presentiel</code> (ni lundi, ni le week-end), puis les afficher.</p></div>
+  <div class="indice"><ul><li>Indices : lundi 0, mardi 1, … vendredi 4, samedi 5, dimanche 6.</li><li><code>L[n:p]</code> : de n à p − 1 ; <code>L[n:]</code> : de n à la fin.</li></ul><p class="debut">Par où commencer : à quel indice commence mardi ?</p></div><!--/indice-->
+  <div class="correction"><pre class="python">semaine = [&quot;lundi&quot;, &quot;mardi&quot;, &quot;mercredi&quot;, &quot;jeudi&quot;, &quot;vendredi&quot;, &quot;samedi&quot;, &quot;dimanche&quot;]
+hors_visio = semaine[1:]
+presentiel = semaine[1:5]
+print(hors_visio)
+print(presentiel)</pre><pre class="sortie">[&#x27;mardi&#x27;, &#x27;mercredi&#x27;, &#x27;jeudi&#x27;, &#x27;vendredi&#x27;, &#x27;samedi&#x27;, &#x27;dimanche&#x27;]
+[&#x27;mardi&#x27;, &#x27;mercredi&#x27;, &#x27;jeudi&#x27;, &#x27;vendredi&#x27;]</pre></div>
+</article>
+<article class="exo-p" id="td-2-2-9" data-id="td-2-2-9" data-notion="p2-listes" data-niv="2" data-methode="while (i &lt; len(L) and L[i] != val) puis del L[i].">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">TD zyBooks · TP2 Intermédiaire · Ex. 2.2.9</span></div>
+  <h3>Supprimer la première occurrence</h3></header>
+  <p class="consigne">≈ 7 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Remplir une liste de N entiers, lire une valeur val, supprimer sa <b>première</b> occurrence (si elle existe), puis afficher la liste séparée par des espaces. Exemple : [4, 7, 2, 7, 9] et val = 7 → 4 2 7 9.</p></div>
+  <div class="indice"><ul><li>Chercher l'indice : avancer <code>i</code> tant que <code>i &lt; len(L) and L[i] != val</code>.</li><li>Si on s'est arrêté avant la fin, <code>del L[i]</code>.</li><li>L'ordre du test compte : <code>i &lt; len(L)</code> d'abord, sinon L[i] sort de la liste.</li></ul><p class="debut">Par où commencer : remplis la liste avec append.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Nombre de valeurs : &quot;))
+L = []
+for i in range(n):
+    L.append(int(input(&quot;Valeur : &quot;)))
+val = int(input(&quot;Valeur à supprimer : &quot;))
+i = 0
+while i &lt; len(L) and L[i] != val:
+    i = i + 1
+if i &lt; len(L):
+    del L[i]
+for x in L:
+    print(x, end=&quot; &quot;)</pre><pre class="sortie">Nombre de valeurs : 5
+Valeur : 4
+Valeur : 7
+Valeur : 2
+Valeur : 7
+Valeur : 9
+Valeur à supprimer : 7
+4 2 7 9 </pre></div>
+</article>
+<article class="exo-p" id="td-1-2-10" data-id="td-1-2-10" data-notion="p1-boucles" data-niv="3" data-methode="Compteur de diviseurs ; premier si exactement 2.">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">TD zyBooks · TP1 Intermédiaire · Ex. 1.2.10</span></div>
+  <h3>Nombre premier</h3></header>
+  <p class="consigne">≈ 7 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire un entier n &gt; 0 (le redemander sinon) et dire s'il est premier, c'est-à-dire s'il a exactement deux diviseurs : 1 et lui-même. Tester 7 et 9.</p></div>
+  <div class="indice"><ul><li>d divise n si <code>n % d == 0</code>.</li><li>Compter les diviseurs de 1 à n : <code>for d in range(1, n + 1)</code> + un compteur.</li><li>Premier ⟺ exactement 2 diviseurs (donc 1 n'est pas premier).</li></ul><p class="debut">Par où commencer : compte les diviseurs de 9 à la main.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">n = int(input(&quot;Saisir un entier strictement positif : &quot;))
+while n &lt;= 0:
+    n = int(input(&quot;Saisir un entier strictement positif : &quot;))
+nb_div = 0
+for d in range(1, n + 1):
+    if n % d == 0:
+        nb_div = nb_div + 1
+if nb_div == 2:
+    print(n, &quot;est un nombre premier&quot;)
+else:
+    print(n, &quot;n&#x27;est pas un nombre premier&quot;)</pre><pre class="sortie">Saisir un entier strictement positif : 7
+7 est un nombre premier</pre><pre class="sortie">Saisir un entier strictement positif : 9
+9 n&#x27;est pas un nombre premier</pre></div>
+</article>
+
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page.</p>
+<div class="resume-cols"><div class="resume-col"><h3>À retenir</h3><ul><li>if / elif / else : un seul bloc exécuté ; deux-points et indentation obligatoires.</li><li>range(n) : 0 à n − 1 ; range(a, b) : a à b − 1 ; range(a, b, pas).</li><li>while : test avant chaque tour ; faire évoluer la variable.</li><li>Listes : indices de 0 à len − 1 ; L[-1] = dernier.</li><li>append ajoute à la fin ; del L[i] supprime ; L[n:p] = indices n à p − 1.</li><li>Parcours par indice (range(len(L))) ou par valeur (for v in L).</li></ul></div><div class="resume-col"><h3>Pièges à éviter</h3><ul><li>range(1, n) qui oublie n.</li><li>L[len(L)] → IndexError.</li><li>Maximum initialisé à 0.</li><li>Condition après else.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> les indices commencent à 0 et la borne de droite (range, tranche) est toujours exclue.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche Python complète</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b4">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir.</p>
+<p>Relis les corrections ratées. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s2">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s2" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

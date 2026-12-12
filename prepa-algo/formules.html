@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche méthodes — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="formules">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Révision · contrôle d'algorithmique · samedi 14 novembre</p>
+  <h1>Fiche méthodes : tout le cours d'algo</h1>
+  <ul class="objectifs">
+    <li>Toute la syntaxe et tous les schémas des chapitres 2 à 8, dans la syntaxe de ton cours.</li>
+    <li>Pour chaque carte : le code, ce qu'il fait en mots, un exemple et le piège à éviter.</li>
+  </ul>
+  <p class="doux petit-texte">Pour te tester : lis le titre, cache le code, écris-le de tête sur un brouillon, puis vérifie.</p>
+</header>
+<main>
+<section class="formules-partie"><h2>1 · Les bases</h2><p class="doux">Chapitre 2. Ce que fait chaque ligne d'un algorithme.</p><div class="fiches"><div class="fiche"><h3>Structure d'un algorithme</h3><pre class="algo">Algorithme NomDeLAlgo
+Variables :
+    x, y : entier
+    nom : chaîne
+Début
+    instructions
+Fin</pre><p class="mots">un nom, la liste des variables avec leur type, puis les instructions entre Début et Fin.</p><p class="piege">utiliser une variable qui n'est pas déclarée.</p></div><div class="fiche"><h3>Types et constantes</h3><p class="mots">5 types : <b>entier</b> (7), <b>réel</b> (3,5), <b>caractère</b> ('a'), <b>chaîne</b> ("bonjour"), <b>booléen</b> (vrai / faux). Une constante s'écrit en MAJUSCULES et ne change jamais.</p><p class="piege">un réel rangé dans un entier perd sa partie après la virgule.</p></div><div class="fiche"><h3>Affectation</h3><pre class="algo">x ← x + 1</pre><p class="mots">on calcule d'abord à droite avec les valeurs du moment, puis on range dans la variable de gauche. L'ancienne valeur est perdue.</p><p class="ex">x vaut 5 : après <code>x ← x + 1</code>, x vaut 6.</p></div><div class="fiche"><h3>Quotient et reste : / et %</h3><pre class="algo">q ← a / b
+r ← a % b</pre><p class="mots">entre deux entiers : <code>/</code> donne le quotient, <code>%</code> le reste, avec a = b × q + r. <code>n % 2 = 0</code> : n pair.</p><p class="ex">17 / 5 = 3 et 17 % 5 = 2. Conversion : h ← t / 3600, puis m ← (t % 3600) / 60.</p></div><div class="fiche"><h3>Lire et Ecrire</h3><pre class="algo">Lire(x)
+Ecrire(&quot;x vaut &quot;, x, &quot;\NL&quot;)</pre><p class="mots">Lire range dans x ce que tape l'utilisateur. Dans Ecrire, le texte est entre guillemets, les variables sans. "\NL" = retour à la ligne.</p><p class="piege">oublier les guillemets autour du texte.</p></div></div></section>
+<section class="formules-partie"><h2>2 · Conditions</h2><p class="doux">Chapitre 2. Choisir entre plusieurs cas.</p><div class="fiches"><div class="fiche"><h3>Si / Sinon</h3><pre class="algo">Si (n % 2 = 0) alors
+    Ecrire(&quot;pair&quot;)
+Sinon
+    Ecrire(&quot;impair&quot;)
+Fin Si</pre><p class="mots">si la condition est vraie, le premier bloc ; sinon le second. Le Sinon est facultatif.</p><p class="piege">oublier le Fin Si.</p></div><div class="fiche"><h3>Plusieurs cas</h3><pre class="algo">Si (a &gt; b) alors
+    Ecrire(&quot;a&quot;)
+Sinon
+    Si (b &gt; a) alors
+        Ecrire(&quot;b&quot;)
+    Sinon
+        Ecrire(&quot;égalité&quot;)
+    Fin Si
+Fin Si</pre><p class="mots">pour 3 cas ou plus : un Si dans le Sinon. Chaque Si a son Fin Si.</p></div><div class="fiche"><h3>Selon</h3><pre class="algo">Selon (jour)
+    cas 1 : Ecrire(&quot;Lundi&quot;)
+    cas 2 : Ecrire(&quot;Mardi&quot;)
+    Sinon : Ecrire(&quot;Invalide&quot;)
+Fin Selon</pre><p class="mots">quand on compare une variable à des valeurs exactes.</p><p class="piege">Selon ne marche pas pour des intervalles (x &lt; 10…) : utiliser des Si.</p></div><div class="fiche"><h3>ET, OU, NON</h3><pre class="algo">(x ≥ 1 ET x ≤ 10)</pre><p class="mots">ET : les deux conditions vraies. OU : au moins une vraie. NON : le contraire.</p><p class="ex">bissextile : <code>(a % 4 = 0 ET a % 100 ≠ 0) OU (a % 400 = 0)</code>.</p><p class="piege">« entre 1 et 10 » avec OU : tout nombre serait accepté.</p></div></div></section>
+<section class="formules-partie"><h2>3 · Boucles et trace</h2><p class="doux">Chapitre 3. Répéter des instructions.</p><div class="fiches"><div class="fiche"><h3>Pour</h3><pre class="algo">Pour i ← 1 à n Faire
+    instructions
+Fin Pour
+
+Pour i ← n à 1 [Pas -1] Faire
+    instructions
+Fin Pour</pre><p class="mots">quand on connaît le nombre de tours. i avance tout seul. À la sortie, i vaut fin + pas.</p><p class="ex"><code>Pour i ← 3 à 7</code> : 5 tours ; après, i = 8.</p><p class="piege">modifier i dans la boucle.</p></div><div class="fiche"><h3>Tant que</h3><pre class="algo">initialisation
+Tant que (condition) Faire
+    instructions
+    mise à jour
+Fin Tant que</pre><p class="mots">on teste <b>avant</b> chaque tour : 0 tour possible. On sort quand la condition devient fausse.</p><p class="quand">on ne sait pas combien de tours (s'arrêter quand quelque chose arrive).</p><p class="piege">oublier la mise à jour : boucle infinie.</p></div><div class="fiche"><h3>Répéter</h3><pre class="algo">Répéter
+    Lire(note)
+Tant que (note &lt; 0 OU note &gt; 20)</pre><p class="mots">on teste <b>après</b> : au moins un tour. On recommence tant que la condition est vraie.</p><p class="quand">saisie contrôlée : redemander tant que la valeur est fausse.</p><p class="piege">ET au lieu de OU dans la condition.</p></div><div class="fiche"><h3>Faire une trace</h3><p class="mots">un tableau : une colonne par variable (et une pour l'affichage), une ligne par instruction exécutée ou par tour de boucle. « ? » pour une variable sans valeur.</p><p class="ex"><code>n ← 1</code>, <code>Tant que (n &lt; 20) : n ← n * 3</code> : n = 1, 3, 9, 27, puis 27 &lt; 20 est faux, on sort.</p><p class="piege">oublier que la boucle ne s'arrête qu'au test : la dernière valeur dépasse souvent la limite.</p></div></div></section>
+<section class="formules-partie"><h2>4 · Schémas classiques</h2><p class="doux">Chapitre 3. Les briques qu'on retrouve dans tous les exercices.</p><div class="fiches"><div class="fiche"><h3>Somme et produit</h3><pre class="algo">s ← 0
+Pour i ← 1 à n Faire
+    s ← s + i
+Fin Pour</pre><p class="mots">somme : départ 0, on ajoute. Produit : départ 1, on multiplie (<code>p ← p * i</code>).</p><p class="ex">n = 4 : s = 1 + 2 + 3 + 4 = 10.</p><p class="piege">produit initialisé à 0 : il resterait 0.</p></div><div class="fiche"><h3>Compteur</h3><pre class="algo">nb ← 0
+Pour i ← 1 à n Faire
+    Si (T[i] = x) alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour</pre><p class="mots">départ 0, +1 chaque fois que la condition est vraie.</p></div><div class="fiche"><h3>Drapeau</h3><pre class="algo">trouve ← faux
+i ← 1
+Tant que (i ≤ n ET NON trouve) Faire
+    Si (T[i] = x) alors
+        trouve ← vrai
+    Sinon
+        i ← i + 1
+    Fin Si
+Fin Tant que</pre><p class="mots">un booléen qui passe à vrai quand l'événement arrive ; il arrête la boucle.</p><p class="quand">recherche, nombre premier, tableau croissant, palindrome.</p></div><div class="fiche"><h3>Chiffres d'un nombre</h3><pre class="algo">Tant que (n &gt; 0) Faire
+    chiffre ← n % 10
+    n ← n / 10
+Fin Tant que</pre><p class="mots"><code>n % 10</code> = dernier chiffre ; <code>n / 10</code> l'enlève.</p><p class="ex">4072 : chiffres 2, 7, 0, 4 ; somme 13.</p></div><div class="fiche"><h3>Échanger deux variables</h3><pre class="algo">tmp ← a
+a ← b
+b ← tmp</pre><p class="mots">il faut une variable temporaire.</p><p class="piege"><code>a ← b</code> puis <code>b ← a</code> : les deux valent b.</p></div></div></section>
+<section class="formules-partie"><h2>5 · Tableaux</h2><p class="doux">Chapitre 4. Cases de 1 à n.</p><div class="fiches"><div class="fiche"><h3>Déclarer et remplir</h3><pre class="algo">Variables :
+    T[100] : Tableau de entier
+    n, i : entier
+...
+Pour i ← 1 à n Faire
+    Lire(T[i])
+Fin Pour</pre><p class="mots">100 = taille physique (réservée) ; n = taille logique (utilisée), 1 ≤ n ≤ 100. Toujours une boucle pour traiter les cases. Initialisation directe : <code>T ← {1, 2, 3}</code>.</p><p class="piege">indice 0 ou plus grand que n.</p></div><div class="fiche"><h3>Minimum, maximum</h3><pre class="algo">min ← T[1]
+Pour i ← 2 à n Faire
+    Si (T[i] &lt; min) alors
+        min ← T[i]
+    Fin Si
+Fin Pour</pre><p class="mots">on part de la première case, on garde la plus petite. Pour la position : <code>pos ← 1</code>, puis <code>pos ← i</code>.</p><p class="ex">{6, 2, 0, −1, 4} : min = −1.</p><p class="piege">min ← 0 : faux si toutes les valeurs sont positives.</p></div><div class="fiche"><h3>Insérer en position p</h3><pre class="algo">Pour i ← n à p [Pas -1] Faire
+    T[i + 1] ← T[i]
+Fin Pour
+T[p] ← v
+n ← n + 1</pre><p class="mots">on décale vers la droite en partant de la fin, puis on place v.</p><p class="ex">{10, 20, 30, 40}, v = 15, p = 2 → {10, 15, 20, 30, 40}.</p><p class="piege">partir de p : tout devient la même valeur.</p></div><div class="fiche"><h3>Supprimer la case p</h3><pre class="algo">Pour i ← p à n - 1 Faire
+    T[i] ← T[i + 1]
+Fin Pour
+n ← n - 1</pre><p class="mots">on décale vers la gauche à partir de p.</p><p class="ex">{10, 15, 20, 30}, p = 2 → {10, 20, 30}.</p><p class="piege">aller jusqu'à n : lecture de T[n + 1].</p></div><div class="fiche"><h3>Rotation à gauche</h3><pre class="algo">tmp ← T[1]
+Pour i ← 1 à n - 1 Faire
+    T[i] ← T[i + 1]
+Fin Pour
+T[n] ← tmp</pre><p class="mots">la première case passe à la fin, les autres reculent d'une place.</p><p class="ex">{1, 2, 3, 4} → {2, 3, 4, 1}.</p></div><div class="fiche"><h3>Dichotomie (tableau trié)</h3><pre class="algo">debut ← 1
+fin ← n
+trouve ← faux
+Tant que (debut ≤ fin ET NON trouve) Faire
+    milieu ← (debut + fin) / 2
+    Si (T[milieu] = x) alors
+        trouve ← vrai
+    Sinon
+        Si (T[milieu] &lt; x) alors
+            debut ← milieu + 1
+        Sinon
+            fin ← milieu - 1
+        Fin Si
+    Fin Si
+Fin Tant que</pre><p class="mots">on regarde le milieu, puis on garde seulement la moitié où x peut être.</p><p class="quand">seulement si le tableau est trié.</p><p class="ex">{2, 5, 8, 12, 20}, x = 12 : milieu 3 (8 &lt; 12) → debut = 4 ; milieu 4 : trouvé.</p></div></div></section>
+<section class="formules-partie"><h2>6 · Chaînes de caractères</h2><p class="doux">Chapitre 5. Comme un tableau de caractères, en lecture seule.</p><div class="fiches"><div class="fiche"><h3>Parcourir une chaîne</h3><pre class="algo">Pour i ← 1 à longueur(s) Faire
+    ... s[i] ...
+Fin Pour</pre><p class="mots">s[1] est le premier caractère, s[longueur(s)] le dernier. On peut lire s[i], pas le modifier.</p><p class="piege">confondre 'c' (caractère) et "c" (chaîne).</p></div><div class="fiche"><h3>Construire une chaîne</h3><pre class="algo">rev ← &quot;&quot;
+Pour i ← longueur(s) à 1 [Pas -1] Faire
+    rev ← rev + s[i]
+Fin Pour</pre><p class="mots">on part de la chaîne vide et on colle les caractères avec +.</p><p class="ex">"algo" → "ogla".</p><p class="piege">écrire s[i] ← … : interdit.</p></div><div class="fiche"><h3>Majuscules et code ASCII</h3><pre class="algo">Si (s[i] ≥ &#x27;a&#x27; ET s[i] ≤ &#x27;z&#x27;) alors
+    res ← res + (s[i] - 32)
+Sinon
+    res ← res + s[i]
+Fin Si</pre><p class="mots">'A' = 65, 'a' = 97, écart 32, '0' = 48. Caractère + entier = caractère décalé.</p><p class="ex">'b' − 32 = 'B'.</p></div><div class="fiche"><h3>Symétrique et palindrome</h3><pre class="algo">Si (s[i] ≠ s[L - i + 1]) alors
+    pal ← faux
+Fin Si</pre><p class="mots">avec L = longueur(s), le symétrique de s[i] est s[L − i + 1]. Pour un palindrome, on compare jusqu'au milieu (i de 1 à L / 2) avec un drapeau.</p><p class="ex">"radar" : s[1] = s[5], s[2] = s[4] → palindrome.</p></div></div></section>
+<section class="formules-partie"><h2>7 · Fonctions et procédures</h2><p class="doux">Chapitre 6.</p><div class="fiches"><div class="fiche"><h3>Fonction</h3><pre class="algo">Fonction nom(p1 : type1, p2 : type2) → type_retour
+Paramètres copiés : p1, p2
+Paramètres modifiés : aucun
+Variables locales :
+    ...
+Début
+    ...
+    Retourner valeur
+Fin</pre><p class="mots">reçoit des paramètres, renvoie une valeur avec Retourner. Ne fait ni Lire ni Ecrire (sauf si on le demande).</p><p class="ex"><code>Fonction max2(a : entier, b : entier) → entier</code>.</p></div><div class="fiche"><h3>Procédure</h3><pre class="algo">Procédure nom(p1 : type1, p2 : type2)
+Paramètres copiés : ...
+Paramètres modifiés : ...
+Variables locales :
+    ...
+Début
+    ...
+Fin</pre><p class="mots">ne renvoie rien (pas de flèche) : elle affiche, ou modifie ses paramètres.</p><p class="ex">afficher un tableau, échanger deux variables, remplir une matrice.</p></div><div class="fiche"><h3>Copié ou modifié ?</h3><p class="mots"><b>Copié</b> (par défaut) : la fonction lit le paramètre, l'original ne change pas. <b>Modifié</b> : la procédure écrit dedans et l'appelant voit le changement.</p><p class="quand">modifié pour : échanger, remplir un tableau ou une matrice, changer la taille n.</p><p class="piege">renvoyer un tableau avec Retourner : on passe par un paramètre modifié.</p></div><div class="fiche"><h3>Appeler</h3><pre class="algo">m ← max2(3, 8)
+Ecrire(max2(x, y))
+echanger(x, y)</pre><p class="mots">même nombre de paramètres, même ordre, mêmes types que le prototype. Le résultat d'une fonction se range ou s'affiche ; une procédure s'appelle seule sur sa ligne.</p><p class="piege"><code>max2(3, 8)</code> seul : le résultat est perdu.</p></div></div></section>
+<section class="formules-partie"><h2>8 · Matrices</h2><p class="doux">Chapitre 7. M[i][j] : ligne i, colonne j.</p><div class="fiches"><div class="fiche"><h3>Parcourir, afficher</h3><pre class="algo">Pour i ← 1 à n Faire
+    Pour j ← 1 à m Faire
+        Ecrire(M[i][j], &quot; &quot;)
+    Fin Pour
+    Ecrire(&quot;\NL&quot;)
+Fin Pour</pre><p class="mots">deux boucles imbriquées : i pour les lignes, j pour les colonnes ; "\NL" après chaque ligne.</p></div><div class="fiche"><h3>Diagonales</h3><pre class="algo">s ← 0
+Pour i ← 1 à n Faire
+    s ← s + M[i][i]
+Fin Pour</pre><p class="mots">matrice carrée : diagonale M[i][i], anti-diagonale M[i][n − i + 1]. Une seule boucle.</p><p class="ex">{1, 2, 3 / 4, 5, 6 / 7, 8, 9} : diagonale 1 + 5 + 9 = 15, anti-diagonale 3 + 5 + 7 = 15.</p></div><div class="fiche"><h3>Une ligne, une colonne</h3><pre class="algo">Pour j ← 1 à m Faire
+    s ← s + M[k][j]
+Fin Pour</pre><p class="mots">ligne k fixée : boucle sur j. Colonne k fixée : boucle sur i avec M[i][k].</p></div><div class="fiche"><h3>Transposée</h3><pre class="algo">Pour i ← 1 à n Faire
+    Pour j ← 1 à m Faire
+        tM[j][i] ← M[i][j]
+    Fin Pour
+Fin Pour</pre><p class="mots">les lignes deviennent les colonnes. Le résultat est une matrice : procédure avec tM en paramètre modifié.</p></div><div class="fiche"><h3>Produit de deux matrices</h3><pre class="algo">Pour i ← 1 à n Faire
+    Pour j ← 1 à p Faire
+        C[i][j] ← 0
+        Pour k ← 1 à m Faire
+            C[i][j] ← C[i][j] + A[i][k] * B[k][j]
+        Fin Pour
+    Fin Pour
+Fin Pour</pre><p class="mots">C[i][j] = somme des A[i][k] × B[k][j] : trois boucles. A a n lignes et m colonnes, B a m lignes et p colonnes.</p><p class="ex">A = {1, 2 / 3, 4}, B = {5, 6 / 7, 8} : C[1][1] = 1 × 5 + 2 × 7 = 19.</p></div></div></section>
+<section class="formules-partie"><h2>9 · Découper un problème</h2><p class="doux">Chapitre 8.</p><div class="fiches"><div class="fiche"><h3>La méthode</h3><p class="mots">découper en petites fonctions, chacune avec un seul rôle ; écrire les petites d'abord, puis l'algorithme principal qui les appelle.</p><p class="piege">une grosse fonction qui fait tout : difficile à écrire et à corriger.</p></div><div class="fiche"><h3>Tableau des préfixes</h3><pre class="algo">pre[1] ← tab[1]
+Pour i ← 2 à n Faire
+    pre[i] ← pre[i - 1] + tab[i]
+Fin Pour</pre><p class="mots">pre[i] = somme des i premières cases. Somme de tab[i] à tab[j] = pre[j] − pre[i − 1].</p><p class="ex">tab = {3, 1, 4, 1, 5} : pre = {3, 4, 8, 9, 14} ; de 2 à 4 : 9 − 3 = 6.</p></div><div class="fiche"><h3>Remplir un tableau par récurrence</h3><pre class="algo">W[1] ← 1
+W[2] ← 2
+Pour i ← 3 à n Faire
+    W[i] ← W[i - 1] + W[i - 2]
+Fin Pour</pre><p class="mots">on part des cas de base et on remplit dans l'ordre, chaque case avec les précédentes (programmation dynamique).</p><p class="ex">escalier de 5 marches : W = 1, 2, 3, 5, 8. Grille : C(i, j) = C(i − 1, j) + C(i, j − 1), 6 chemins pour une grille 3 × 3.</p><p class="piege">décalage d'indice entre la formule et le tableau.</p></div></div></section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 3 — Arithmétique</title>
+<meta name="description" content="Version simple : nombres premiers, diviseurs, PGCD, Euclide et Bézout, congruences (l'horloge), grandes puissances, inverse modulo n — TD 3.1 à 3.4 (♦) corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algèbre générale · SM102 · Chapitre 3 · version simple</p>
+  <h1>Arithmétique</h1>
+  <ul class="objectifs">
+    <li>Décomposer un nombre en nombres premiers, compter ses diviseurs, trouver un PGCD.</li>
+    <li>Résoudre \(ax + by = c\) en nombres entiers.</li>
+    <li>Calculer « modulo n » (comme sur une horloge), même avec des puissances énormes.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Nombres premiers et diviseurs</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Les nombres premiers (2, 3, 5, 7, 11, 13…) sont les « briques » : tout nombre est un produit de premiers, d'une seule façon. Exemple : \(60 = 2^2 \times 3 \times 5\).</p>
+  <p>Pour savoir si n est premier, on essaie de le diviser par les premiers <strong>jusqu'à \(\sqrt n\)</strong> seulement. Exemple 97 : \(\sqrt{97} \approx 9{,}8\), on teste 2, 3, 5, 7 : aucun ne marche, donc 97 est premier.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Divisible par…</th><th>Si…</th><th>Exemple</th></tr>
+  <tr><td>2</td><td>dernier chiffre pair</td><td>586</td></tr>
+  <tr><td>3 (ou 9)</td><td>somme des chiffres divisible par 3 (ou 9)</td><td>714 : 7 + 1 + 4 = 12</td></tr>
+  <tr><td>5</td><td>finit par 0 ou 5</td><td>7245</td></tr>
+  <tr><td>11</td><td>somme alternée des chiffres divisible par 11</td><td>121 : 1 − 2 + 1 = 0</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>Compter les diviseurs</h4>
+  <p>Si \(n = p^a \times q^b \times \dots\), le nombre de diviseurs est \((a + 1)(b + 1)\cdots\)</p>
+  <p>Exemple : \(12 = 2^2 \times 3^1\) → \((2 + 1)(1 + 1) = 6\) diviseurs. Vérif : 1, 2, 3, 4, 6, 12 ✔.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>PGCD et PPCM avec la décomposition</h4>
+  <p><strong>PGCD</strong> : les premiers communs, avec le <strong>plus petit</strong> exposant. <strong>PPCM</strong> : tous les premiers, avec le <strong>plus grand</strong> exposant.</p>
+  <p>Exemple : \(60 = 2^2 \cdot 3 \cdot 5\) et \(18 = 2 \cdot 3^2\). PGCD = \(2 \cdot 3 = 6\). PPCM = \(2^2 \cdot 3^2 \cdot 5 = 180\).</p>
+</div>
+</section>
+
+<section>
+<h2>Euclide et Bézout : résoudre ax + by = c</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Question concrète : avec des pièces de 126 et 385, peut-on obtenir exactement 7 (en rendant la monnaie si besoin) ? Réponse : oui si et seulement si le PGCD de 126 et 385 divise 7.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>L'algorithme d'Euclide</h4>
+  <ol>
+    <li>On divise le grand par le petit : a = b × q + r.</li>
+    <li>On recommence avec b et r.</li>
+    <li>Le dernier reste non nul est le PGCD.</li>
+    <li><strong>Tableau d'Euclide étendu</strong> (méthode demandée en TD, pas de remontée) : colonnes \(r_k\), \(q_k\), \(x_k\), \(y_k\). Ligne 0 : \((a, 1, 0)\) ; ligne 1 : \((b, 0, 1)\). \(q_k\) = quotient de \(r_{k-1}\) par \(r_k\), puis ligne suivante = ligne \(k-1\) − \(q_k\) × ligne \(k\) (pour \(r\), \(x\) et \(y\)). Sur chaque ligne \(r_k = a\,x_k + b\,y_k\) : la ligne du dernier reste non nul donne \(au + bv = \text{PGCD}\) (Bézout).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Résoudre 126x + 385y = 7</h4>
+  <div class="enonce"><p>Trouver tous les entiers x, y.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Euclide :</b> \(385 = 3 \times 126 + 7\), puis \(126 = 18 \times 7 + 0\). Dernier reste non nul : 7 = PGCD. 7 divise 7, donc c'est possible.</li>
+      <li><b>Tableau</b> (le plus grand en ligne 0) : ligne 0 \((r, x, y) = (385, 1, 0)\), ligne 1 \((126, 0, 1)\). \(q_1 = 3\) (385 ÷ 126) : ligne 2 = ligne 0 − 3 × ligne 1 = \((385 - 378,\ 1 - 0,\ 0 - 3) = (7, 1, -3)\). \(q_2 = 18\) : ligne 3 \(= (0, \dots)\), on s'arrête. Ligne 2 : \(385 \times 1 + 126 \times (-3) = 7\). Donc \(x_0 = -3\) (coefficient de 126) et \(y_0 = 1\) (coefficient de 385).</li>
+      <li><b>Vérif :</b> \(126 \times (-3) + 385 = -378 + 385 = 7\) ✔.</li>
+      <li><b>Toutes les solutions :</b> on peut ajouter \(\frac{385}{7} = 55\) à x si on enlève \(\frac{126}{7} = 18\) à y : \(x = -3 + 55k\), \(y = 1 - 18k\).</li>
+    </ol>
+    <p class="res">Pour obtenir 14 au lieu de 7, on multiplie par 2 : (−6, 2).</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Lemme de Gauss</h4>
+  <p>Si a divise b × c et que a n'a aucun facteur commun avec b, alors a divise c. Exemple : 3 divise 4c ⟹ 3 divise c.</p>
+</div>
+</section>
+
+<section>
+<h2>Les congruences : calculer sur une horloge</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Sur une horloge, 15 h c'est 3 h : on ne garde que le <strong>reste</strong> de la division par 12. On écrit \(15 \equiv 3\ [12]\) (« 15 est congru à 3 modulo 12 »).</p>
+  <p>Grande règle : on peut <strong>remplacer un nombre par son reste</strong> à n'importe quel moment d'un calcul (additions, multiplications, puissances). Exemple : \(31 \times 25\) modulo 12 = \(7 \times 1 = 7\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Grandes puissances : chercher le cycle</h4>
+  <ol>
+    <li>Remplacer la base par son reste.</li>
+    <li>Calculer les puissances jusqu'à tomber sur 1 (le cycle recommence).</li>
+    <li>Découper l'exposant avec cette longueur de cycle.</li>
+  </ol>
+  <p>Raccourci (<strong>Fermat</strong>) : si p est premier et ne divise pas a, alors \(a^{p-1} \equiv 1\ [p]\). Exemple : \(2^{10} \equiv 1\ [11]\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Reste de \(31^{2021}\) par 12</h4>
+  <div class="enonce"><p>Sans calculatrice !</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Réduire la base :</b> 31 = 2 × 12 + 7, donc \(31 \equiv 7\ [12]\).</li>
+      <li><b>Le cycle :</b> \(7^2 = 49 = 4 \times 12 + 1\), donc \(7^2 \equiv 1\). Cycle de longueur 2.</li>
+      <li><b>Découper l'exposant :</b> \(2021 = 2 \times 1010 + 1\). Donc \(7^{2021} = (7^2)^{1010} \times 7 \equiv 1^{1010} \times 7 = 7\).</li>
+    </ol>
+    <p class="res">Le reste est 7.</p>
+  </div>
+</div>
+
+<div class="bloc methode">
+  <h4>Inverse modulo n et équations ax ≡ b [n]</h4>
+  <p>L'<strong>inverse</strong> de a modulo n, c'est le nombre u tel que \(a \times u \equiv 1\). Il existe seulement si a et n n'ont pas de facteur commun. Pour les petits n, on teste : l'inverse de 5 modulo 11 est 9 car \(5 \times 9 = 45 = 44 + 1\).</p>
+  <p>Pour résoudre \(ax \equiv b\ [n]\) : on multiplie les deux côtés par l'inverse de a. Si a et n ont un PGCD d : pas de solution si d ne divise pas b ; sinon on divise tout par d d'abord.</p>
+</div>
+
+<div class="exemple">
+  <h4>Résoudre 2x ≡ 5 [17]</h4>
+  <div class="enonce"><p>Trouver x.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Inverse de 2 modulo 17 :</b> on cherche 2u = 18, 35, 52… : \(2 \times 9 = 18 = 17 + 1\). L'inverse est 9.</li>
+      <li><b>Multiplier par 9 :</b> \(x \equiv 5 \times 9 = 45 = 2 \times 17 + 11\).</li>
+    </ol>
+    <p class="res">\(x \equiv 11\ [17]\). Vérif : \(2 \times 11 = 22 = 17 + 5\) ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 3.1 corrigés pas à pas</h2>
+
+<details class="exo" data-notions="nombres-premiers-et-diviseurs">
+  <summary><span class="tag">Ex. 1–3 ♦</span>Division, nombres premiers, factorisations</summary>
+  <div class="enonce"><p><strong>Ex. 1</strong> — Division euclidienne à la main de 478 par 45, puis de 123654 par 987.</p><p><strong>Ex. 2</strong> — a) Trouver les nombres premiers parmi {17, 27, 37, 47, 57, 67, 77, 87, 97}. b) Le plus grand premier de {1, …, 100}.</p><p><strong>Ex. 3</strong> — Factoriser en produit de nombres premiers : a) 159, 383, 586, 4263, 7245, 39325 ; b) \(2^5 7^2 110^3\).</p></div>
+  <div class="indices" hidden>
+    <p>Un nombre premier a exactement deux diviseurs : 1 et lui-même. Tout entier ≥ 2 s'écrit d'une seule façon comme produit de nombres premiers. Division euclidienne : \(a = bq + r\) avec \(0 \le r \lt b\).</p>
+    <p>Critères : par 2 (dernier chiffre pair), par 3 (somme des chiffres divisible par 3), par 5 (finit par 0 ou 5). Pour savoir si \(n\) est premier, il suffit d'essayer les premiers \(p\) avec \(p^2 \le n\).</p>
+    <p>Ex. 1 : estimer combien de fois \(b\) rentre dans \(a\), calculer \(b \times q\), soustraire. Ex. 2 : éliminer avec les critères. Ex. 3 : diviser par 2, 3, 5, 7, 11… tant que ça marche.</p>
+    <p>Ex. 1 : \(45 \times 10 = 450 \le 478 \lt 495 = 45 \times 11\), donc \(q = 10\). Ex. 3 a) 4263 : somme des chiffres 15, donc \(4263 = 3 \times 1421\) ; essaie 7 sur 1421.</p>
+    <p>\(1421 = 7 \times 203\) et \(203 = 7 \times 29\) : \(4263 = 3 \times 7^2 \times 29\). Ex. 3 b) Écris \(110 = 2 \times 5 \times 11\), puis mets chaque facteur au cube et ajoute les exposants de 2.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Divisions euclidiennes d'entiers, repérage des nombres premiers dans une liste, puis décompositions en produits de facteurs premiers.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Division : chercher le plus grand multiple du diviseur qui ne dépasse pas. Primalité : tester les premiers \(p\) avec \(p^2 \le n\). Décomposition : diviser successivement par 2, 3, 5, 7, 11…</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(a = bq + r\) avec \(0 \le r &lt; b\) ; critères : 2 (dernier chiffre pair), 3 (somme des chiffres), 5 (finit par 0 ou 5), 11 (somme alternée) ; \((ab)^k = a^kb^k\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1</b> : \(45 \times 10 = 450\), reste 28 : \(478 = 45 \times 10 + 28\). Et \(987 \times 125 = 123375\), reste 279 : \(123654 = 987 \times 125 + 279\).</li>
+      <li><b>2 a)</b> On élimine : 27 = 3 × 9, 57 = 3 × 19, 77 = 7 × 11, 87 = 3 × 29 (somme des chiffres divisible par 3 !). Restent 17, 37, 47, 67, 97 : premiers. <b>b)</b> 97.</li>
+      <li><b>3 a)</b> 159 = 3 × 53 ; 383 premier (aucun premier ≤ 19 ne le divise) ; 586 = 2 × 293 ; 4263 = 3 × 7² × 29 ; 7245 = 3² × 5 × 7 × 23 ; 39325 = 5² × 11² × 13.</li>
+      <li><b>3 b)</b> \(110 = 2 \times 5 \times 11\), donc \(110^3 = 2^3 5^3 11^3\). On ajoute les exposants de 2 : \(2^{5+3}\). Résultat \(2^8 \cdot 5^3 \cdot 7^2 \cdot 11^3\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si \(n = pq\) avec \(2 \le p \le q\), alors \(p^2 \le n\) : un nombre composé a forcément un petit diviseur, d'où l'arrêt du test à \(\sqrt n\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Croire que 57, 87 ou 77 sont premiers (\(57 = 3 \times 19\), \(87 = 3 \times 29\), \(77 = 7 \times 11\)).</li><li>Oublier d'additionner les exposants de 2 dans \(2^5 \times 110^3\).</li><li>Donner un reste plus grand que le diviseur.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Décomposer : critères de divisibilité, diviser par les premiers croissants jusqu'à \(\sqrt n\) ; regrouper les exposants.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(987 \times 125 + 279 = 123375 + 279 = 123654\) ✔ et \(279 &lt; 987\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Division de 1000 par 37 ; premiers parmi {21, 23, 29, 33, 39, 41} ; décomposer 1001 et \(2^3 \times 12^2\). <i>Réponses :</i> \(1000 = 37 \times 27 + 1\) ; 23, 29, 41 ; \(1001 = 7 \times 11 \times 13\) ; \(2^7 \times 3^2\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="nombres-premiers-et-diviseurs euclide-et-bezout-resoudre-ax-by-c">
+  <summary><span class="tag">Ex. 4–5 ♦</span>Diviseurs et PGCD</summary>
+  <div class="enonce"><p><strong>Ex. 4</strong> — a) Nombre de diviseurs de 735 et leur liste. c) Nombre de diviseurs communs à \(2^35^47^46^322^7\) et \(10^{11}21^513^4\).</p><p><strong>Ex. 5</strong> — Calculer \(a \wedge b\) : a) \(5^37^49^2\) et \(2^43^37\) ; b) \(5^37^49^2\) et \(2^413^37\) ; c) 23416183576351 et 75 ; d) 582 et 28 ; e) 127 et 1589.</p></div>
+  <div class="indices" hidden>
+    <p>Si \(n = p_1^{a_1} \cdots p_k^{a_k}\), ses diviseurs sont les \(p_1^{b_1} \cdots p_k^{b_k}\) avec \(0 \le b_i \le a_i\). \(a \wedge b\) = plus grand diviseur commun.</p>
+    <p>Nombre de diviseurs = \((a_1 + 1)(a_2 + 1) \cdots (a_k + 1)\). PGCD = produit des premiers communs avec le plus petit exposant. Diviseurs communs = diviseurs du PGCD. Euclide : \(a \wedge b = b \wedge r\) (\(r\) = reste de \(a\) par \(b\)).</p>
+    <p>Tout décomposer en premiers d'abord (\(9^2 = 3^4\), \(6^3 = 2^3 3^3\)…), puis appliquer la formule. Pour des nombres qu'on ne sait pas décomposer : l'algorithme d'Euclide (diviser, remplacer, jusqu'au reste 0).</p>
+    <p>4 a) 735 finit par 5 : \(735 = 5 \times 147\), et \(147 = 3 \times 49\). 5 a) \(9^2 = 3^4\) : les premiers communs à \(5^3 7^4 3^4\) et \(2^4 3^3 7\) sont 3 et 7.</p>
+    <p>4 a) \(735 = 3 \cdot 5 \cdot 7^2\) : \((1 + 1)(1 + 1)(2 + 1) = 12\) diviseurs. 5 a) Plus petits exposants \(3^3\) et \(7^1\) : PGCD \(27 \times 7 = 189\). 5 e) \(1589 = 12 \times 127 + 65\), puis continue avec 127 et 65.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Compter et lister des diviseurs, compter les diviseurs communs de deux grands nombres, calculer des PGCD (par facteurs premiers ou par Euclide).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Décomposer en facteurs premiers ; nombre de diviseurs = produit des (exposant + 1) ; diviseurs communs = diviseurs du PGCD ; PGCD = plus petits exposants, ou algorithme d'Euclide.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(n = p_1^{a_1}\cdots p_k^{a_k}\) a \((a_1 + 1)\cdots(a_k + 1)\) diviseurs ; \(a \wedge b\) : facteurs communs au plus petit exposant ; Euclide : \(a \wedge b = b \wedge r\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>4 a)</b> \(735 = 5 \times 147 = 5 \times 3 \times 49 = 3 \cdot 5 \cdot 7^2\). Nombre : \((1 + 1)(1 + 1)(2 + 1) = 12\). Liste : 1, 3, 5, 7, 15, 21, 35, 49, 105, 147, 245, 735.</li>
+      <li><b>4 c) Tout décomposer :</b> \(6^3 = 2^33^3\), \(22^7 = 2^711^7\), donc le 1er = \(2^{13}3^35^47^411^7\). \(10^{11} = 2^{11}5^{11}\), \(21^5 = 3^57^5\), donc le 2e = \(2^{11}3^55^{11}7^513^4\).</li>
+      <li><b>Diviseurs communs</b> = diviseurs du PGCD = \(2^{11}3^35^47^4\) (plus petits exposants). Nombre : \(12 \times 4 \times 5 \times 5 = 1200\).</li>
+      <li><b>5 a)</b> \(9^2 = 3^4\). Communs : 3 (exposants 4 et 3 → 3) et 7 (4 et 1 → 1). PGCD \(3^3 \times 7 = 189\). <b>b)</b> Seul 7 est commun : 7.</li>
+      <li><b>5 c)</b> 75 = 3 × 5². Le grand nombre finit par 1 (pas divisible par 5) et la somme de ses chiffres est 55 (pas divisible par 3) : PGCD 1. <b>d)</b> 582 = 2 × 291, 28 = 4 × 7, 291 impair et pas divisible par 7 : PGCD 2.</li>
+      <li><b>5 e) Euclide :</b> \(1589 = 12 \times 127 + 65\) ; \(127 = 65 + 62\) ; \(65 = 62 + 3\) ; \(62 = 20 \times 3 + 2\) ; \(3 = 2 + 1\). Dernier reste non nul : 1.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un diviseur de \(p^a\) est \(p^0, p^1, \dots, p^a\) : \(a + 1\) choix pour chaque premier, choisis indépendamment, d'où le produit.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de décomposer \(6^3\), \(22^7\), \(9^2\) avant de comparer.</li><li>Prendre le plus grand exposant pour le PGCD.</li><li>Oublier le diviseur 1 ou le nombre lui-même dans la liste.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Diviseurs et PGCD : tout décomposer en premiers d'abord ; sinon (grands nombres premiers inconnus) Euclide.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">5 a) \(189 = 3^3 \times 7\) divise \(2^43^37 = 3024\) (\(3024 = 16 \times 189\)) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Nombre de diviseurs de 360 ; \((2^3 3^2 5) \wedge (2^2 3^3 7)\) ; \(252 \wedge 198\) par Euclide. <i>Réponses :</i> \(360 = 2^3 3^2 5\) : \(4 \times 3 \times 2 = 24\) ; \(2^2 3^2 = 36\) ; \(252 = 198 + 54\), \(198 = 3 \times 54 + 36\), \(54 = 36 + 18\), \(36 = 2 \times 18\) : 18.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="nombres-premiers-et-diviseurs">
+  <summary><span class="tag">Ex. 6 ♦ a</span>Factoriser a, b, c (identités remarquables)</summary>
+  <div class="enonce"><p>Factoriser en produit de nombres premiers \(a = 2^{10} + 2^67^3 + 7^6\), \(b = (7!)^4 - (5!)^4\), \(c = (2^5 + 7^3)^4 - 1\).</p></div>
+  <div class="indices" hidden>
+    <p>Pour décomposer un très grand nombre, on cherche d'abord une structure cachée au lieu de calculer le nombre.</p>
+    <p>\(A^2 + 2AB + B^2 = (A + B)^2\) ; \(A^2 - B^2 = (A - B)(A + B)\) ; \(A^4 - B^4 = (A^2 - B^2)(A^2 + B^2)\).</p>
+    <p>Repérer \(A\) et \(B\) (les puissances qui apparaissent), réécrire en carré ou en différence de carrés, puis décomposer chaque facteur (plus petit) en premiers.</p>
+    <p>a) \(A = 2^5\), \(B = 7^3\) : vérifie que \(2^6 7^3 = 2 \times 2^5 \times 7^3 = 2AB\). c) \(2^5 + 7^3 = 32 + 343 = 375\), donc \(c = 375^4 - 1^4\).</p>
+    <p>a) \(a = (2^5 + 7^3)^2 = 375^2\) et \(375 = 3 \times 125 = 3 \times 5^3\), donc \(a = 3^2 \cdot 5^6\). c) \(375^4 - 1 = (375 - 1)(375 + 1)(375^2 + 1) = 374 \times 376 \times 140626\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Décomposer en facteurs premiers trois grands nombres écrits avec des puissances et des factorielles.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Reconnaître une identité remarquable (\(A^2 + 2AB + B^2\), \(A^2 - B^2\)) pour transformer la somme ou la différence en produit, puis décomposer chaque facteur.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((A + B)^2 = A^2 + 2AB + B^2\) ; \(A^4 - B^4 = (A - B)(A + B)(A^2 + B^2)\) ; \(375 = 3 \times 5^3\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>Le truc</h4><p>Reconnaître \(A^2 + 2AB + B^2 = (A + B)^2\) et \(A^2 - B^2 = (A - B)(A + B)\).</p></div>
+    <ol class="etapes">
+      <li><b>a)</b> Avec \(A = 2^5 = 32\), \(B = 7^3 = 343\) : \(2^{10} = A^2\), \(7^6 = B^2\), et \(2^67^3 = 2 \times 2^5 \times 7^3 = 2AB\). Donc \(a = (32 + 343)^2 = 375^2\). Et \(375 = 3 \times 5^3\), donc \(a = 3^2 \cdot 5^6\).</li>
+      <li><b>b)</b> Différence de carrés deux fois : \((7! - 5!)(7! + 5!)((7!)^2 + (5!)^2)\). Avec 7! = 5040 et 5! = 120 : \(4920 \times 5160 \times 25416000\). En décomposant : \(2^{12} \cdot 3^4 \cdot 5^5 \cdot 41 \cdot 43 \cdot 353\).</li>
+      <li><b>c)</b> \(2^5 + 7^3 = 375\), donc \(c = 375^4 - 1 = (375^2 - 1)(375^2 + 1) = 374 \times 376 \times 140626\). En décomposant : \(2^5 \cdot 11 \cdot 17 \cdot 47 \cdot 70313\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">On ne sait pas décomposer une somme directement ; une identité remarquable la change en produit, et on décompose chaque morceau séparément.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(2^{10} + 2^6 7^3 + 7^6\) en entier puis chercher les facteurs à la main.</li><li>Oublier le facteur \(A^2 + B^2\) dans \(A^4 - B^4\).</li><li>Ne pas vérifier que les gros facteurs (353, 70313) sont premiers.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Somme ou différence de puissances : chercher \((A \pm B)^2\) ou \(A^2 - B^2\) avant toute décomposition.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \(375^2 = 140625 = 2^{10} + 2^6 \times 343 + 343^2 = 1024 + 21952 + 117649\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Décomposer \(2^6 + 2^4 5^2 + 5^4\) et \(10^4 - 1\). <i>Réponses :</i> \((2^3 + 5^2)^2 = 33^2 = 3^2 11^2\) ; \((10^2 - 1)(10^2 + 1) = 99 \times 101 = 3^2 \times 11 \times 101\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices ♦ des TD 3.2 à 3.4 corrigés pas à pas</h2>
+
+<details class="exo" data-notions="euclide-et-bezout-resoudre-ax-by-c">
+  <summary><span class="tag">Ex. 7 ♦</span>Euclide étendu a, b, c</summary>
+  <div class="enonce"><p>Trouver une solution particulière dans \(\Z^2\) de : a) \(126x + 385y = 7\) ; b) \(126x + 385y = 14\) ; c) \(784x + 450y = 14\).</p></div>
+  <div class="indices" hidden>
+    <p>\(ax + by = c\) a des solutions entières si et seulement si \(d = a \wedge b\) divise \(c\) (Bézout).</p>
+    <p>Le tableau d'Euclide étendu : colonnes \(r_k\), \(q_k\), \(x_k\), \(y_k\). Lignes 0 et 1 : \((a, 1, 0)\) et \((b, 0, 1)\). \(q_k\) = quotient de \(r_{k-1}\) par \(r_k\) ; ligne suivante = ligne \(k-1\) − \(q_k\) × ligne \(k\). Sur chaque ligne : \(r_k = a\,x_k + b\,y_k\).</p>
+    <p>1) Remplir le tableau jusqu'au reste 0 ; 2) le dernier reste non nul est \(d\) ; 3) vérifier que \(d\) divise \(c\) ; 4) la ligne de \(d\) donne \(a\,x + b\,y = d\) : multiplier \((x, y)\) par \(\frac cd\) (ou chercher une ligne où \(r_k = c\) directement).</p>
+    <p>a) \(385 = 3 \times 126 + 7\) et \(126 = 18 \times 7\) : PGCD 7, et la 1re ligne donne déjà 7. c) \(784 = 450 + 334\) ; \(450 = 334 + 116\) ; \(334 = 2 \times 116 + 102\) ; … jusqu'au reste 0.</p>
+    <p>a) Tableau pour (385, 126) : lignes \((385, 1, 0)\), \((126, 0, 1)\), \(q = 3\), ligne 2 : \((7, 1, -3)\) : \(385 \times 1 + 126 \times (-3) = 7\), donc \((x, y) = (-3, 1)\) ; b) ×2 : \((-6, 2)\). c) Ligne 2 : \((334, 1, -1)\) ; ligne 3 : \((116, -1, 2)\) ; ligne 4 : \((102, 3, -5)\)…</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">On cherche UN couple d'entiers \((x, y)\) (une « solution particulière »). Les nombres sont grands : on ne devine pas, on utilise une méthode systématique.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">L'algorithme d'Euclide donne le PGCD \(d\). Si \(d\) divise \(c\), l'équation a des solutions (Bézout). Le tableau d'Euclide étendu calcule en même temps les coefficients : sur chaque ligne \(r_k = a\,x_k + b\,y_k\). Il reste à multiplier par \(\frac cd\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Division euclidienne ; PGCD ; théorème de Bézout (\(ax + by = c\) a des solutions ⇔ \(a \wedge b\) divise \(c\)).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) b)</b> Euclide : \(385 = 3 \times 126 + 7\) et \(126 = 18 \times 7\) : PGCD 7. La 1re ligne donne \(7 = 385 - 3 \times 126\), donc \((x, y) = (-3, 1)\). Vérif : \(-378 + 385 = 7\) ✔. Pour 14 = 2 × 7 : ×2, \((-6, 2)\).</li>
+      <li><b>c) Euclide :</b> 784 = 450 + 334 ; 450 = 334 + 116 ; 334 = 2 × 116 + 102 ; 116 = 102 + 14 ; 102 = 7 × 14 + 4 ; 14 = 3 × 4 + 2 ; 4 = 2 × 2. PGCD = 2, qui divise 14 ✔.</li>
+      <li><b>Le tableau d'Euclide étendu</b> : lignes 0 et 1 : \((r, x, y) = (784, 1, 0)\) et \((450, 0, 1)\). À chaque ligne, \(q_k\) = quotient de \(r_{k-1}\) par \(r_k\) ; la ligne suivante = ligne \(k - 1\) − \(q_k\) × ligne \(k\), pour \(r\), \(x\) et \(y\). Sur chaque ligne, \(r_k = 784\,x_k + 450\,y_k\).<div class="tableau"><table><tr><th>k</th><th>\(r_k\)</th><th>\(q_k\)</th><th>\(x_k\)</th><th>\(y_k\)</th></tr><tr><td>0</td><td>784</td><td></td><td>1</td><td>0</td></tr><tr><td>1</td><td>450</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>334</td><td>1</td><td>1</td><td>\(-1\)</td></tr><tr><td>3</td><td>116</td><td>2</td><td>\(-1\)</td><td>2</td></tr><tr><td>4</td><td>102</td><td>1</td><td>3</td><td>\(-5\)</td></tr><tr><td>5</td><td>14</td><td>7</td><td>\(-4\)</td><td>7</td></tr><tr><td>6</td><td>4</td><td>3</td><td>31</td><td>\(-54\)</td></tr><tr><td>7</td><td>2</td><td>2</td><td>\(-97\)</td><td>169</td></tr><tr><td>8</td><td>0</td><td></td><td></td><td></td></tr></table></div></li><li><b>Calcul d'une ligne</b> (ligne 4 = ligne 2 − 2 × ligne 3) : \(r = 334 - 2 \times 116 = 102\), \(x = 1 - 2 \times (-1) = 3\), \(y = -1 - 2 \times 2 = -5\).</li><li><b>Lecture</b> : le dernier reste non nul \(r_7 = 2\) est le PGCD, avec \(784 \times (-97) + 450 \times 169 = 2\) ; ×7 donne une solution \((-679, 1183)\). Mais la ligne 5 donne déjà \(r_5 = 14\) : \(784 \times (-4) + 450 \times 7 = 14\), donc \((x, y) = (-4, 7)\) directement. Toutes les solutions : \(x = -4 + 225k\), \(y = 7 - 392k\).</li>
+    </ol>
+    <p class="res">Vérif : \(784 \times (-4) + 450 \times 7 = -3136 + 3150 = 14\) ✔.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les lignes 0 et 1 vérifient \(r = a\,x + b\,y\) : \(a = a \times 1 + b \times 0\) et \(b = a \times 0 + b \times 1\). Si deux lignes vérifient cette égalité, leur combinaison « ligne \(k-1\) − \(q_k\) × ligne \(k\) » la vérifie aussi. Donc toutes les lignes la vérifient, en particulier celle du PGCD. Et si \(a\,x + b\,y = d\), alors \(a\left(x\frac cd\right) + b\left(y\frac cd\right) = c\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de vérifier que \(d\) divise \(c\) (sinon il n'y a aucune solution : par exemple \(12x + 18y = 5\)).</li><li>Se tromper de signe : \(x_{k+1} = x_{k-1} - q_k x_k\), avec des parenthèses quand \(x_k\) est négatif.</li><li>Prendre la ligne du reste 0 au lieu de celle du dernier reste non nul.</li><li>Inverser \(x\) et \(y\) : \(x\) va avec \(a\) (1re ligne), \(y\) avec \(b\).</li><li>Oublier de multiplier par \(\frac cd\) à la fin.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Tableau \(r_k, q_k, x_k, y_k\) à partir de \((a, 1, 0)\) et \((b, 0, 1)\) → ligne suivante = ligne \(k-1\) − \(q_k\) × ligne \(k\) → arrêt au reste 0 → \(d\) = dernier reste non nul → vérifier \(d \mid c\) → multiplier par \(\frac cd\) → vérifier.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Remplacer dans l'équation : \(784 \times (-4) + 450 \times 7 = -3136 + 3150 = 14\) ✔. On peut contrôler chaque ligne du tableau : ligne 4, \(784 \times 3 + 450 \times (-5) = 2352 - 2250 = 102\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Trouver une solution de \(35x + 22y = 3\). <i>Réponse :</i> tableau \((r, x, y)\) : \((35, 1, 0)\), \((22, 0, 1)\), \(q = 1\) → \((13, 1, -1)\), \(q = 1\) → \((9, -1, 2)\), \(q = 1\) → \((4, 2, -3)\), \(q = 2\) → \((1, -5, 8)\). Donc \(35 \times (-5) + 22 \times 8 = 1\) ; ×3 : \((x, y) = (-15, 24)\). Vérif : \(-525 + 528 = 3\) ✔.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge">
+  <summary><span class="tag">Ex. 8–10 ♦</span>Calculs modulo n</summary>
+  <div class="enonce"><p><strong>Ex. 8</strong> — a) \(123 \times 156 \times 231\) modulo 11. c) Chiffre des unités de \(2017^7\). d) Chiffre des unités de \(333^{226}\). e) Reste de \(31^{2021}\) par 12.</p><p><strong>Ex. 9</strong> — a) \(\overline{27}^{25}\) dans ℤ/11ℤ ; b) \(\bar6^{51}\) dans ℤ/7ℤ ; c) \(\bar8^{47}\) dans ℤ/15ℤ.</p><p><strong>Ex. 10</strong> — Reste de : a) \(37^{102}\) par 7 ; b) \(2! + 4! + 5! + 6! + 7! + 8!\) par 12 ; c) \((24 + 32! + 101!)^{3460}\) par 11.</p></div>
+  <div class="indices" hidden>
+    <p>\(a \equiv b\ [n]\) : \(a\) et \(b\) ont le même reste dans la division par \(n\). Le chiffre des unités = le reste modulo 10.</p>
+    <p>On peut remplacer chaque nombre par son reste dans les sommes, les produits et les puissances. Si \(a^k \equiv 1\ [n]\), alors \(a^{kq + r} \equiv a^r\). Fermat : \(p\) premier et \(p\) ne divise pas \(a\) ⇒ \(a^{p-1} \equiv 1\ [p]\).</p>
+    <p>1) Réduire la base modulo \(n\) ; 2) calculer les puissances successives jusqu'à tomber sur 1 (le cycle), ou utiliser −1 ; 3) écrire l'exposant = (longueur du cycle) × q + r ; 4) la réponse est \(a^r\).</p>
+    <p>8 c) \(2017 \equiv 7\ [10]\) ; puissances de 7 modulo 10 : 7, 9, 3, 1. 9 b) \(6 \equiv -1\ [7]\). 10 a) \(37 \equiv 2\ [7]\) et \(2^3 = 8 \equiv 1\).</p>
+    <p>8 c) Cycle de 4 et \(7 = 4 \times 1 + 3\), donc \(7^7 \equiv 7^3 \equiv 3\) : chiffre 3. 10 a) \(102 = 3 \times 34\), donc \(37^{102} \equiv (2^3)^{34} \equiv 1\) : reste 1.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Calculs de restes modulo \(n\) : produits, chiffre des unités de grandes puissances, puissances dans \(\Z/n\Z\), sommes de factorielles.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Réduire chaque nombre modulo \(n\) d'abord ; pour une puissance, chercher le cycle (première puissance ≡ 1), puis réduire l'exposant modulo la longueur du cycle ; astuce \(a \equiv -1\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Si \(a \equiv b\), alors \(a^k \equiv b^k\) et \(ac \equiv bc\) ; chiffre des unités = reste modulo 10 ; petit théorème de Fermat : \(a^{p-1} \equiv 1\ [p]\) si \(p\) premier ne divise pas \(a\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>Chiffre des unités</h4><p>Le chiffre des unités, c'est le reste modulo 10.</p></div>
+    <ol class="etapes">
+      <li><b>8 a)</b> 231 = 11 × 21 est divisible par 11, donc tout le produit aussi : reste <strong>0</strong>.</li>
+      <li><b>8 c)</b> \(2017 \equiv 7\ [10]\). Puissances de 7 : 7, 49 → 9, 63 → 3, 21 → 1. Cycle de 4. \(7 = 4 + 3\), donc \(7^7 \equiv 7^3 \equiv 3\). Chiffre <strong>3</strong>.</li>
+      <li><b>8 d)</b> \(333 \equiv 3\). Puissances de 3 : 3, 9, 7, 1 : cycle de 4. \(226 = 4 \times 56 + 2\), donc \(3^2 = 9\). Chiffre <strong>9</strong>.</li>
+      <li><b>8 e)</b> \(31 = 2 \times 12 + 7\), donc \(31 \equiv 7\ [12]\). Puissances : \(7^2 = 49 = 4 \times 12 + 1 \equiv 1\). Cycle de 2 : les puissances paires valent 1, les impaires valent 7. \(2021 = 2 \times 1010 + 1\) est impair : \(31^{2021} \equiv (7^2)^{1010} \times 7 \equiv 1 \times 7\). Reste <strong>7</strong>.</li>
+      <li><b>9 a)</b> \(27 \equiv 5\ [11]\). \(5^2 = 25 \equiv 3\), \(5^4 \equiv 9\), \(5^5 \equiv 45 \equiv 1\). Cycle de 5, 25 = 5 × 5 : résultat <strong>1</strong>.</li>
+      <li><b>9 b)</b> Astuce : \(6 \equiv -1\ [7]\). \((-1)^{51} = -1 \equiv 6\).</li>
+      <li><b>9 c)</b> \(8^2 = 64 \equiv 4\), \(8^4 \equiv 16 \equiv 1\ [15]\). \(47 = 4 \times 11 + 3\) : \(8^3 = 512 = 34 \times 15 + 2\). Résultat <strong>2</strong>.</li>
+      <li><b>10 a)</b> \(37 \equiv 2\ [7]\), \(2^3 = 8 \equiv 1\). \(102 = 3 \times 34\) : reste <strong>1</strong>.</li>
+      <li><b>10 b)</b> Dès 4!, chaque factorielle contient 3 × 4 = 12, donc ≡ 0. Il reste 2! = <strong>2</strong>.</li>
+      <li><b>10 c)</b> 32! et 101! contiennent 11 : ≡ 0. Reste \(24 \equiv 2\). Fermat : \(2^{10} \equiv 1\ [11]\), et 3460 = 10 × 346 : reste <strong>1</strong>.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les restes ne prennent qu'un nombre fini de valeurs : les puissances finissent par se répéter. Une fois le cycle trouvé, l'exposant énorme se réduit à son reste.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Réduire l'exposant modulo \(n\) au lieu de modulo la longueur du cycle.</li><li>Oublier que \(n!\) est divisible par \(n\) et par tout entier ≤ n (les grandes factorielles disparaissent).</li><li>Calculer \(2017^7\) en entier.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Reste d'une puissance : réduire la base, trouver le cycle, réduire l'exposant, conclure.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">8 c) \(2017^7\) finit par 3 : contrôle par calcul exact en Python ✔ ; 8 e) \(31^{2021} \bmod 12 = 7\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Chiffre des unités de \(7^{2026}\) ; reste de \(5^{100}\) par 7. <i>Réponses :</i> cycle 7, 9, 3, 1 de longueur 4, \(2026 \equiv 2\) : 9 ; Fermat \(5^6 \equiv 1\), \(100 = 6 \times 16 + 4\), \(5^4 = 625 \equiv 2\) : reste 2.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="nombres-premiers-et-diviseurs les-congruences-calculer-sur-une-horloge">
+  <summary><span class="tag">Ex. 11 ♦</span>DE 2024-2025 : a = 3542232, b = 6! − 3!</summary>
+  <div class="enonce"><p>On considère \(a = 3542232\) et \(b = 6! - 3!\). a) Montrer que a et b sont divisibles par 3. b) Calculer le reste de la division de \(900^a + 900^b\) par 7. c) Calculer \(|\text{Div}(b)|\) (nombre de diviseurs de b).</p></div>
+  <div class="indices" hidden>
+    <p>Trois outils : la divisibilité par 3 (somme des chiffres), les congruences (reste modulo 7) et le nombre de diviseurs à partir de la décomposition en premiers.</p>
+    <p>\(n\) divisible par 3 ⇔ la somme de ses chiffres l'est. Si \(a^k \equiv 1\ [n]\) et \(k\) divise \(m\), alors \(a^m \equiv 1\). Nombre de diviseurs de \(p_1^{a_1} \cdots p_k^{a_k}\) : \((a_1 + 1) \cdots (a_k + 1)\).</p>
+    <p>a) Additionner les chiffres ; calculer d'abord \(b = 720 - 6\). b) Réduire 900 modulo 7, chercher le cycle des puissances, utiliser a) (des multiples de 3 !). c) Décomposer \(b\) en premiers.</p>
+    <p>b) \(900 = 128 \times 7 + 4\), donc \(900 \equiv 4\ [7]\) ; calcule \(4^2\) et \(4^3\) modulo 7.</p>
+    <p>\(4^3 = 64 = 9 \times 7 + 1 \equiv 1\ [7]\). Comme \(a\) et \(b\) sont des multiples de 3 : \(900^a \equiv 1\) et \(900^b \equiv 1\), total 2. c) \(714 = 2 \times 357 = 2 \times 3 \times 119\), et \(119 = 7 \times 17\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer que deux entiers sont divisibles par 3, calculer le reste de \(900^a + 900^b\) par 7, puis compter les diviseurs de \(b\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Critère de divisibilité par 3 ; \(900 \equiv 4\ [7]\) et \(4^3 \equiv 1\) : un exposant multiple de 3 donne 1 ; décomposer \(b = 714\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Somme des chiffres divisible par 3 ⟺ nombre divisible par 3 ; \((a^3)^m = a^{3m}\) ; nombre de diviseurs = \(\prod(a_i + 1)\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> a : 3 + 5 + 4 + 2 + 2 + 3 + 2 = 21, divisible par 3. b = 720 − 6 = 714 : 7 + 1 + 4 = 12, divisible par 3.</li>
+      <li><b>b)</b> \(900 = 128 \times 7 + 4\), donc \(900 \equiv 4\ [7]\). \(4^3 = 64 = 9 \times 7 + 1 \equiv 1\). Cycle de 3, et a, b sont des multiples de 3 : \(900^a \equiv 1\) et \(900^b \equiv 1\). Somme : reste <strong>2</strong>.</li>
+      <li><b>c)</b> \(714 = 2 \times 357 = 2 \times 3 \times 119 = 2 \cdot 3 \cdot 7 \cdot 17\). Nombre : \(2 \times 2 \times 2 \times 2 = 16\) diviseurs positifs (32 en comptant les négatifs).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La question a) prépare b) : le cycle de 4 modulo 7 a pour longueur 3, et a et b sont des multiples de 3, donc chaque puissance vaut 1.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Faire \(900 \equiv 900 - 7 \times 100 = 200\) sans finir de réduire.</li><li>Oublier que \(3! = 6\) est retiré : \(b = 714\), pas 720.</li><li>Compter les diviseurs sans décomposer complètement (\(119 = 7 \times 17\)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Utiliser la question précédente : un exposant multiple de la longueur du cycle donne 1.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(4^3 = 64 = 63 + 1\) ✔ ; \(714 = 2 \times 3 \times 7 \times 17\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Reste de \(1000^{123456}\) par 7 ; nombre de diviseurs de \(6! = 720\). <i>Réponses :</i> \(1000 \equiv 6 \equiv -1\ [7]\), exposant pair : 1 ; \(720 = 2^4 3^2 5\) : \(5 \times 3 \times 2 = 30\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge euclide-et-bezout-resoudre-ax-by-c">
+  <summary><span class="tag">Ex. 12–15 ♦</span>Inverses et équations dans ℤ/nℤ</summary>
+  <div class="enonce"><p><strong>Ex. 12</strong> — Trouver l'inverse de \(\bar5\) dans ℤ/11ℤ, de \(\overline{13}\) et de \(\bar3\) dans ℤ/100ℤ.</p><p><strong>Ex. 13</strong> — Dans ℤ/81ℤ, résoudre : a) \(\overline{10}x = \overline{21}\) ; b) \(\bar7x = \overline{21}\) ; c) \(\bar7x = \overline{17}\).</p><p><strong>Ex. 14</strong> — Résoudre : a) \(2x \equiv 5\ [17]\) ; b) \(3x \equiv 4\ [5]\) ; e) \(x^2 \equiv 5\ [6]\).</p><p><strong>Ex. 15</strong> — Résoudre : a) \(\bar5x = \bar2\) dans ℤ/19ℤ ; c) \(\overline{259}x = \overline{16}\) dans ℤ/11ℤ ; d) \(\overline{73}x = \overline{-101}\) dans ℤ/35ℤ.</p></div>
+  <div class="indices" hidden>
+    <p>L'inverse de \(a\) modulo \(n\) est le nombre \(u\) tel que \(a \times u \equiv 1\ [n]\). Il existe si et seulement si \(a \wedge n = 1\).</p>
+    <p>Si \(u\) est l'inverse de \(a\) : \(ax \equiv b\ [n]\) ⇔ \(x \equiv u \times b\ [n]\). Pour trouver \(u\) : chercher un « multiple de \(n\) plus 1 » (\(n + 1\), \(2n + 1\)…) divisible par \(a\), ou utiliser Euclide-Bézout.</p>
+    <p>1) Réduire les coefficients modulo \(n\) (259 → 6 modulo 11) ; 2) trouver l'inverse de \(a\) ; 3) multiplier les deux côtés ; 4) réduire le résultat. Pour \(x^2 \equiv \dots\) : tester toutes les valeurs de 0 à \(n - 1\).</p>
+    <p>12) Pour 5 modulo 11 : 12, 23, 34, 45 → \(45 = 5 \times 9\). 13 a) Pour 10 modulo 81 : 82, 163, …, \(730 = 10 \times 73\).</p>
+    <p>13 a) Inverse 73, \(x = 21 \times 73 = 1533 = 18 \times 81 + 75\) : \(x = 75\). Vérif : \(10 \times 75 = 750 = 9 \times 81 + 21\) ✔.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trouver des inverses modulo \(n\), puis résoudre des équations \(ax \equiv b\) et \(x^2 \equiv c\) dans \(\Z/n\Z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Inverse de \(a\) modulo \(n\) : chercher parmi \(n + 1, 2n + 1, 3n + 1\dots\) un multiple de \(a\) (ou Euclide étendu). Équation \(ax \equiv b\) : multiplier les deux côtés par l'inverse de \(a\). Carrés : tester toutes les valeurs.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\bar a\) inversible dans \(\Z/n\Z\) ⟺ \(a \wedge n = 1\) ; \(ax \equiv b\) ⟺ \(x \equiv a^{-1}b\) ; en petit modulo, on peut tout tester.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>Trouver un inverse vite</h4><p>On cherche un multiple de n plus 1 (n + 1, 2n + 1, 3n + 1…) qui soit divisible par a. Pour 13 modulo 100 : 101, 201, …, 1001 = 13 × 77. Donc l'inverse est 77.</p></div>
+    <ol class="etapes">
+      <li><b>12</b> : 5 × 9 = 45 = 44 + 1 → inverse de 5 [11] : <strong>9</strong>. 13 × 77 = 1001 → <strong>77</strong>. 3 × 67 = 201 → <strong>67</strong>.</li>
+      <li><b>13 a)</b> 10 × 73 = 730 = 729 + 1, inverse 73. \(x = 21 \times 73 = 1533 = 18 \times 81 + 75\) : <strong>x = 75</strong>.</li>
+      <li><b>13 b)</b> On voit directement 7 × 3 = 21 : <strong>x = 3</strong>. <b>c)</b> 7 × 58 = 406 = 5 × 81 + 1, inverse 58. \(x = 17 \times 58 = 986 = 12 \times 81 + 14\) : <strong>x = 14</strong>.</li>
+      <li><b>14 a)</b> Inverse de 2 modulo 17 : \(18 = 17 + 1 = 2 \times 9\), donc 9. On multiplie les deux côtés par 9 : \(x \equiv 9 \times 5 = 45 = 2 \times 17 + 11\), donc x ≡ 11 [17]. Vérif : \(2 \times 11 = 22 = 17 + 5\) ✔. <b>b)</b> Inverse de 3 [5] = 2 (6 = 5 + 1) ; x ≡ 8 ≡ 3 [5].</li>
+      <li><b>14 e) On teste tout :</b> les carrés de 0, 1, 2, 3, 4, 5 modulo 6 sont 0, 1, 4, 3, 4, 1. Jamais 5 : <strong>pas de solution</strong>.</li>
+      <li><b>15 a)</b> 5 × 4 = 20 = 19 + 1, inverse 4 ; x = 8. <b>c)</b> On réduit : 259 = 23 × 11 + 6, 16 ≡ 5. Inverse de 6 [11] = 2 (12) ; x ≡ 10. <b>d)</b> 73 ≡ 3, −101 ≡ −101 + 105 = 4 [35]. Inverse de 3 [35] = 12 (36) ; x ≡ 48 ≡ 13.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Multiplier par l'inverse « annule » le coefficient \(a\), comme diviser par \(a\) dans les réels ; c'est possible exactement quand \(a\) et \(n\) n'ont pas de diviseur commun.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Diviser « normalement » : \(x = \frac52\) n'a pas de sens modulo 17.</li><li>Oublier de réduire le résultat entre 0 et \(n - 1\).</li><li>Ne pas vérifier en remplaçant.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(ax \equiv b\ [n]\) avec \(a \wedge n = 1\) : inverse de \(a\), puis \(x \equiv a^{-1}b\) ; toujours vérifier.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">13 c) \(7 \times 14 = 98 = 81 + 17\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Inverse de 7 modulo 20 ; résoudre \(3x \equiv 5\ [11]\) et \(x^2 \equiv 2\ [5]\). <i>Réponses :</i> \(21 = 3 \times 7\) : 3 ; inverse de 3 modulo 11 : 4, \(x \equiv 20 \equiv 9\) (\(27 \equiv 5\) ✔) ; carrés modulo 5 : 0, 1, 4 : pas de solution.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge euclide-et-bezout-resoudre-ax-by-c">
+  <summary><span class="tag">Ex. 16–17 ♦</span>Congruences avec PGCD, DE 2024-2025</summary>
+  <div class="enonce"><p><strong>Ex. 16</strong> — Résoudre si possible : a) \(150x \equiv 120\ [210]\) ; b) \(121x \equiv 22\ [33]\) ; c) \(-25x \equiv 24^{1212640}\ [11]\).</p><p><strong>Ex. 17</strong> — Dans ℤ/100ℤ : a) Inverse, s'il existe, de \(\overline{65}\) et de \(\overline{-137}\). b) Résoudre \(\overline{237}\,x = \overline{181}\). c) Résoudre \(373x \equiv 219\ [100]\).</p></div>
+  <div class="indices" hidden>
+    <p>\(ax \equiv b\ [n]\) avec \(d = a \wedge n\) : si \(d\) ne divise pas \(b\), pas de solution ; si \(d\) divise \(b\), on divise tout (\(a\), \(b\) et \(n\)) par \(d\).</p>
+    <p>Après division par \(d\), \(\frac ad\) et \(\frac nd\) sont premiers entre eux : \(\frac ad\) a un inverse modulo \(\frac nd\). Dans ℤ/100ℤ, \(a\) a un inverse ⇔ \(a \wedge 100 = 1\) (ni pair, ni multiple de 5).</p>
+    <p>1) Calculer \(d = a \wedge n\) ; 2) vérifier que \(d\) divise \(b\) ; 3) diviser par \(d\) ; 4) inverse puis multiplication. Pour une grosse puissance : Fermat (\(a^{p-1} \equiv 1\ [p]\)).</p>
+    <p>16 a) \(150 \wedge 210 = 30\) et 30 divise 120 : on obtient \(5x \equiv 4\ [7]\). 17 a) \(65 = 5 \times 13\) a le facteur 5 en commun avec 100.</p>
+    <p>16 a) Inverse de 5 modulo 7 : \(15 = 14 + 1\), donc 3. \(x \equiv 3 \times 4 = 12 \equiv 5\ [7]\). 17 b) \(237 \equiv 37\ [100]\) et \(37 \times 73 = 2701 \equiv 1\) : inverse 73.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Équations \(ax \equiv b\ [n]\) quand \(a\) et \(n\) ne sont pas premiers entre eux, et inverses dans \(\Z/100\Z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer \(d = a \wedge n\). Si \(d\) ne divise pas \(b\) : aucune solution. Sinon diviser \(a\), \(b\), \(n\) par \(d\) et résoudre l'équation simplifiée avec un inverse.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(ax \equiv b\ [n]\) a des solutions ⟺ \(a \wedge n\) divise \(b\) ; \(ax \equiv b\ [n]\) ⟺ \(\frac ad x \equiv \frac bd\ [\frac nd]\) ; Fermat pour réduire \(24^{1212640}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>16 a)</b> PGCD(150, 210) = 30, et 30 divise 120 : on divise tout par 30 : \(5x \equiv 4\ [7]\). Inverse de 5 [7] = 3 (15 = 14 + 1). x ≡ 12 ≡ <strong>5 [7]</strong>.</li>
+      <li><b>16 b)</b> PGCD(121, 33) = 11 divise 22 : on divise par 11 : \(11x \equiv 2\ [3]\), soit \(2x \equiv 2\), donc x ≡ <strong>1 [3]</strong>.</li>
+      <li><b>16 c)</b> À droite : 24 ≡ 2 [11], Fermat \(2^{10} \equiv 1\), et 1212640 finit par 0 (multiple de 10) : ≡ 1. À gauche : −25 ≡ −25 + 33 = 8. Inverse de 8 [11] = 7 (56 = 55 + 1). x ≡ <strong>7 [11]</strong>.</li>
+      <li><b>17 a)</b> PGCD(65, 100) = 5 ≠ 1 : 65 <strong>n'a pas d'inverse</strong>. −137 ≡ −137 + 200 = 63, et 63 × 27 = 1701 ≡ 1 : inverse <strong>27</strong>.</li>
+      <li><b>17 b)</b> 237 ≡ 37, et 37 × 73 = 2701 ≡ 1 : inverse 73. 181 ≡ 81. x = 81 × 73 = 5913 ≡ <strong>13</strong>.</li>
+      <li><b>17 c)</b> 373 ≡ 73, inverse 37 (car \(73 \times 37 = 2701 = 27 \times 100 + 1\)). 219 ≡ 19. x = 19 × 37 = 703 ≡ <strong>3 [100]</strong>. Vérif : \(373 \times 3 = 1119 \equiv 19\) ✔.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si \(d\) divise \(a\) et \(n\), alors \(ax - kn\) est toujours un multiple de \(d\) : on ne peut atteindre \(b\) que si \(d\) divise \(b\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Chercher l'inverse de 65 modulo 100 (il n'existe pas, \(65 \wedge 100 = 5\)).</li><li>Oublier de diviser aussi le modulo par \(d\).</li><li>Rendre la réponse modulo \(\frac nd\) sans le dire.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(ax \equiv b\ [n]\) : \(d = a \wedge n\) ; \(d \nmid b\) ⟹ rien ; sinon tout diviser par \(d\) puis inverse.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">17 c) \(373 \times 3 = 1119 \equiv 19\ [100]\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \(6x \equiv 4\ [10]\) ; \(\overline{35}\) est-il inversible dans \(\Z/100\Z\) ? <i>Réponses :</i> \(d = 2\) divise 4 : \(3x \equiv 2\ [5]\), \(x \equiv 4\ [5]\), soit \(x \equiv 4\) ou \(9\ [10]\) ; non, \(35 \wedge 100 = 5\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du DE d'algèbre du 19/12/2025 (Ef'Réussite). Cherche d'abord sans aide, comme le jour J : les indices et la correction sont là si tu bloques.</p>
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge euclide-et-bezout-resoudre-ax-by-c" data-niveau="6">
+  <summary><span class="tag">DE 25-26 · Ex. III ♦</span>Équations dans ℤ/10ℤ et ℤ/23ℤ, inversibles (4 pts)</summary>
+  <div class="enonce"><ol><li>Résoudre, si possible : \(\bar6 \cdot \bar x = \overline{28}\) dans ℤ/10ℤ ; \(\bar6 \cdot \bar x = \overline{13}\) dans ℤ/10ℤ ; \(\overline{45} \cdot \bar x = \bar6\) dans ℤ/23ℤ.</li><li>Déterminer \(\mathcal I(\mathbb Z/10\mathbb Z) = \{\bar x \in \mathbb Z/10\mathbb Z \mid \exists\, \bar x^{-1} : \bar x \cdot \bar x^{-1} = \bar1\}\).</li></ol></div>
+  <div class="indices" hidden>
+    <p>\(ax \equiv b\ [n]\) avec \(d = a \wedge n\) : pas de solution si \(d\) ne divise pas \(b\) ; sinon on divise \(a\), \(b\) et \(n\) par \(d\). \(\bar x\) est inversible dans ℤ/nℤ ⇔ \(x \wedge n = 1\).</p>
+    <p>L'inverse de \(a\) modulo \(n\) est le \(u\) tel que \(au \equiv 1\ [n]\). Astuce : \(45 = 2 \times 23 - 1\), donc \(45 \equiv -1\ [23]\).</p>
+    <p>Réduire chaque nombre modulo \(n\), calculer le PGCD, diviser si besoin, multiplier par l'inverse, puis revenir aux classes de départ (une solution modulo 5 donne deux classes modulo 10).</p>
+    <p>\(6x \equiv 8\ [10]\) : PGCD 2, et 2 divise 8 : on obtient \(3x \equiv 4\ [5]\).</p>
+    <p>Inverse de 3 modulo 5 : 2 (car \(3 \times 2 = 6 \equiv 1\)). Donc \(x \equiv 8 \equiv 3\ [5]\) : dans ℤ/10ℤ, \(x \in \{3, 8\}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois équations \(\bar a\bar x = \bar b\) (dans \(\Z/10\Z\) et \(\Z/23\Z\)) et la liste des inversibles de \(\Z/10\Z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Pour chaque équation : réduire, calculer \(a \wedge n\), décider s'il y a des solutions, simplifier, utiliser un inverse, puis revenir au modulo de départ. Inversibles : les \(x\) premiers avec 10.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(ax \equiv b\ [n]\) soluble ⟺ \(a \wedge n \mid b\) ; s'il y a des solutions, il y en a exactement \(d = a \wedge n\) modulo \(n\) ; \(\bar x\) inversible ⟺ \(x \wedge n = 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>\(\bar6\bar x = \overline{28}\) dans ℤ/10ℤ :</b> \(28 \equiv 8\). \(6 \wedge 10 = 2\), qui divise 8 : on divise tout par 2 : \(3x \equiv 4\ [5]\). Inverse de 3 modulo 5 : 2. Donc \(x \equiv 2 \times 4 = 8 \equiv 3\ [5]\).</li>
+      <li><b>Retour modulo 10 :</b> les entiers de 0 à 9 congrus à 3 modulo 5 sont 3 et 8. Solutions \(\bar3\) et \(\bar8\). Vérif : \(6 \times 3 = 18 \equiv 8\) ✔ ; \(6 \times 8 = 48 \equiv 8\) ✔.</li>
+      <li><b>\(\bar6\bar x = \overline{13}\) dans ℤ/10ℤ :</b> \(13 \equiv 3\). \(6 \wedge 10 = 2\) ne divise pas 3 : <b>aucune solution</b> (\(6x\) est pair, et un nombre pair reste pair modulo 10, il ne peut pas valoir 3).</li>
+      <li><b>\(\overline{45}\bar x = \bar6\) dans ℤ/23ℤ :</b> \(45 = 23 + 22 \equiv 22 \equiv -1\). L'équation devient \(-x \equiv 6\), donc \(x \equiv -6 \equiv 17\). Vérif : \(45 \times 17 = 765 = 33 \times 23 + 6\) ✔.</li>
+      <li><b>2) Les inversibles de ℤ/10ℤ</b> sont les \(\bar x\) avec \(x \wedge 10 = 1\) : \(\{\bar1, \bar3, \bar7, \bar9\}\). Inverses : \(1 \times 1 = 1\) ; \(3 \times 7 = 21 \equiv 1\) ; \(9 \times 9 = 81 \equiv 1\).</li>
+    </ol>
+    <p class="res">\(\{\bar3, \bar8\}\) ; aucune solution ; \(\overline{17}\) ; \(\mathcal I(\mathbb Z/10\mathbb Z) = \{\bar1, \bar3, \bar7, \bar9\}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Après simplification par \(d = 2\), on trouve \(x\) modulo 5 ; revenir modulo 10 donne deux classes (3 et 8), car deux nombres de 0 à 9 ont le même reste modulo 5.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Ne donner que \(\bar3\) et oublier \(\bar8\).</li><li>Chercher une solution à \(6x \equiv 3\ [10]\) (6x est pair).</li><li>Oublier que \(45 \equiv -1\ [23]\), ce qui donne la solution immédiatement.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Équation modulaire : \(d = a \wedge n\) ⟶ existence ⟶ simplification ⟶ inverse ⟶ retour au modulo initial (\(d\) solutions).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(45 \times 17 = 765 = 33 \times 23 + 6\) ✔ ; \(3 \times 7 = 21 \equiv 1\ [10]\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Résoudre \(\bar4\bar x = \bar6\) et \(\bar4\bar x = \bar5\) dans \(\Z/10\Z\) ; inversibles de \(\Z/12\Z\). <i>Réponses :</i> \(2x \equiv 3\ [5]\), \(x \equiv 4\ [5]\) : \(\bar4\), \(\bar9\) ; aucune solution (2 ne divise pas 5) ; \(\{\bar1, \bar5, \bar7, \overline{11}\}\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge nombres-premiers-et-diviseurs" data-niveau="6">
+  <summary><span class="tag">DE 25-26 · Ex. IV ♦</span>Divisibilité par 9 et reste d'une grosse puissance (3 pts)</summary>
+  <div class="enonce"><p>On considère \(a = 4532166\) et \(b = 23! - 12! + 9!\).</p><ol><li>Montrer que \(a\) et \(b\) sont divisibles par 9.</li><li>Calculer le reste de la division de \(289^a + (b + 2)^{11}\) par 9.</li></ol></div>
+  <div class="indices" hidden>
+    <p>\(n\) est divisible par 9 ⇔ la somme de ses chiffres l'est. Modulo 9, on peut remplacer chaque nombre par son reste.</p>
+    <p>\(n \equiv\) (somme de ses chiffres) \([9]\). \(k!\) contient tous les entiers de 1 à \(k\) comme facteurs. Si \(a^k \equiv 1\ [n]\), alors \(a^{kq + r} \equiv a^r\).</p>
+    <p>1) Additionner les chiffres de \(a\) ; pour \(b\), regarder chaque factorielle. 2) Réduire 289 et \(b + 2\) modulo 9, puis chercher le cycle des puissances de 2.</p>
+    <p>\(289 \equiv 2 + 8 + 9 = 19 \equiv 1\ [9]\) et \(b + 2 \equiv 2\ [9]\). Calcule \(2^1, 2^2, \dots\) modulo 9 jusqu'à retomber sur 1.</p>
+    <p>\(2^6 = 64 = 7 \times 9 + 1 \equiv 1\) et \(11 = 6 + 5\), donc \(2^{11} \equiv 2^5 = 32 \equiv 5\). Total : \(1 + 5\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer que deux entiers sont divisibles par 9, puis trouver le reste de \(289^a + (b + 2)^{11}\) par 9.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Somme des chiffres pour \(a\) ; les factorielles \(\ge 9!\) contiennent le facteur 9 ; puis réduire chaque base modulo 9 et chercher le cycle des puissances de 2.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(n\) divisible par 9 ⟺ somme des chiffres divisible par 9 ; \(9 \mid k!\) pour \(k \ge 9\) (et même dès \(k \ge 6\)) ; \(2^6 \equiv 1\ [9]\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1) a :</b> \(4 + 5 + 3 + 2 + 1 + 6 + 6 = 27\), divisible par 9, donc \(a\) est divisible par 9.</li>
+      <li><b>b :</b> \(9! = 1 \times 2 \times \dots \times 9\) contient le facteur 9 ; \(12!\) et \(23!\) aussi (ils contiennent \(9!\)). Les trois termes sont divisibles par 9, donc \(b\) aussi.</li>
+      <li><b>2) Le premier terme :</b> \(289 = 32 \times 9 + 1\), donc \(289 \equiv 1\ [9]\) et \(289^a \equiv 1^a = 1\).</li>
+      <li><b>Le second terme :</b> \(b \equiv 0\), donc \(b + 2 \equiv 2\) et \((b + 2)^{11} \equiv 2^{11}\). Puissances de 2 modulo 9 : \(2, 4, 8, 16 \equiv 7, 14 \equiv 5, 10 \equiv 1\) : cycle de 6. \(11 = 6 + 5\), donc \(2^{11} \equiv 2^5 \equiv 5\).</li>
+      <li><b>Total :</b> \(1 + 5 = 6\).</li>
+    </ol>
+    <p class="res">Le reste est <strong>6</strong>.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Grâce à a), \(b \equiv 0\), donc \(b + 2 \equiv 2\) : la grosse expression ne dépend plus que de petites puissances.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(23!\) au lieu d'utiliser qu'il est multiple de 9.</li><li>Oublier que \(289 \equiv 1\) rend la première puissance égale à 1 quelle que soit \(a\).</li><li>Se tromper de cycle : les puissances de 2 modulo 9 ont un cycle de longueur 6.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Reste d'une somme de puissances : réduire chaque base, cycle de chaque puissance, additionner les restes.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(2^{11} = 2048 = 227 \times 9 + 5\) ✔ ; total \(1 + 5 = 6\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(a = 123453\) : divisible par 9 ? Reste de \(82^a + (9! + 4)^7\) par 9. <i>Réponses :</i> somme 18, oui ; \(82 \equiv 1\), \(9! + 4 \equiv 4\), \(4^3 \equiv 1\), \(4^7 \equiv 4\) : reste \(1 + 4 = 5\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="les-congruences-calculer-sur-une-horloge" data-niveau="6">
+  <summary><span class="tag">DE 25-26 · Ex. V ♦</span>Équations du second degré dans ℤ/11ℤ (2 pts)</summary>
+  <div class="enonce"><p>Résoudre, si possible, dans ℤ/11ℤ : \(\bar x^2 - \bar8\bar x + \overline{59} = \bar0\) ; \(\bar x^2 - \bar3\bar x + \overline{104} = \bar0\) ; \(\bar x^2 + \overline{234}\bar x + \overline{270} = \bar0\).</p></div>
+  <div class="indices" hidden>
+    <p>Dans ℤ/pℤ avec \(p\) premier, tout nombre non nul a un inverse : la méthode du discriminant marche, avec tous les calculs modulo \(p\).</p>
+    <p>\(x = \frac{-b \pm \delta}{2a}\) où \(\delta^2 \equiv \Delta\). Diviser par 2 modulo 11 = multiplier par 6 (\(2 \times 6 = 12 \equiv 1\)). Carrés modulo 11 : \(\{0, 1, 3, 4, 5, 9\}\).</p>
+    <p>Réduire les coefficients modulo 11, calculer \(\Delta\) modulo 11, chercher \(\delta\) dans la liste des carrés. \(\Delta \equiv 0\) : racine double. \(\Delta\) pas un carré : pas de solution.</p>
+    <p>1re équation : \(59 \equiv 4\), \(\Delta = 64 - 16 = 48 \equiv 4 = 2^2\).</p>
+    <p>\(x = (8 \pm 2) \times 6\) : \(10 \times 6 = 60 \equiv 5\) et \(6 \times 6 = 36 \equiv 3\). 3e équation : \(234 \equiv 3\), \(270 \equiv 6\), \(\Delta \equiv 7\), pas dans la liste des carrés.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois équations du second degré dans \(\Z/11\Z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Réduire les coefficients modulo 11, calculer \(\Delta\), regarder si c'est un carré modulo 11 (liste des carrés), puis appliquer la formule avec l'inverse de 2 (c'est 6).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">11 premier : tout élément non nul est inversible ; carrés modulo 11 : \(\{0, 1, 3, 4, 5, 9\}\) ; \(x = \frac{-b \pm \delta}{2}\) avec \(\delta^2 = \Delta\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Pourquoi on peut utiliser \(\Delta\) :</b> 11 est premier, donc 2 a un inverse modulo 11 (c'est 6). Carrés modulo 11 : \(0^2 = 0\), \(1\), \(4\), \(9\), \(16 \equiv 5\), \(25 \equiv 3\) (6 à 10 redonnent les mêmes) : \(\{0, 1, 3, 4, 5, 9\}\).</li>
+      <li><b>1re équation :</b> \(59 = 55 + 4 \equiv 4\) : \(x^2 - 8x + 4\). \(\Delta = 64 - 16 = 48 \equiv 4\), et \(4 = 2^2\). \(x = \frac{8 \pm 2}{2}\) : \(\frac{10}{2} = 5\) et \(\frac62 = 3\). Vérif : \(9 - 24 + 59 = 44 \equiv 0\) ✔ ; \(25 - 40 + 59 = 44 \equiv 0\) ✔.</li>
+      <li><b>2e équation :</b> \(104 = 99 + 5 \equiv 5\) : \(x^2 - 3x + 5\). \(\Delta = 9 - 20 = -11 \equiv 0\) : racine double \(x = \frac32 = 3 \times 6 = 18 \equiv 7\). Vérif : \(49 - 21 + 104 = 132 = 12 \times 11\) ✔.</li>
+      <li><b>3e équation :</b> \(234 = 21 \times 11 + 3 \equiv 3\) et \(270 = 24 \times 11 + 6 \equiv 6\) : \(x^2 + 3x + 6\). \(\Delta = 9 - 24 = -15 \equiv 7\). 7 n'est pas un carré modulo 11 : <b>aucune solution</b> (en testant \(x = 0, \dots, 10\), aucun ne marche).</li>
+    </ol>
+    <p class="res">\(\{\bar3, \bar5\}\) ; \(\{\bar7\}\) (racine double) ; aucune solution.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La formule du discriminant vient seulement de la mise sous forme canonique, qui n'utilise que des additions et la division par 2 : elle marche donc dans \(\Z/p\Z\) dès que 2 est inversible.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Ne pas réduire 59, 104, 234, 270 modulo 11 avant de calculer.</li><li>Croire que \(\Delta = 7\) a une racine carrée modulo 11.</li><li>Remplacer \(\frac32\) par 1,5 au lieu de \(3 \times 6\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Second degré dans \(\Z/p\Z\) (\(p\) premier impair) : \(\Delta\), test dans la liste des carrés, formule avec \(2^{-1}\) ; vérifier en remplaçant.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(x = 7\) : \(49 - 21 + 104 = 132 = 12 \times 11\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Dans \(\Z/7\Z\), résoudre \(x^2 - 5x + 6 = 0\) et \(x^2 + 1 = 0\). <i>Réponses :</i> \((x - 2)(x - 3)\) : \(\{\bar2, \bar3\}\) ; carrés modulo 7 : \(\{0, 1, 2, 4\}\), \(-1 \equiv 6\) n'en fait pas partie : aucune solution.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'algèbre du 11/12/2023, 1 h 50, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="euclide-et-bezout-resoudre-ax-by-c" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Q3 ♦</span>Euclide étendu : \(195x + 102y = 12\)</summary>
+  <div class="enonce"><p>Avec l'algorithme d'Euclide étendu, trouver une solution dans \(\Z^2\) de \(195x + 102y = 12\).</p></div>
+  <div class="indices" hidden>
+    <p>Tableau d'Euclide étendu : colonnes \(r_k\), \(q_k\), \(x_k\), \(y_k\). Ligne 0 : \((195, 1, 0)\) ; ligne 1 : \((102, 0, 1)\).</p>
+    <p>\(q_k\) = quotient de \(r_{k-1}\) par \(r_k\) ; la ligne \(k + 1\) = ligne \(k - 1\) − \(q_k\) × ligne \(k\), pour \(r\), \(x\) et \(y\).</p>
+    <p>Sur chaque ligne, \(r_k = 195\,x_k + 102\,y_k\) : on peut vérifier chaque ligne au fur et à mesure.</p>
+    <p>On s'arrête au reste 0 : le dernier reste non nul est le PGCD \(d\). L'équation a des solutions si \(d\) divise 12.</p>
+    <p>La ligne de \(d\) donne \(195x + 102y = d\) : on multiplie \((x, y)\) par \(\frac{12}d\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trouver une solution entière de \(195x + 102y = 12\) avec l'algorithme d'Euclide étendu.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Divisions successives pour le PGCD (3, qui divise 12), tableau \(r_k, q_k, x_k, y_k\) où chaque ligne = ligne \(k - 1\) − \(q_k\) × ligne \(k\), puis multiplier la ligne du PGCD par \(\frac{12}{3} = 4\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Bézout : \(ax + by = d\) a des solutions entières ⟺ \(a \wedge b\) divise \(d\) ; dans le tableau, chaque ligne vérifie \(r_k = ax_k + by_k\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Divisions successives.</b> \(195 = 1 \times 102 + 93\) ; \(102 = 1 \times 93 + 9\) ; \(93 = 10 \times 9 + 3\) ; \(9 = 3 \times 3 + 0\). PGCD = 3, qui divise 12 ✔ : il y a des solutions.</li>
+      <li><b>Le tableau</b> (ligne suivante = ligne \(k - 1\) − \(q_k\) × ligne \(k\)) :<div class="tableau"><table><tr><th>k</th><th>\(r_k\)</th><th>\(q_k\)</th><th>\(x_k\)</th><th>\(y_k\)</th></tr><tr><td>0</td><td>195</td><td></td><td>1</td><td>0</td></tr><tr><td>1</td><td>102</td><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>93</td><td>1</td><td>1</td><td>-1</td></tr><tr><td>3</td><td>9</td><td>10</td><td>-1</td><td>2</td></tr><tr><td>4</td><td>3</td><td>3</td><td>11</td><td>-21</td></tr><tr><td>5</td><td>0</td><td></td><td></td><td></td></tr></table></div></li>
+      <li><b>Calcul des lignes.</b> Ligne 2 = ligne 0 − 1 × ligne 1 : \((195 - 102,\ 1 - 0,\ 0 - 1) = (93, 1, -1)\). Ligne 3 = ligne 1 − 1 × ligne 2 : \((9, -1, 2)\). Ligne 4 = ligne 2 − 10 × ligne 3 : \((93 - 90,\ 1 + 10,\ -1 - 20) = (3, 11, -21)\).</li>
+      <li><b>Vérification de la ligne 4.</b> \(195 \times 11 + 102 \times (-21) = 2145 - 2142 = 3\) ✔.</li>
+      <li><b>Multiplier par 4</b> (car \(12 = 4 \times 3\)) : \(195 \times 44 + 102 \times (-84) = 12\). Vérif : \(8580 - 8568 = 12\) ✔.</li>
+      <li><b>Bonus : toutes les solutions.</b> En divisant par 3 : \(65x + 34y = 4\), avec 65 et 34 premiers entre eux. \(x = 44 + 34k\), \(y = -84 - 65k\), \(k \in \Z\).</li>
+    </ol>
+    <p class="res">Une solution : \((x, y) = (44, -84)\). Toutes : \((44 + 34k,\ -84 - 65k)\), \(k \in \Z\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les lignes de départ \((a, 1, 0)\) et \((b, 0, 1)\) vérifient \(r = ax + by\) ; une combinaison de deux lignes le vérifie encore, jusqu'à la ligne du PGCD.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de vérifier que le PGCD divise 12.</li><li>Se tromper de signe dans la soustraction des lignes.</li><li>Donner \((11, -21)\) sans multiplier par 4.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Euclide étendu : tableau \(r_k, q_k, x_k, y_k\), ligne suivante = ligne \(k - 1\) − \(q_k\) × ligne \(k\) ; vérifier la ligne du PGCD, puis multiplier.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(195 \times 44 - 102 \times 84 = 8580 - 8568 = 12\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Trouver une solution de \(84x + 30y = 12\). <i>Réponse :</i> lignes \((r, x, y)\) : \((84, 1, 0)\), \((30, 0, 1)\) ; \(q_1 = 2\) : \((24, 1, -2)\) ; \(q_2 = 1\) : \((6, -1, 3)\) ; \(84 \times (-1) + 30 \times 3 = 6\), donc \((x, y) = (-2, 6)\) donne 12.</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="nombres-premiers-et-diviseurs les-congruences-calculer-sur-une-horloge" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Q4-Q5 ♦</span>Diviseurs communs de 864 et 3240 ; reste de \(900^{11122023}\) par 7</summary>
+  <div class="enonce"><p>Q4 — Soit \(a = 864\) et \(b = 3240\). Trouver le nombre de diviseurs positifs communs à \(a\) et \(b\).</p><p>Q5 — Trouver le reste de la division euclidienne de \(900^{11122023}\) par 7.</p></div>
+  <div class="indices" hidden>
+    <p>Q4 : les diviseurs communs de \(a\) et \(b\) sont exactement les diviseurs de \(\mathrm{PGCD}(a, b)\).</p>
+    <p>Q4 : décomposer en facteurs premiers ; le PGCD prend chaque premier avec le plus petit exposant. Si \(n = p^\alpha q^\beta\), il a \((\alpha + 1)(\beta + 1)\) diviseurs positifs.</p>
+    <p>Q5 : réduire d'abord la base modulo 7 (\(7 \times 128 = 896\)).</p>
+    <p>Q5 : chercher la plus petite puissance de la base qui vaut 1 modulo 7.</p>
+    <p>Q5 : si \(x^3 \equiv 1\), il suffit du reste de l'exposant modulo 3 (somme des chiffres pour la divisibilité par 3).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Compter les diviseurs positifs communs à 864 et 3240, puis trouver le reste de \(900^{11122023}\) par 7.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Q4 : décomposer, PGCD par les plus petits exposants, compter ses diviseurs. Q5 : \(900 \equiv 4\ [7]\), cycle de longueur 3, donc réduire l'exposant modulo 3 (somme des chiffres).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Diviseurs communs = diviseurs du PGCD ; nombre de diviseurs \(\prod(a_i + 1)\) ; \(n \bmod 3\) = somme des chiffres modulo 3.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Q4 — Décompositions.</b> \(864 = 2 \times 432 = 2^5 \times 27 = 2^5 \times 3^3\). \(3240 = 10 \times 324 = 2 \times 5 \times 2^2 \times 3^4 = 2^3 \times 3^4 \times 5\).</li>
+      <li><b>Q4 — PGCD.</b> Plus petits exposants : \(2^3 \times 3^3 = 8 \times 27 = 216\) (5 n'est pas dans 864).</li>
+      <li><b>Q4 — Compter.</b> Un diviseur de 216 s'écrit \(2^i 3^k\) avec \(0 \le i \le 3\) et \(0 \le k \le 3\) : \(4 \times 4 = 16\) diviseurs.</li>
+      <li><b>Q5 — Réduire la base.</b> \(900 = 7 \times 128 + 4\), donc \(900 \equiv 4 \pmod 7\).</li>
+      <li><b>Q5 — Cycle.</b> \(4^1 \equiv 4\), \(4^2 = 16 \equiv 2\), \(4^3 = 64 = 63 + 1 \equiv 1 \pmod 7\).</li>
+      <li><b>Q5 — L'exposant modulo 3.</b> Somme des chiffres de 11122023 : \(1 + 1 + 1 + 2 + 2 + 0 + 2 + 3 = 12\), divisible par 3. Donc \(11122023 = 3m\) et \(900^{11122023} \equiv (4^3)^m \equiv 1^m = 1 \pmod 7\).</li>
+    </ol>
+    <p class="res">Q4 : 16 diviseurs positifs communs (ceux de 216). Q5 : le reste est 1.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Comme \(4^3 \equiv 1\), seul le reste de l'exposant modulo 3 compte ; le critère de divisibilité par 3 le donne sans diviser un nombre à 8 chiffres.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Compter les diviseurs de 864 et de 3240 séparément.</li><li>Réduire l'exposant modulo 7 au lieu de modulo 3.</li><li>Garder le facteur 5 dans le PGCD.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Diviseurs communs ⟶ PGCD ⟶ \(\prod(a_i + 1)\) ; grosse puissance ⟶ cycle ⟶ exposant modulo la longueur du cycle.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(216 = 2^3 3^3\) a \(4 \times 4 = 16\) diviseurs ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Diviseurs communs à 72 et 120 ; reste de \(2^{2024}\) par 7. <i>Réponses :</i> \(72 \wedge 120 = 24 = 2^3 \times 3\) : 8 diviseurs ; \(2^3 \equiv 1\), \(2024 = 3 \times 674 + 2\) : \(2^2 = 4\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="nombres-premiers-et-diviseurs" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex3 ♦</span>\(n\) non premier ⇒ \(\frac{a^n - 1}{a - 1}\) non premier</summary>
+  <div class="enonce"><p>a) Soit \(x \in \R\) et \(p \in \N^*\). Prouver que \(X^p - x^p\) est divisible par \(X - x\).</p><p>b) Soit \((a, n) \in \N^2\) avec \(a \ge 2\) et \(n \ge 2\). Avec a), prouver : \(n\) n'est pas premier ⇒ \(\frac{a^n - 1}{a - 1}\) est un entier non premier.</p><p>c) La réciproque est-elle vraie ?</p></div>
+  <div class="indices" hidden>
+    <p>a) Un polynôme \(Q\) est divisible par \(X - x\) si et seulement si \(Q(x) = 0\). On peut aussi écrire l'identité \(X^p - x^p = (X - x)(X^{p-1} + xX^{p-2} + \dots + x^{p-1})\).</p>
+    <p>b) « \(n\) non premier » avec \(n \ge 2\) : \(n = pq\) avec \(2 \le p\) et \(2 \le q\).</p>
+    <p>b) \(a^n - 1 = (a^p)^q - 1^q\) : appliquer l'identité de a) avec \(q\) à la place de \(p\), puis évaluer en \(X = a^p\).</p>
+    <p>b) Un entier est non premier s'il est le produit de deux entiers tous les deux \(\ge 2\). \(\frac{a^p - 1}{a - 1} = 1 + a + \dots + a^{p-1}\) est un entier.</p>
+    <p>c) Pour réfuter une implication, un seul contre-exemple suffit : essayer \(n = 2\) (premier) avec de petites valeurs de \(a\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer que \(X - x\) divise \(X^p - x^p\), puis en déduire que si \(n\) n'est pas premier, \(\frac{a^n - 1}{a - 1}\) n'est pas premier ; étudier la réciproque.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Racine évidente \(x\) pour la divisibilité ; écrire \(n = pq\) et appliquer a) à \((a^p)^q - 1\) pour obtenir un produit de deux facteurs ≥ 2. Pour la réciproque, chercher un contre-exemple.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(P(x) = 0\) ⟺ \(X - x\) divise \(P\) ; \(X^q - 1 = (X - 1)(1 + X + \dots + X^{q-1})\) ; un entier est premier s'il n'a pas d'autre diviseur que 1 et lui-même.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(Q(X) = X^p - x^p\) vérifie \(Q(x) = x^p - x^p = 0\) : \(x\) est racine, donc \(X - x\) divise \(Q\). Explicitement : \(X^p - x^p = (X - x)(X^{p-1} + xX^{p-2} + \dots + x^{p-2}X + x^{p-1})\) (en développant, tout se télescope).</li>
+      <li><b>b) Entier.</b> Avec a) pour \(x = 1\) et l'exposant \(n\), évalué en \(X = a\) : \(a^n - 1 = (a - 1)(1 + a + \dots + a^{n-1})\). Donc \(N = \frac{a^n - 1}{a - 1} = 1 + a + \dots + a^{n-1}\) est un entier.</li>
+      <li><b>b) Écrire n.</b> \(n \ge 2\) non premier : \(n = pq\) avec \(p \ge 2\) et \(q \ge 2\).</li>
+      <li><b>b) Factoriser.</b> a) avec \(x = 1\) et l'exposant \(q\), évalué en \(X = a^p\) : \(a^n - 1 = (a^p)^q - 1 = (a^p - 1)\,S\) avec \(S = 1 + a^p + a^{2p} + \dots + a^{(q-1)p}\). En divisant par \(a - 1\) : \(N = \frac{a^p - 1}{a - 1} \times S\).</li>
+      <li><b>b) Les deux facteurs sont ≥ 2.</b> \(\frac{a^p - 1}{a - 1} = 1 + a + \dots + a^{p-1} \ge 1 + a \ge 3\) car \(p \ge 2\). \(S \ge 1 + a^p \ge 5\) car \(q \ge 2\). Donc \(N\) est un produit de deux entiers \(\ge 2\) : il n'est pas premier.</li>
+      <li><b>Exemple.</b> \(a = 2\), \(n = 4 = 2 \times 2\) : \(N = 15 = 3 \times 5\) ✔ (\(3 = 1 + 2\), \(5 = 1 + 4\)).</li>
+      <li><b>c) Réciproque :</b> « \(N\) non premier ⇒ \(n\) non premier ». Elle est fausse. Contre-exemple : \(a = 3\), \(n = 2\) : \(N = \frac{9 - 1}2 = 4\), non premier, alors que \(n = 2\) est premier. (Autre contre-exemple : \(a = 2\), \(n = 11\) : \(2^{11} - 1 = 2047 = 23 \times 89\).)</li>
+    </ol>
+    <p class="res">b) \(n = pq\) ⇒ \(\frac{a^n - 1}{a - 1} = (1 + a + \dots + a^{p-1})(1 + a^p + \dots + a^{(q-1)p})\), deux facteurs ≥ 2. c) Réciproque fausse : \(a = 3\), \(n = 2\) donne 4.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si \(n = pq\), alors \(a^n - 1 = (a^p)^q - 1\) est divisible par \(a^p - 1\) : on obtient un vrai diviseur, ni 1 ni le nombre lui-même.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de vérifier que les deux facteurs sont ≥ 2.</li><li>Croire que la réciproque est vraie sans chercher de contre-exemple.</li><li>Appliquer a) avec le mauvais exposant (\(q\) et \(X = a^p\)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Prouver « non premier » : écrire le nombre comme produit de deux entiers ≥ 2.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Exemple : \(n = 4\), \(a = 2\) : \(\frac{2^4 - 1}{1} = 15 = 3 \times 5\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer sans calcul que \(2^{15} - 1\) n'est pas premier. <i>Réponse :</i> \(2^{15} - 1 = (2^3)^5 - 1\) est divisible par \(2^3 - 1 = 7\) (et aussi par \(2^5 - 1 = 31\)) : \(32767 = 7 \times 4681\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : RAT 2023-2024 corrigé</h2>
+<p class="intro">Sujet du rattrapage (RAT) d'algèbre du 16/02/2024, 1 h, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="nombres-premiers-et-diviseurs euclide-et-bezout-resoudre-ax-by-c les-congruences-calculer-sur-une-horloge" data-niveau="6">
+  <summary><span class="tag">RAT 23-24 cours ♦</span>Questions de cours : premiers, PGCD, congruences, inverses</summary>
+  <div class="enonce"><p>a) Expliquer une méthode pour déterminer si un entier est premier, avec un exemple. b) Expliquer deux méthodes différentes pour trouver le PGCD de deux entiers, avec des exemples. c) \(x, y, n\) entiers naturels : définition de « \(x\) est congru à \(y\) modulo \(n\) ». d) Définition de « \(\bar y\) est l'inverse de \(\bar x\) dans \(\Z/n\Z\) ».</p></div>
+  <div class="indices" hidden>
+    <p>a) Si \(n\) n'est pas premier, \(n = pq\) avec \(p \le q\), donc \(p^2 \le n\) : un diviseur \(\le \sqrt n\) existe forcément.</p>
+    <p>a) Il suffit donc de tester les nombres premiers \(p \le \sqrt n\).</p>
+    <p>b) Méthode 1 : décomposer en facteurs premiers, garder les facteurs communs avec le plus petit exposant. Méthode 2 : l'algorithme d'Euclide, \(\mathrm{PGCD}(a, b) = \mathrm{PGCD}(b, r)\) où \(r\) est le reste de \(a\) par \(b\).</p>
+    <p>c) « Congru » = même reste dans la division par \(n\) = \(n\) divise la différence.</p>
+    <p>d) Inverse = ce qui donne 1 quand on multiplie, ici avec la multiplication des classes : \(\bar x \cdot \bar y = \overline{xy}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Questions de cours : tester la primalité, deux méthodes pour le PGCD, définitions de la congruence et de l'inverse dans \(\Z/n\Z\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Énoncer chaque méthode ou définition précisément, puis l'illustrer par un exemple chiffré court et vérifié.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Test jusqu'à \(\sqrt n\) ; PGCD par facteurs premiers ou par Euclide ; \(x \equiv y\ [n]\) ⟺ \(n \mid x - y\) ; \(\bar y\) inverse de \(\bar x\) ⟺ \(\bar x\bar y = \bar1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Méthode.</b> Pour \(n \ge 2\) : on teste la division de \(n\) par chaque nombre premier \(p\) avec \(p^2 \le n\). Aucun ne divise ⇒ \(n\) premier. Raison : si \(n = pq\) avec \(2 \le p \le q\), alors \(p^2 \le pq = n\).</li>
+      <li><b>a) Exemples.</b> 97 : \(\sqrt{97} &lt; 10\) ; 97 n'est divisible ni par 2, ni par 3 (somme 16), ni par 5, ni par 7 (\(97 = 7 \times 13 + 6\)) : 97 est premier. 91 : \(91 = 7 \times 13\), non premier.</li>
+      <li><b>b) Méthode 1 : facteurs premiers.</b> \(84 = 2^2 \times 3 \times 7\) et \(60 = 2^2 \times 3 \times 5\). Facteurs communs, plus petit exposant : \(2^2 \times 3 = 12\).</li>
+      <li><b>b) Méthode 2 : Euclide.</b> \(84 = 1 \times 60 + 24\) ; \(60 = 2 \times 24 + 12\) ; \(24 = 2 \times 12 + 0\). Le dernier reste non nul est 12. Pourquoi : un diviseur commun de \(a\) et \(b\) divise \(r = a - qb\), et inversement.</li>
+      <li><b>c)</b> \(x \equiv y \pmod n\) ⇔ \(n\) divise \(x - y\) ⇔ \(\exists k \in \Z,\ x - y = kn\). (Pour \(n \ge 1\), c'est équivalent à : \(x\) et \(y\) ont le même reste dans la division par \(n\).) Exemple : \(17 \equiv 2 \pmod 5\) car \(17 - 2 = 15 = 3 \times 5\).</li>
+      <li><b>d)</b> \(\bar y\) est l'inverse de \(\bar x\) dans \(\Z/n\Z\) ⇔ \(\bar x \cdot \bar y = \bar 1\) ⇔ \(xy \equiv 1 \pmod n\). Exemple : dans \(\Z/7\Z\), \(\bar 3 \cdot \bar 5 = \overline{15} = \bar 1\), donc \(\bar 5\) est l'inverse de \(\bar 3\). (\(\bar x\) a un inverse si et seulement si \(x \wedge n = 1\).)</li>
+    </ol>
+    <p class="res">a) Tester les premiers \(p \le \sqrt n\). b) Facteurs premiers ou Euclide : \(\mathrm{PGCD}(84, 60) = 12\). c) \(n \mid x - y\). d) \(xy \equiv 1 \pmod n\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Euclide marche parce que les diviseurs communs de \(a\) et \(b\) sont exactement ceux de \(b\) et \(r = a - qb\) : le PGCD ne change pas à chaque étape.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Tester la primalité en allant jusqu'à \(\frac n2\) (inutile) ou en oubliant certains premiers.</li><li>Définir la congruence par « même reste » sans préciser \(n \ge 1\).</li><li>Confondre inverse (\(\bar x\bar y = \bar1\)) et opposé (\(\bar x + \bar y = \bar0\)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Question de cours : définition exacte + exemple vérifié.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(84 \wedge 60 = 12\) par les deux méthodes ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">221 est-il premier ? \(126 \wedge 90\) ? Inverse de \(\bar4\) dans \(\Z/9\Z\) ? <i>Réponses :</i> non, \(221 = 13 \times 17\) ; \(126 = 2 \cdot 3^2 \cdot 7\), \(90 = 2 \cdot 3^2 \cdot 5\) : 18 (Euclide : \(126 = 90 + 36\), \(90 = 2 \times 36 + 18\), \(36 = 2 \times 18\)) ; \(4 \times 7 = 28 \equiv 1\) : \(\bar7\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>Diviseurs</h4><p>\(p^aq^b\) → (a + 1)(b + 1) diviseurs. PGCD : plus petits exposants.</p></div>
+  <div class="bloc methode"><h4>ax + by = c</h4><p>Tableau d'Euclide étendu \((r_k, q_k, x_k, y_k)\), départ \((a, 1, 0)\) et \((b, 0, 1)\), ligne suivante = ligne \(k-1\) − \(q_k\) × ligne \(k\). Possible ⟺ PGCD divise c.</p></div>
+  <div class="bloc astuce"><h4>Modulo</h4><p>Remplacer par le reste à tout moment. Puissances : trouver le cycle (ou Fermat).</p></div>
+  <div class="bloc methode"><h4>ax ≡ b [n]</h4><p>Multiplier par l'inverse de a. PGCD d ≠ 1 : diviser par d, ou aucune solution.</p></div>
+  <div class="bloc piege"><h4>Piège</h4><p>On ne « divise » pas modulo n : on multiplie par l'inverse.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

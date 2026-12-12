@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 3 — Boucles et trace d'exécution</title>
+<meta name="description" content="Pour, Tant que, Répéter – Tant que, trace d'exécution — CM2 (partie 2) + TD3 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM2 (partie 2) + TD3 · version simple</p>
+  <h1>Boucles et trace d'exécution</h1>
+  <ul class="objectifs">
+    <li>Choisir la bonne boucle : <code>Pour</code>, <code>Tant que</code>, <code>Répéter – Tant que</code>.</li>
+    <li>Faire la trace d'exécution d'un algorithme avec boucles.</li>
+    <li>Trouver le rôle d'un algorithme en l'exécutant à la main.</li>
+    <li>Repérer une boucle infinie et la corriger.</li>
+    <li>Écrire les algorithmes classiques : somme, compteur, puissance, saisie contrôlée, nombre premier.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Les trois boucles</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une boucle, c'est <strong>répéter</strong> sans réécrire. <strong>Pour</strong> : « fais 10 pompes » (on sait combien de fois). <strong>Tant que</strong> : « tant qu'il y a de la vaisselle, lave une assiette » (on teste avant ; s'il n'y a rien, on ne fait rien). <strong>Répéter</strong> : « goûte la soupe, et recommence tant qu'elle n'est pas assez salée » (on fait au moins une fois).</p>
+</div>
+
+<p>Une boucle répète un bloc d'instructions. Un passage dans la boucle = une <strong>itération</strong>.</p>
+
+<div class="cote">
+<div class="bloc def">
+  <h4>Pour : nombre de tours connu</h4>
+<pre class="algo">Pour i ← debut À fin [Pas p] Faire
+    action(s)
+Fin Pour</pre>
+  <p>i commence à <code>debut</code>. Après chaque tour, i augmente de 1 (ou de p), puis on teste <code>i ≤ fin</code>. À la sortie, i vaut <strong>fin + 1</strong> (avec un pas de 1).</p>
+</div>
+<div class="bloc def">
+  <h4>Tant que : test AVANT</h4>
+<pre class="algo">initialisation
+Tant que (condition) Faire
+    action(s)
+    mise à jour
+Fin Tant que</pre>
+  <p>Peut faire <strong>0 tour</strong> si la condition est fausse dès le départ.</p>
+</div>
+</div>
+
+<div class="bloc def">
+  <h4>Répéter – Tant que : test APRÈS</h4>
+<pre class="algo">Répéter
+    action(s)
+Tant que (condition)</pre>
+  <p>Fait <strong>toujours au moins 1 tour</strong>. Idéale pour <strong>contrôler une saisie</strong> : on demande, puis on redemande tant que la valeur est invalide.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Choisir sa boucle</h4>
+  <ul>
+    <li>Je sais combien de fois je répète (n valeurs, de 1 à 100…) → <strong>Pour</strong>.</li>
+    <li>Je répète jusqu'à un événement (valeur trouvée, 0 saisi…) → <strong>Tant que</strong>.</li>
+    <li>Je dois faire l'action au moins une fois (saisie à vérifier, menu) → <strong>Répéter – Tant que</strong>.</li>
+  </ul>
+</div>
+
+<div class="bloc piege">
+  <h4>Boucle infinie</h4>
+  <p>Dans un <code>Tant que</code> ou un <code>Répéter</code>, il faut qu'une instruction de la boucle <strong>modifie la variable de la condition</strong>, et dans le bon sens, sinon la condition reste vraie pour toujours.</p>
+</div>
+
+<div class="exemple">
+  <h4>Somme 1 + 2 + … + 100 avec les trois boucles</h4>
+  <div class="enonce"><p>Écrire le calcul de la somme des 100 premiers entiers avec <code>Pour</code>, puis avec <code>Tant que</code>.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Accumulateur :</b> une variable <code>sum</code> initialisée à <strong>0</strong> (élément neutre de +), à laquelle on ajoute chaque entier.</li>
+      <li><b>Avec Pour :</b> le compteur avance tout seul.</li>
+      <li><b>Avec Tant que :</b> il faut initialiser <code>cpt ← 1</code> avant, et écrire <code>cpt ← cpt + 1</code> dans la boucle.</li>
+    </ol>
+<div class="cote">
+<pre class="algo">sum ← 0
+Pour cpt ← 1 À 100 Faire
+    sum ← sum + cpt
+Fin Pour
+Ecrire("Somme : ", sum)</pre>
+<pre class="algo">sum ← 0
+cpt ← 1
+Tant que (cpt ≤ 100) Faire
+    sum ← sum + cpt
+    cpt ← cpt + 1
+Fin Tant que
+Ecrire("Somme : ", sum)</pre>
+</div>
+    <p class="res">Les deux affichent 5050 (= 100 × 101 / 2).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>La trace d'exécution</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Faire une trace, c'est <strong>jouer l'ordinateur</strong> avec un crayon : on exécute les lignes une par une et on note dans un tableau la valeur de chaque variable après chaque ligne. C'est le meilleur moyen de trouver une erreur.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode</h4>
+  <ol>
+    <li>Numéroter les lignes de l'algorithme.</li>
+    <li>Faire un tableau : une colonne <strong>Ligne</strong>, une colonne par <strong>variable</strong>, une colonne <strong>Sortie</strong>.</li>
+    <li>Ligne « init » : les variables déclarées valent <strong>?</strong> ; les entrées ont leur valeur donnée.</li>
+    <li>Exécuter les lignes <strong>une par une</strong>, dans l'ordre réel (on remonte en haut de la boucle à chaque tour), en notant la nouvelle valeur de ce qui change.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Trace avec une boucle Tant que</h4>
+  <div class="enonce">
+<pre class="algo">Entrée : n : entier   (* ici n = 253 *)
+Variables :
+    s : entier
+Début
+1:  s ← 0
+2:  Tant que (n &gt; 0) Faire
+3:      s ← s + n % 10
+4:      n ← n / 10
+5:  Fin Tant que
+6:  Ecrire(s)
+Fin</pre>
+    <p>Faire la trace et dire ce que fait l'algorithme.</p>
+  </div>
+  <div class="correction">
+    <div class="tableau"><table class="centre">
+      <tr><th>Ligne</th><th>n</th><th>s</th><th>Test n &gt; 0</th><th>Sortie</th></tr>
+      <tr><td>init</td><td>253</td><td>?</td><td></td><td></td></tr>
+      <tr><td>1</td><td></td><td>0</td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td>Vrai</td><td></td></tr>
+      <tr><td>3</td><td></td><td>0 + 3 = 3</td><td></td><td></td></tr>
+      <tr><td>4</td><td>25</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td>Vrai</td><td></td></tr>
+      <tr><td>3</td><td></td><td>3 + 5 = 8</td><td></td><td></td></tr>
+      <tr><td>4</td><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td>Vrai</td><td></td></tr>
+      <tr><td>3</td><td></td><td>8 + 2 = 10</td><td></td><td></td></tr>
+      <tr><td>4</td><td>0</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td>Faux → sortie</td><td></td></tr>
+      <tr><td>6</td><td></td><td></td><td></td><td>10</td></tr>
+    </table></div>
+    <p><code>n % 10</code> donne le dernier chiffre, <code>n / 10</code> l'enlève.</p>
+    <p class="res">L'algorithme affiche la somme des chiffres de n : 2 + 5 + 3 = 10.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les schémas classiques</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Quelques « briques » reviennent tout le temps : un <strong>compteur</strong> (combien de fois ?), un <strong>accumulateur</strong> (le total d'un ticket de caisse : on part de 0 et on ajoute chaque prix), un <strong>drapeau</strong> (un booléen « trouvé ? » qu'on lève dès qu'on a trouvé).</p>
+</div>
+
+<div class="cote">
+<div class="bloc methode"><h4>Compteur</h4>
+<pre class="algo">cpt ← 0
+... chaque fois que ça arrive :
+    cpt ← cpt + 1</pre></div>
+<div class="bloc methode"><h4>Accumulateur (somme / produit)</h4>
+<pre class="algo">s ← 0          p ← 1
+s ← s + x      p ← p * x</pre></div>
+<div class="bloc methode"><h4>Saisie contrôlée</h4>
+<pre class="algo">Répéter
+    Ecrire("Entrez n (1 à 4) : ")
+    Lire(n)
+Tant que (n &lt; 1 OU n &gt; 4)</pre></div>
+<div class="bloc methode"><h4>Recherche avec drapeau</h4>
+<pre class="algo">trouve ← Faux
+Tant que (NON trouve ET ...) Faire
+    Si (...) alors
+        trouve ← Vrai
+    Fin Si
+Fin Tant que</pre></div>
+</div>
+<p>La condition d'une saisie contrôlée est le <strong>contraire</strong> de « la valeur est bonne » : bonne si <code>1 ≤ n ET n ≤ 4</code> → on reboucle si <code>n &lt; 1 OU n &gt; 4</code> (le ET devient OU, ≤ devient &gt;).</p>
+</section>
+
+<section>
+<h2>Exercices du TD3 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Traces de ALGO1 à ALGO6</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* ALGO1 *)
+1: Pour count ← 1 à 10 [Pas 2] Faire
+2:     Ecrire(count, "\NL")
+3: Fin Pour</pre>
+<pre class="algo">(* ALGO2 *)
+1: count ← 4
+2: Tant que (count ≤ 4) Faire
+3:     Ecrire(count, "\NL")
+4:     count ← count + 1
+5: Fin Tant que</pre>
+<pre class="algo">(* ALGO3 : car est un entier ! *)
+(* saisies : c, Z, r, h, A, a, b, G *)
+2: Pour i ← 1 à 4 Faire
+3:     Ecrire("Entrez un caractère: ")
+4:     Lire(c)
+5:     car ← c
+6:     Ecrire("La valeur saisie est : ", car, "\NL")
+7: Fin Pour</pre>
+<pre class="algo">(* ALGO4 *)
+1: count ← 4
+2: Répéter
+3:     Ecrire(count, "\NL")
+4:     count ← count + 1
+5: Tant que (count ≤ 4)</pre>
+<pre class="algo">(* ALGO5 *)
+1: Pour count ← 1 à 5 Faire
+2:     Ecrire("Hello \NL")
+3: Fin Pour
+4: Ecrire(count)</pre>
+<pre class="algo">(* ALGO6 : même chose, mais Lire est APRÈS la boucle *)
+2: Pour i ← 1 à 4 Faire
+3:     Ecrire("Entrez un caractère: ")
+4: Fin Pour
+5: Lire(c)
+6: car ← c
+7: Ecrire("La valeur saisie est : ", car, "\NL")</pre>
+</div>
+  </div>
+  <div class="correction">
+    <p><strong>ALGO1</strong> : count prend 1, 3, 5, 7, 9 (pas de 2). Ensuite count = 11 &gt; 10 → arrêt.</p>
+    <div class="tableau"><table class="centre">
+      <tr><th>Ligne</th><th>1</th><th>2</th><th>1</th><th>2</th><th>1</th><th>2</th><th>1</th><th>2</th><th>1</th><th>2</th><th>1</th></tr>
+      <tr><th>count</th><td>1</td><td></td><td>3</td><td></td><td>5</td><td></td><td>7</td><td></td><td>9</td><td></td><td>11 (stop)</td></tr>
+      <tr><th>Sortie</th><td></td><td>1</td><td></td><td>3</td><td></td><td>5</td><td></td><td>7</td><td></td><td>9</td><td></td></tr>
+    </table></div>
+    <p><strong>ALGO2</strong> : count = 4 ; 4 ≤ 4 vrai → affiche 4 ; count = 5 ; 5 ≤ 4 faux → fin. <strong>Sortie : 4.</strong></p>
+    <p><strong>ALGO3</strong> : 4 tours, on lit c, Z, r, h. Comme <code>car</code> est un <strong>entier</strong>, <code>car ← c</code> range le <strong>code ASCII</strong>.</p>
+<pre>Entrez un caractère: La valeur saisie est : 99
+Entrez un caractère: La valeur saisie est : 90
+Entrez un caractère: La valeur saisie est : 114
+Entrez un caractère: La valeur saisie est : 104</pre>
+    <p><strong>ALGO4</strong> : on entre dans la boucle sans tester → affiche 4 ; count = 5 ; test 5 ≤ 4 faux → fin. <strong>Sortie : 4.</strong> Même résultat que ALGO2 ici ; la différence apparaîtrait avec count ← 5 au départ : ALGO2 n'afficherait rien, ALGO4 afficherait 5.</p>
+    <p><strong>ALGO5</strong> : « Hello » 5 fois, puis la boucle s'arrête quand count = 6. <strong>Sortie : Hello ×5 puis 6.</strong></p>
+    <p><strong>ALGO6</strong> : la boucle n'affiche que le message (4 fois, sans retour à la ligne). Ensuite <strong>une seule</strong> lecture : 'c' → 99.</p>
+<pre>Entrez un caractère: Entrez un caractère: Entrez un caractère: Entrez un caractère: La valeur saisie est : 99</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>ALGO7 : rôle de l'algorithme</summary>
+  <div class="enonce">
+<pre class="algo">Entrée : a, b : entiers
+1: cpt ← 0
+2: Tant que (a ≥ b) Faire
+3:     a ← a − b
+4:     cpt ← cpt + 1
+5: Fin Tant que
+6: Ecrire("Le résultat de l'opération est : ", cpt, "\NL")</pre>
+    <p>Traces pour (a, b) = (4, 2), (3, 5), (13, 4). Rôle ? Que contient a à la fin ?</p>
+  </div>
+  <div class="correction">
+    <p>On note l'état <strong>au moment du test</strong> de la ligne 2, à chaque tour :</p>
+    <div class="cote">
+    <div class="tableau"><table class="centre">
+      <tr><th colspan="3">a = 4, b = 2</th></tr>
+      <tr><th>a</th><th>cpt</th><th>a ≥ b ?</th></tr>
+      <tr><td>4</td><td>0</td><td>Vrai</td></tr>
+      <tr><td>2</td><td>1</td><td>Vrai</td></tr>
+      <tr><td>0</td><td>2</td><td>Faux</td></tr>
+      <tr><td colspan="3">Sortie : 2</td></tr>
+    </table></div>
+    <div class="tableau"><table class="centre">
+      <tr><th colspan="3">a = 3, b = 5</th></tr>
+      <tr><th>a</th><th>cpt</th><th>a ≥ b ?</th></tr>
+      <tr><td>3</td><td>0</td><td>Faux</td></tr>
+      <tr><td colspan="3">Sortie : 0</td></tr>
+    </table></div>
+    <div class="tableau"><table class="centre">
+      <tr><th colspan="3">a = 13, b = 4</th></tr>
+      <tr><th>a</th><th>cpt</th><th>a ≥ b ?</th></tr>
+      <tr><td>13</td><td>0</td><td>Vrai</td></tr>
+      <tr><td>9</td><td>1</td><td>Vrai</td></tr>
+      <tr><td>5</td><td>2</td><td>Vrai</td></tr>
+      <tr><td>1</td><td>3</td><td>Faux</td></tr>
+      <tr><td colspan="3">Sortie : 3</td></tr>
+    </table></div>
+    </div>
+    <ol class="etapes">
+      <li><b>Observer :</b> 4 = 2 × <strong>2</strong> + 0 ; 3 = 5 × <strong>0</strong> + 3 ; 13 = 4 × <strong>3</strong> + 1. cpt compte combien de fois b « rentre » dans a.</li>
+      <li><b>Rôle :</b> ALGO7 calcule le <strong>quotient de la division entière</strong> de a par b (a / b), par soustractions successives.</li>
+      <li><b>À la fin, a contient le reste</b> de la division (a % b) : 0, 3 et 1.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>ALGO8 : le triangle d'étoiles</summary>
+  <div class="enonce">
+<pre class="algo">2: Lire(n)
+3: Pour i ← 1 à n Faire
+4:     Pour j ← 1 à i Faire
+5:         Ecrire("* ")
+6:     Fin Pour
+7:     Ecrire("\NL")
+8: Fin Pour</pre>
+    <p>Trace pour n = 3. Nombre d'étoiles pour n = 3, n = 5, et en général ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Boucles imbriquées :</b> pour chaque valeur de i, la boucle sur j fait <strong>i tours</strong>, donc affiche i étoiles, puis on va à la ligne.</li>
+      <li><b>Trace n = 3 :</b> i = 1 → j = 1 : 1 étoile ; i = 2 → j = 1, 2 : 2 étoiles ; i = 3 → j = 1, 2, 3 : 3 étoiles.</li>
+    </ol>
+<pre>*
+* *
+* * *</pre>
+    <ol class="etapes">
+      <li><b>Compter :</b> n = 3 → 1 + 2 + 3 = 6 étoiles ; n = 5 → 1 + 2 + 3 + 4 + 5 = 15 étoiles.</li>
+      <li><b>Généraliser :</b> 1 + 2 + … + n = \(\dfrac{n(n+1)}{2}\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Rôle de ALGO9 à ALGO12</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* ALGO9 *)
+i ← 2
+Tant que (i ≤ n) Faire
+    Si (n % i = 0) Alors
+        Ecrire(i, "\NL")
+    Fin Si
+    i ← i + 1
+Fin Tant que</pre>
+<pre class="algo">(* ALGO10 *)
+i ← 2
+trouve ← faux
+Tant que (i ≤ n) et (trouve = faux) Faire
+    Si (n % i = 0) Alors
+        trouve ← vrai
+        Ecrire(i, "\NL")
+    Fin Si
+    i ← i + 1
+Fin Tant que</pre>
+<pre class="algo">(* ALGO11 *)
+Répéter
+    Lire(n)
+Tant que (n ≤ 0 OU n &gt; 4)
+Ecrire("La valeur saisie est : ", n)</pre>
+<pre class="algo">(* ALGO12 *)
+s ← 1
+Pour i ← 2 à n − 1 Faire
+    Si (n % i = 0) Alors
+        s ← s + i
+    Fin Si
+Fin Pour
+Ecrire("s = ", s)</pre>
+</div>
+  </div>
+  <div class="correction">
+    <p>Méthode : essayer une petite valeur, puis généraliser.</p>
+    <ol class="etapes">
+      <li><b>ALGO9</b> (n = 12) : affiche 2, 3, 4, 6, 12. → Affiche <strong>tous les diviseurs de n supérieurs ou égaux à 2</strong> (n compris).</li>
+      <li><b>ALGO10</b> (n = 15) : i = 2 non, i = 3 oui → affiche 3, trouve = vrai, la boucle s'arrête. → Affiche le <strong>plus petit diviseur de n supérieur à 1</strong> (si n est premier, c'est n lui-même).</li>
+      <li><b>ALGO11</b> : redemande tant que n ≤ 0 ou n &gt; 4. → <strong>Saisie contrôlée</strong> : oblige l'utilisateur à entrer un entier entre 1 et 4, puis l'affiche.</li>
+      <li><b>ALGO12</b> (n = 6) : s = 1 + 2 + 3 = 6. → Calcule la <strong>somme des diviseurs stricts de n</strong> (1 compris, n exclu). Si s = n, le nombre est dit <em>parfait</em> (6, 28…).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5</span>Trouver et corriger les erreurs (ALGO13 à ALGO15)</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* ALGO13 *)
+count ← 1
+Tant que (count ≤ 10) Faire
+    Ecrire(count, "\NL")
+Fin Tant que</pre>
+<pre class="algo">(* ALGO14 *)
+i ← 9
+Tant que (i ≠ 0) Faire
+    Ecrire(i, "\NL")
+    i ← i − 2
+Fin Tant que</pre>
+<pre class="algo">(* ALGO15 *)
+i ← 0
+Répéter
+    i ← i − 1
+    Ecrire(i, "\NL")
+    i ← i + 1
+Tant que (i ≥ 0)</pre>
+</div>
+  </div>
+  <div class="correction">
+    <p>Les trois sont des <strong>boucles infinies</strong>. Pour chacune, on regarde comment évolue la variable de la condition.</p>
+    <ol class="etapes">
+      <li><b>ALGO13 :</b> count n'est jamais modifié → reste 1 → 1 ≤ 10 toujours vrai. <em>Correction :</em> ajouter <code>count ← count + 1</code> dans la boucle (affiche alors 1 à 10).</li>
+      <li><b>ALGO14 :</b> i vaut 9, 7, 5, 3, 1, −1, −3… : il saute 0, donc <code>i ≠ 0</code> reste vrai. <em>Correction :</em> <code>Tant que (i &gt; 0)</code> (affiche 9, 7, 5, 3, 1).</li>
+      <li><b>ALGO15 :</b> <code>i ← i − 1</code> puis <code>i ← i + 1</code> s'annulent : i revient toujours à 0, et 0 ≥ 0 est vrai. La boucle affiche −1 à l'infini. <em>Correction :</em> supprimer <code>i ← i + 1</code> (affiche −1 puis s'arrête), ou changer le sens de la mise à jour selon ce qu'on veut afficher.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Remplacer Pour par Tant que (ALGO16)</summary>
+  <div class="enonce">
+<pre class="algo">Lire(n)
+somme ← 0
+Pour i ← 1 à n Faire
+    Ecrire("Entrez une valeur: ")
+    Lire(x)
+    somme ← somme + x
+Fin Pour</pre>
+  </div>
+  <div class="correction">
+    <p>La boucle <code>Pour</code> fait 3 choses cachées : <strong>initialiser</strong> i, <strong>tester</strong> i ≤ n, <strong>incrémenter</strong> i. Avec <code>Tant que</code>, on les écrit à la main.</p>
+<pre class="algo">Ecrire("Entrez le nombre de valeurs: ")
+Lire(n)
+somme ← 0
+i ← 1                          (* 1. initialisation *)
+Tant que (i ≤ n) Faire         (* 2. test *)
+    Ecrire("Entrez une valeur: ")
+    Lire(x)
+    somme ← somme + x
+    i ← i + 1                  (* 3. incrémentation *)
+Fin Tant que
+Ecrire("La somme des ", n, " valeurs est : ", somme, "\NL")</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7</span>Compléter PUISSANCE (xⁿ)</summary>
+  <div class="enonce"><p>Lire x et n positifs (saisies contrôlées), puis calculer res = xⁿ avec une boucle Pour. Par convention x⁰ = 1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Saisies contrôlées :</b> on redemande tant que la valeur est négative → <code>Tant que (x &lt; 0)</code>.</li>
+      <li><b>Initialiser res à 1</b> (élément neutre de ×) : ainsi, si n = 0, la boucle ne tourne pas et res = 1 = x⁰.</li>
+      <li><b>Boucle de 1 à n</b> : on multiplie n fois par x.</li>
+    </ol>
+<pre class="algo">Algorithme PUISSANCE
+Variables :
+    x, n, i, res : entier
+Début
+    Répéter
+        Ecrire("Entrez un entier positif x: ")
+        Lire(x)
+    Tant que (x &lt; 0)
+    Répéter
+        Ecrire("Entrez un entier positif n: ")
+        Lire(n)
+    Tant que (n &lt; 0)
+    res ← 1
+    Pour i ← 1 à n Faire
+        res ← res * x
+    Fin Pour
+    Ecrire(x, " puissance ", n, " = ", res, "\NL")
+Fin</pre>
+    <p class="res">x = 5, n = 3 : res = 1 → 5 → 25 → 125. Affiche « 5 puissance 3 = 125 ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>Somme d'entiers jusqu'à la saisie de 0</summary>
+  <div class="enonce"><p>Saisies 5, 3, −2, 4, 0 → « La somme des entiers saisis est: 10 ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Nombre de saisies inconnu</b>, et il faut lire au moins une valeur → <strong>Répéter – Tant que</strong>.</li>
+      <li><b>Ajouter 0 ne change rien</b>, donc on peut ajouter x avant de tester.</li>
+    </ol>
+<pre class="algo">Algorithme somme_jusqu_a_zero
+Variables :
+    x, somme : entier
+Début
+    somme ← 0
+    Répéter
+        Ecrire("Entrez un entier (0 pour finir) : ")
+        Lire(x)
+        somme ← somme + x
+    Tant que (x ≠ 0)
+    Ecrire("La somme des entiers saisis est: ", somme, "\NL")
+Fin</pre>
+    <p class="res">somme : 0 → 5 → 8 → 6 → 10 → 10 (on lit 0, on s'arrête). Affiche 10.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Jeu de devinette (5 essais, puis illimité)</summary>
+  <div class="enonce"><p>Alice pense à un nombre entre 1 et 100. À chaque essai de Bob : « Plus », « Moins » ou trouvé. 1) 5 essais maximum : « Bravo » ou « Perdu ». 2) Essais illimités : « Bravo en k essais ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Deux raisons d'arrêter :</b> le nombre est trouvé, ou 5 essais ont été faits → <code>Tant que (trouve = Faux ET nb_essais &lt; 5)</code>.</li>
+      <li><b>Le sens des indices :</b> si l'essai est trop grand, Alice dit « Moins ».</li>
+      <li><b>Après la boucle</b>, on regarde pourquoi elle s'est arrêtée (trouve ?) pour afficher Bravo ou Perdu.</li>
+    </ol>
+<pre class="algo">Algorithme devinette_5_essais
+Variables :
+    secret, essai, nb_essais : entier
+    trouve : booléen
+Début
+    Lire(secret)                     (* Alice saisit son nombre *)
+    nb_essais ← 0
+    trouve ← Faux
+    Tant que (trouve = Faux ET nb_essais &lt; 5) Faire
+        Ecrire("Votre proposition : ")
+        Lire(essai)
+        nb_essais ← nb_essais + 1
+        Si (essai = secret) alors
+            trouve ← Vrai
+        Sinon
+            Si (essai &gt; secret) alors
+                Ecrire("Moins\NL")
+            Sinon
+                Ecrire("Plus\NL")
+            Fin Si
+        Fin Si
+    Fin Tant que
+    Si (trouve = Vrai) alors
+        Ecrire("Bravo\NL")
+    Sinon
+        Ecrire("Perdu\NL")
+    Fin Si
+Fin</pre>
+    <p>Version illimitée : plus besoin du compteur dans la condition ; on s'arrête quand l'essai est bon.</p>
+<pre class="algo">nb_essais ← 0
+Répéter
+    Ecrire("Votre proposition : ")
+    Lire(essai)
+    nb_essais ← nb_essais + 1
+    Si (essai &gt; secret) alors
+        Ecrire("Moins\NL")
+    Sinon
+        Si (essai &lt; secret) alors
+            Ecrire("Plus\NL")
+        Fin Si
+    Fin Si
+Tant que (essai ≠ secret)
+Ecrire("Bravo en ", nb_essais, " essais\NL")</pre>
+    <p class="res">secret = 42, essais 50, 30, 40, 42 → Moins, Plus, Plus, Bravo (en 4 essais).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10</span>Nombre premier, puis tous les premiers jusqu'à N</summary>
+  <div class="enonce"><p>1) Afficher « Premier » ou « Non premier ». 2) Afficher tous les premiers entre 1 et N (N = 10 → 2, 3, 5, 7).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Définition :</b> n est premier si n ≥ 2 et aucun i entre 2 et n − 1 ne divise n.</li>
+      <li><b>Recherche avec drapeau :</b> on suppose <code>premier ← Vrai</code> ; dès qu'on trouve un diviseur, on met Faux et on arrête.</li>
+    </ol>
+<pre class="algo">Algorithme est_premier
+Variables :
+    n, i : entier
+    premier : booléen
+Début
+    Ecrire("Entrez un entier : ")
+    Lire(n)
+    premier ← (n ≥ 2)                (* 0 et 1 ne sont pas premiers *)
+    i ← 2
+    Tant que (i &lt; n ET premier = Vrai) Faire
+        Si (n % i = 0) alors
+            premier ← Faux
+        Fin Si
+        i ← i + 1
+    Fin Tant que
+    Si (premier = Vrai) alors
+        Ecrire("Premier\NL")
+    Sinon
+        Ecrire("Non premier\NL")
+    Fin Si
+Fin</pre>
+    <p><strong>2)</strong> On met ce test dans une boucle <code>Pour n ← 2 à N</code>. Pour les virgules, on n'en écrit pas avant le premier nombre affiché.</p>
+<pre class="algo">Lire(N)
+deja_affiche ← Faux
+Pour n ← 2 à N Faire
+    premier ← Vrai
+    i ← 2
+    Tant que (i &lt; n ET premier = Vrai) Faire
+        Si (n % i = 0) alors
+            premier ← Faux
+        Fin Si
+        i ← i + 1
+    Fin Tant que
+    Si (premier = Vrai) alors
+        Si (deja_affiche = Vrai) alors
+            Ecrire(", ")
+        Fin Si
+        Ecrire(n)
+        deja_affiche ← Vrai
+    Fin Si
+Fin Pour</pre>
+    <p class="res">n = 7 : 2, 3, 4, 5, 6 ne divisent pas 7 → Premier. n = 10 : 2 divise 10 → Non premier. N = 10 → « 2, 3, 5, 7 ».</p>
+    <p>Amélioration : il suffit de tester les i tels que i × i ≤ n (si n = a × b, l'un des deux est ≤ √n).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Pour</h4><p>Nombre de tours connu. Le compteur avance tout seul. À la sortie : compteur = fin + pas.</p></div>
+  <div class="bloc def"><h4>Tant que</h4><p>Test avant : 0 tour possible. Ne pas oublier l'initialisation et la mise à jour.</p></div>
+  <div class="bloc def"><h4>Répéter – Tant que</h4><p>Test après : au moins 1 tour. Pour les saisies contrôlées.</p></div>
+  <div class="bloc methode"><h4>Trace</h4><p>Tableau Ligne / variables / Sortie ; « ? » pour les variables non initialisées ; une ligne par instruction exécutée.</p></div>
+  <div class="bloc prop"><h4>Classiques</h4><p>Somme (init 0), produit (init 1), compteur, drapeau booléen, quotient par soustractions, chiffres avec %10 et /10.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Variable de condition jamais modifiée ; test ≠ qui est « sauté » ; Lire placé hors de la boucle.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

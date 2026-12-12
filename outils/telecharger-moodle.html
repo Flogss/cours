@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Télécharger les nouveaux cours Moodle</title>
+<style>
+  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; color: #17171c; background: #f4f4f1; }
+  h1 { font-size: 1.6rem; letter-spacing: -.02em; margin: 0 0 8px; }
+  p { color: #55565f; }
+  button { font: inherit; font-weight: 600; padding: 12px 22px; border: 0; border-radius: 999px; background: #5b5bd6; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  ol { padding-left: 20px; }
+  li { margin: 8px 0; }
+  li.fait::marker { color: #138a52; }
+  li.fait a::after { content: "  ✓ lancé"; color: #138a52; font-weight: 600; }
+  a { color: #17171c; }
+  small { color: #8b8c95; }
+</style>
+</head>
+<body>
+<h1>Nouveaux cours Moodle (9 fichiers, environ 26 Mo)</h1>
+<p>À ouvrir <b>dans Safari</b>, où tu es connecté à Moodle. Un seul clic lance tous les téléchargements, l'un après l'autre ; ils arrivent dans Téléchargements. Si Safari demande d'autoriser plusieurs téléchargements, accepte une fois.</p>
+<p><button id="tout" type="button">Tout télécharger</button></p>
+<ol id="liste"></ol>
+<p><small>Si un fichier ne part pas, clique simplement sur son nom.</small></p>
+<script>
+  var F = [
+    ["Physique – Ondes : poly de cours", "https://moodle.myefrei.fr/pluginfile.php/715753/mod_resource/content/0/SP107_Ondes_v3_final.pdf", 2375],
+    ["Physique – Ondes : CM1", "https://moodle.myefrei.fr/pluginfile.php/713062/mod_resource/content/0/CM1%20ondes%20m%C3%A9caniques.pdf", 2247],
+    ["Physique – Ondes : CM2", "https://moodle.myefrei.fr/pluginfile.php/713063/mod_resource/content/0/CM2%20ondes%20m%C3%A9caniques.pdf", 2668],
+    ["Physique – Ondes : TD", "https://moodle.myefrei.fr/pluginfile.php/713061/mod_resource/content/0/TD%20Ondes%20m%C3%A9caniques_fran%C3%A7ais.pdf", 476],
+    ["Physique – Structure de la matière : CM3", "https://moodle.myefrei.fr/pluginfile.php/713060/mod_resource/content/0/CM3%20-%20Structure%20de%20le%20mati%C3%A8re.pdf", 1969],
+    ["Analyse – CM7", "https://moodle.myefrei.fr/pluginfile.php/712877/mod_resource/content/1/CM7_Analyse1_GR1.pdf", 5554],
+    ["Analyse – CM8", "https://moodle.myefrei.fr/pluginfile.php/713883/mod_resource/content/1/CM8_Analyse1_GR1.pdf", 3205],
+    ["Algèbre – CM6", "https://moodle.myefrei.fr/pluginfile.php/712922/mod_resource/content/1/CM6_AlgGen_GR1.pdf", 3551],
+    ["Algèbre – CM7", "https://moodle.myefrei.fr/pluginfile.php/714969/mod_resource/content/1/CM7_AlgGen_GR1.pdf", 4065]
+  ];
+  var ol = document.getElementById("liste");
+  var items = F.map(function (f) {
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = f[1] + "?forcedownload=1";
+    a.textContent = f[0];
+    li.appendChild(a);
+    li.appendChild(document.createTextNode(" "));
+    var s = document.createElement("small");
+    s.textContent = "(" + (f[2] / 1024).toFixed(1).replace(".", ",") + " Mo)";
+    li.appendChild(s);
+    a.addEventListener("click", function () { li.className = "fait"; });
+    ol.appendChild(li);
+    return li;
+  });
+  document.getElementById("tout").addEventListener("click", function () {
+    var b = this; b.disabled = true;
+    var i = 0;
+    (function suivant() {
+      if (i >= F.length) { b.textContent = "Terminé : vérifie Téléchargements"; return; }
+      items[i].className = "fait";
+      window.location.href = F[i][1] + "?forcedownload=1";
+      i++;
+      setTimeout(suivant, 2500);
+    })();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc + correction — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s5">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle d'algo · Séance 5 · vendredi 13 novembre · 2 h</p>
+  <h1>Examen blanc + correction</h1>
+  <ul class="objectifs"><li>Faire un examen blanc de 1 h 30 sur tout le cours.</li><li>Comprendre tes erreurs avec la grille de correction.</li><li>Avoir une méthode claire pour le contrôle de samedi.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes » et l'exemple, puis fais les exercices sur une feuille. Bloqué ? Ouvre l'indice (rappel de cours) avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s5-b1">
+<h2>Examen blanc (1 h 30)</h2>
+<p class="objectif-bloc">tenir 1 h 30 sur un sujet qui couvre tout le cours, comme samedi.</p>
+<ul><li>Copie, brouillon, cours fermé. Le chronomètre démarre au clic sur « Commencer » et continue si tu fermes la page.</li><li>Commence par l'exercice 1 (trace) : ce sont des points rapides. Pour chaque algorithme à écrire, teste-le à la main sur l'exemple de l'énoncé.</li></ul>
+<p class="info-examen"></p>
+</section>
+
+<section class="bloc-seance" data-bloc="s5-b2">
+<h2>Correction</h2>
+<p class="objectif-bloc">comprendre chaque point perdu.</p>
+<ol><li>Coche la grille de chaque question (sois honnête : la syntaxe compte), choisis les types d'erreur, enregistre le bilan.</li><li>Pour chaque erreur, relis la carte correspondante de la <a href="formules.html">fiche méthodes</a>.</li><li>Ouvre <a href="erreurs.html">Mes erreurs</a> et fais les mini-exercices proposés.</li></ol>
+</section>
+
+<section class="bloc-seance" data-bloc="s5-b3">
+<h2>Prêt pour samedi</h2>
+<p class="objectif-bloc">savoir comment t'y prendre pendant les 2 heures.</p>
+<div class="bloc methode"><h4>Samedi, pendant les 2 heures</h4><ol><li><b>5 min</b> : lis tout le sujet. Repère les traces, les QCM et les questions courtes : ce sont des points rapides, fais-les d'abord.</li><li><b>Pour écrire un algorithme ou une fonction</b> : ① écris ce qu'il reçoit et ce qu'il renvoie (le prototype) ; ② reconnais le schéma (somme, compteur, minimum, recherche, décalage, double boucle…) ; ③ déclare les variables ; ④ écris le code ; ⑤ teste-le à la main sur un petit exemple (mini-trace).</li><li><b>Relis</b> : chaque Si a son Fin Si, chaque Pour son Fin Pour ; indices de 1 à n ; initialisations (0 pour une somme, T[1] pour un minimum) ; guillemets dans Ecrire.</li><li><b>Bloqué</b> ? Écris quand même le prototype, les déclarations et la boucle : ça rapporte des points. Passe à la suite et reviens après.</li><li><b>Garde 10 minutes</b> à la fin pour relire.</li></ol></div><div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚙ À retenir</h3><ul><li><code>x ← expr</code> : calculer à droite, puis ranger. <code>/</code> quotient, <code>%</code> reste.</li><li>Pour (tours connus), Tant que (test avant, initialiser + mettre à jour), Répéter (au moins un tour).</li><li>Schémas : somme (0), produit (1), compteur, drapeau, min/max (depuis <code>T[1]</code>), chiffres (<code>% 10</code>, <code>/ 10</code>).</li><li>Tableau : 1 à n ; recherche avec Tant que + drapeau ; insérer (droite, depuis la fin) ; supprimer (gauche, depuis p).</li><li>Chaîne : lecture seule, <code>res ← res + …</code> ; majuscule <code>- 32</code> ; symétrique <code>s[L - i + 1]</code>.</li><li>Fonction (→ type, Retourner) ; procédure (rien) ; copié / modifié ; appel <code>v ← f(…)</code>.</li><li>Matrice : <code>M[i][j]</code>, deux boucles ; diagonale <code>M[i][i]</code> ; anti-diagonale <code>M[i][n - i + 1]</code>.</li></ul></div><div class="resume-col"><h3>⚠ Pièges à éviter</h3><ul><li>Boucle sans fin (Tant que sans mise à jour).</li><li>Indice 0 ou &gt; n ; <code>T[i + 1]</code> avec i = n.</li><li>Minimum initialisé à 0.</li><li>Fin Si / Fin Pour oubliés.</li><li>Lire / Ecrire dans une fonction qui calcule ; résultat d'appel non rangé.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> teste toujours ton algorithme à la main sur un petit exemple : c'est là qu'on voit les erreurs.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche méthodes complète</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

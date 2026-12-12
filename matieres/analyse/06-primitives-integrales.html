@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 5 — Primitives et intégrales</title>
+<meta name="description" content="Version simple : primitives, reconnaître u'f(u), fractions rationnelles, intégration par parties, changement de variable, parité, fonction intégrale — TD 5.1 à 5.4 (♦) corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Analyse 1 · SM101 · Chapitre 5 · version simple</p>
+  <h1>Primitives et intégrales</h1>
+  <ul class="objectifs">
+    <li>Trouver une primitive, c'est-à-dire « dériver à l'envers ».</li>
+    <li>Connaître 4 techniques : reconnaître une dérivée, fractions, parties, changement de variable.</li>
+    <li>Calculer une aire avec une intégrale.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Primitive : dériver à l'envers</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une primitive de f, c'est une fonction F dont la dérivée est f. On se demande : « qu'est-ce que j'ai dérivé pour obtenir ça ? »</p>
+  <p>Exemple : la dérivée de \(x^2\) est 2x, donc une primitive de 2x est \(x^2\). On ajoute « + C » car \(x^2 + 5\) marche aussi (la dérivée d'une constante est 0).</p>
+  <p><strong>Toujours vérifier en dérivant</strong> ton résultat : tu dois retomber sur f.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>f</th><th>F (primitive)</th><th>Exemple</th></tr>
+  <tr><td>\(x^n\)</td><td>\(\frac{x^{n+1}}{n+1}\)</td><td>\(x^3 \to \frac{x^4}{4}\)</td></tr>
+  <tr><td>\(\frac1x\)</td><td>\(\ln|x|\)</td><td></td></tr>
+  <tr><td>\(\frac{1}{\sqrt x}\)</td><td>\(2\sqrt x\)</td><td>\(\frac{3}{\sqrt x} \to 6\sqrt x\)</td></tr>
+  <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(e^{3x} \to \frac{e^{3x}}{3}\)</td></tr>
+  <tr><td>\(\cos x\) / \(\sin x\)</td><td>\(\sin x\) / \(-\cos x\)</td><td>\(\cos 2x \to \frac{\sin 2x}{2}\)</td></tr>
+  <tr><td>\(\frac{1}{1 + x^2}\)</td><td>\(\arctan x\)</td><td></td></tr>
+  <tr><td>\(\frac{1}{\cos^2 x}\)</td><td>\(\tan x\)</td><td></td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Primitive d'une somme</h4>
+  <div class="enonce"><p>Primitive de \(f(x) = 5x^3 + 7x^2 - 3x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Terme par terme :</b> \(5x^3 \to 5 \times \frac{x^4}{4}\) ; \(7x^2 \to 7 \times \frac{x^3}{3}\) ; \(3x \to 3 \times \frac{x^2}{2}\).</li>
+      <li><b>Assembler :</b> \(F(x) = \frac{5x^4}{4} + \frac{7x^3}{3} - \frac{3x^2}{2} + C\).</li>
+      <li><b>Vérifier :</b> dérivée de \(\frac{5x^4}{4}\) = \(5x^3\) ✔, etc.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Technique 1 : reconnaître une dérivée « u' × quelque chose de u »</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Quand on dérive \((x^2 + 1)^5\), on obtient \(5(x^2 + 1)^4 \times 2x\). Le « 2x » est la dérivée de ce qu'il y a dedans. Donc quand on voit un truc <strong>et sa dérivée à côté</strong>, c'est une composée dérivée : on sait revenir en arrière.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Je vois…</th><th>Primitive</th><th>Exemple</th></tr>
+  <tr><td>\(u' \times u^n\)</td><td>\(\frac{u^{n+1}}{n+1}\)</td><td>\(\frac{\ln x}{x} = \frac1x \times \ln x \to \frac{\ln^2 x}{2}\)</td></tr>
+  <tr><td>\(\frac{u'}{u}\)</td><td>\(\ln|u|\)</td><td>\(\frac{2x}{x^2 + 1} \to \ln(x^2 + 1)\)</td></tr>
+  <tr><td>\(u'e^u\)</td><td>\(e^u\)</td><td>\(2xe^{x^2} \to e^{x^2}\)</td></tr>
+  <tr><td>\(\frac{u'}{\sqrt u}\)</td><td>\(2\sqrt u\)</td><td>\(\frac{x}{\sqrt{x^2 + 1}} \to \sqrt{x^2 + 1}\)</td></tr>
+  <tr><td>\(\frac{u'}{1 + u^2}\)</td><td>\(\arctan u\)</td><td>\(\frac{e^x}{1 + e^{2x}} \to \arctan e^x\)</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Il manque un nombre : on le compense</h4>
+  <div class="enonce"><p>\(\int x(x^2 + 1)^{2023}\,\d x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Repérer u :</b> \(u = x^2 + 1\), sa dérivée est \(u' = 2x\).</li>
+      <li><b>Comparer :</b> on a x, pas 2x. Il manque un 2 : on écrit \(x = \frac12 \times 2x\).</li>
+      <li><b>Forme \(u'u^n\) :</b> \(\frac12 \times \frac{u^{2024}}{2024}\).</li>
+    </ol>
+    <p class="res">\(\dfrac{(x^2 + 1)^{2024}}{4048} + C\). Vérif en dérivant : \(\frac{2024 \times (x^2 + 1)^{2023} \times 2x}{4048} = x(x^2 + 1)^{2023}\) ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Technique 2 : les fractions (fractions rationnelles)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>On découpe une fraction compliquée en petites fractions simples, chacune donnant un ln. Comme \(\frac{1}{2} - \frac13 = \frac16\), mais à l'envers : on part de \(\frac16\) et on retrouve \(\frac12 - \frac13\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>La recette</h4>
+  <ol>
+    <li>Si le haut a un degré ≥ au bas : <strong>division</strong> d'abord (comme \(\frac{7}{2} = 3 + \frac12\)).</li>
+    <li>Factoriser le bas, puis écrire \(\frac{A}{x - a} + \frac{B}{x - b}\).</li>
+    <li>Pour trouver A : multiplier par (x − a) et remplacer x par a. Pareil pour B.</li>
+    <li>\(\frac{A}{x - a} \to A\ln|x - a|\).</li>
+    <li>Si le bas n'a pas de racine (Δ &lt; 0), on fait apparaître \(\frac{1}{(x + \dots)^2 + k^2}\) qui donne un arctan.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Découper une fraction</h4>
+  <div class="enonce"><p>\(\int\frac{u + 3}{(u - 2)(u + 1)}\d u\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forme cherchée :</b> \(\frac{u + 3}{(u - 2)(u + 1)} = \frac{A}{u - 2} + \frac{B}{u + 1}\).</li>
+      <li><b>A :</b> on cache le facteur \((u - 2)\) et on remplace u par 2 : \(A = \frac{2 + 3}{2 + 1} = \frac53\).</li>
+      <li><b>B :</b> on cache \((u + 1)\) et on remplace u par −1 : \(B = \frac{-1 + 3}{-1 - 2} = -\frac23\).</li>
+      <li><b>Vérif en u = 0 :</b> gauche \(\frac{3}{-2} = -1{,}5\) ; droite \(\frac{5/3}{-2} - \frac{2/3}{1} = -0{,}833 - 0{,}667 = -1{,}5\) ✔.</li>
+    </ol>
+    <p class="res">\(\frac53\ln|u - 2| - \frac23\ln|u + 1| + C\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Technique 3 : l'intégration par parties (IPP)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Pour un produit de deux fonctions qui n'ont rien à voir (comme \(x \times e^x\)), on <strong>dérive l'une</strong> pour la simplifier et on <strong>intègre l'autre</strong>.</p>
+  \[\int u'v = uv - \int uv'\]
+  <p>Qui dériver ? Celui qui devient plus simple : les polynômes (x → 1), ln (→ \(\frac1x\)), arctan. On intègre l'autre (exp, sin, cos).</p>
+</div>
+
+<div class="exemple">
+  <h4>IPP pas à pas</h4>
+  <div class="enonce"><p>\(\int xe^{-x}\,\d x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Choisir :</b> on dérive v = x (devient 1, plus simple) ; on intègre \(u' = e^{-x}\), donc \(u = -e^{-x}\).</li>
+      <li><b>Appliquer :</b> \(uv - \int uv' = -xe^{-x} - \int(-e^{-x}) \times 1\,\d x = -xe^{-x} + \int e^{-x}\d x\).</li>
+      <li><b>Finir :</b> \(\int e^{-x} = -e^{-x}\). Donc \(-xe^{-x} - e^{-x} = -(x + 1)e^{-x}\).</li>
+    </ol>
+    <p class="res">\(-(x + 1)e^{-x} + C\). Vérif : dérivée = \(-e^{-x} + (x + 1)e^{-x} = xe^{-x}\) ✔.</p>
+  </div>
+</div>
+
+<div class="exemple">
+  <h4>L'intégrale qui revient (IPP deux fois)</h4>
+  <div class="enonce"><p>\(I = \int\sin(\ln x)\,\d x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Astuce :</b> écrire \(\sin(\ln x) = 1 \times \sin(\ln x)\). On intègre le 1 (→ x), on dérive \(\sin(\ln x)\) (→ \(\frac{\cos(\ln x)}{x}\)).</li>
+      <li><b>IPP 1 :</b> \(I = x\sin(\ln x) - \int x \times \frac{\cos(\ln x)}{x} = x\sin(\ln x) - \int\cos(\ln x)\).</li>
+      <li><b>IPP 2</b> (pareil) : \(\int\cos(\ln x) = x\cos(\ln x) + I\). On retombe sur I !</li>
+      <li><b>Équation :</b> \(I = x\sin(\ln x) - x\cos(\ln x) - I\), donc \(2I = x(\sin(\ln x) - \cos(\ln x))\).</li>
+    </ol>
+    <p class="res">\(I = \frac x2\left(\sin(\ln x) - \cos(\ln x)\right) + C\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Technique 4 : le changement de variable</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Quand une racine gêne (\(\sqrt x\), \(\sqrt{1 - x}\)…), on lui donne un nom : \(u = \sqrt x\). Alors \(x = u^2\) et \(\d x = 2u\,\d u\). La racine disparaît.</p>
+  <p>Pour une intégrale avec des bornes : <strong>on change aussi les bornes</strong> (si x va de 0 à 4, alors \(u = \sqrt x\) va de 0 à 2).</p>
+</div>
+
+<div class="exemple">
+  <h4>Faire disparaître une racine</h4>
+  <div class="enonce"><p>\(\int\frac{\sqrt x + 1}{2\sqrt x(\sqrt x - 1)}\d x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Poser</b> \(u = \sqrt x\). Alors \(\d u = \frac{1}{2\sqrt x}\d x\) : exactement le \(\frac{\d x}{2\sqrt x}\) qui est dans l'intégrale !</li>
+      <li><b>Remplacer :</b> \(\int\frac{u + 1}{u - 1}\d u\).</li>
+      <li><b>Simplifier :</b> \(\frac{u + 1}{u - 1} = \frac{(u - 1) + 2}{u - 1} = 1 + \frac{2}{u - 1}\) → \(u + 2\ln|u - 1|\).</li>
+    </ol>
+    <p class="res">\(\sqrt x + 2\ln|\sqrt x - 1| + C\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>L'intégrale : une aire</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>\(\int_a^b f(x)\,\d x\) = l'aire entre la courbe et l'axe des x, de a à b (comptée négative sous l'axe). On la calcule avec une primitive : \(F(b) - F(a)\).</p>
+  <p>Exemple : \(\int_0^2 x\,\d x = \left[\frac{x^2}{2}\right]_0^2 = 2 - 0 = 2\). C'est bien l'aire du triangle de base 2 et hauteur 2 : \(\frac{2 \times 2}{2} = 2\) ✔.</p>
+</div>
+
+<figure class="graphe" data-x="-3,3" data-y="-1.5,1.5" data-f="x/(1+x*x)" data-noms="x/(1+x²) : impaire"></figure>
+
+<div class="bloc prop">
+  <h4>Les raccourcis avec la symétrie (de −a à a)</h4>
+  <ul>
+    <li><strong>f impaire</strong> (symétrique par rapport à O, comme x, \(x^3\), sin x) : l'aire à gauche compense celle à droite. \(\int_{-a}^a f = 0\). Voir la courbe ci-dessus.</li>
+    <li><strong>f paire</strong> (symétrique par rapport à l'axe y, comme \(x^2\), cos x) : \(\int_{-a}^a f = 2\int_0^a f\).</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>Dériver une intégrale dont les bornes bougent</h4>
+  <p>Si \(G(x) = \int_{u(x)}^{v(x)}f(t)\,\d t\), alors \(G'(x) = f(v(x)) \times v'(x) - f(u(x)) \times u'(x)\). En mots : « f de la borne du haut × sa dérivée, moins pareil pour la borne du bas ».</p>
+</div>
+</section>
+
+<section>
+<h2>L'intégrale de Riemann : l'aire avec des rectangles</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Pour mesurer l'aire sous une courbe, on la remplit de rectangles fins. Les rectangles « sous » la courbe donnent un peu moins que la vraie aire, ceux « au-dessus » un peu plus. Plus les rectangles sont fins, plus les deux résultats se rapprochent : à la limite, on obtient exactement l'intégrale.</p>
+</div>
+
+<div class="exemple">
+  <h4>L'aire sous \(e^x\) entre 0 et 1, avec 4 rectangles</h4>
+  <div class="enonce"><p>On découpe [0, 1] en 4 morceaux de largeur \(\frac14\). Calculer l'aire des rectangles inférieurs, puis supérieurs, et comparer à \(\int_0^1 e^x\,dx = e - 1\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Rectangles inférieurs</b> (hauteur prise à gauche, car \(e^x\) monte) : \(\frac14\left(e^0 + e^{1/4} + e^{1/2} + e^{3/4}\right) \approx 1{,}512\).</li>
+      <li><b>Rectangles supérieurs</b> (hauteur prise à droite) : \(\frac14\left(e^{1/4} + e^{1/2} + e^{3/4} + e^1\right) \approx 1{,}942\).</li>
+      <li><b>La vraie aire</b> : \(\int_0^1 e^x\,dx = \big[e^x\big]_0^1 = e - 1 \approx 1{,}718\), bien entre les deux.</li>
+      <li><b>Avec n rectangles</b> : les hauteurs forment une suite géométrique de raison \(e^{1/n}\), et la somme vaut \(\dfrac{1}{n}\cdot\dfrac{e - 1}{e^{1/n} - 1}\), qui tend vers \(e - 1\) quand \(n \to +\infty\).</li>
+    </ol>
+    <p class="res">1,512 &lt; 1,718 &lt; 1,942 ; avec 100 rectangles inférieurs on trouve déjà 1,710.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Sommes de Riemann</h4>
+  <p>Si \(f\) est continue sur \([a, b]\), quand \(n \to +\infty\) :</p>
+  <p>\[\frac{b - a}{n}\sum_{i=0}^{n-1} f\!\left(a + i\,\frac{b - a}{n}\right) \longrightarrow \int_a^b f(x)\,dx\]</p>
+  <p>Cas fréquent, sur [0, 1] : \(\dfrac{1}{n}\displaystyle\sum_{i=1}^{n} f\!\left(\frac{i}{n}\right) \to \int_0^1 f(x)\,dx\) quand \(n \to +\infty\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Reconnaître une somme de Riemann</h4>
+  <p>Devant une limite du type \(\dfrac{1}{n}\sum f\!\left(\dfrac{i}{n}\right)\) : repère la fonction \(f\) (on remplace \(\frac{i}{n}\) par \(x\)), puis calcule l'intégrale de \(f\) sur [0, 1]. Exemple : \(\dfrac{1}{n}\sum_{i=1}^{n}\left(\dfrac{i}{n}\right)^2 \to \int_0^1 x^2\,dx = \dfrac13\) quand \(n \to +\infty\).</p>
+</div>
+</section>
+
+<section>
+<h2>TD 5.1 – 5.2 corrigés pas à pas (♦)</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1–3 ♦</span>Primitives directes et substitutions</summary>
+  <div class="enonce"><p><strong>Ex. 1</strong> — Primitive de : c) \(5x^3 + 7x^2 - 3x\) ; g) \(x + \frac5x - \frac2{x^2} + \frac3{\sqrt x}\).</p><p><strong>Ex. 2 a)</strong> — Calculer \(\int_0^{\pi/4}\sin(3t)\cos(2t)\,\d t\).</p><p><strong>Ex. 3</strong> — Primitive de : a) \(3\cos(2x + 1)\) ; c) \(x(x^2 + 1)^{2023}\) ; d) \(\sin 2x\cos 2x\) ; e) \(5xe^{-x^2 + 1}\) ; f) \(\frac{x}{\sqrt{x^2 + 1}}\) ; g) \(\frac{\ln x}{x}\) ; h) \(\frac{x + 1}{(x^2 + 2x + 2)^4}\) ; i) \(\frac{e^{2x}}{1 + e^{2x}}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Des primitives « directes » (polynômes, puissances, \(\frac1x\)), une intégrale de produit trigonométrique, et des primitives où l'on reconnaît une dérivée composée \(u'f(u)\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Terme par terme avec le tableau des primitives ; pour un produit \(\sin\cdot\cos\), le transformer en somme ; sinon chercher \(u\) et \(u'\) dans l'expression (en ajustant une constante).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(x^n \to \frac{x^{n+1}}{n + 1}\) (\(n \ne -1\)), \(\frac1x \to \ln|x|\), \(\frac1{\sqrt x} \to 2\sqrt x\) ; \(u'u^n \to \frac{u^{n+1}}{n + 1}\), \(\frac{u'}u \to \ln|u|\), \(u'e^u \to e^u\), \(\frac{u'}{\sqrt u} \to 2\sqrt u\) ; \(\sin a\cos b = \frac12(\sin(a + b) + \sin(a - b))\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1 c)</b> Terme par terme, avec « \(x^n\) a pour primitive \(\frac{x^{n+1}}{n+1}\) » : \(5x^3 \to \frac{5x^4}{4}\), \(7x^2 \to \frac{7x^3}{3}\), \(-3x \to -\frac{3x^2}{2}\). Primitive : \(\frac{5x^4}{4} + \frac{7x^3}{3} - \frac{3x^2}{2} + C\). Vérif en dérivant : \(5x^3 + 7x^2 - 3x\) ✔.</li>
+      <li><b>1 g)</b> Terme par terme : \(x \to \frac{x^2}{2}\) ; \(\frac5x \to 5\ln|x|\) ; \(-\frac{2}{x^2} = -2x^{-2} \to -2 \times \frac{x^{-1}}{-1} = \frac2x\) ; \(\frac{3}{\sqrt x} \to 6\sqrt x\).</li>
+      <li><b>2 a) Transformer le produit :</b> formule \(\sin a\cos b = \frac12(\sin(a + b) + \sin(a - b))\), donc \(\sin 3t\cos 2t = \frac12(\sin 5t + \sin t)\). Primitive : \(-\frac{\cos 5t}{10} - \frac{\cos t}{2}\). Entre 0 et \(\frac\pi4\) : \(\frac{3 - \sqrt2}{5} \approx 0{,}317\).</li>
+      <li><b>3 a)</b> \(\cos(2x + 1)\) donne \(\frac{\sin(2x + 1)}{2}\), fois 3 : \(\frac32\sin(2x + 1)\).</li>
+      <li><b>3 c)</b> On reconnaît \(u'u^n\) avec \(u = x^2 + 1\), \(u' = 2x\) : \(x(x^2 + 1)^{2023} = \frac12 \cdot 2x\,(x^2 + 1)^{2023} = \frac12 u'u^{2023}\). Or \(u'u^n\) a pour primitive \(\frac{u^{n+1}}{n+1}\). Donc \(\frac12 \cdot \frac{(x^2 + 1)^{2024}}{2024} = \frac{(x^2 + 1)^{2024}}{4048} + C\). Vérif : la dérivée vaut \(\frac{2024 \times 2x\,(x^2 + 1)^{2023}}{4048} = x(x^2 + 1)^{2023}\) ✔.</li>
+      <li><b>3 d)</b> Formule \(\sin a\cos a = \frac12\sin 2a\) : \(\frac12\sin 4x\) → \(-\frac{\cos 4x}{8}\).</li>
+      <li><b>3 e)</b> \(u = -x^2 + 1\), \(u' = -2x\). On a 5x = \(-\frac52 \times (-2x)\) : \(-\frac52e^{-x^2 + 1}\).</li>
+      <li><b>3 f)</b> Forme \(\frac{u'}{2\sqrt u}\) avec \(u = x^2 + 1\) : \(\sqrt{x^2 + 1}\).</li>
+      <li><b>3 g)</b> \(\frac1x \times \ln x\) = \(u'u\) avec u = ln x : \(\frac{\ln^2 x}{2}\).</li>
+      <li><b>3 h)</b> \(u = x^2 + 2x + 2\), \(u' = 2(x + 1)\) : on a la moitié de u'. \(\frac12 \times \frac{u^{-3}}{-3} = -\frac{1}{6(x^2 + 2x + 2)^3}\).</li>
+      <li><b>3 i)</b> \(u = 1 + e^{2x}\), \(u' = 2e^{2x}\) : forme \(\frac12\frac{u'}{u}\) → \(\frac12\ln(1 + e^{2x})\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Primitiver, c'est dériver à l'envers : si l'expression a la forme d'une dérivée de composée, on retrouve directement la fonction de départ. On vérifie toujours en dérivant.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(\int\frac{1}{x^2} = \ln(x^2)\) au lieu de \(-\frac1x\).</li><li>Oublier la constante \(\frac12\) quand il manque un facteur 2 pour avoir \(u'\).</li><li>Primitiver \(\sin 3t\cos 2t\) comme \(\frac{-\cos 3t}{3}\cdot\frac{\sin 2t}2\) (on ne primitive pas un produit facteur par facteur).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Repérer la forme : puissance, \(\frac{u'}u\), \(u'u^n\), \(u'e^u\)… ; ajuster la constante ; vérifier en dérivant.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">2 a) intégrale numérique sur \([0, \frac\pi4]\) : 0,317, et \(\frac{3 - \sqrt2}5 \approx 0{,}317\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Primitives de \(x(x^2 + 3)^4\) et de \(\frac{(\ln x)^2}x\) ; \(\int_0^{\pi/2}\sin t\cos 3t\,\d t\). <i>Réponses :</i> \(\frac{(x^2 + 3)^5}{10}\) ; \(\frac{(\ln x)^3}3\) ; \(\frac12\int(\sin 4t - \sin 2t) = -\frac12\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5–6 ♦</span>Substitutions et primitive imposée</summary>
+  <div class="enonce"><p><strong>Ex. 5</strong> — a) \(\int\frac{\ln x}{x(\ln^2x + 1)}\d x\) ; b) \(\int\frac{x^2}{\cos^2x^3}\d x\) ; c) \(\int\cos x\sqrt{2 + \sin x}\,\d x\).</p><p><strong>Ex. 6</strong> — Primitive F vérifiant la condition : a) \(\int e^{\sin x^2}(x\cos x^2)\d x\), \(F(0) = \frac12\) ; b) \(\int\cos^5x\sin x\,\d x\), \(F(\pi) = 0\) ; c) \(\int\frac{\ln(\cos x)^{2\sin x}}{\cos x}\d x\), \(F(0) = 0\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Des primitives par substitution (\(u = \ln x\), \(u = x^3\), \(u = 2 + \sin x\)…), puis des primitives avec une condition imposée \(F(a) = b\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Chercher la fonction intérieure \(u\) dont la dérivée apparaît en facteur ; primitiver en \(u\) ; revenir à \(x\) ; puis calculer la constante \(C\) avec la condition.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\frac{u'}{u^2 + 1}\) n'est pas \(\arctan\) mais \(\frac{u'}{1 + u^2} \to \arctan u\) ; \(\frac{u'}{\cos^2 u} \to \tan u\) ; \(u'u^{1/2} \to \frac23u^{3/2}\) ; \(\ln(a^b) = b\ln a\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>5 a)</b> \(u = \ln x\), \(\d u = \frac{\d x}{x}\) : \(\int\frac{u}{u^2 + 1}\d u\). C'est \(\frac12\frac{(u^2 + 1)'}{u^2 + 1}\) → \(\frac12\ln(\ln^2 x + 1)\).</li>
+      <li><b>5 b)</b> \(u = x^3\), \(u' = 3x^2\) : \(\frac13\frac{u'}{\cos^2 u}\) → \(\frac13\tan(x^3)\).</li>
+      <li><b>5 c)</b> \(u = 2 + \sin x\), \(u' = \cos x\) : \(u'u^{1/2}\) → \(\frac{u^{3/2}}{3/2} = \frac23(2 + \sin x)^{3/2}\).</li>
+      <li><b>6 a)</b> \(u = \sin x^2\), \(u' = 2x\cos x^2\) (on a la moitié) : \(F = \frac12e^{\sin x^2} + C\). \(F(0) = \frac12e^0 + C = \frac12\) donc C = 0.</li>
+      <li><b>6 b)</b> \(u = \cos x\), \(u' = -\sin x\) : \(F = -\frac{\cos^6 x}{6} + C\). \(F(\pi) = -\frac{(-1)^6}{6} + C = 0\) donc \(C = \frac16\).</li>
+      <li><b>6 c)</b> Règle \(\ln(a^b) = b\ln a\) : on obtient \(2\ln(\cos x) \times \frac{\sin x}{\cos x}\). Avec \(u = \ln\cos x\), \(u' = -\frac{\sin x}{\cos x}\) : c'est \(-2uu'\) → \(F = -\ln^2(\cos x)\). F(0) = −ln²1 = 0 ✔.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Toutes les primitives d'une fonction diffèrent d'une constante ; la condition \(F(a) = b\) choisit la seule qui passe par le point \((a, b)\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le « + C » puis ne pas pouvoir utiliser la condition.</li><li>Se tromper de signe avec \(u = \cos x\), \(u' = -\sin x\).</li><li>Confondre \(\frac{u}{u^2 + 1}\) (un ln) et \(\frac1{u^2 + 1}\) (un arctan).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Primitive avec condition : primitive générale \(+ C\), puis remplacer \(x = a\) pour trouver \(C\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">6 b) \(F(\pi) = -\frac16 + \frac16 = 0\) ✔ ; 5 c) dériver \(\frac23(2 + \sin x)^{3/2}\) redonne \(\cos x\sqrt{2 + \sin x}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Primitive de \(\frac{\cos x}{1 + \sin^2 x}\) ; primitive \(F\) de \(xe^{x^2}\) avec \(F(0) = 1\). <i>Réponses :</i> \(\arctan(\sin x)\) ; \(\frac12e^{x^2} + \frac12\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8 ♦</span>Fractions rationnelles a à f</summary>
+  <div class="enonce"><p>a) \(\int\frac{x^4 - x}{x^3 - 5x^2 + 4x}\d x\) ; b) \(\int\frac{6x^4 - 5x^3 + 4x^2}{|2x^2 - x + 1|}\d x\) ; c) \(\int\frac{\sqrt x + 1}{2\sqrt x(\sqrt x - 1)}\d x\) ; d) \(\int\frac{\tan^2x + 1}{\cos^2x(\tan^2x - \tan x - 2)}\d x\) ; e) \(\int\frac{e^x}{e^{2x} + 2e^x + 5}\d x\) ; f) \(\int\frac{\cos x}{\sin^2x + \sin x + 2}\d x\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Six primitives de fractions : rationnelles en \(x\), ou rationnelles après un changement de variable (\(\sqrt x\), \(\tan x\), \(e^x\), \(\sin x\)).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Simplifier si possible, division euclidienne si le degré du haut ≥ celui du bas, puis décomposer le reste ; pour \(\sqrt x\), \(\tan x\), \(e^x\), \(\sin x\) : poser \(u\) égal à cette expression.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\frac{a}{x - r} \to a\ln|x - r|\) ; \(\frac{1}{(x + p)^2 + q^2} \to \frac1q\arctan\frac{x + p}q\) ; mise sous forme canonique ; \(\d(\tan x) = (1 + \tan^2 x)\d x\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Factoriser :</b> haut \(x(x^3 - 1) = x(x - 1)(x^2 + x + 1)\) ; bas \(x(x^2 - 5x + 4) = x(x - 1)(x - 4)\). On simplifie : \(\frac{x^2 + x + 1}{x - 4}\). Division : \(x^2 + x + 1 = (x - 4)(x + 5) + 21\). Donc \(x + 5 + \frac{21}{x - 4}\) → \(\frac{x^2}{2} + 5x + 21\ln|x - 4|\).</li>
+      <li><b>b)</b> \(2x^2 - x + 1\) a Δ = 1 − 8 &lt; 0, il est toujours positif : on enlève la valeur absolue. Division : \(6x^4 - 5x^3 + 4x^2 = (2x^2 - x + 1)(3x^2 - x) + x\). Le reste \(\frac{x}{2x^2 - x + 1}\) se coupe en un morceau ln et un morceau arctan. Résultat : \(x^3 - \frac{x^2}{2} + \frac14\ln(2x^2 - x + 1) + \frac{1}{2\sqrt7}\arctan\frac{4x - 1}{\sqrt7}\).</li>
+      <li><b>c)</b> Changement de variable \(u = \sqrt x\) : \(\d u = \frac{\d x}{2\sqrt x}\). L'intégrale devient \(\int\frac{u + 1}{u - 1}\d u\). On écrit \(u + 1 = (u - 1) + 2\), donc \(\frac{u + 1}{u - 1} = 1 + \frac{2}{u - 1}\), de primitive \(u + 2\ln|u - 1|\). On revient à x : \(\sqrt x + 2\ln|\sqrt x - 1| + C\).</li>
+      <li><b>d)</b> \(u = \tan x\), \(\d u = (1 + \tan^2 x)\d x\), et \(\frac{1}{\cos^2 x} = 1 + u^2\). On obtient \(\int\frac{1 + u^2}{u^2 - u - 2}\d u = \int\left(1 + \frac{u + 3}{(u - 2)(u + 1)}\right)\d u\). On décompose : \(\frac{u + 3}{(u - 2)(u + 1)} = \frac{a}{u - 2} + \frac{b}{u + 1}\) ; on cache \(u - 2\), \(u = 2\) : \(a = \frac53\) ; on cache \(u + 1\), \(u = -1\) : \(b = \frac{2}{-3} = -\frac23\). Primitive \(u + \frac53\ln|u - 2| - \frac23\ln|u + 1|\), soit \(\tan x + \frac53\ln|\tan x - 2| - \frac23\ln|\tan x + 1|\).</li>
+      <li><b>e)</b> \(u = e^x\), \(\d u = e^x\d x\) : \(\int\frac{\d u}{u^2 + 2u + 5}\). On complète le carré : \(u^2 + 2u + 5 = (u + 1)^2 + 4 = (u + 1)^2 + 2^2\). Donc \(\frac12\arctan\frac{e^x + 1}{2}\).</li>
+      <li><b>f)</b> \(u = \sin x\) : \(u^2 + u + 2 = (u + \frac12)^2 + \frac74\). Avec \(k = \frac{\sqrt7}{2}\) : \(\frac1k\arctan\frac{u + 1/2}{k} = \frac{2}{\sqrt7}\arctan\frac{2\sin x + 1}{\sqrt7}\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Après division et décomposition, une fraction devient une somme de morceaux simples dont on connaît tous la primitive (polynôme, \(\ln\), \(\arctan\)).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Décomposer sans faire d'abord la division euclidienne (degré du haut trop grand).</li><li>Oublier la valeur absolue dans \(\ln|x - 4|\).</li><li>Mal écrire la forme canonique : \(e^{2x} + 2e^x + 5 = (e^x + 1)^2 + 4\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Fraction rationnelle : simplifier → diviser → décomposer → primitiver chaque morceau ; expression en \(f(x)\) avec \(f'\) présent : poser \(u = f(x)\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \((x - 4)(x + 5) + 21 = x^2 + x - 20 + 21 = x^2 + x + 1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Primitives de \(\frac{x^2 + 1}{x - 1}\) et de \(\frac1{x^2 + 2x + 5}\). <i>Réponses :</i> \(x^2 + 1 = (x - 1)(x + 1) + 2\), donc \(\frac{x^2}2 + x + 2\ln|x - 1|\) ; \((x + 1)^2 + 4\), donc \(\frac12\arctan\frac{x + 1}2\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD 5.3 – 5.4 corrigés pas à pas (♦)</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10 ♦</span>Intégration par parties</summary>
+  <div class="enonce"><p>a) \(\int x\arctan x\,\d x\) ; b) \(\int\frac{e^{\tan x}\tan x}{\cos^2x}\d x\) ; c) \(\int\sin(\ln x)\d x\) ; d) \(\int e^x\ln(1 + e^x)\d x\) ; e) \(\int xe^{-x}\d x\) ; g) \(\int(x^2 - 2x + 3)\ln x\,\d x\) ; h) \(\int x^2e^x\sin x\,\d x\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Sept primitives qui demandent une ou plusieurs intégrations par parties (IPP), parfois après un changement de variable.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">IPP \(\int u v' = uv - \int u'v\) : choisir pour \(u\) le facteur qui se simplifie en dérivant (\(\ln\), \(\arctan\), polynôme) ; si l'intégrale revient (c), h)), la traiter comme une inconnue.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\int u v' = uv - \int u'v\) ; \((\arctan x)' = \frac1{1 + x^2}\) ; \(\frac{x^2}{1 + x^2} = 1 - \frac1{1 + x^2}\) ; ordre de choix : Log, Arctan, Polynôme, puis exponentielle/trigo.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> On dérive arctan x (→ \(\frac{1}{1 + x^2}\)), on intègre x (→ \(\frac{x^2}{2}\)). \(\frac{x^2}{2}\arctan x - \frac12\int\frac{x^2}{1 + x^2}\). Astuce : \(\frac{x^2}{1 + x^2} = 1 - \frac{1}{1 + x^2}\) → \(x - \arctan x\). Total : \(\frac{x^2 + 1}{2}\arctan x - \frac x2\).</li>
+      <li><b>b)</b> \(u = \tan x\), \(\d u = \frac{\d x}{\cos^2 x}\) : \(\int ue^u\d u\). IPP (comme e) : \((u - 1)e^u\) → \((\tan x - 1)e^{\tan x}\).</li>
+      <li><b>c)</b> On note \(I = \int\sin(\ln x)\d x\). Intégration par parties avec \(u = \sin(\ln x)\), \(v' = 1\) : \(u' = \frac{\cos(\ln x)}{x}\), \(v = x\). Donc \(I = x\sin(\ln x) - \int\cos(\ln x)\d x\). Deuxième IPP sur \(\int\cos(\ln x)\d x\) (\(u = \cos(\ln x)\), \(v' = 1\)) : \(= x\cos(\ln x) + \int\sin(\ln x)\d x = x\cos(\ln x) + I\). D'où \(I = x\sin(\ln x) - x\cos(\ln x) - I\), soit \(2I = x(\sin\ln x - \cos\ln x)\) : \(I = \frac x2(\sin\ln x - \cos\ln x) + C\).</li>
+      <li><b>d)</b> \(u = e^x\) : \(\int\ln(1 + u)\d u\). IPP avec 1 × ln : \((1 + u)\ln(1 + u) - u\) → \((1 + e^x)\ln(1 + e^x) - e^x\).</li>
+      <li><b>e)</b> IPP avec \(u = x\) (devient plus simple en dérivant) et \(v' = e^{-x}\) : \(u' = 1\), \(v = -e^{-x}\). \(\int xe^{-x}\d x = -xe^{-x} - \int(-e^{-x})\d x = -xe^{-x} + \int e^{-x}\d x = -xe^{-x} - e^{-x}\). Résultat : \(-(x + 1)e^{-x} + C\). Vérif : \(\left(-(x + 1)e^{-x}\right)' = -e^{-x} + (x + 1)e^{-x} = xe^{-x}\) ✔.</li>
+      <li><b>g)</b> On dérive ln x (→ \(\frac1x\)), on intègre le polynôme (→ \(\frac{x^3}{3} - x^2 + 3x\)). Il reste \(\int\left(\frac{x^2}{3} - x + 3\right)\d x\). Total : \(\left(\frac{x^3}{3} - x^2 + 3x\right)\ln x - \frac{x^3}{9} + \frac{x^2}{2} - 3x\).</li>
+      <li><b>h)</b> Plus long (trois IPP, ou passage par \(e^{(1 + \i)x}\)) : \(\frac{e^x}{2}\left[(x^2 - 1)\sin x - (x - 1)^2\cos x\right]\). Vérifie en dérivant si tu as le temps.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">L'IPP échange une intégrale difficile contre une plus simple : dériver \(\ln x\) ou \(\arctan x\) donne une fraction, dériver \(x^n\) baisse le degré.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Choisir \(u = e^{-x}\) en e) : l'intégrale devient plus compliquée.</li><li>Oublier le signe − devant \(\int u'v\).</li><li>En c), ne pas reconnaître que \(I\) réapparaît et tourner en rond.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">IPP : \(u\) = ce qui se simplifie en dérivant ; si l'intégrale de départ revient, résoudre l'équation en \(I\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) dériver \(\frac{x^2 + 1}2\arctan x - \frac x2\) donne \(x\arctan x + \frac12 - \frac12 = x\arctan x\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Primitives de \(x\ln x\) et de \(x\cos x\). <i>Réponses :</i> \(\frac{x^2}2\ln x - \frac{x^2}4\) ; \(x\sin x + \cos x\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 12–13 ♦</span>Changements de variable</summary>
+  <div class="enonce"><p><strong>Ex. 12</strong> — b) \(\int\frac{\d x}{\sqrt x(\sqrt[4]x - 1)}\) ; c) \(\int\frac{1 + x}{\sqrt{1 - x}}\d x\) ; g) \(\int\frac{1 - \sqrt[3]{1 + x}}{\sqrt{1 + x} + \sqrt[3]{1 + x}}\d x\).</p><p><strong>Ex. 13</strong> — Calculer \(I = \int_0^1\frac{\d x}{(x^2 + 1)^2}\) a) avec \(x = \tan\theta\) ; b) avec une IPP de \(\int_0^1\frac{x^2}{(x^2 + 1)^2}\d x\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Primitives avec des racines (\(\sqrt x\), \(\sqrt[4]x\), \(\sqrt{1 - x}\), \(\sqrt[3]{1 + x}\)) et une intégrale calculée de deux façons (\(x = \tan\theta\), puis IPP).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Poser \(u\) = la racine (ou la racine d'ordre le PPCM des indices) pour faire disparaître toutes les racines ; changer \(\d x\) et, pour une intégrale définie, les bornes.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Si \(x = \varphi(u)\), alors \(\d x = \varphi'(u)\,\d u\) ; \(1 + \tan^2\theta = \frac1{\cos^2\theta}\) ; \(\cos^2\theta = \frac{1 + \cos 2\theta}2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>12 b)</b> \(u = \sqrt[4]x\), donc \(x = u^4\), \(\d x = 4u^3\d u\), \(\sqrt x = u^2\). On obtient \(\int\frac{4u^3}{u^2(u - 1)}\d u = 4\int\frac{u}{u - 1}\d u = 4\int\left(1 + \frac{1}{u - 1}\right)\) → \(4\sqrt[4]x + 4\ln|\sqrt[4]x - 1|\).</li>
+      <li><b>12 c)</b> \(u = \sqrt{1 - x}\), donc \(x = 1 - u^2\), \(\d x = -2u\,\d u\). \(\int\frac{2 - u^2}{u}(-2u)\d u = -2\int(2 - u^2)\d u = -4u + \frac23u^3\) → \(-4\sqrt{1 - x} + \frac23(1 - x)^{3/2}\).</li>
+      <li><b>12 g)</b> Une racine carrée et une racine cubique : on prend \(u = \sqrt[6]{1 + x}\) (6 = 2 × 3) pour tuer les deux : \(\sqrt{1 + x} = u^3\), \(\sqrt[3]{1 + x} = u^2\). Après simplification : \(6\int(1 - u)u^3\d u\) → \(\frac32(1 + x)^{2/3} - \frac65(1 + x)^{5/6}\).</li>
+      <li><b>13 a)</b> \(x = \tan\theta\) : \(\d x = (1 + \tan^2\theta)\d\theta\), et \(1 + \tan^2\theta = \frac{1}{\cos^2\theta}\). L'intégrale devient \(\int\cos^2\theta\,\d\theta\). Bornes : x = 0 → θ = 0 ; x = 1 → θ = \(\frac\pi4\). Avec \(\cos^2\theta = \frac{1 + \cos 2\theta}{2}\) : \(\frac\pi8 + \frac14 \approx 0{,}643\).</li>
+      <li><b>13 b)</b> Autre méthode, même résultat : \(\frac\pi8 + \frac14\) ✔.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le changement de variable transforme l'intégrale en une fraction ou un polynôme en \(u\) ; c'est la même aire, mesurée avec une autre graduation.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de remplacer \(\d x\) (par exemple \(\d x = 4u^3\,\d u\)).</li><li>Garder les anciennes bornes après le changement de variable.</li><li>Ne pas revenir à \(x\) à la fin d'un calcul de primitive.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Racines : \(u\) = racine (indice PPCM si plusieurs) ; exprimer \(x\), \(\d x\), les bornes ; calculer en \(u\) ; revenir à \(x\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">13) \(\frac\pi8 + \frac14 \approx 0{,}6427\), et l'intégrale numérique de \(\frac1{(1 + x^2)^2}\) sur \([0, 1]\) donne la même valeur ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Primitive de \(\frac1{\sqrt x(1 + \sqrt x)}\) ; \(\int_0^1\frac{x}{\sqrt{1 + x}}\d x\). <i>Réponses :</i> \(u = \sqrt x\) : \(2\ln(1 + \sqrt x)\) ; \(u = \sqrt{1 + x}\) : \(\int_1^{\sqrt2}2(u^2 - 1)\d u = \frac{4 - 2\sqrt2}3 \approx 0{,}391\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 14 ♦</span>Intégrales définies (parité, substitution, IPP)</summary>
+  <div class="enonce"><p>Calculer : b) \(\int_{-2}^1\frac{3 + x}{\sqrt{1 + |x|}}\d x\) ; f) \(\int_{-5}^5(\sin x + x)\d x\) ; g) \(\int_{-1}^1\frac{x}{1 + x^2}\d x\) ; h) \(\int_0^1\frac{e^x}{1 + e^{2x}}\d x\) ; j) \(\int_{-2}^2\frac{x^2\sin 2x}{x^2 + 5}\d x\) ; k) \(\int_{-1}^1 2x\arctan x\,\d x\) ; l) \(\int_0^{\sqrt3/3}\frac{\arctan x}{(1 + x^2)(\arctan x - 1)}\d x\) ; o) \(\int_0^1x^3e^{2x}\d x\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Huit intégrales définies : symétrie (parité), valeur absolue, reconnaissance de \(\arctan\), substitution, IPP répétées.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Réflexe : intervalle symétrique ? tester la parité. Valeur absolue : couper en 0. Sinon substitution ou IPP, avec les bornes adaptées.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(f\) impaire ⟹ \(\int_{-a}^a f = 0\) ; \(f\) paire ⟹ \(\int_{-a}^a f = 2\int_0^a f\) ; \(\frac{u'}{1 + u^2} \to \arctan u\) ; \(\arctan\frac{\sqrt3}3 = \frac\pi6\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>f) g) j) Réflexe parité :</b> l'intervalle est symétrique (−a à a). On remplace x par −x : \(\sin(-x) + (-x) = -(\sin x + x)\), la fonction est impaire. Résultat <strong>0</strong> sans calcul. Pareil pour g) et j).</li>
+      <li><b>b)</b> On coupe en deux : \(\int\frac{3}{\sqrt{1 + |x|}}\) et \(\int\frac{x}{\sqrt{1 + |x|}}\). Avec |x|, on sépare x &lt; 0 et x &gt; 0. Total \(6\sqrt3 + \frac{16\sqrt2}{3} - 12 \approx 5{,}93\).</li>
+      <li><b>h)</b> Forme \(\frac{u'}{1 + u^2}\) avec \(u = e^x\) : \(\left[\arctan e^x\right]_0^1 = \arctan e - \frac\pi4 \approx 0{,}433\).</li>
+      <li><b>k)</b> \(2x\arctan x\) : x impaire × arctan impaire = paire. Donc \(2\int_0^1\). Avec 10 a) : \(4\left[\frac{x^2 + 1}{2}\arctan x - \frac x2\right]_0^1 = 4\left(\frac\pi4 - \frac12\right) = \pi - 2\).</li>
+      <li><b>l)</b> \(u = \arctan x\), \(\d u = \frac{\d x}{1 + x^2}\). Bornes : arctan 0 = 0, \(\arctan\frac{\sqrt3}{3} = \frac\pi6\). \(\int_0^{\pi/6}\frac{u}{u - 1}\d u = \int\left(1 + \frac{1}{u - 1}\right) = \frac\pi6 + \ln\left(1 - \frac\pi6\right)\).</li>
+      <li><b>o)</b> Trois IPP (on dérive \(x^3\) trois fois) : \(\frac{e^2 + 3}{8} \approx 1{,}30\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Pour une fonction impaire, l'aire à gauche de 0 compense exactement celle de droite (même taille, signe opposé) : le total est 0 sans calcul.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer f), g), j) en entier au lieu de voir l'imparité.</li><li>Oublier de couper en 0 à cause de \(|x|\) en b).</li><li>Se tromper de bornes après \(u = \arctan x\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Intégrale définie : 1) parité si l'intervalle est symétrique ; 2) valeur absolue ⟶ couper ; 3) substitution ou IPP.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">h) \(\arctan e - \frac\pi4 \approx 1{,}2182 - 0{,}7854 = 0{,}433\) ✔ ; k) \(\pi - 2 \approx 1{,}142\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\int_{-3}^3 x^3\cos x\,\d x\), \(\int_0^1 xe^x\,\d x\), \(\int_0^1\frac{x}{1 + x^2}\d x\). <i>Réponses :</i> 0 (impaire) ; IPP : \([(x - 1)e^x]_0^1 = 1\) ; \(\frac{\ln 2}2\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 15–17 ♦</span>Fonctions définies par une intégrale</summary>
+  <div class="enonce"><p><strong>Ex. 15</strong> — Montrer que \(F'(1) = \frac18\) où \(F(x) = \int_x^{x^2}\frac{\d t}{(1 + t^2)^3}\).</p><p><strong>Ex. 16</strong> — Paires ou impaires ? a) \(F(x) = \int_0^x\frac{\cos t}{6 + |\sin t|}\d t\) ; b) \(G(x) = \int_0^x\frac{t^2}{2 + \cos t}\d t\) ; c) \(H(x) = \int_{x^2}^{x^4}\frac{\cos t + \sin t}{6 + t^4}\d t\) ; d) \(L(x) = x^2 + \int_0^x\frac{t}{e^{t^2}}\d t\).</p><p><strong>Ex. 17</strong> — Sachant que \(\lim_{+\infty}\int_0^xe^{-t^2}\d t = \frac{\sqrt\pi}{2}\), montrer que \(\lim_{+\infty}\frac{1 - \frac{2}{\sqrt\pi}\int_0^xe^{-t^2}\d t}{e^{-x}} = 0\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Fonctions définies par une intégrale \(F(x) = \int_{a(x)}^{b(x)} f(t)\,\d t\) : dérivée, parité, et une limite.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Dériver avec la formule \(F'(x) = f(b(x))\,b'(x) - f(a(x))\,a'(x)\) ; parité en remplaçant \(x\) par \(-x\) ; limite \(\frac00\) par la règle de L'Hôpital.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Théorème fondamental : \(\left(\int_0^x f\right)' = f(x)\) si \(f\) est continue ; \(f\) paire ⟹ \(\int_0^x f\) impaire, \(f\) impaire ⟹ \(\int_0^x f\) paire.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>15) Formule</b> « f(haut) × (haut)' − f(bas) × (bas)' » avec haut = \(x^2\), bas = x : \(F'(x) = \frac{1}{(1 + x^4)^3} \times 2x - \frac{1}{(1 + x^2)^3} \times 1\). En x = 1 : \(\frac{2}{8} - \frac18 = \frac18\) ✔.</li>
+      <li><b>16) La règle :</b> si ce qu'on intègre est pair, \(\int_0^x\) est impaire (et inversement). a) \(\cos\) et \(|\sin|\) sont paires → F <strong>impaire</strong>. b) \(t^2\) et cos paires → G <strong>impaire</strong>. c) \(x^2\) et \(x^4\) ne changent pas si on remplace x par −x → H <strong>paire</strong>. d) \(te^{-t^2}\) impaire → intégrale paire, plus \(x^2\) paire → L <strong>paire</strong>.</li>
+      <li><b>17)</b> En +∞, le haut → \(1 - \frac{2}{\sqrt\pi} \times \frac{\sqrt\pi}{2} = 0\) et le bas → 0 : forme 0/0. Règle de L'Hôpital (on dérive haut et bas) : \(\frac{-\frac{2}{\sqrt\pi}e^{-x^2}}{-e^{-x}} = \frac{2}{\sqrt\pi}e^{x - x^2}\). Or \(x - x^2 \to -\infty\), donc → 0.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">On ne sait pas calculer \(F\) explicitement, mais on connaît sa dérivée : c'est suffisant pour étudier ses variations, sa parité ou une limite.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier les facteurs \(b'(x)\) et \(a'(x)\) dans la dérivée.</li><li>Inverser la règle : intégrande paire ⟹ \(\int_0^x\) impaire (et pas paire).</li><li>Appliquer L'Hôpital sans vérifier qu'on a bien \(\frac00\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(F(x) = \int_{a(x)}^{b(x)} f\) : \(F' = f(b)b' - f(a)a'\) ; parité : changer \(x\) en \(-x\) puis \(t\) en \(-t\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">15) \(\frac{2}{2^3} - \frac1{2^3} = \frac28 - \frac18 = \frac18\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(F(x) = \int_x^{2x}e^{-t^2}\d t\) : \(F'(0)\) ? \(G(x) = \int_0^x\cos(t^2)\,\d t\) : parité ? <i>Réponses :</i> \(F'(x) = 2e^{-4x^2} - e^{-x^2}\), \(F'(0) = 1\) ; \(\cos(t^2)\) paire, donc \(G\) impaire.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'analyse de janvier 2026, 1 h 50. Corrections rédigées pour ce site et comparées au corrigé officiel.</p>
+<details class="exo" data-notions="primitive-deriver-a-l-envers l-integrale-une-aire" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex IV ♦</span>\(F(x) = \int_0^{x^4 - x^2} e^{2t^3}\ln(1 + 5t^2)\,dt\)</summary>
+  <div class="enonce"><p>\(F(x) = \int_0^{x^4 - x^2} e^{2t^3}\ln(1 + 5t^2)\,dt\). 1) \(F\) est-elle paire ou impaire ? 2) Calculer \(F'(x)\) et les points stationnaires (critiques) de \(F\).</p></div>
+  <div class="indices" hidden>
+    <p>Si \(\varphi\) est continue et \(G\) une primitive de \(\varphi\), alors \(\int_0^{u(x)}\varphi(t)\,dt = G(u(x)) - G(0)\).</p>
+    <p>Donc \(\frac{d}{dx}\int_0^{u(x)}\varphi(t)\,dt = u'(x)\,\varphi(u(x))\) (dérivée d'une composée).</p>
+    <p>1) \(F\) ne dépend de \(x\) qu'à travers la borne \(u(x) = x^4 - x^2\) : regarder si \(u(-x) = u(x)\).</p>
+    <p>2) Point stationnaire : \(F'(x) = 0\). Une exponentielle n'est jamais nulle ; \(\ln(1 + 5u^2) = 0\) ⇔ \(u = 0\).</p>
+    <p>2) Factoriser : \(4x^3 - 2x = 2x(2x^2 - 1)\) et \(x^4 - x^2 = x^2(x - 1)(x + 1)\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">\(F(x) = \int_0^{x^4 - x^2}\varphi(t)\,\d t\) : parité, dérivée et points où la dérivée s'annule.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Parité : la borne \(u(x) = x^4 - x^2\) est paire. Dérivée : \(F'(x) = u'(x)\varphi(u(x))\). Points critiques : résoudre \(F' = 0\) facteur par facteur.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((\int_0^{u(x)}\varphi)' = u'(x)\,\varphi(u(x))\) si \(\varphi\) est continue ; \(e^{\dots} &gt; 0\) ; \(\ln A = 0 \iff A = 1\) ; un produit est nul si l'un des facteurs l'est.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Bien défini.</b> \(\varphi(t) = e^{2t^3}\ln(1 + 5t^2)\) est continue sur ℝ (\(1 + 5t^2 &gt; 0\)), donc \(F\) est définie et dérivable sur ℝ.</li>
+      <li><b>1)</b> \(u(-x) = (-x)^4 - (-x)^2 = x^4 - x^2 = u(x)\), donc \(F(-x) = \int_0^{u(x)}\varphi = F(x)\) : \(F\) est paire.</li>
+      <li><b>2) Dérivée.</b> \(F'(x) = u'(x)\,\varphi(u(x)) = (4x^3 - 2x)\,e^{2(x^4 - x^2)^3}\ln\left(1 + 5(x^4 - x^2)^2\right)\).</li>
+      <li><b>2) Annulation.</b> \(e^{\dots} &gt; 0\). \(4x^3 - 2x = 2x(2x^2 - 1) = 0\) ⇔ \(x \in \{0, \frac1{\sqrt2}, -\frac1{\sqrt2}\}\). \(\ln(1 + 5u^2) = 0\) ⇔ \(u = 0\) ⇔ \(x^2(x^2 - 1) = 0\) ⇔ \(x \in \{0, 1, -1\}\).</li>
+      <li><b>Contrôle.</b> \(F'\) est impaire (dérivée d'une fonction paire), donc les points critiques sont symétriques par rapport à 0 ✔.</li>
+    </ol>
+    <p class="res">\(F\) paire ; \(F'(x) = (4x^3 - 2x)e^{2(x^4 - x^2)^3}\ln(1 + 5(x^4 - x^2)^2)\) ; points critiques \(0, \pm\frac1{\sqrt2}, \pm 1\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si la borne ne change pas quand on remplace \(x\) par \(-x\), l'intégrale non plus : \(F\) est paire. Sa dérivée est alors impaire, d'où des points critiques symétriques.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le facteur \(u'(x) = 4x^3 - 2x\).</li><li>Oublier que le facteur \(\ln(1 + 5u^2)\) s'annule aussi (en \(\pm1\) et 0).</li><li>Écrire \(e^{2t^3}\) en gardant \(t\) au lieu de remplacer par \(u(x)\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Borne variable \(u(x)\) : \(F' = u' \times \varphi(u)\) ; lister tous les facteurs qui s'annulent.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(F'\) impaire ⟹ points critiques symétriques : \(0, \pm\frac1{\sqrt2}, \pm1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(F(x) = \int_0^{x^2 - 1}e^{t^2}\d t\) : parité, \(F'\), points critiques. <i>Réponses :</i> paire ; \(F'(x) = 2x\,e^{(x^2 - 1)^2}\) ; seul point critique \(x = 0\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="primitive-deriver-a-l-envers technique-1-reconnaitre-une-derivee-u-quelque-chose-de-u" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex V ♦</span>\(g = F - \mathrm{id}\) décroissante, limite de \(u_{n+1} = F(u_n)\)</summary>
+  <div class="enonce"><p>\(F(x) = \int_0^x \frac{1 + e^{2t}}{e^{2t} + 2e^t + 1}\,dt\). 1) Montrer que \(g(x) = F(x) - x\) est strictement décroissante sur ℝ. 2) Limite de la suite \(u_0 = 1\), \(u_{n+1} = F(u_n)\).</p></div>
+  <div class="indices" hidden>
+    <p>\(F'(x)\) = l'intégrande évalué en \(x\) (théorème fondamental). Reconnaître \(e^{2t} + 2e^t + 1 = (e^t + 1)^2\).</p>
+    <p>1) \(g'(x) = F'(x) - 1\) : réduire au même dénominateur, le signe saute aux yeux.</p>
+    <p>2) Suite \(u_{n+1} = F(u_n)\) : montrer par récurrence que \(u_n &gt; 0\), puis étudier \(u_{n+1} - u_n = g(u_n)\).</p>
+    <p>2) Suite décroissante et minorée ⇒ convergente. Si \(F\) est continue, la limite \(\ell\) vérifie \(F(\ell) = \ell\), c'est-à-dire \(g(\ell) = 0\).</p>
+    <p>\(g(0) = F(0) - 0 = 0\), et une fonction strictement décroissante s'annule au plus une fois.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">\(F(x) = \int_0^x \frac{1 + e^{2t}}{(e^t + 1)^2}\d t\) : montrer que \(g = F - x\) est strictement décroissante, puis trouver la limite de \(u_{n+1} = F(u_n)\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">\(g' = F' - 1\), dont on étudie le signe ; puis \(u_{n+1} - u_n = g(u_n)\) donne le sens de la suite, et la limite est un point fixe de \(F\), c'est-à-dire un zéro de \(g\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(F'(x) = f(x)\) (théorème fondamental) ; suite décroissante minorée ⟹ convergente ; si \(F\) est continue, la limite \(\ell\) vérifie \(F(\ell) = \ell\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1)</b> \(F'(x) = \frac{1 + e^{2x}}{(1 + e^x)^2}\). \(g'(x) = \frac{1 + e^{2x} - (1 + 2e^x + e^{2x})}{(1 + e^x)^2} = \frac{-2e^x}{(1 + e^x)^2} &lt; 0\). Donc \(g\) est strictement décroissante sur ℝ.</li>
+      <li><b>Signe de g.</b> \(g(0) = 0\), donc \(g(x) &lt; 0\) pour \(x &gt; 0\), c'est-à-dire \(F(x) &lt; x\).</li>
+      <li><b>2) \(u_n &gt; 0\) (récurrence).</b> \(u_0 = 1 &gt; 0\). Si \(u_n &gt; 0\) : \(u_{n+1} = \int_0^{u_n}(\text{fonction} &gt; 0) &gt; 0\).</li>
+      <li><b>2) Décroissante.</b> \(u_{n+1} - u_n = F(u_n) - u_n = g(u_n) &lt; 0\) car \(u_n &gt; 0\).</li>
+      <li><b>2) Limite.</b> Décroissante et minorée par 0 : \((u_n)\) converge vers \(\ell \ge 0\). \(F\) est continue (dérivable), donc en passant à la limite dans \(u_{n+1} = F(u_n)\) : \(\ell = F(\ell)\), soit \(g(\ell) = 0\). Comme \(g\) est strictement décroissante et \(g(0) = 0\), \(\ell = 0\).</li>
+      <li><b>Bonus : F explicite.</b> \(\frac{1 + e^{2t}}{(1 + e^t)^2} = 1 - \frac{2e^t}{(1 + e^t)^2}\), et \(\frac{2e^t}{(1 + e^t)^2}\) a pour primitive \(-\frac2{1 + e^t}\) (forme \(\frac{u'}{u^2}\)). Donc \(F(x) = x + \frac2{1 + e^x} - 1\) et \(g(x) = \frac{1 - e^x}{1 + e^x}\). Contrôle : \(F(1) = \frac2{1 + e} \approx 0{,}538\) (vérifié numériquement).</li>
+    </ol>
+    <p class="res">1) \(g'(x) = -\frac{2e^x}{(1 + e^x)^2} &lt; 0\). 2) \((u_n)\) décroissante, minorée par 0, converge vers l'unique solution de \(g(\ell) = 0\) : \(\lim u_n = 0\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(g\) strictement décroissante avec \(g(0) = 0\) : \(g\) ne s'annule qu'en 0, donc 0 est le seul point fixe possible de \(F\), et c'est la limite.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(F\) explicitement alors que ce n'est pas nécessaire (seule \(F'\) sert).</li><li>Oublier de montrer \(u_n &gt; 0\) avant d'utiliser \(g(u_n) &lt; 0\).</li><li>Mal développer \((1 + e^x)^2 = 1 + 2e^x + e^{2x}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Suite \(u_{n+1} = F(u_n)\) : signe de \(F(x) - x\) ⟹ sens de la suite ; limite monotone ; limite = point fixe.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(F(1) = \frac2{1 + e} \approx 0{,}538 &lt; 1\) ✔ (la suite descend).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(F(x) = \int_0^x\frac{\d t}{1 + t^2}\), \(u_0 = 1\), \(u_{n+1} = F(u_n)\). <i>Réponses :</i> \(g'(x) = \frac1{1 + x^2} - 1 = -\frac{x^2}{1 + x^2} \le 0\) (nul seulement en 0), \(g\) strictement décroissante, \(g(0) = 0\) ; \(u_{n+1} = \arctan u_n\) décroît vers 0 (lentement).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2024-2025 (énoncés repris du corrigé officiel). Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="technique-2-les-fractions-fractions-rationnelles technique-3-l-integration-par-parties-ipp" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex3 ♦</span>Trois intégrales : linéarisation, fraction, IPP</summary>
+  <div class="enonce"><p>Calculer \(I = \int_0^{\pi/2}\sin(3x)\sin(2x)\,dx\), \(J = \int_1^e \frac{2t^3 + 3t^2 + t + 1}{t^2 + t}\,dt\) et \(K = \int_0^1 \arctan(x)\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>I : transformer le produit en somme : \(\sin a\sin b = \frac12[\cos(a - b) - \cos(a + b)]\) (ou passer par Euler).</p>
+    <p>J : le degré du haut (3) dépasse celui du bas (2) : faire d'abord la division euclidienne.</p>
+    <p>J : décomposer \(\frac1{t(t + 1)} = \frac1t - \frac1{t + 1}\).</p>
+    <p>K : IPP \(\int_a^b u'v = [uv]_a^b - \int_a^b uv'\) avec \(u' = 1\), \(v = \arctan x\), \(v' = \frac1{1 + x^2}\).</p>
+    <p>K : \(\frac{x}{1 + x^2} = \frac12 \cdot \frac{2x}{1 + x^2}\), de la forme \(\frac12\frac{w'}w\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois intégrales définies : un produit de sinus, une fraction rationnelle, et \(\arctan\) seul.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">I : transformer le produit en somme ; J : division euclidienne puis décomposition \(\frac1{t(t + 1)} = \frac1t - \frac1{t + 1}\) ; K : IPP avec \(v' = 1\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\sin a\sin b = \frac12(\cos(a - b) - \cos(a + b))\) ; \(\int u v' = uv - \int u'v\) ; \(\frac{x}{1 + x^2} \to \frac12\ln(1 + x^2)\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>I.</b> \(\sin 3x\sin 2x = \frac12[\cos x - \cos 5x]\). \(I = \left[\frac12\sin x - \frac1{10}\sin 5x\right]_0^{\pi/2} = \frac12 - \frac1{10}\sin\frac{5\pi}2 = \frac12 - \frac1{10} = \frac25\).</li>
+      <li><b>J : division.</b> \(2t^3 + 3t^2 + t + 1 = (t^2 + t)(2t + 1) + 1\) (car \((t^2 + t)(2t + 1) = 2t^3 + 3t^2 + t\)). Donc l'intégrande vaut \(2t + 1 + \frac1{t(t + 1)} = 2t + 1 + \frac1t - \frac1{t + 1}\).</li>
+      <li><b>J : calcul.</b> \(J = [t^2 + t + \ln t - \ln(t + 1)]_1^e = (e^2 + e + 1 - \ln(e + 1)) - (2 - \ln 2) = e^2 + e - 1 - \ln(e + 1) + \ln 2 \approx 8{,}487\).</li>
+      <li><b>K : IPP.</b> \(K = [x\arctan x]_0^1 - \int_0^1\frac{x}{1 + x^2}dx = \frac\pi4 - \left[\frac12\ln(1 + x^2)\right]_0^1 = \frac\pi4 - \frac12\ln 2 \approx 0{,}439\).</li>
+      <li><b>Contrôles.</b> Les trois valeurs ont été vérifiées par calcul numérique de l'intégrale.</li>
+    </ol>
+    <p class="res">\(I = \frac25\) ; \(J = e^2 + e - 1 + \ln\frac2{e + 1}\) ; \(K = \frac\pi4 - \frac{\ln 2}2\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Chaque intégrale est ramenée à des morceaux dont on connaît une primitive ; pour \(\arctan\) seul, l'astuce « \(\times 1\) » permet l'IPP.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Confondre les formules de \(\sin a\sin b\) et \(\sin a\cos b\).</li><li>Oublier le reste 1 de la division dans J.</li><li>Écrire \(\sin\frac{5\pi}2 = 0\) (il vaut 1).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Intégrale définie classique : produit trigo ⟶ somme ; fraction ⟶ division + décomposition ; fonction seule (\(\ln\), \(\arctan\)) ⟶ IPP avec \(v' = 1\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(J \approx 7{,}389 + 2{,}718 - 1 - 1{,}313 + 0{,}693 \approx 8{,}487\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\int_0^{\pi/4}\cos x\cos 3x\,\d x\), \(\int_1^2\frac{x + 2}{x(x + 1)}\d x\), \(\int_0^1\ln(1 + x)\,\d x\). <i>Réponses :</i> \(\frac14\) ; \(\frac2x - \frac1{x + 1}\), donc \(3\ln 2 - \ln 3 \approx 0{,}981\) ; \(2\ln 2 - 1 \approx 0{,}386\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2023-2024. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="technique-3-l-integration-par-parties-ipp technique-4-le-changement-de-variable technique-2-les-fractions-fractions-rationnelles" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex3 ♦</span>Trois intégrales : linéarisation, double IPP, changement de variable</summary>
+  <div class="enonce"><p>Calculer \(I = \int_0^{\pi/2}\sin(2x)\cos(x)\,dx\), \(J = \int_1^e\frac{\ln^2 t}{t^2}\,dt\) et \(K = \int_2^4\frac{\sqrt{x - 1}}{x - 5}\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>I : \(\sin a\cos b = \frac12[\sin(a + b) + \sin(a - b)]\).</p>
+    <p>J : IPP avec \(u' = \frac1{t^2}\) (donc \(u = -\frac1t\)) et \(v = \ln^2 t\) (donc \(v' = \frac{2\ln t}t\)). Il reste \(\int\frac{\ln t}{t^2}\) : une 2e IPP du même type.</p>
+    <p>K : poser \(t = \sqrt{x - 1}\), donc \(x = t^2 + 1\), \(dx = 2t\,dt\) ; les bornes deviennent \(1\) et \(\sqrt3\).</p>
+    <p>K : \(\frac{2t^2}{t^2 - 4} = 2 + \frac8{t^2 - 4}\) et \(\frac8{t^2 - 4} = \frac2{t - 2} - \frac2{t + 2}\).</p>
+    <p>K : sur \([1, \sqrt3]\), \(t - 2 &lt; 0\) : primitive \(\ln|t - 2|\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois intégrales : produit trigonométrique, \(\frac{\ln^2 t}{t^2}\) (deux IPP), et une racine qui se traite par changement de variable.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">I : produit en somme ; J : IPP en dérivant \(\ln^2 t\), puis encore une IPP ; K : poser \(t = \sqrt{x - 1}\) puis décomposer la fraction obtenue.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\sin a\cos b = \frac12(\sin(a + b) + \sin(a - b))\) ; \(\frac1{t^2} \to -\frac1t\) ; \(\frac{t^2}{t^2 - 4} = 1 + \frac{4}{t^2 - 4} = 1 + \frac1{t - 2} - \frac1{t + 2}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>I.</b> \(\sin 2x\cos x = \frac12(\sin 3x + \sin x)\). \(I = \left[-\frac{\cos 3x}6 - \frac{\cos x}2\right]_0^{\pi/2} = 0 - \left(-\frac16 - \frac12\right) = \frac23\).</li>
+      <li><b>J : 1re IPP.</b> \(J = \left[-\frac{\ln^2 t}t\right]_1^e + 2\int_1^e\frac{\ln t}{t^2}dt = -\frac1e + 2L\).</li>
+      <li><b>J : 2e IPP.</b> \(L = \left[-\frac{\ln t}t\right]_1^e + \int_1^e\frac{dt}{t^2} = -\frac1e + \left[-\frac1t\right]_1^e = -\frac1e - \frac1e + 1 = 1 - \frac2e\).</li>
+      <li><b>J : total.</b> \(J = -\frac1e + 2 - \frac4e = 2 - \frac5e \approx 0{,}161\).</li>
+      <li><b>K : changement de variable.</b> \(K = \int_1^{\sqrt3}\frac{t}{t^2 - 4} \cdot 2t\,dt = \int_1^{\sqrt3}\left(2 + \frac2{t - 2} - \frac2{t + 2}\right)dt\).</li>
+      <li><b>K : calcul.</b> \(K = [2t + 2\ln|t - 2| - 2\ln(t + 2)]_1^{\sqrt3} = 2(\sqrt3 - 1) + 2\ln\frac{2 - \sqrt3}{2 + \sqrt3} - 2\ln\frac13 = 2\sqrt3 - 2 + 2\ln\left(3(7 - 4\sqrt3)\right)\), car \(\frac{2 - \sqrt3}{2 + \sqrt3} = (2 - \sqrt3)^2 = 7 - 4\sqrt3\). \(K \approx -1{,}607\) (négatif : normal, \(x - 5 &lt; 0\) sur \([2, 4]\)).</li>
+      <li><b>Remarque.</b> Le corrigé officiel écrit \(\ln\frac{\sqrt3 - 2}{\sqrt3 + 2}\) : il faut une valeur absolue, \(\sqrt3 - 2 &lt; 0\). Les trois valeurs sont vérifiées numériquement.</li>
+    </ol>
+    <p class="res">\(I = \frac23\) ; \(J = 2 - \frac5e\) ; \(K = 2\sqrt3 - 2 + 2\ln(21 - 12\sqrt3)\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Chaque IPP baisse d'une unité la puissance de \(\ln t\) ; après deux IPP il ne reste qu'une intégrale de \(\frac1{t^2}\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier la valeur absolue dans \(\ln|t - 2|\) (\(t - 2 &lt; 0\) sur \([1, \sqrt3]\)).</li><li>Oublier de changer les bornes (\(x = 2 \to t = 1\), \(x = 4 \to t = \sqrt3\)).</li><li>Se tromper de signe dans les crochets \(\left[-\frac{\ln^2 t}t\right]\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(\ln^k t \times\) puissance : IPP en dérivant le \(\ln\), répétée \(k\) fois ; racine \(\sqrt{x - a}\) : \(t = \sqrt{x - a}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(J = 2 - \frac5e \approx 0{,}161\) ✔ ; \(K \approx -1{,}607 &lt; 0\), cohérent avec \(x - 5 &lt; 0\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\int_0^{\pi/2}\sin x\cos 2x\,\d x\), \(\int_1^e t\ln t\,\d t\), \(\int_1^4\frac{\d x}{1 + \sqrt x}\). <i>Réponses :</i> \(-\frac13\) ; \(\frac{e^2 + 1}4 \approx 2{,}097\) ; \(t = \sqrt x\) : \(2 - 2\ln\frac32 \approx 1{,}189\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="technique-4-le-changement-de-variable technique-2-les-fractions-fractions-rationnelles" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex5 ♦</span>\(\int_0^1\frac{2e^t + 1}{e^t(e^t + 3)}\,dt\)</summary>
+  <div class="enonce"><p>Calculer \(I = \int_0^1\frac{2e^t + 1}{e^t(e^t + 3)}\,dt\).</p></div>
+  <div class="indices" hidden>
+    <p>Poser \(x = e^t\) : \(dx = e^t\,dt\), donc \(dt = \frac{dx}x\) ; bornes \(1\) et \(e\).</p>
+    <p>On obtient la fraction \(\frac{2x + 1}{x^2(x + 3)}\).</p>
+    <p>Forme des éléments simples : \(\frac Ax + \frac B{x^2} + \frac C{x + 3}\) (pôle double en 0).</p>
+    <p>\(B\) : multiplier par \(x^2\) puis \(x = 0\). \(C\) : multiplier par \(x + 3\) puis \(x = -3\). \(A\) : comportement en \(+\infty\) (multiplier par \(x\)).</p>
+    <p>Primitives : \(\ln|x|\), \(-\frac1x\), \(\ln|x + 3|\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une intégrale avec des exponentielles : \(\int_0^1\frac{2e^t + 1}{e^t(e^t + 3)}\d t\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Poser \(x = e^t\) (\(\d t = \frac{\d x}x\)) pour obtenir une fraction rationnelle, la décomposer en \(\frac Ax + \frac B{x^2} + \frac C{x + 3}\), primitiver, appliquer les bornes \(1\) et \(e\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Décomposition en éléments simples (pôle double en 0) ; \(\frac{B}{x^2} \to -\frac Bx\) ; \(\ln a - \ln b = \ln\frac ab\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Changement de variable.</b> \(x = e^t\) : \(I = \int_1^e\frac{2x + 1}{x(x + 3)} \cdot \frac{dx}x = \int_1^e\frac{2x + 1}{x^2(x + 3)}dx\).</li>
+      <li><b>Coefficients.</b> \(B = \frac{0 + 1}{0 + 3} = \frac13\). \(C = \frac{-6 + 1}{(-3)^2} = -\frac59\). En multipliant par \(x\) et \(x \to +\infty\) : \(0 = A + C\), donc \(A = \frac59\). Contrôle en \(x = 1\) : \(\frac34 = \frac59 + \frac13 - \frac5{36} = \frac{27}{36}\) ✔.</li>
+      <li><b>Primitive.</b> \(\frac59\ln x - \frac1{3x} - \frac59\ln(x + 3)\).</li>
+      <li><b>Bornes.</b> En \(e\) : \(\frac59 - \frac1{3e} - \frac59\ln(e + 3)\). En 1 : \(0 - \frac13 - \frac59\ln 4\). Différence : \(I = \frac89 - \frac1{3e} - \frac59\ln\frac{e + 3}4 \approx 0{,}568\) (vérifié numériquement).</li>
+    </ol>
+    <p class="res">\(I = \frac89 - \frac1{3e} - \frac59\ln\frac{e + 3}4\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Toute fraction de \(e^t\) devient une fraction rationnelle avec \(x = e^t\), et les fractions rationnelles s'intègrent toujours par décomposition.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le \(\frac1x\) qui vient de \(\d t = \frac{\d x}x\).</li><li>Oublier le terme \(\frac Ax\) quand il y a un pôle double.</li><li>Garder les bornes 0 et 1 au lieu de \(e^0 = 1\) et \(e^1 = e\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Intégrale en \(e^t\) : \(x = e^t\), puis fraction rationnelle ; vérifier la décomposition en une valeur simple.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Intégrale numérique : 0,568, identique à \(\frac89 - \frac1{3e} - \frac59\ln\frac{e + 3}4\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\int_0^1\frac{\d t}{e^t(e^t + 1)}\). <i>Réponse :</i> \(x = e^t\) : \(\int_1^e\frac{\d x}{x^2(x + 1)}\), avec \(\frac1{x^2(x + 1)} = -\frac1x + \frac1{x^2} + \frac1{x + 1}\) ; \(I = \ln\frac{e + 1}2 - \frac1e \approx 0{,}252\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercice supplémentaire sur les sommes de Riemann</h2>
+<p class="intro">Exercice créé pour ce site (aucun exercice du TD ne portait directement sur cette partie). Valeurs vérifiées par calcul.</p>
+<details class="exo" data-notions="l-integrale-de-riemann-l-aire-avec-des-rectangles" data-niveau="4">
+  <summary><span class="tag">Ex. S1</span>Deux limites de sommes de Riemann (créé pour ce site)</summary>
+  <div class="enonce"><p>Calculer les limites quand \(n \to +\infty\) de : a) \(S_n = \dfrac1n \displaystyle\sum_{k=1}^{n} \frac{1}{1 + \frac{k}{n}}\) ; b) \(T_n = \displaystyle\sum_{k=1}^{n} \frac{n}{n^2 + k^2}\).</p></div>
+  <div class="indices" hidden>
+    <p>Somme de Riemann : si \(f\) est continue sur \([0, 1]\), alors \(\dfrac1n \displaystyle\sum_{k=1}^{n} f\!\left(\frac kn\right) \to \displaystyle\int_0^1 f(x)\,dx\).</p>
+    <p>Repère la fonction : dans a), qu'est-ce qu'on applique à \(\frac kn\) ?</p>
+    <p>Pour b), fais apparaître \(\frac1n\) et \(\frac kn\) : divise le haut et le bas par \(n^2\).</p>
+    <p>\(\frac{n}{n^2 + k^2} = \frac1n \times \frac{1}{1 + (k/n)^2}\).</p>
+    <p>Primitives : \(\ln(1 + x)\) pour \(\frac{1}{1 + x}\), \(\arctan x\) pour \(\frac{1}{1 + x^2}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a) La fonction.</b> \(S_n = \frac1n \sum_{k=1}^{n} f\!\left(\frac kn\right)\) avec \(f(x) = \frac{1}{1 + x}\), continue sur \([0, 1]\).</li>
+      <li><b>a) La limite.</b> \(S_n \to \int_0^1 \frac{dx}{1 + x} = \left[\ln(1 + x)\right]_0^1 = \ln 2 - \ln 1 = \ln 2 \approx 0{,}693\). (Contrôle : \(S_{10} \approx 0{,}669\), \(S_{1000} \approx 0{,}693\).)</li>
+      <li><b>b) Faire apparaître k/n.</b> On divise le haut et le bas par \(n^2\) : \(\frac{n}{n^2 + k^2} = \frac{1/n}{1 + (k/n)^2}\). Donc \(T_n = \frac1n \sum_{k=1}^{n} g\!\left(\frac kn\right)\) avec \(g(x) = \frac{1}{1 + x^2}\).</li>
+      <li><b>b) La limite.</b> \(T_n \to \int_0^1 \frac{dx}{1 + x^2} = \left[\arctan x\right]_0^1 = \frac\pi4 - 0 = \frac\pi4 \approx 0{,}785\). (Contrôle : \(T_{10} \approx 0{,}760\).)</li>
+    </ol>
+    <p class="res">a) \(\ln 2\) ; b) \(\frac\pi4\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="technique-3-l-integration-par-parties-ipp" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex4 ♦</span>IPP et produit de sinus</summary>
+  <div class="enonce"><p>Calculer \(I = \int_0^1 (x - 3)e^{-2x}\,dx\) et \(J = \int_0^{\pi/2} \sin(2x)\sin(3x)\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>IPP : \(\int_a^b u v' = [uv]_a^b - \int_a^b u'v\). On dérive le polynôme : \(u = x - 3\).</p>
+    <p>Une primitive de \(e^{-2x}\) est \(-\frac12e^{-2x}\).</p>
+    <p>Formule de produit : \(\sin a\sin b = \frac12[\cos(a - b) - \cos(a + b)]\).</p>
+    <p>Une primitive de \(\cos(kx)\) est \(\frac{\sin(kx)}k\).</p>
+    <p>Valeurs : \(\sin\frac\pi2 = 1\), \(\sin\frac{5\pi}2 = 1\), \(\sin 0 = 0\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>I.</b> \(u = x - 3\), \(u' = 1\) ; \(v' = e^{-2x}\), \(v = -\frac12e^{-2x}\).</li>
+      <li>\(I = \left[-\frac12(x - 3)e^{-2x}\right]_0^1 + \frac12\int_0^1 e^{-2x}dx = \left[-\frac12(x - 3)e^{-2x} - \frac14e^{-2x}\right]_0^1\).</li>
+      <li>En 1 : \(-\frac12(-2)e^{-2} - \frac14e^{-2} = \frac34e^{-2}\). En 0 : \(-\frac12(-3) - \frac14 = \frac54\).</li>
+      <li>\(I = \frac34e^{-2} - \frac54 \approx -1{,}148\) (négatif : normal, \(x - 3 < 0\) sur [0 ; 1]).</li>
+      <li><b>J.</b> \(\sin(2x)\sin(3x) = \frac12[\cos(x) - \cos(5x)]\) (car \(\cos(-x) = \cos x\)).</li>
+      <li>\(J = \frac12\left[\sin x - \frac{\sin(5x)}5\right]_0^{\pi/2} = \frac12\left(1 - \frac15\right) = \frac25\).</li>
+      <li><b>Contrôle numérique</b> : \(I \approx -1{,}1485\), \(J = 0{,}4\) ✔.</li>
+    </ol>
+    <p class="res">\(I = \frac34e^{-2} - \frac54\), \(J = \frac25\).</p>
+  </div>
+</details>
+<details class="exo" data-notions="technique-2-les-fractions-fractions-rationnelles technique-4-le-changement-de-variable primitive-deriver-a-l-envers" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex5 ♦</span>Décomposition, intégrales, changement de variable, équation différentielle</summary>
+  <div class="enonce"><p>Sur \(]-1 ; +\infty[\), \(f(x) = \frac{3x^2 - 2x + 1}{(x + 1)(x^2 + 1)}\).</p><p>1) Trouver \(a, b, c\) tels que \(f(x) = \frac a{x + 1} + \frac{bx + c}{x^2 + 1}\). 2) En déduire \(I = \int_0^1 f(x)\,dx\). 3) Calculer \(J = \int_0^1 \frac{3t - 2\sqrt t + 1}{\sqrt t(1 + t)(1 + \sqrt t)}dt\). 4) Résoudre sur \(]-1 ; +\infty[\) l'équation \((E) : xy' + y = f(x)\).</p></div>
+  <div class="indices" hidden>
+    <p>Pour \(a\) : on multiplie par \(x + 1\) puis on pose \(x = -1\). Pour \(b\), \(c\) : on prend d'autres valeurs de \(x\) (0, puis la limite de \(xf(x)\) en \(+\infty\)).</p>
+    <p>Primitives : \(\frac1{x + 1} \to \ln|x + 1|\), \(\frac1{x^2 + 1} \to \arctan x\).</p>
+    <p>Changement de variable \(x = \sqrt t\) : \(t = x^2\), \(dt = 2x\,dx\), et les bornes 0 et 1 restent 0 et 1.</p>
+    <p>\(xy' + y\) est la dérivée de \(xy\) : \((xy)' = f\) donc \(xy\) est une primitive de \(f\).</p>
+    <p>Une solution sur tout \(]-1 ; +\infty[\) doit être définie (et continue) en \(x = 0\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> \(a\) : \((x + 1)f(x) = \frac{3x^2 - 2x + 1}{x^2 + 1}\), en \(x = -1\) : \(a = \frac{3 + 2 + 1}2 = 3\).</li>
+      <li>\(x = 0\) : \(f(0) = 1 = a + c\), donc \(c = -2\). En \(+\infty\) : \(xf(x) \to 3 = a + b\), donc \(b = 0\). Ainsi \(f(x) = \frac3{x + 1} - \frac2{x^2 + 1}\).</li>
+      <li><b>2)</b> \(I = [3\ln(x + 1) - 2\arctan x]_0^1 = 3\ln 2 - 2 \times \frac\pi4 = 3\ln 2 - \frac\pi2 \approx 0{,}509\).</li>
+      <li><b>3)</b> \(x = \sqrt t\), \(dt = 2x\,dx\) : \(J = \int_0^1 \frac{3x^2 - 2x + 1}{x(1 + x^2)(1 + x)} \cdot 2x\,dx = 2\int_0^1 f(x)\,dx = 2I\).</li>
+      <li>Donc \(J = 6\ln 2 - \pi \approx 1{,}017\).</li>
+      <li><b>4)</b> \((E) \iff (xy)' = f(x) \iff xy = 3\ln(x + 1) - 2\arctan x + k\), \(k \in \mathbb R\).</li>
+      <li>Pour \(x \ne 0\) : \(y = \frac{3\ln(x + 1) - 2\arctan x + k}x\). En \(x = 0\), l'égalité \(xy = \ldots\) donne \(0 = 0 + k\) : il faut \(k = 0\).</li>
+      <li>Seule solution sur \(]-1 ; +\infty[\) entier : \(y(x) = \frac{3\ln(x + 1) - 2\arctan x}x\) pour \(x \ne 0\), et \(y(0) = f(0) = 1\) (limite : \(\frac{3x - 2x}x \to 1\)). Le corrigé officiel donne \(\frac{3\ln(x + 1) - 2\arctan x + k}x\) pour tout \(k\), ce qui ne vaut que sur \(]-1 ; 0[\) ou \(]0 ; +\infty[\) séparément.</li>
+    </ol>
+    <p class="res">\(f = \frac3{x + 1} - \frac2{x^2 + 1}\) ; \(I = 3\ln 2 - \frac\pi2\) ; \(J = 2I = 6\ln 2 - \pi\) ; \(y = \frac{3\ln(x + 1) - 2\arctan x}x\) (\(y(0) = 1\)).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2021-2022 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2021-2022 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="technique-2-les-fractions-fractions-rationnelles technique-4-le-changement-de-variable" data-niveau="6">
+  <summary><span class="tag">DE 21-22 Ex2 ♦</span>Division, intégrale et changement de variable x = √t</summary>
+  <div class="enonce"><p>Sur \([1 ; 2]\), \(f(x) = \frac{2x^3 + 3x^2 + 2x + 2}{x(x + 1)}\).</p><p>1) Trouver \(a\), \(b\) tels que \(f(x) = 2x + 1 + \frac ax + \frac b{x + 1}\). 2) En déduire \(I = \int_1^2 f(x)\,dx\). 3) Calculer \(J = \int_1^4 \frac{2t\sqrt t + 3t + 2\sqrt t + 2}{t(\sqrt t + 1)}dt\).</p></div>
+  <div class="indices" hidden>
+    <p>Degré du numérateur ≥ degré du dénominateur : on commence par la division euclidienne par \(x^2 + x\).</p>
+    <p>Pour \(\frac{\text{reste}}{x(x + 1)} = \frac ax + \frac b{x + 1}\) : on multiplie par \(x\) et on pose \(x = 0\) pour \(a\) ; par \(x + 1\) et \(x = -1\) pour \(b\).</p>
+    <p>Primitives : \(x^2 + x\), \(\ln x\), \(\ln(x + 1)\).</p>
+    <p>Changement \(x = \sqrt t\) : \(t = x^2\), \(dt = 2x\,dx\) ; \(t = 1 \to x = 1\), \(t = 4 \to x = 2\).</p>
+    <p>Écrire \(t\sqrt t = x^3\), \(t = x^2\), \(\sqrt t = x\) dans la fraction.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Division.</b> \(2x^3 + 3x^2 + 2x + 2 = (x^2 + x)(2x + 1) + (x + 2)\) (vérif : \(2x^3 + 2x^2 + x^2 + x + x + 2\) ✔).</li>
+      <li>Donc \(f(x) = 2x + 1 + \frac{x + 2}{x(x + 1)}\). Avec \(x = 0\) : \(a = \frac21 = 2\) ; avec \(x = -1\) : \(b = \frac{1}{-1} = -1\).</li>
+      <li>\(f(x) = 2x + 1 + \frac2x - \frac1{x + 1}\).</li>
+      <li><b>2)</b> \(I = [x^2 + x + 2\ln x - \ln(x + 1)]_1^2 = (6 + 2\ln 2 - \ln 3) - (2 - \ln 2) = 4 + 3\ln 2 - \ln 3 \approx 4{,}981\).</li>
+      <li><b>3)</b> \(x = \sqrt t\) : \(J = \int_1^2 \frac{2x^3 + 3x^2 + 2x + 2}{x^2(x + 1)} \cdot 2x\,dx = 2\int_1^2 \frac{2x^3 + 3x^2 + 2x + 2}{x(x + 1)}dx = 2I\).</li>
+      <li>\(J = 8 + 6\ln 2 - 2\ln 3 \approx 9{,}962\) (vérifié numériquement).</li>
+    </ol>
+    <p class="res">\(a = 2\), \(b = -1\) ; \(I = 4 + 3\ln 2 - \ln 3\) ; \(J = 2I = 8 + 6\ln 2 - 2\ln 3\).</p>
+  </div>
+</details>
+<details class="exo" data-notions="technique-3-l-integration-par-parties-ipp technique-4-le-changement-de-variable" data-niveau="6">
+  <summary><span class="tag">DE 21-22 Ex3 ♦</span>Trois intégrales : IPP (deux fois) et changement t = eˣ</summary>
+  <div class="enonce"><p>Calculer \(A = \int_0^\pi x\sin(2x)\,dx\), \(B = \int_0^1 2x\arctan(x)\,dx\), \(C = \int_0^1 \frac{dx}{1 + e^x}\).</p></div>
+  <div class="indices" hidden>
+    <p>IPP : \(\int_a^b uv' = [uv]_a^b - \int_a^b u'v\). On dérive ce qui se simplifie (\(x\), \(\arctan x\)).</p>
+    <p>\((\arctan x)' = \frac1{1 + x^2}\) ; \(\arctan 1 = \frac\pi4\).</p>
+    <p>\(\frac{x^2}{1 + x^2} = 1 - \frac1{1 + x^2}\).</p>
+    <p>Pour \(C\) : \(t = e^x\), \(dt = e^x dx\), donc \(dx = \frac{dt}t\) ; bornes \(1\) et \(e\).</p>
+    <p>\(\frac1{t(1 + t)} = \frac1t - \frac1{1 + t}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>A.</b> \(u = x\), \(v' = \sin(2x)\), \(v = -\frac{\cos(2x)}2\). \(A = \left[-\frac{x\cos(2x)}2\right]_0^\pi + \frac12\int_0^\pi \cos(2x)dx = -\frac\pi2 + \frac12\left[\frac{\sin(2x)}2\right]_0^\pi = -\frac\pi2\).</li>
+      <li><b>B.</b> \(u = \arctan x\), \(v' = 2x\), \(v = x^2\). \(B = [x^2\arctan x]_0^1 - \int_0^1 \frac{x^2}{1 + x^2}dx = \frac\pi4 - \int_0^1 \left(1 - \frac1{1 + x^2}\right)dx\).</li>
+      <li>\(\int_0^1 \left(1 - \frac1{1 + x^2}\right)dx = [x - \arctan x]_0^1 = 1 - \frac\pi4\). Donc \(B = \frac\pi4 - 1 + \frac\pi4 = \frac\pi2 - 1 \approx 0{,}571\).</li>
+      <li><b>C.</b> \(t = e^x\) : \(C = \int_1^e \frac1{1 + t} \cdot \frac{dt}t = \int_1^e \left(\frac1t - \frac1{1 + t}\right)dt\).</li>
+      <li>\(C = [\ln t - \ln(1 + t)]_1^e = (1 - \ln(1 + e)) - (0 - \ln 2) = 1 - \ln(1 + e) + \ln 2 \approx 0{,}380\).</li>
+      <li><b>Contrôle numérique</b> : \(A \approx -1{,}571\), \(B \approx 0{,}571\), \(C \approx 0{,}380\) ✔.</li>
+    </ol>
+    <p class="res">\(A = -\frac\pi2\), \(B = \frac\pi2 - 1\), \(C = 1 + \ln 2 - \ln(1 + e)\).</p>
+  </div>
+</details>
+<details class="exo" data-notions="technique-3-l-integration-par-parties-ipp l-integrale-une-aire" data-niveau="6">
+  <summary><span class="tag">DE 21-22 Ex4-5 ♦</span>Intégrales sur [1 ; +∞[ : calcul et nature</summary>
+  <div class="enonce"><p><b>Ex 4.</b> Sur \([1 ; +\infty[\), \(F(x) = \int_1^x \frac{\ln t}{t^2}dt\). 1) Calculer \(F(x)\). 2) En déduire la nature, et la valeur si elle converge, de \(\int_1^{+\infty} \frac{\ln t}{t^2}dt\).</p><p><b>Ex 5.</b> Nature (sans calcul) de \(A = \int_1^{+\infty} \frac{x + \cos x}{x^2}dx\) et \(B = \int_1^{+\infty} \frac{x + 1}{3\sqrt x(x^2 + 2)}dx\).</p></div>
+  <div class="indices" hidden>
+    <p>\(\int_1^{+\infty} g\) converge si \(\int_1^x g\) a une limite finie quand \(x \to +\infty\) ; cette limite est alors sa valeur.</p>
+    <p>IPP avec \(u = \ln t\), \(v' = \frac1{t^2}\), \(v = -\frac1t\).</p>
+    <p>Croissances comparées : \(\frac{\ln x}x \to 0\) quand \(x \to +\infty\).</p>
+    <p>Riemann : \(\int_1^{+\infty} \frac{dx}{x^\alpha}\) converge si et seulement si \(\alpha > 1\).</p>
+    <p>Critère d'équivalence (fonctions positives) : si \(g(x) \sim \frac c{x^\alpha}\) en \(+\infty\) avec \(c > 0\), \(\int g\) a la même nature que \(\int \frac{dx}{x^\alpha}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Ex 4. 1)</b> \(F(x) = \left[-\frac{\ln t}t\right]_1^x + \int_1^x \frac{dt}{t^2} = -\frac{\ln x}x + \left[-\frac1t\right]_1^x = 1 - \frac{\ln x}x - \frac1x\).</li>
+      <li><b>2)</b> Quand \(x \to +\infty\) : \(\frac{\ln x}x \to 0\) et \(\frac1x \to 0\), donc \(F(x) \to 1\). L'intégrale converge et vaut <b>1</b>.</li>
+      <li><b>Contrôle</b> : \(F(5) \approx 0{,}478\) par calcul numérique et par la formule ✔.</li>
+      <li><b>Ex 5. A.</b> Pour \(x \ge 1\), \(x + \cos x \ge x - 1 \ge 0\) : la fonction est positive. Et \(\frac{x + \cos x}{x^2} \sim \frac x{x^2} = \frac1x\) (car \(\frac{\cos x}x \to 0\)).</li>
+      <li>\(\int_1^{+\infty} \frac{dx}x\) diverge (Riemann, \(\alpha = 1\)) : \(A\) <b>diverge</b>.</li>
+      <li><b>B.</b> Fonction positive ; \(\frac{x + 1}{3\sqrt x(x^2 + 2)} \sim \frac x{3x^{1/2}x^2} = \frac1{3x^{3/2}}\).</li>
+      <li>\(\alpha = \frac32 > 1\) : \(B\) <b>converge</b>.</li>
+    </ol>
+    <p class="res">\(F(x) = 1 - \frac{\ln x}x - \frac1x\), \(\int_1^{+\infty} \frac{\ln t}{t^2}dt = 1\) ; A diverge (\(\sim \frac1x\)), B converge (\(\sim \frac1{3x^{3/2}}\)).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2019-2020 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse du 18/01/2020 (Ef'Réussite, sujet seul). Corrections rédigées pour ce site, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="technique-2-les-fractions-fractions-rationnelles technique-1-reconnaitre-une-derivee-u-quelque-chose-de-u technique-3-l-integration-par-parties-ipp" data-niveau="6">
+  <summary><span class="tag">DE 19-20 Ex4-5 ♦</span>Décomposition et quatre intégrales</summary>
+  <div class="enonce"><p><b>Ex 4.</b> Sur \(\mathbb R \setminus \{2\}\), \(f(x) = \frac{3x^3 - 5x^2 + 5x - 9}{(x - 2)(x^2 + 1)}\). 1) Trouver \(a, b, c, d\) tels que \(f(x) = a + \frac b{x - 2} + \frac{cx + d}{x^2 + 1}\). 2) En déduire \(I = \int_0^1 f(x)\,dx\).</p><p><b>Ex 5.</b> Calculer \(A = \int_0^\pi \sin t\,[1 + 2\cos t]^3dt\), \(B = \int_0^1 (3x + 1)e^{2x}dx\), \(C = \int_1^e (3x^2 + 1)\ln x\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>Numérateur et dénominateur de même degré 3 : \(a\) est le quotient des coefficients dominants. \(b\) : multiplier par \(x - 2\) puis \(x = 2\).</p>
+    <p>Pour \(c\), \(d\) : comparer en \(x = 0\), et la limite de \(x(f(x) - a)\) en \(+\infty\) (elle vaut \(b + c\)).</p>
+    <p>Primitives : \(\ln|x - 2|\) (attention, \(x - 2 < 0\) sur [0 ; 1]) et \(\arctan x\).</p>
+    <p>Pour A : \(u = 1 + 2\cos t\), \(u' = -2\sin t\) ; une primitive de \(u'u^3\) est \(\frac{u^4}4\).</p>
+    <p>B et C : IPP. Pour B, on dérive \(3x + 1\) ; pour C, on dérive \(\ln x\) (primitive de \(3x^2 + 1\) : \(x^3 + x\)).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Ex 4. 1)</b> \(a = 3\). \(b = \frac{3 \cdot 8 - 5 \cdot 4 + 5 \cdot 2 - 9}{4 + 1} = \frac55 = 1\).</li>
+      <li>En \(+\infty\) : \(x(f(x) - 3) \to b + c\) ; or \(f(x) - 3 = \frac{x^2 + 2x - 3}{(x - 2)(x^2 + 1)}\) (calcul du numérateur : \(3x^3 - 5x^2 + 5x - 9 - 3(x^3 - 2x^2 + x - 2) = x^2 + 2x - 3\)), donc \(x(f - 3) \to 1\) et \(c = 0\).</li>
+      <li>En \(x = 0\) : \(f(0) = \frac{-9}{-2} = \frac92 = 3 - \frac12 + d\), donc \(d = 2\). Ainsi \(f(x) = 3 + \frac1{x - 2} + \frac2{x^2 + 1}\).</li>
+      <li><b>2)</b> \(I = [3x + \ln|x - 2| + 2\arctan x]_0^1 = (3 + 0 + \frac\pi2) - (0 + \ln 2) = 3 - \ln 2 + \frac\pi2 \approx 3{,}878\).</li>
+      <li><b>A.</b> \(\sin t\,u^3 = -\frac12u'u^3\) : \(A = -\frac12\left[\frac{(1 + 2\cos t)^4}4\right]_0^\pi = -\frac18\left((-1)^4 - 3^4\right) = -\frac18(1 - 81) = 10\).</li>
+      <li><b>B.</b> \(u = 3x + 1\), \(v = \frac{e^{2x}}2\) : \(B = \left[\frac{(3x + 1)e^{2x}}2\right]_0^1 - \frac32\int_0^1 e^{2x}dx = \left[\frac{(3x + 1)e^{2x}}2 - \frac34e^{2x}\right]_0^1 = \frac54e^2 + \frac14 \approx 9{,}486\).</li>
+      <li><b>C.</b> \(u = \ln x\), \(v = x^3 + x\) : \(C = [(x^3 + x)\ln x]_1^e - \int_1^e (x^2 + 1)dx = (e^3 + e) - \left[\frac{x^3}3 + x\right]_1^e\).</li>
+      <li>\(C = e^3 + e - \frac{e^3}3 - e + \frac13 + 1 = \frac23e^3 + \frac43 \approx 14{,}72\). Tous ces résultats sont vérifiés numériquement.</li>
+    </ol>
+    <p class="res">\(f = 3 + \frac1{x - 2} + \frac2{x^2 + 1}\), \(I = 3 - \ln 2 + \frac\pi2\) ; \(A = 10\), \(B = \frac{5e^2 + 1}4\), \(C = \frac{2e^3 + 4}3\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc astuce"><h4>Toujours</h4><p>Vérifier sa primitive en la dérivant.</p></div>
+  <div class="bloc methode"><h4>Quelle technique ?</h4><p>Un truc + sa dérivée → substitution. Fraction → découper. Produit x·eˣ, ln… → IPP. Racine gênante → changement de variable.</p></div>
+  <div class="bloc prop"><h4>Symétrie</h4><p>De −a à a : impaire → 0 ; paire → 2 × (de 0 à a).</p></div>
+  <div class="bloc prop"><h4>Bornes qui bougent</h4><p>G' = f(haut)·(haut)' − f(bas)·(bas)'.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Oublier de changer les bornes ; oublier la valeur absolue dans ln ; oublier + C.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jour off (ou 30 min de rappel) — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s3">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle d'algo · Mercredi 11 novembre (férié) · 30 min, facultatif</p>
+  <h1>Jour off (ou 30 min de rappel)</h1>
+  <ul class="objectifs"><li>Te reposer : c'est le jour off.</li><li>Si tu veux : 8 questions éclair sur lundi et mardi, et la relecture de la fiche méthodes.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes » et l'exemple, puis fais les exercices sur une feuille. Bloqué ? Ouvre l'indice (rappel de cours) avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s3-b1">
+<h2>Questions éclair</h2>
+<p class="objectif-bloc">réponds dans ta tête ou sur un brouillon, puis vérifie (20 minutes au plus).</p>
+<p class="doux">Aujourd'hui c'est férié : repos ! Ces 30 minutes sont facultatives. Si tu bloques sur une question, ouvre la séance correspondante.</p><div class="rappels">
+<div class="rappel-q" id="q-s3-q1" data-id="s3-q1" data-notion="a3-trace"><p class="q"><code>x ← 1</code> puis <code>Tant que (x &lt; 10) Faire x ← x * 2 Fin Tant que</code>. x à la fin ?</p><div class="rep">1 → 2 → 4 → 8 → 16 ; 16 &lt; 10 est faux : x = 16.</div></div>
+<div class="rappel-q" id="q-s3-q2" data-id="s3-q2" data-notion="a2-variables"><p class="q"><code>n ← 538</code>. Que valent <code>n % 10</code> et <code>n / 10</code> ?</p><div class="rep">8 (dernier chiffre) et 53 (on enlève le dernier chiffre).</div></div>
+<div class="rappel-q" id="q-s3-q3" data-id="s3-q3" data-notion="a2-conditions"><p class="q">Condition « n est pair et positif » ?</p><div class="rep"><code>(n % 2 = 0 ET n &gt; 0)</code>.</div></div>
+<div class="rappel-q" id="q-s3-q4" data-id="s3-q4" data-notion="a3-boucles"><p class="q">Combien de tours fait <code>Pour i ← 2 à 6 Faire</code> ? Et un Tant que dont la condition est fausse dès le départ ?</p><div class="rep">6 − 2 + 1 = 5 tours. Le Tant que : 0 tour (test avant).</div></div>
+<div class="rappel-q" id="q-s3-q5" data-id="s3-q5" data-notion="a4-parcours"><p class="q">T = {4, −3, 9}. Pourquoi <code>min ← T[1]</code> et pas <code>min ← 0</code> ?</p><div class="rep">0 n'est pas dans le tableau : avec des valeurs toutes positives, on trouverait un faux minimum. On part d'une vraie case.</div></div>
+<div class="rappel-q" id="q-s3-q6" data-id="s3-q6" data-notion="a4-decaler"><p class="q">Insérer dans un tableau : on décale dans quel sens, en partant d'où ?</p><div class="rep">Vers la droite, en partant de la fin : <code>Pour i ← n à p [Pas -1] Faire T[i + 1] ← T[i]</code>.</div></div>
+<div class="rappel-q" id="q-s3-q7" data-id="s3-q7" data-notion="a5-chaines"><p class="q">s = "bonjour". Que valent <code>longueur(s)</code>, <code>s[1]</code> et le symétrique de s[2] ?</p><div class="rep">7 ; 'b' ; <code>s[7 - 2 + 1]</code> = s[6] = 'u'.</div></div>
+<div class="rappel-q" id="q-s3-q8" data-id="s3-q8" data-notion="a5-chaines"><p class="q">Comment fabriquer une chaîne res lettre par lettre ?</p><div class="rep"><code>res ← ""</code> avant la boucle, puis <code>res ← res + caractère</code> dans la boucle.</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b2">
+<h2>Relire la fiche méthodes</h2>
+<p class="objectif-bloc">relire les parties 1 à 6 de la fiche (10 minutes).</p>
+<p>Ouvre la <a href="formules.html">fiche méthodes</a> et relis les parties 1 à 6 (bases, conditions, boucles, schémas, tableaux, chaînes). Pour chaque carte : lis le titre, cache le code, essaie de l'écrire de tête, puis vérifie.</p><div class="btns"><button type="button" class="btn btn-fini">Terminer</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

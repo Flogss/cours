@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1 — Dipôles, générateurs et associations</title>
+<meta name="description" content="Tension, courant, conventions, R L C, série / parallèle, générateurs réels — TD1 + TD supplémentaire 1 corrigés">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Électricité générale · SP106 · Chapitre 1 · version simple</p>
+  <h1>Dipôles, générateurs et associations</h1>
+  <ul class="objectifs">
+    <li>Orienter tensions et courants (conventions générateur / récepteur).</li>
+    <li>Connaître les relations courant-tension de R, L, C.</li>
+    <li>Calculer une résistance (ou une capacité) équivalente, même dans un réseau compliqué.</li>
+    <li>Modéliser un générateur réel : \(U = E - rI\).</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Tension, courant, potentiel</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Pense à de l'<strong>eau dans des tuyaux</strong>. Le <strong>courant</strong> (A), c'est le débit d'eau. La <strong>tension</strong> (V), c'est la différence de hauteur entre deux points : plus elle est grande, plus l'eau a envie de couler. La <strong>masse</strong>, c'est le niveau 0, comme le niveau de la mer.</p>
+  <p>Exemple : une pile de 9 V, c'est une « marche » de 9 V entre ses deux bornes.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Les grandeurs</h4>
+  <ul>
+    <li><strong>Courant</strong> \(I\) en ampères (A) : débit de charges. Représenté par une flèche <em>sur</em> le fil.</li>
+    <li><strong>Tension</strong> \(U_{AB} = V_A - V_B\) en volts (V) : différence de potentiel. Représentée par une flèche <em>à côté</em> du dipôle, qui pointe vers le point dont on met le potentiel en premier (A).</li>
+    <li>La <strong>masse</strong> (⏚) est la référence : \(V = 0\) V. Deux points reliés par un simple fil ont <strong>le même potentiel</strong>.</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>Conventions</h4>
+  <figure><img class="petit" src="img/cours-p08-1.png" alt="Conventions générateur et récepteur"></figure>
+  <ul>
+    <li><strong>Convention générateur</strong> : flèches de tension et de courant <strong>dans le même sens</strong> (le dipôle fournit l'énergie).</li>
+    <li><strong>Convention récepteur</strong> : flèches <strong>en sens contraires</strong> (le dipôle reçoit l'énergie). C'est celle qu'on utilise pour R, L, C.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Les dipôles usuels</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Toujours avec l'eau : une <strong>résistance</strong> est un tuyau étroit qui freine le courant (100 Ω avec 5 V : \(I = \frac{5}{100} = 0{,}05\) A). Une <strong>bobine</strong> est comme une roue lourde dans le tuyau : elle déteste les changements brusques de débit. Un <strong>condensateur</strong> est comme un réservoir : il se remplit, puis bloque le courant continu.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Dipôle</th><th>Grandeur (unité)</th><th>Relation (convention récepteur)</th><th>En continu</th></tr>
+  <tr><td>Résistance</td><td>\(R\) en ohms (Ω)</td><td>\(u = Ri\)</td><td>loi d'Ohm \(U = RI\)</td></tr>
+  <tr><td>Bobine</td><td>\(L\) en henrys (H)</td><td>\(u = L\dfrac{\d i}{\d t}\)</td><td>\(u = 0\) : comme un <strong>fil</strong></td></tr>
+  <tr><td>Condensateur</td><td>\(C\) en farads (F)</td><td>\(i = C\dfrac{\d u}{\d t}\)</td><td>\(i = 0\) : comme un <strong>interrupteur ouvert</strong></td></tr>
+</table></div>
+<p>La bobine s'oppose aux <strong>variations</strong> du courant, le condensateur aux variations de la tension.</p>
+</section>
+
+<section>
+<h2>Associations série et parallèle</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><strong>Série</strong> = des obstacles l'un derrière l'autre sur une seule route : ça freine plus (on additionne). <strong>Parallèle</strong> = plusieurs voies côte à côte : le courant passe plus facilement, donc la résistance totale diminue.</p>
+  <p>Exemple : deux résistances de 100 Ω. En série : 200 Ω. En parallèle : 50 Ω.</p>
+</div>
+
+<div class="cote">
+<div class="bloc def">
+  <h4>Série</h4>
+  <p>Branchés bout à bout, <strong>sans autre fil au point commun</strong>. Même courant, les tensions s'additionnent.</p>
+  \[R_{eq} = R_1 + R_2\]
+</div>
+<div class="bloc def">
+  <h4>Parallèle</h4>
+  <p>Bornes reliées deux à deux. Même tension, les courants s'additionnent.</p>
+  \[\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} \iff R_{eq} = \frac{R_1R_2}{R_1+R_2}\]
+</div>
+</div>
+
+<div class="bloc prop">
+  <h4>Condensateurs : c'est l'inverse</h4>
+  <p>Série : \(\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2}\). Parallèle : \(C_{eq} = C_1 + C_2\).</p>
+</div>
+
+<div class="bloc astuce">
+  <h4>Raccourcis utiles</h4>
+  <ul>
+    <li>\(n\) résistances identiques \(R\) en parallèle : \(R/n\). En série : \(nR\).</li>
+    <li>Une résistance en parallèle avec un fil est <strong>court-circuitée</strong> : elle disparaît.</li>
+    <li>Le résultat d'un parallèle est <strong>plus petit</strong> que la plus petite des résistances (bon moyen de vérifier).</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode : résistance équivalente d'un réseau</h4>
+  <ol>
+    <li>Repérer les <strong>nœuds</strong> : tous les points reliés par des fils sans composant forment un seul nœud. Leur donner un nom.</li>
+    <li>Partir du <strong>côté opposé à A et B</strong>, et regrouper deux par deux : série si rien d'autre n'est branché au point commun, parallèle si les deux bornes sont sur les mêmes nœuds.</li>
+    <li>Redessiner après chaque regroupement, jusqu'à une seule résistance entre A et B.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Un réseau en trois étapes</h4>
+  <div class="enonce"><p>Entre A et B : \(R_1 = 10\ \Omega\) en série avec l'ensemble [\(R_2 = 20\ \Omega\) en parallèle avec (\(R_3 = 10\ \Omega\) en série avec \(R_4 = 20\ \Omega\))]. Calculer \(R_{AB}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Le plus loin de A et B :</b> \(R_3\) et \(R_4\) en série : \(10 + 20 = 30\ \Omega\).</li>
+      <li><b>Cet ensemble est en parallèle avec \(R_2\) :</b> \(\dfrac{20 \times 30}{20 + 30} = \dfrac{600}{50} = 12\ \Omega\) (bien plus petit que 20 ✔).</li>
+      <li><b>Le tout en série avec \(R_1\) :</b> \(10 + 12 = 22\ \Omega\).</li>
+    </ol>
+    <p class="res">\(R_{AB} = 22\ \Omega\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les générateurs</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un générateur, c'est la <strong>pompe</strong> qui fait circuler l'eau. Une vraie pile n'est pas parfaite : elle a une petite résistance interne r. Plus on lui demande de courant, plus sa tension baisse (c'est pour ça que les phares d'une voiture faiblissent quand on démarre).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Générateur</th><th>Ce qu'il impose</th><th>Modèle</th></tr>
+  <tr><td>De tension parfait</td><td>la tension \(E\) (force électromotrice), quel que soit le courant</td><td>—</td></tr>
+  <tr><td>De courant parfait</td><td>le courant \(I\), quelle que soit la tension</td><td>—</td></tr>
+  <tr><td>De tension réel</td><td>\(E\) avec une chute de tension</td><td>\(E\) en <strong>série</strong> avec \(r\) : \(U = E - rI\)</td></tr>
+  <tr><td>De courant réel</td><td>\(I\) avec une fuite</td><td>\(I\) en <strong>parallèle</strong> avec \(r\) : \(I_{réel} = I - \dfrac{U}{r}\)</td></tr>
+</table></div>
+<figure><img class="petit" src="img/cours-p10-2.png" alt="Générateur de tension réel"><figcaption>Générateur de tension réel : la résistance interne r est en série.</figcaption></figure>
+
+<div class="bloc piege">
+  <h4>Court-circuit</h4>
+  <p>Ne jamais relier directement les deux bornes d'un générateur de tension (court-circuit), ni laisser un générateur de courant en circuit ouvert : il est détruit.</p>
+</div>
+
+<div class="exemple">
+  <h4>Tension aux bornes d'une batterie</h4>
+  <div class="enonce"><p>Une batterie a \(E = 12\) V et \(r = 0{,}5\ \Omega\). Elle débite \(I = 4\) A dans une résistance \(R\). Que vaut la tension à ses bornes ? Que vaut \(R\) ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Modèle réel :</b> \(U = E - rI = 12 - 0{,}5 \times 4 = 10\) V (2 V « perdus » dans \(r\)).</li>
+      <li><b>Loi d'Ohm sur R :</b> \(R = U / I = 10 / 4 = 2{,}5\ \Omega\).</li>
+    </ol>
+    <p class="res">\(U = 10\) V, \(R = 2{,}5\ \Omega\). Vérification : \(I = E/(r + R) = 12 / 3 = 4\) A ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD1 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 1</span>Résistance équivalente de quatre résistances</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p01-1.png" alt="Schéma TD1 exercice 1"></figure>
+    <p>\(R_1 = 100\ \Omega\), \(R_2 = 50\ \Omega\), \(R_3 = 60\ \Omega\), \(R_4 = 25\ \Omega\). Calculer \(R_{AB}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Lire le schéma :</b> \(R_1\) part de A ; après \(R_1\), un nœud d'où partent \(R_2\) (vers le fil du bas, relié à B) et \(R_3\) ; \(R_3\) est suivie de \(R_4\) qui redescend sur le fil du bas.</li>
+      <li><b>Au fond :</b> \(R_3\) et \(R_4\) en série : \(60 + 25 = 85\ \Omega\).</li>
+      <li><b>En parallèle avec \(R_2\)</b> (mêmes deux nœuds) : \(\dfrac{50 \times 85}{50 + 85} = \dfrac{4250}{135} \approx 31{,}5\ \Omega\).</li>
+      <li><b>En série avec \(R_1\) :</b> \(100 + 31{,}5\).</li>
+    </ol>
+    <p class="res">\(R_{AB} = R_1 + R_2 \parallel (R_3 + R_4) \approx 131{,}5\ \Omega\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 2</span>Réseau en échelle : limite quand n → ∞</summary>
+  <div class="enonce">
+    <figure><img src="img/td-p01-2.png" alt="Schéma TD1 exercice 2"></figure>
+    <p>Un motif = une résistance \(R\) en haut, une verticale \(R\), une \(R\) en bas. Calculer \(R_{AB}\) avec 1, 2, 3 puis \(n\) motifs, et la limite.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Ordre 1 :</b> haut, verticale et bas sont parcourues par le même courant : série. \(R_1 = 3R\).</li>
+      <li><b>Idée clé :</b> quand on ajoute un motif du côté de A et B, le reste du réseau (vu depuis les deux nœuds suivants) est exactement le réseau d'ordre précédent \(R_n\). Il est en parallèle avec la verticale \(R\), et le tout est en série avec les deux \(R\) horizontales :
+        \[R_{n+1} = 2R + \frac{R\,R_n}{R + R_n}\]</li>
+      <li><b>Ordre 2 :</b> \(R_2 = 2R + \dfrac{R \cdot 3R}{4R} = 2R + \dfrac{3R}{4} = \dfrac{11R}{4} = 2{,}75R\).</li>
+      <li><b>Ordre 3 :</b> \(R_3 = 2R + \dfrac{R \cdot \frac{11R}{4}}{R + \frac{11R}{4}} = 2R + \dfrac{11R}{15} = \dfrac{41R}{15} \approx 2{,}733R\).</li>
+      <li><b>Limite :</b> quand \(n \to \infty\), ajouter un motif ne change plus rien : \(R_{n+1} = R_n = x\).
+        \[x = 2R + \frac{Rx}{R+x} \iff x(R+x) = 2R(R+x) + Rx \iff x^2 - 2Rx - 2R^2 = 0\]
+        \(\Delta = 4R^2 + 8R^2 = 12R^2\), racine positive : \(x = \dfrac{2R + 2\sqrt3 R}{2} = R(1+\sqrt3)\).</li>
+    </ol>
+    <p class="res">\(R_{AB} \to (1+\sqrt3)R \approx 2{,}732R\). La suite 3R ; 2,75R ; 2,733R ; 2,7321R… converge très vite.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD supplémentaire 1 corrigé</h2>
+<p>Toutes les résistances valent \(R = 100\ \Omega\).</p>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 1</span>Circuits 1 à 4</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p01-1.png" alt="Circuit 1"><figcaption>Circuit 1</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p01-2.png" alt="Circuit 2"><figcaption>Circuit 2</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p01-3.png" alt="Circuit 3"><figcaption>Circuit 3</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p01-4.png" alt="Circuit 4"><figcaption>Circuit 4</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Circuit 1</b> : 2 en série : \(2R = 200\ \Omega\).</li>
+      <li><b>Circuit 2</b> : 2 en parallèle : \(R/2 = 50\ \Omega\).</li>
+      <li><b>Circuit 3</b> : 3 en parallèle : \(R/3 \approx 33{,}3\ \Omega\).</li>
+      <li><b>Circuit 4</b> : le fil horizontal du milieu forme un nœud. Entre A et ce nœud : 3 R en parallèle (\(R/3\)) ; entre ce nœud et B : 2 R en parallèle (\(R/2\)). Les deux groupes sont en série : \(\dfrac{R}{3} + \dfrac{R}{2} = \dfrac{5R}{6} \approx 83{,}3\ \Omega\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 1</span>Circuits 5 et 6 (attention au fil du milieu)</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img src="img/sup-p01-5.png" alt="Circuit 5"><figcaption>Circuit 5</figcaption></figure>
+      <figure><img src="img/sup-p02-1.png" alt="Circuit 6"><figcaption>Circuit 6</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <p>Nommons X le nœud après la 1<sup>re</sup> résistance horizontale, Y celui après la 2<sup>e</sup>.</p>
+    <p><strong>Circuit 5</strong> : un fil horizontal relie le bas de la verticale de X et le bas des deux verticales de Y : c'est un nœud M.</p>
+    <ol class="etapes">
+      <li><b>Entre Y et M :</b> deux R en parallèle : \(R/2\).</li>
+      <li><b>Entre X et M :</b> la verticale R, en parallèle avec le chemin (R horizontale + \(R/2\)) = \(1{,}5R\) : \(\dfrac{R \times 1{,}5R}{2{,}5R} = 0{,}6R\).</li>
+      <li><b>Entre M et B :</b> deux R en parallèle : \(R/2\).</li>
+      <li><b>En série depuis A :</b> \(R + 0{,}6R + 0{,}5R = 2{,}1R\).</li>
+    </ol>
+    <p class="res">Circuit 5 : \(R_{AB} = 2{,}1R = 210\ \Omega\).</p>
+    <p><strong>Circuit 6</strong> : pas de fil au milieu ; ce sont deux colonnes séparées entre X et B.</p>
+    <ol class="etapes">
+      <li><b>Colonne de gauche</b> (depuis X) : deux R en série : \(2R\).</li>
+      <li><b>Chemin de droite</b> (depuis X) : R horizontale + (R ∥ R) + R = \(R + 0{,}5R + R = 2{,}5R\).</li>
+      <li><b>Les deux en parallèle entre X et B :</b> \(\dfrac{2R \times 2{,}5R}{4{,}5R} \approx 1{,}111R\), puis + R depuis A.</li>
+    </ol>
+    <p class="res">Circuit 6 : \(R_{AB} \approx 2{,}111R \approx 211\ \Omega\). Un seul fil change le résultat : toujours bien repérer les nœuds.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices supplémentaires : potentiels et dipôles usuels</h2>
+<p class="intro">Exercices créés pour ce site (aucun exercice du TD ne portait directement sur ces parties). Valeurs vérifiées par calcul.</p>
+<details class="exo" data-notions="tension-courant-potentiel" data-niveau="3">
+  <summary><span class="tag">Ex. S1</span>Potentiels : la tension ne dépend pas de la masse (créé pour ce site)</summary>
+  <div class="enonce"><p>Un générateur idéal \(E = 12\) V a sa borne + en A et sa borne − en B. On branche entre A et B, en série, \(R_1 = 4\ \Omega\) (de A à C) puis \(R_2 = 2\ \Omega\) (de C à B). 1) La masse est en B. Calculer le courant \(I\), puis \(V_A\), \(V_C\), \(U_{AC}\) et \(U_{CB}\). 2) On déplace la masse en C. Que valent maintenant \(V_A\), \(V_B\) et \(U_{AC}\) ?</p></div>
+  <div class="indices" hidden>
+    <p>Une tension est une différence de potentiels : \(U_{AB} = V_A - V_B\). La masse est le point de potentiel 0.</p>
+    <p>Résistances en série : \(R = R_1 + R_2\), et le même courant les traverse : \(I = \frac{E}{R_1 + R_2}\).</p>
+    <p>Loi d'Ohm pour chaque résistance (convention récepteur) : \(U_{AC} = R_1 I\), \(U_{CB} = R_2 I\).</p>
+    <p>Pour un potentiel : \(V_C = V_A - U_{AC}\).</p>
+    <p>Changer la masse change tous les potentiels de la même quantité, mais pas les tensions.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Courant.</b> \(I = \frac{E}{R_1 + R_2} = \frac{12}{6} = 2\) A.</li>
+      <li><b>Tensions.</b> \(U_{AC} = R_1 I = 4 \times 2 = 8\) V et \(U_{CB} = R_2 I = 2 \times 2 = 4\) V. Vérification (loi des mailles) : \(8 + 4 = 12 = E\).</li>
+      <li><b>Potentiels, masse en B.</b> \(V_B = 0\), \(V_A = V_B + E = 12\) V, \(V_C = V_A - U_{AC} = 12 - 8 = 4\) V.</li>
+      <li><b>Masse en C.</b> \(V_C = 0\). \(V_A = V_C + U_{AC} = 8\) V et \(V_B = V_C - U_{CB} = -4\) V.</li>
+      <li><b>À retenir.</b> \(U_{AC} = V_A - V_C = 8 - 0 = 8\) V, comme avant : les potentiels ont tous baissé de 4 V, les tensions n'ont pas changé.</li>
+    </ol>
+    <p class="res">1) \(I = 2\) A, \(V_A = 12\) V, \(V_C = 4\) V, \(U_{AC} = 8\) V, \(U_{CB} = 4\) V. 2) \(V_A = 8\) V, \(V_B = -4\) V, \(U_{AC} = 8\) V.</p>
+  </div>
+</details>
+
+<details class="exo" data-notions="les-dipoles-usuels" data-niveau="3">
+  <summary><span class="tag">Ex. S2</span>Bobine et condensateur : variations et régime continu (créé pour ce site)</summary>
+  <div class="enonce"><p>1) Un condensateur \(C = 10\) µF a une tension \(u(t) = 5t\) (u en V, t en s). Quel courant le traverse ? 2) Une bobine \(L = 0{,}2\) H est parcourue par \(i(t) = 3t\) (i en A). Quelle tension à ses bornes ? 3) Un générateur continu \(E = 10\) V alimente une résistance \(R = 5\ \Omega\) en série avec une bobine idéale. Que vaut le courant en régime établi ? 4) Même question si on remplace la bobine par un condensateur ; que vaut alors la tension aux bornes du condensateur ?</p></div>
+  <div class="indices" hidden>
+    <p>Convention récepteur : condensateur \(i = C\frac{du}{dt}\) ; bobine \(u = L\frac{di}{dt}\).</p>
+    <p>La dérivée de \(5t\) est 5 ; celle de \(3t\) est 3. Pense à convertir les µF en F.</p>
+    <p>En continu établi, rien ne varie : \(\frac{di}{dt} = 0\) et \(\frac{du}{dt} = 0\).</p>
+    <p>Bobine en continu : \(u = 0\), comme un fil. Condensateur en continu : \(i = 0\), comme un interrupteur ouvert.</p>
+    <p>Loi des mailles : \(E = Ri + u_{\text{dipôle}}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Condensateur.</b> \(i = C\frac{du}{dt} = 10 \times 10^{-6} \times 5 = 5 \times 10^{-5}\) A = 50 µA (constant, car la tension augmente régulièrement).</li>
+      <li><b>2) Bobine.</b> \(u = L\frac{di}{dt} = 0{,}2 \times 3 = 0{,}6\) V.</li>
+      <li><b>3) Bobine en continu.</b> Le courant ne varie plus, donc \(u_L = 0\) : la bobine est un fil. Maille : \(E = RI\), donc \(I = \frac{10}{5} = 2\) A.</li>
+      <li><b>4) Condensateur en continu.</b> La tension ne varie plus, donc \(i = 0\) : le condensateur est un interrupteur ouvert, \(I = 0\).</li>
+      <li><b>4) Tension du condensateur.</b> Maille : \(E = R \times 0 + u_C\), donc \(u_C = E = 10\) V (il est chargé à la tension du générateur).</li>
+    </ol>
+    <p class="res">1) 50 µA ; 2) 0,6 V ; 3) \(I = 2\) A ; 4) \(I = 0\) et \(u_C = 10\) V.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Conventions</h4><p>Générateur : flèches U et I même sens. Récepteur : sens contraires.</p></div>
+  <div class="bloc prop"><h4>R, L, C</h4><p>\(u = Ri\), \(u = L\,\d i/\d t\), \(i = C\,\d u/\d t\). En continu : L = fil, C = coupure.</p></div>
+  <div class="bloc methode"><h4>Associations</h4><p>Série : \(R_1 + R_2\). Parallèle : \(\frac{R_1R_2}{R_1+R_2}\). Condensateurs : l'inverse.</p></div>
+  <div class="bloc astuce"><h4>Générateur réel</h4><p>Tension : \(U = E - rI\). Courant : \(I_{réel} = I - U/r\).</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Confondre série et « l'un après l'autre sur le dessin » : il ne doit y avoir aucun autre branchement au point commun.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

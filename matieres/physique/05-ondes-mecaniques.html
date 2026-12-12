@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondes mécaniques — propagation, ondes sinusoïdales, ondes stationnaires, son</title>
+<meta name="description" content="Version simple : onde mécanique, célérité et retard, période, fréquence, longueur d'onde, onde sinusoïdale et déphasage, ondes stationnaires et modes d'une corde, intensité et décibels — TD Ondes corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Physique générale · SP107 · Partie III · Ondes mécaniques · version simple</p>
+  <h1>Ondes mécaniques</h1>
+  <ul class="objectifs">
+    <li>Dire ce qu'est une onde, et calculer une célérité ou un retard.</li>
+    <li>Relier période, fréquence et longueur d'onde : \(c = \lambda f\).</li>
+    <li>Lire l'équation d'une onde sinusoïdale et trouver un déphasage.</li>
+    <li>Trouver les nœuds, les ventres et les fréquences d'une corde qui vibre.</li>
+    <li>Calculer une intensité sonore et un niveau en décibels.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Une onde, c'est quoi ?</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Dans un stade, la « ola » fait le tour des tribunes, mais chaque spectateur reste à sa place : il se lève puis se rassoit. Une onde, c'est exactement ça : <b>une perturbation qui avance, sans que la matière avance avec elle</b>.</p>
+  <p>Ce qui voyage, c'est l'énergie (et l'information), pas la matière.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Onde mécanique</h4>
+  <p>Propagation d'une perturbation dans un <b>milieu matériel</b> (corde, ressort, air, eau). Chaque morceau du milieu pousse son voisin : la perturbation se transmet de proche en proche.</p>
+  <p>Elle transporte de l'<b>énergie sans transport global de matière</b>.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Transversale ou longitudinale</h4>
+  <ul>
+    <li><b>Transversale</b> : le milieu bouge <b>perpendiculairement</b> à la propagation. Exemple : la corde monte et descend pendant que l'onde avance horizontalement.</li>
+    <li><b>Longitudinale</b> : le milieu bouge <b>dans le même sens</b> que la propagation. Exemple : le son dans l'air (compressions et dilatations).</li>
+  </ul>
+</div>
+
+<div class="bloc def">
+  <h4>Élongation et amplitude</h4>
+  <p>L'<b>élongation</b> \(u\) est le déplacement d'un point par rapport à sa position de repos (elle peut être négative). L'<b>amplitude</b> \(A\) est la plus grande valeur de \(|u|\).</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Dimensions et fronts d'onde</h4>
+  <p>Une onde peut avancer en 1D (corde), 2D (surface de l'eau) ou 3D (son dans une pièce). Le <b>front d'onde</b> est l'ensemble des points touchés en même temps : un point sur une corde, un cercle sur l'eau (le caillou dans la mare), une sphère pour un son émis dans toutes les directions.</p>
+</div>
+</section>
+
+<section>
+<h2>Célérité et retard</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La <b>célérité</b> est la vitesse de l'onde, comme la vitesse d'une voiture : distance ÷ temps. Le <b>retard</b>, c'est le temps qu'il faut à l'onde pour aller d'un point à un autre.</p>
+  <p>Attention : la célérité (vitesse de l'onde) n'est <b>pas</b> la vitesse des points du milieu qui montent et descendent.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Les formules</h4>
+  <p>\[c = \frac{d}{\Delta t} \quad (\text{en m·s}^{-1}) \qquad\qquad \tau = \frac{d}{c}\]</p>
+  <p>Sans atténuation, le point M reproduit ce que faisait la source S, avec le retard \(\tau\) : \(\;u_M(t) = u_S(t - \tau)\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Retard sur une corde</h4>
+  <div class="enonce"><p>Deux points A et B d'une corde sont à 3,0 m l'un de l'autre. L'onde avance à 2,0 m/s. Quel est le retard de B sur A ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>La formule :</b> \(\tau = \dfrac{d}{c}\).</li>
+      <li><b>Les nombres :</b> \(\tau = \dfrac{3{,}0}{2{,}0} = 1{,}5\) s.</li>
+    </ol>
+    <p class="res">B fait exactement ce que faisait A, 1,5 s plus tard.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Sur une corde tendue</h4>
+  <p>\[c = \sqrt{\frac{T}{\mu}}\]</p>
+  <p>\(T\) : tension de la corde (N) ; \(\mu\) : masse linéique (kg/m). Corde <b>plus tendue</b> → onde <b>plus rapide</b> ; corde <b>plus lourde</b> → onde <b>plus lente</b>.</p>
+  <p>Cette formule vient de l'équation de d'Alembert \(\dfrac{\partial^2 u}{\partial t^2} = c^2\,\dfrac{\partial^2 u}{\partial x^2}\) : à gauche l'accélération d'un point, à droite la courbure de la corde. Il faut savoir la reconnaître et l'interpréter, pas la démontrer.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Onde qui avance sans se déformer</h4>
+  <p>Vers les \(x\) croissants : \(u(x, t) = F(x - ct)\). Vers les \(x\) décroissants : \(u(x, t) = G(x + ct)\).</p>
+  <p>En pratique : la forme de la corde à l'instant \(t\) est la forme de départ <b>décalée de \(ct\)</b>.</p>
+</div>
+
+<figure class="graphe" data-x="-4,10" data-y="-0.2,1.3" data-f="exp(-0.5*x**2) ; exp(-0.5*(x-6)**2)" data-noms="t = 0 ; t = 0,3 s"></figure>
+<p class="doux" style="text-align:center;font-size:.85rem">Une bosse qui avance de \(ct = 20 \times 0{,}3 = 6\) cm sans changer de forme (TD1, exercice 2).</p>
+</section>
+
+<section>
+<h2>Période, fréquence, longueur d'onde</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une onde <b>périodique</b> se répète. On peut la regarder de deux façons :</p>
+  <ul>
+    <li><b>dans le temps</b>, en restant à un endroit : un bouchon sur l'eau monte et descend toutes les \(T\) secondes (la <b>période</b>) ;</li>
+    <li><b>dans l'espace</b>, en prenant une photo : les vagues se répètent tous les \(\lambda\) mètres (la <b>longueur d'onde</b>).</li>
+  </ul>
+  <p>Pendant une période, l'onde avance d'une longueur d'onde.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>La relation fondamentale</h4>
+  <p>\[f = \frac{1}{T} \qquad\qquad c = \frac{\lambda}{T} = \lambda f\]</p>
+  <p>\(T\) en s, \(f\) en Hz, \(\lambda\) en m, \(c\) en m/s.</p>
+</div>
+
+<div class="bloc piege">
+  <h4>Piège</h4>
+  <p>Ne pas mélanger les quatre grandeurs : \(A\) est une <b>amplitude</b> (une hauteur), \(T\) un <b>temps</b>, \(\lambda\) une <b>distance</b>, \(c\) une <b>vitesse</b>. Vérifie toujours l'unité de ton résultat.</p>
+</div>
+</section>
+
+<section>
+<h2>L'onde sinusoïdale</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La source fait une oscillation bien régulière, un cosinus : \(u(0, t) = A\cos(\omega t + \varphi_0)\). Un point situé à la distance \(x\) fait la même chose, avec le retard \(x/c\). D'où l'équation de l'onde.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>L'équation à connaître</h4>
+  <p>\[u(x, t) = A\cos(\omega t - kx + \varphi_0)\]</p>
+  <ul>
+    <li>\(\omega = 2\pi f = \dfrac{2\pi}{T}\) : la <b>pulsation</b> (rad/s) ;</li>
+    <li>\(k = \dfrac{2\pi}{\lambda} = \dfrac{\omega}{c}\) : le <b>nombre d'onde</b> (rad/m) ;</li>
+    <li>signe <b>−</b> devant \(kx\) : l'onde va vers les \(x\) <b>croissants</b> ; signe <b>+</b> : vers les \(x\) <b>décroissants</b>.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Lire une équation</h4>
+  <div class="enonce"><p>\(u(x, t) = 5\cos(40\pi t + 2\pi x + \pi/6)\), avec \(u\) en mm, \(x\) en m, \(t\) en s. Trouver l'amplitude, la fréquence, la longueur d'onde, la célérité et le sens.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Amplitude :</b> le nombre devant le cos : \(A = 5\) mm.</li>
+      <li><b>Fréquence :</b> \(\omega = 40\pi\), donc \(f = \dfrac{40\pi}{2\pi} = 20\) Hz.</li>
+      <li><b>Longueur d'onde :</b> \(k = 2\pi\), donc \(\lambda = \dfrac{2\pi}{2\pi} = 1\) m.</li>
+      <li><b>Célérité :</b> \(c = \lambda f = 1 \times 20 = 20\) m/s.</li>
+      <li><b>Sens :</b> signe <b>+</b> devant \(2\pi x\) : vers les \(x\) décroissants.</li>
+    </ol>
+    <p class="res">A = 5 mm, f = 20 Hz, λ = 1 m, c = 20 m/s, vers les x décroissants.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Phase et déphasage</h4>
+  <p>La <b>phase</b> est ce qu'il y a dans le cosinus : \(\Phi = \omega t - kx + \varphi_0\). Entre deux points distants de \(\Delta x\), au même instant : \(\Delta\Phi = -k\,\Delta x\).</p>
+  <ul>
+    <li><b>En phase</b> (ils bougent pareil) : \(\Delta x = n\lambda\) ;</li>
+    <li><b>En opposition de phase</b> (l'un monte quand l'autre descend) : \(\Delta x = (2n + 1)\dfrac{\lambda}{2}\) ;</li>
+    <li><b>En quadrature</b> : \(\Delta x = \dfrac{\lambda}{4}\), déphasage \(\dfrac{\pi}{2}\).</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>La notation complexe (comme en électricité)</h4>
+  <p>On écrit \(\underline{u}(x, t) = \underline{A}\,e^{j(\omega t - kx)}\) avec \(\underline{A} = A\,e^{j\varphi_0}\). La vraie élongation est la partie réelle : \(u = \text{Re}(\underline{u})\).</p>
+  <p>Exemple : \(\underline{A} = 2\,e^{j\pi/3}\) mm donne \(u(x, t) = 2\cos(\omega t - kx + \pi/3)\) mm.</p>
+</div>
+</section>
+
+<section>
+<h2>Superposition et ondes stationnaires</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Quand deux ondes se croisent, leurs élongations <b>s'additionnent</b>, puis chacune continue sa route comme si de rien n'était.</p>
+  <ul>
+    <li>Deux ondes <b>en phase</b> s'ajoutent : 2 mm + 2 mm = 4 mm (interférence <b>constructive</b>).</li>
+    <li>Deux ondes <b>en opposition de phase</b> s'annulent : 2 mm − 2 mm = 0 (interférence <b>destructive</b>).</li>
+  </ul>
+  <p>Sur une corde de guitare, l'onde fait des allers-retours : l'onde qui va et celle qui revient se superposent et la corde semble vibrer sur place. C'est une <b>onde stationnaire</b>.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Onde stationnaire</h4>
+  <p>Deux ondes de même amplitude qui vont en sens opposés donnent :</p>
+  <p>\[u(x, t) = 2A\cos(kx)\cos(\omega t)\]</p>
+  <p>Chaque point oscille sur place, avec une amplitude qui dépend de sa position : \(A_{\text{loc}}(x) = 2A\,|\cos(kx)|\).</p>
+</div>
+
+<div class="bloc def">
+  <h4>Nœuds et ventres</h4>
+  <ul>
+    <li><b>Nœud</b> : point qui ne bouge jamais (amplitude 0).</li>
+    <li><b>Ventre</b> : point qui bouge le plus (amplitude 2A).</li>
+  </ul>
+  <p>Deux nœuds voisins (ou deux ventres voisins) sont à \(\dfrac{\lambda}{2}\) ; un nœud et le ventre voisin sont à \(\dfrac{\lambda}{4}\).</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Corde fixée aux deux bouts (guitare)</h4>
+  <p>Les deux extrémités sont des nœuds, donc seules certaines longueurs d'onde « rentrent » dans la corde de longueur \(L\) :</p>
+  <p>\[\lambda_n = \frac{2L}{n} \qquad\qquad f_n = \frac{n\,c}{2L} \qquad (n = 1, 2, 3, \dots)\]</p>
+  <p>\(n = 1\) : le <b>fondamental</b> ; \(n &gt; 1\) : les <b>harmoniques</b>. Le mode \(n\) a \(n\) ventres.</p>
+</div>
+
+<figure class="graphe" data-x="0,0.8" data-y="-1.3,1.3" data-f="sin(PI*x/0.8) ; sin(2*PI*x/0.8) ; sin(3*PI*x/0.8)" data-noms="n = 1 ; n = 2 ; n = 3"></figure>
+<p class="doux" style="text-align:center;font-size:.85rem">Les trois premiers modes d'une corde de 0,80 m : 1, 2, puis 3 ventres.</p>
+
+<div class="exemple">
+  <h4>Les trois premiers modes d'une corde</h4>
+  <div class="enonce"><p>Corde de longueur L = 0,80 m fixée aux deux bouts, célérité c = 160 m/s. Fréquences des trois premiers modes ? Nœuds et ventres du mode 2 ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Fondamental :</b> \(f_1 = \dfrac{c}{2L} = \dfrac{160}{1{,}60} = 100\) Hz.</li>
+      <li><b>Les suivants :</b> \(f_n = n f_1\) : \(f_2 = 200\) Hz, \(f_3 = 300\) Hz.</li>
+      <li><b>Mode 2 :</b> \(\lambda_2 = \dfrac{2L}{2} = 0{,}80\) m ; nœuds tous les \(\lambda/2 = 0{,}40\) m : x = 0 ; 0,40 ; 0,80 m. Ventres au milieu : x = 0,20 et 0,60 m.</li>
+    </ol>
+    <p class="res">100 Hz, 200 Hz, 300 Hz ; mode 2 : nœuds en 0 ; 0,40 ; 0,80 m et ventres en 0,20 ; 0,60 m.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Le son : intensité et décibels</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Le son est une onde <b>longitudinale</b> : l'air est comprimé puis détendu, encore et encore. On mesure la petite variation de pression autour de la pression normale : la <b>surpression</b> \(p\) (en Pa).</p>
+  <p>Plus on s'éloigne d'un haut-parleur, plus son énergie est étalée sur une grande sphère : le son s'affaiblit.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Les fréquences du son</h4>
+  <ul>
+    <li><b>Infrasons</b> : moins de 20 Hz ;</li>
+    <li><b>Audible</b> (pour l'humain) : de 20 Hz à 20 kHz ;</li>
+    <li><b>Ultrasons</b> : plus de 20 kHz.</li>
+  </ul>
+  <p>Dans l'air : \(c \approx 340\) m/s (343 m/s à température ambiante). La célérité dépend du <b>milieu</b>, pas de la fréquence.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Puissance et intensité</h4>
+  <p>\[I = \frac{P}{S} \quad (\text{W/m}^2) \qquad\qquad \text{source ponctuelle : } I(r) = \frac{P}{4\pi r^2}\]</p>
+  <p>L'intensité est proportionnelle au carré de la surpression : \(I = \dfrac{p_m^2}{2\rho_0 c}\). Doubler la surpression multiplie l'intensité par 4.</p>
+  <p>Distance doublée → intensité divisée par 4 (car \(r^2\) est multiplié par 4).</p>
+</div>
+
+<div class="exemple">
+  <h4>Intensité d'une source</h4>
+  <div class="enonce"><p>Une source ponctuelle émet 0,10 W dans toutes les directions. Intensité à 2,0 m ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Surface de la sphère :</b> \(4\pi r^2 = 4\pi \times 2{,}0^2 \approx 50{,}3\) m².</li>
+      <li><b>Intensité :</b> \(I = \dfrac{0{,}10}{50{,}3} \approx 1{,}99 \times 10^{-3}\) W/m².</li>
+    </ol>
+    <p class="res">\(I \approx 2{,}0 \times 10^{-3}\) W/m².</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Le niveau en décibels</h4>
+  <p>\[L = 10\log_{10}\!\left(\frac{I}{I_0}\right) \quad (\text{dB}) \qquad I_0 = 10^{-12}\ \text{W/m}^2 \qquad\qquad I = I_0 \times 10^{L/10}\]</p>
+  <p>Différence de niveau : \(\Delta L = 10\log_{10}\dfrac{I_2}{I_1} = 20\log_{10}\dfrac{p_2}{p_1}\). Avec la distance (source ponctuelle) : \(\Delta L = -20\log_{10}\dfrac{r_2}{r_1}\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Les réflexes en décibels</h4>
+  <ul>
+    <li>Intensité × 2 → <b>+3 dB</b> ; intensité × 10 → <b>+10 dB</b> ; intensité ÷ 10 → <b>−10 dB</b>.</li>
+    <li>Distance × 2 → <b>−6 dB</b>.</li>
+    <li>Deux bruits ensemble : on additionne les <b>intensités</b>, jamais les décibels.</li>
+  </ul>
+</div>
+
+<div class="bloc piege">
+  <h4>Hors programme</h4>
+  <p>D'après le poly, ne sont pas au programme : réflexion et transmission aux interfaces (impédances acoustiques), échographie, battements et ondes électromagnétiques (TD2 exercices 5 à 7 et TD3).</p>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 Ex. 2 ♦</span>Onde gaussienne sur une corde</summary>
+  <div class="enonce"><p>Une bosse se propage vers les x croissants à la vitesse v. À t = 0 : \(u(x, 0) = A\,e^{-\alpha x^2}\). Donner \(u(x, t)\), puis décrire la corde à t = 0 et t = 0,3 s pour A = 1 cm, α = 0,5 cm⁻², v = 20 cm/s.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une bosse de forme gaussienne avance sur une corde à la vitesse \(v\) sans se déformer : écrire \(u(x, t)\) et décrire la corde à deux instants.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Pour une onde qui avance vers les \(x\) croissants, remplacer \(x\) par \(x - vt\) dans la forme initiale ; le sommet est là où l'exposant s'annule.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Onde progressive : \(u(x, t) = f(x - vt)\) (vers les \(x\) croissants) ou \(f(x + vt)\) (vers les \(x\) décroissants) ; distance = vitesse × temps.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Onde qui avance sans se déformer</b> : vers les x croissants, on remplace x par \(x - vt\).</li>
+      <li><b>L'expression</b> : \(u(x, t) = A\,e^{-\alpha (x - vt)^2}\).</li>
+      <li><b>Où est le sommet ?</b> Le sommet est là où l'exposant vaut 0 : \(x = vt\). À t = 0, en x = 0 ; à t = 0,3 s, en \(x = 20 \times 0{,}3 = 6\) cm.</li>
+    </ol>
+    <p class="res">\(u(x, t) = e^{-0{,}5(x - 20t)^2}\) cm : même bosse de 1 cm de haut, décalée de 6 cm à t = 0,3 s.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le point de la corde en \(x\) à l'instant \(t\) a la hauteur qu'avait le point \(x - vt\) à l'instant 0 : la forme est simplement décalée de \(vt\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(x + vt\) pour une onde vers les \(x\) croissants.</li><li>Faire baisser l'amplitude avec le temps (l'onde ne se déforme pas ici).</li><li>Mélanger cm et m dans \(vt\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Onde progressive : \(u(x, t) = u(x - vt, 0)\) ; le sommet avance de \(vt\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">En \(x = 6\) cm et \(t = 0{,}3\) s : \(u = e^{-0{,}5 \times 0^2} = 1\) cm, le sommet ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u(x, 0) = 2e^{-x^2}\) (cm), vers les \(x\) décroissants à 10 cm/s. \(u(x, t)\) et position du sommet à \(t = 0{,}5\) s ? <i>Réponses :</i> \(u = 2e^{-(x + 10t)^2}\) ; sommet en \(x = -5\) cm.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 Ex. 3 ♦</span>Signal aux points M1 et M2</summary>
+  <div class="enonce"><p>Une source S0 émet un signal S(t) qui se propage à 1 m/s. M1 est à 10 m de la source, M2 à 15 m. Quelle relation y a-t-il entre M1(t), M2(t) et S0(t) ?</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Un signal émis par une source arrive en deux points à 10 m et 15 m ; relier les signaux reçus au signal émis.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer le retard de chaque point \(\tau = \frac dc\), puis écrire que chaque point reproduit la source avec ce retard.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Retard \(\tau = \frac{d}{c}\) ; signal retardé : \(M(t) = S(t - \tau)\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Le retard vers M1</b> : \(\tau_1 = \dfrac{d_1}{c} = \dfrac{10}{1} = 10\) s.</li>
+      <li><b>Le retard vers M2</b> : \(\tau_2 = \dfrac{15}{1} = 15\) s.</li>
+      <li><b>Le signal retardé</b> : chaque point reproduit la source avec son retard.</li>
+    </ol>
+    <p class="res">\(M_1(t) = S_0(t - 10)\) et \(M_2(t) = S_0(t - 15)\) : même forme, décalée de 10 s et de 15 s vers la droite sur l'axe du temps.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Ce qui arrive en M à l'instant \(t\) a été émis à l'instant \(t - \tau\) : il a fallu \(\tau\) secondes pour parcourir la distance.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(S(t + \tau)\) (ce serait une avance).</li><li>Diviser la vitesse par la distance.</li><li>Oublier la relation entre M1 et M2 : \(M_2(t) = M_1(t - 5)\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Propagation sans déformation : \(M(t) = S\left(t - \frac dc\right)\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(M_2(t) = S_0(t - 15) = M_1(t - 5)\) : M2 a 5 s de retard sur M1, et \(\frac{15 - 10}{1} = 5\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Un son (340 m/s) émis par S arrive en un point à 68 m. Relation ? <i>Réponse :</i> \(\tau = \frac{68}{340} = 0{,}2\) s, \(M(t) = S(t - 0{,}2)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 Ex. 1 ♦</span>Longueur d'onde d'un ultrason</summary>
+  <div class="enonce"><p>Un transducteur émet des ultrasons à 40 kHz dans l'air (c = 340 m/s). 1) Longueur d'onde ? 2) Période, et distance parcourue pendant une période ? 3) À 15 kHz, est-ce un ultrason ? Que devient la célérité ?</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Longueur d'onde et période d'un ultrason dans l'air, puis nature d'un son à 15 kHz et sa célérité.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Appliquer \(\lambda = \frac cf\) et \(T = \frac1f\) ; comparer la fréquence aux limites de l'audible.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\lambda = cT = \frac cf\) ; audible : 20 Hz à 20 kHz ; ultrason au-dessus, infrason en dessous ; la célérité dépend du milieu.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Longueur d'onde</b> : \(\lambda = \dfrac{c}{f} = \dfrac{340}{40\,000} = 8{,}5 \times 10^{-3}\) m = 8,5 mm.</li>
+      <li><b>Période</b> : \(T = \dfrac{1}{f} = \dfrac{1}{40\,000} = 25\ \mu\)s. Pendant une période, l'onde parcourt une longueur d'onde : 8,5 mm.</li>
+      <li><b>À 15 kHz</b> : c'est entre 20 Hz et 20 kHz, donc un son <b>audible</b> (ni ultrason, ni infrason). La célérité ne change pas : 340 m/s (elle dépend du milieu, pas de la fréquence).</li>
+    </ol>
+    <p class="res">λ = 8,5 mm ; T = 25 µs ; 15 kHz est audible et c reste 340 m/s.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Pendant une période, l'onde avance d'exactement une longueur d'onde : c'est la définition même de \(\lambda\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de convertir 40 kHz en 40 000 Hz.</li><li>Croire que la célérité change avec la fréquence.</li><li>Classer 15 kHz parmi les ultrasons.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(\lambda = \frac cf\), \(T = \frac1f\) ; la célérité est fixée par le milieu.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(c \times T = 340 \times 25 \times 10^{-6} = 8{,}5 \times 10^{-3}\) m ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Ultrason de 25 kHz dans l'eau (c = 1500 m/s) : λ et T ? <i>Réponses :</i> \(\lambda = \frac{1500}{25\,000} = 6\) cm ; \(T = 40\ \mu\)s.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 Ex. 2 ♦</span>Le son du piano</summary>
+  <div class="enonce"><p>1) Longueurs d'onde des sons le plus grave (20 Hz) et le plus aigu (20 kHz) entendus par l'homme (c = 340 m/s). 2) Le La3 vaut 440 Hz ; une octave double la fréquence et compte 12 demi-tons (rapport \(2^{1/12} \approx 1{,}05946\)). Quelle note vaut 19,9 kHz ?</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Longueurs d'onde des sons extrêmes audibles, puis retrouver la note correspondant à 19,9 kHz à partir du La3 (440 Hz).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">\(\lambda = \frac cf\) ; nombre de demi-tons \(n = 12\log_2\frac{f}{440}\), puis découper \(n\) en octaves (12) et demi-tons restants.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Octave : fréquence × 2 ; demi-ton : × \(2^{1/12}\) ; \(\log_2 x = \frac{\ln x}{\ln 2}\) ; ordre des notes : La, La#, Si, Do, Do#, Ré, Ré#, Mi…</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Longueurs d'onde</b> : \(\lambda = \dfrac{c}{f}\) : \(\dfrac{340}{20} = 17\) m pour le grave, \(\dfrac{340}{20\,000} = 1{,}7\) cm pour l'aigu.</li>
+      <li><b>Combien de demi-tons au-dessus du La3 ?</b> \(n = 12\log_2\!\left(\dfrac{19\,900}{440}\right) \approx 66\).</li>
+      <li><b>Traduire en notes</b> : 66 = 5 × 12 + 6, donc 5 octaves (La3 → La8) puis 6 demi-tons : La# , Si, Do (on passe à l'octave 9), Do#, Ré, Ré#.</li>
+      <li><b>Vérification</b> : \(440 \times 2^{66/12} \approx 19\,912\) Hz ✔.</li>
+    </ol>
+    <p class="res">17 m et 1,7 cm ; 19,9 kHz correspond au Ré#9.</p>
+    <p class="verif">À la maison : 27,5 Hz = 440 ÷ 16 = 4 octaves sous le La3, donc La−1.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Chaque demi-ton multiplie la fréquence par le même nombre : les notes sont régulièrement espacées en échelle logarithmique, d'où le \(\log_2\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Ajouter des Hz au lieu de multiplier.</li><li>Oublier qu'on change de numéro d'octave en passant au Do.</li><li>Calculer \(\lambda\) en divisant \(f\) par \(c\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Note à partir d'une fréquence : \(n = 12\log_2\frac{f}{f_0}\), puis \(n = 12q + r\) : \(q\) octaves et \(r\) demi-tons.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(12\log_2\frac{19\,900}{440} \approx 65{,}99\), arrondi à 66 ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Longueur d'onde d'un son de 20 Hz dans l'eau (1500 m/s) ; fréquence de la note 7 demi-tons au-dessus du La3. <i>Réponses :</i> 75 m ; \(440 \times 2^{7/12} \approx 659\) Hz (Mi4).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 Ex. 3 ♦</span>À quelle distance a-t-on 85 dB ?</summary>
+  <div class="enonce"><p>Un haut-parleur émet 0,8 W dans toutes les directions (source ponctuelle). À quelle distance le niveau sonore vaut-il 85 dB ?</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une source sonore ponctuelle de 0,8 W : à quelle distance le niveau sonore vaut-il 85 dB ?</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Passer du niveau (dB) à l'intensité, puis utiliser l'intensité d'une source ponctuelle \(I = \frac{P}{4\pi r^2}\) et isoler \(r\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(L = 10\log\frac{I}{I_0}\), \(I_0 = 10^{-12}\) W/m², donc \(I = I_0 \times 10^{L/10}\) ; aire d'une sphère \(4\pi r^2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Passer des dB à l'intensité</b> : \(I = I_0 \times 10^{L/10} = 10^{-12} \times 10^{8{,}5} \approx 3{,}16 \times 10^{-4}\) W/m².</li>
+      <li><b>Source ponctuelle</b> : \(I = \dfrac{P}{4\pi r^2}\), donc \(r = \sqrt{\dfrac{P}{4\pi I}}\).</li>
+      <li><b>Les nombres</b> : \(r = \sqrt{\dfrac{0{,}8}{4\pi \times 3{,}16 \times 10^{-4}}} = \sqrt{201} \approx 14{,}2\) m.</li>
+    </ol>
+    <p class="res">r ≈ 14 m.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La puissance se répartit sur une sphère de plus en plus grande : l'intensité baisse comme \(\frac1{r^2}\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Utiliser \(10^{L}\) au lieu de \(10^{L/10}\).</li><li>Oublier la racine carrée en isolant \(r\).</li><li>Prendre l'aire d'un disque \(\pi r^2\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">dB ⟶ intensité ⟶ \(r = \sqrt{\frac{P}{4\pi I}}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(\sqrt{\frac{0{,}8}{4\pi \times 10^{-3{,}5}}} \approx 14{,}19\) m ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Source de 2 W : distance pour 80 dB ? <i>Réponse :</i> \(I = 10^{-4}\) W/m², \(r = \sqrt{\frac{2}{4\pi \times 10^{-4}}} \approx 39{,}9\) m.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 Ex. 4 ♦</span>Niveau acoustique : concert et salle voisine</summary>
+  <div class="enonce"><p>1) Premier rang à 5 m de la scène, dernier à 45 m : différence de niveau ? 2) Un mur atténue de 20 dB. Avec 10 personnes, la salle de cocktail est à 60 dB (bruit proportionnel au nombre de personnes). b) Niveau dans la salle de réunion avec 50 personnes ? c) Nombre maximal d'invités pour ne pas dépasser 55 dB dans la salle de réunion ?</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Variation du niveau sonore avec la distance, puis niveaux sonores avec un mur atténuant et un nombre de personnes variable.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Distance : \(\Delta L = -20\log\frac{r_2}{r_1}\). Nombre de personnes : l'intensité est proportionnelle, donc \(\Delta L = 10\log\frac{N_2}{N_1}\). Mur : retirer 20 dB.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(L = 10\log\frac{I}{I_0}\) ; multiplier \(I\) par \(k\) ajoute \(10\log k\) dB ; \(I \propto \frac1{r^2}\) donne \(-20\log\frac{r_2}{r_1}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Avec la distance</b> : \(\Delta L = -20\log_{10}\dfrac{45}{5} = -20\log_{10} 9 \approx -19{,}1\) dB.</li>
+      <li><b>Rappel</b> : \(L = 10\log\dfrac{I}{I_0} = 20\log\dfrac{p}{p_0}\), car \(I\) est proportionnelle à \(p^2\).</li>
+      <li><b>50 personnes</b> : intensité × 5, donc \(+10\log 5 \approx +7\) dB : 67 dB dans le cocktail, puis −20 dB à travers le mur : <b>47 dB</b> dans la salle de réunion.</li>
+      <li><b>Au plus 55 dB derrière le mur</b> : au plus 75 dB dans le cocktail, soit 15 dB de plus qu'avec 10 personnes. Intensité × \(10^{1{,}5} \approx 31{,}6\), donc au plus \(10 \times 31{,}6 \approx 316\) personnes.</li>
+    </ol>
+    <p class="res">≈ −19 dB entre le premier et le dernier rang ; 47 dB avec 50 personnes ; au plus 316 invités.</p>
+    <p class="verif">À la maison : ventilation = \(10\log(10^{6{,}2} - 10^{5{,}7}) \approx 60{,}3\) dB (on soustrait les intensités, pas les décibels).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les décibels transforment les multiplications d'intensité en additions : on additionne les gains et les pertes (mur, foule, distance).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Faire « 10 personnes = 60 dB, donc 50 personnes = 300 dB ».</li><li>Utiliser 10 log au lieu de 20 log pour un rapport de distances.</li><li>Oublier le mur dans un sens ou dans l'autre.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Niveaux sonores : convertir chaque effet en dB (\(10\log\) d'un rapport d'intensité), puis additionner.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(60 + 10\log 5 - 20 = 60 + 6{,}99 - 20 \approx 47\) dB ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Niveau perdu en passant de 10 m à 20 m d'une source ; gain quand on double le nombre de sources identiques. <i>Réponses :</i> \(-20\log 2 \approx -6\) dB ; \(+10\log 2 \approx +3\) dB.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Poly Ex. 2.6 ♦</span>Propagation d'une onde sinusoïdale</summary>
+  <div class="enonce"><p>La source impose \(u_S(t) = 3{,}0\cos(40\pi t + \pi/3)\) (mm, s). L'onde va vers les x croissants à c = 20 m/s. 1) Amplitude, pulsation, fréquence, période. 2) λ et k. 3) \(u(x, t)\). 4) Déphasage avec la source en x₁ = 0,25 m et x₂ = 0,50 m. 5) Forme complexe.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une source sinusoïdale \(u_S(t) = 3{,}0\cos(40\pi t + \frac\pi3)\) crée une onde progressive : grandeurs caractéristiques, expression \(u(x, t)\), déphasages, forme complexe.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Lire \(A\) et \(\omega\) sur \(u_S\), en déduire \(f\), \(T\), \(\lambda = \frac cf\), \(k = \frac{2\pi}\lambda\) ; remplacer \(t\) par \(t - \frac xc\) ; déphasage \(-kx\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\omega = 2\pi f\), \(T = \frac1f\), \(k = \frac{2\pi}{\lambda} = \frac\omega c\) ; \(u(x, t) = A\cos(\omega t - kx + \varphi)\) ; quadrature \(\pm\frac\pi2\), opposition \(\pi\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>À la source</b> : A = 3,0 mm, ω = 40π rad/s, \(f = \dfrac{40\pi}{2\pi} = 20\) Hz, \(T = \dfrac{1}{20} = 0{,}050\) s.</li>
+      <li><b>Longueur d'onde</b> : \(\lambda = \dfrac{c}{f} = \dfrac{20}{20} = 1{,}0\) m et \(k = \dfrac{2\pi}{\lambda} = 2\pi\) rad/m.</li>
+      <li><b>Avec le retard x/c</b> : \(u(x, t) = 3{,}0\cos(40\pi t - 2\pi x + \pi/3)\) mm.</li>
+      <li><b>Déphasages</b> : \(\Delta\Phi = -kx\) : en x₁, \(-2\pi \times 0{,}25 = -\pi/2\) (quadrature) ; en x₂, \(-\pi\) (opposition de phase).</li>
+      <li><b>Complexe</b> : \(\underline{u}(x, t) = \underline{U}(x)\,e^{j40\pi t}\) avec \(\underline{U}(x) = 3{,}0\,e^{j(\pi/3 - 2\pi x)}\) mm ; la vraie élongation est \(u = \text{Re}(\underline{u})\).</li>
+    </ol>
+    <p class="res">f = 20 Hz, T = 0,050 s, λ = 1,0 m, k = 2π rad/m ; déphasages −π/2 et −π.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un point à la distance \(x\) reçoit le signal de la source avec un retard \(\frac xc\), ce qui retarde sa phase de \(\omega\frac xc = kx\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \(+kx\) pour une onde vers les \(x\) croissants.</li><li>Confondre \(\omega\) et \(f\) (oublier le \(2\pi\)).</li><li>Oublier la phase \(\frac\pi3\) de la source dans \(u(x, t)\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Onde sinusoïdale : \(u(x, t) = A\cos(\omega t - kx + \varphi)\) avec \(k = \frac\omega c\) ; déphasage par rapport à la source : \(-kx\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(k = \frac{\omega}{c} = \frac{40\pi}{20} = 2\pi\) rad/m ✔ (même valeur que \(\frac{2\pi}{\lambda}\)).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(u_S = 2\cos(100\pi t)\) (mm), c = 10 m/s : \(f\), \(\lambda\), \(k\), déphasage en \(x = 0{,}1\) m ? <i>Réponses :</i> 50 Hz ; 0,2 m ; \(10\pi\) rad/m ; \(-\pi\) (opposition de phase).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Poly Ex. 3.5 ♦</span>Ondes stationnaires sur une corde tendue</summary>
+  <div class="enonce"><p>Corde de L = 0,80 m fixée aux deux bouts, parcourue par \(u_1 = A\cos(\omega t - kx)\) et \(u_2 = A\cos(\omega t + kx + \pi)\), avec A = 1,5 mm, ω = 400π rad/s, k = 2,5π rad/m. 1) Sens, fréquence, λ, c. 2) Montrer que \(u = 2A\sin(kx)\sin(\omega t)\). 3) Amplitude locale, nœuds, ventres. 4) Conditions aux bouts, mode. 5) Trois premiers modes.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux ondes de sens opposés sur une corde fixée aux deux bouts : grandeurs, superposition en onde stationnaire, nœuds et ventres, mode, premiers modes propres.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Additionner les deux ondes avec \(\cos a - \cos b = -2\sin\frac{a + b}2\sin\frac{a - b}2\) ; amplitude locale \(2A|\sin kx|\) ; nœuds où \(\sin kx = 0\) ; modes : \(L = n\frac\lambda2\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(f = \frac\omega{2\pi}\), \(\lambda = \frac{2\pi}k\), \(c = \lambda f\) ; nœuds espacés de \(\frac\lambda2\), ventres au milieu ; corde fixée aux deux bouts : \(f_n = n\frac{c}{2L}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Sens et grandeurs</b> : \(u_1\) (signe −) va vers les x croissants, \(u_2\) (signe +) vers les x décroissants. \(f = \dfrac{400\pi}{2\pi} = 200\) Hz, \(\lambda = \dfrac{2\pi}{2{,}5\pi} = 0{,}80\) m, \(c = \lambda f = 160\) m/s.</li>
+      <li><b>Superposition</b> : \(u_2 = -A\cos(\omega t + kx)\), donc \(u = A[\cos(\omega t - kx) - \cos(\omega t + kx)] = 2A\sin(\omega t)\sin(kx)\).</li>
+      <li><b>Amplitude locale</b> : \(A_{\text{loc}} = 3{,}0\,|\sin(2{,}5\pi x)|\) mm. Nœuds si \(\sin = 0\) : x = 0 ; 0,40 ; 0,80 m. Ventres : x = 0,20 et 0,60 m.</li>
+      <li><b>Les bouts</b> : sin(0) = 0 et sin(2,5π × 0,80) = sin(2π) = 0 : les deux bouts sont bien immobiles. Deux ventres : c'est le <b>mode 2</b>.</li>
+      <li><b>Les modes</b> : \(f_1 = \dfrac{c}{2L} = \dfrac{160}{1{,}6} = 100\) Hz, puis 200 Hz et 300 Hz.</li>
+    </ol>
+    <p class="res">f = 200 Hz, λ = 0,80 m, c = 160 m/s ; mode 2 ; f₁ = 100 Hz, f₂ = 200 Hz, f₃ = 300 Hz.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les deux bouts doivent rester immobiles, donc être des nœuds : il faut un nombre entier de demi-longueurs d'onde sur la corde, ce qui ne permet que certaines fréquences.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Se tromper de signe dans la formule \(\cos a - \cos b\).</li><li>Mettre un ventre à un bout fixé.</li><li>Compter les nœuds au lieu des ventres pour le numéro du mode.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Onde stationnaire : \(u = 2A\sin(kx)\sin(\omega t)\) ; nœuds tous les \(\frac\lambda2\) ; mode \(n\) = \(n\) ventres, \(f_n = \frac{nc}{2L}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(L = 0{,}80\) m \(= 2 \times \frac{0{,}80}{2}\) : deux demi-longueurs d'onde, mode 2 ✔, et \(f_2 = 2 \times \frac{160}{1{,}6} = 200\) Hz ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Corde de 1,2 m fixée aux bouts, c = 240 m/s : fréquences des modes, nœuds du mode 3. <i>Réponses :</i> \(f_n = n \times 100\) Hz ; mode 3 : \(\lambda = 0{,}8\) m, nœuds en 0 ; 0,4 ; 0,8 ; 1,2 m.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) de physique du 18/01/2025 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="une-onde-c-est-quoi celerite-et-retard le-son-intensite-et-decibels" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex4 ♦</span>Questions de cours sur le son</summary>
+  <div class="enonce"><p>1) À quoi la fréquence d'un son est-elle liée : timbre, amplitude ou hauteur ? 2) Le son va-t-il plus vite dans l'eau, l'air ou le vide ? 3) La vitesse du son dépend-elle de sa fréquence, du milieu (et de la température), ou de rien ? 4) Vitesse du son dans l'air à 20 °C ? 5) Pression de référence (seuil d'audition) ? 6) Intensité de référence ? 7) Associer 50 Hz, 4 000 Hz, 5 Hz, 40 000 Hz à : son aigu, infrason, ultrason, son grave. 8) Dans quels milieux le son se propage-t-il ? 9) Et dans le vide ? 10) Une onde se déplace à 4,5 m/s : avec quel retard arrive-t-elle à 240 cm de sa source ?</p></div>
+  <div class="indices" hidden>
+    <p>Hauteur = grave ou aigu = fréquence ; intensité (fort/faible) = amplitude ; timbre = forme du signal (harmoniques).</p>
+    <p>Le son est une onde mécanique : il a besoin d'un milieu matériel. Plus le milieu est rigide, plus il va vite (air ≈ 340 m/s, eau ≈ 1 500 m/s).</p>
+    <p>Domaine audible : 20 Hz à 20 000 Hz. En dessous : infrasons ; au-dessus : ultrasons.</p>
+    <p>Références : \(p_0 = 2 \times 10^{-5}\) Pa et \(I_0 = 10^{-12}\) W/m².</p>
+    <p>Retard : \(\tau = \frac dv\), avec \(d\) en mètres.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li>1) La <b>hauteur</b>. 2) Dans l'<b>eau</b> (pas du tout dans le vide). 3) Du <b>milieu et de la température</b>, pas de la fréquence. 4) Environ <b>340 m/s</b>.</li>
+      <li>5) \(p_0 = 2 \times 10^{-5}\) Pa. 6) \(I_0 = 10^{-12}\) W/m².</li>
+      <li>7) 50 Hz → son grave ; 4 000 Hz → son aigu ; 5 Hz → infrason ; 40 000 Hz → ultrason.</li>
+      <li>8) Dans les solides, les liquides et les gaz. 9) Il ne se propage pas dans le vide.</li>
+      <li>10) \(d = 240\) cm \(= 2{,}4\) m : \(\tau = \frac{2{,}4}{4{,}5} \approx 0{,}53\) s.</li>
+    </ol>
+    <p class="res">Hauteur ; eau ; milieu + température ; 340 m/s ; \(2 \times 10^{-5}\) Pa ; \(10^{-12}\) W/m² ; grave/aigu/infra/ultra ; solides, liquides, gaz, pas le vide ; \(\tau \approx 0{,}53\) s.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Onde</h4><p>Perturbation qui avance dans un milieu : transport d'énergie sans matière. Transversale ou longitudinale.</p></div>
+  <div class="bloc prop"><h4>Célérité</h4><p>\(c = d/\Delta t\), retard \(\tau = d/c\), \(u_M(t) = u_S(t - \tau)\). Corde : \(c = \sqrt{T/\mu}\).</p></div>
+  <div class="bloc prop"><h4>Périodicité</h4><p>\(f = 1/T\), \(c = \lambda f\), \(\omega = 2\pi f\), \(k = 2\pi/\lambda\).</p></div>
+  <div class="bloc methode"><h4>Onde sinusoïdale</h4><p>\(u = A\cos(\omega t - kx + \varphi_0)\) : signe − vers les x croissants. En phase si \(\Delta x = n\lambda\), opposition si \(\Delta x = (2n+1)\lambda/2\).</p></div>
+  <div class="bloc prop"><h4>Stationnaire</h4><p>Nœuds tous les \(\lambda/2\), nœud-ventre \(\lambda/4\). Corde fixée : \(f_n = nc/2L\).</p></div>
+  <div class="bloc methode"><h4>Son</h4><p>\(I = P/4\pi r^2\), \(L = 10\log(I/I_0)\), \(I_0 = 10^{-12}\) W/m². ×2 → +3 dB, ×10 → +10 dB, distance ×2 → −6 dB.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Confondre célérité et vitesse des points ; additionner des décibels ; oublier le carré dans \(4\pi r^2\).</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

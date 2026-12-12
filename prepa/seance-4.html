@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 4 — Deux examens blancs</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s4">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · Séance 4 · vendredi 6 novembre · 1 h 50</p>
+  <h1>Deux examens blancs</h1>
+  <ul class="objectifs">
+    <li>Faire un sujet d'électronique et un sujet d'algèbre de 45 minutes chacun, en conditions réelles.</li>
+    <li>Repartir avec trois priorités claires par matière (pas de nouvelle notion).</li>
+  </ul>
+  <p class="doux petit-texte">Tu peux faire une pause de 5 minutes entre les deux sujets. Si tu n'as le temps que pour un seul ce soir, fais celui de la matière où tu te sens le moins sûr.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s4-b1">
+<h2>Examen blanc d'électronique (45 min)</h2>
+<p class="objectif-bloc">tenir 45 minutes sur un sujet qui suit le programme annoncé : chapitres 1 et 2, chapitre 3 jusqu'à la loi d'Ohm complexe.</p>
+<ul>
+  <li>Copie, brouillon, calculatrice, cours fermé. Le chronomètre démarre au clic sur « Commencer » et continue si tu fermes la page.</li>
+  <li>Avant chaque calcul, dessine le circuit simplifié. Écris la formule avant de remplacer par les nombres, et garde les unités.</li>
+</ul>
+<p class="info-examen"></p>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b2">
+<h2>Correction électronique</h2>
+<p class="objectif-bloc">comprendre chaque point perdu.</p>
+<ol>
+  <li>Coche la grille de chaque question, choisis les types d'erreur, enregistre le bilan.</li>
+  <li>Lis les « 3 priorités de révision » affichées en fin de correction.</li>
+</ol>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b3">
+<h2>Examen blanc d'algèbre (45 min)</h2>
+<p class="objectif-bloc">complexes, polynômes, arithmétique et logique sur un même sujet.</p>
+<ul>
+  <li>Même règles : cours fermé, chronomètre lancé au clic sur « Commencer ».</li>
+  <li>Commence par l'exercice où tu te sens le plus sûr ; garde 5 minutes pour vérifier tes calculs (un résultat complexe se vérifie souvent en le remettant dans l'équation).</li>
+</ul>
+<p class="info-examen"></p>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b4">
+<h2>Correction algèbre et priorités</h2>
+<p class="objectif-bloc">repartir avec trois priorités claires pour demain (pas de nouvelle notion).</p>
+<ol>
+  <li>Coche la grille de chaque question, choisis les types d'erreur, enregistre le bilan.</li>
+  <li>Ouvre <a href="erreurs.html">Mes erreurs</a> et fais les mini-exercices des erreurs à revoir aujourd'hui.</li>
+</ol>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s4">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s4" class="bilan-perso" placeholder="Mes 3 priorités en électronique / mes 3 priorités en algèbre"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+<p class="doux petit-texte">Ce soir : dors suffisamment. Demain, seulement la révision finale (20 min, facultative).</p>
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚡ À retenir des examens d'électronique</h3><ul><li>Écrire la formule avec les lettres, puis remplacer par les nombres, avec les unités.</li><li>Générateur réel : \(U = E - rI\) ; à vide U = E.</li><li>Millman : 0 en haut pour la branche à la masse, mais 1/R en bas.</li><li>Thévenin : \(E_{th}\) à vide, \(R_{th}\) piles éteintes, \(I = \dfrac{E_{th}}{R_{th} + R}\).</li><li>RC en alternatif : \(\underline Z = R - \dfrac{\j}{C\omega}\), \(|\underline Z| = \sqrt{R^2 + \left(\frac{1}{C\omega}\right)^2}\), \(I_m = \dfrac{U_m}{|\underline Z|}\).</li></ul></div><div class="resume-col"><h3>∑ À retenir des examens d'algèbre</h3><ul><li>Angle : r toujours positif, et le signe de sin dit si on est en haut ou en bas (\(-\frac\pi3\) en bas à droite).</li><li>Puissance : passer en forme \(re^{i\theta}\), puis \(r^n\) et angle × n.</li><li>Polynôme : racine facile, division posée (signes changés !), puis Δ.</li><li>Racine double : P(a) = 0 et P'(a) = 0.</li><li>PGCD par décomposition ou par Euclide ; nombre de diviseurs = produit des (exposant + 1).</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> garde 5 minutes à la fin pour vérifier les signes et les unités.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Toutes les formules expliquées</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

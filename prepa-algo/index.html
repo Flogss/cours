@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision algo — tableau de bord</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="tableau">
+<div class="prepa-page">
+<nav class="prepa-nav"><a href="../index.html">⌂ Cours</a></nav>
+<header class="chap">
+  <p class="surtitre">Révision · contrôle d'algorithmique (2 h)</p>
+  <h1>Tableau de bord</h1>
+  <div class="compte" id="compte"><span class="doux">Chargement…</span></div>
+</header>
+<main>
+<noscript><div class="bandeau erreur">JavaScript est désactivé : le suivi de progression et les examens chronométrés ne fonctionnent pas sans lui.</div></noscript>
+
+<div class="carte mise-en-avant" id="seance-jour"><p class="doux">Chargement de la séance du jour…</p></div>
+<div class="bandeau" id="retard" hidden></div>
+
+<h2>Ma progression</h2>
+<div class="grille-cartes" id="progression"></div>
+
+<h2>Mes notions</h2>
+<div class="grille-cartes" id="notions"></div>
+
+<h2>Accès rapides</h2>
+<div class="grille-cartes" id="acces"></div>
+
+<h2>Planning jusqu'à samedi</h2>
+<p class="doux petit-texte">Lundi, mardi, jeudi : environ 1 h 45 par jour, avec un court rappel de la veille au début. Mercredi (férié) : jour off, ou 30 minutes de questions éclair si tu veux. Vendredi : examen blanc de 1 h 30 et sa correction. Samedi : le contrôle (2 h).</p>
+<div class="planning" id="planning"></div>
+
+<h2>Ce que couvre ce programme</h2>
+<details class="carte">
+  <summary><b>Chapitres, exercices et limites</b></summary>
+  <ul>
+    <li><b>Tout le cours</b>, tel qu'il est sur ton site : chapitres 1 à 8 (introduction, variables et conditions, boucles et trace, tableaux, chaînes, fonctions et procédures, matrices, découpage en fonctions). Si ton cours va plus loin que le TD8, il manque ici.</li>
+    <li>Priorité aux méthodes qui tombent le plus : trace d'exécution, boucles, tableaux, chaînes, fonctions. Le chapitre 1 (organigrammes) et les exercices les plus durs du TD8 (Condorcet, rendu de monnaie) ne sont pas retravaillés : ils sont dans le cours si tu as du temps.</li>
+    <li>Les exercices « D'après TD… » reprennent les exercices de tes TD avec un énoncé complet. Les « Exercice supplémentaire », les explications, le résumé et l'examen blanc sont créés pour ce site : ce ne sont pas des sujets officiels. Les valeurs des traces ont été vérifiées en exécutant les algorithmes.</li>
+    <li>Le pseudo-code suit la syntaxe de ton cours (<code>←</code>, <code>Fin Si</code>, <code>Paramètres copiés / modifiés</code>…).</li>
+  </ul>
+</details>
+
+<h2>Sauvegarde</h2>
+<div class="carte" id="sauvegarde"></div>
+</main>
+</div>
+</body>
+</html>

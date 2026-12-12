@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mes cours</title>
+<script src="assets/core.js"></script>
+<link rel="stylesheet" href="assets/cours.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=23">
+</head>
+<body data-page="accueil">
+<header class="haut">
+  <a class="marque" href="index.html" aria-label="Mes cours — accueil"><span class="marque-logo" aria-hidden="true"></span>Mes cours</a>
+  <button type="button" class="recherche-pilule" data-action="recherche"><span class="rp-ico" aria-hidden="true"></span><span>Rechercher un chapitre, une fiche…</span><kbd>⌘K</kbd></button>
+  <div class="haut-droite">
+    <button type="button" class="bouton-icone recherche-mobile" data-action="recherche" aria-label="Rechercher"></button>
+    <button type="button" class="bouton-icone" data-action="reglages" aria-label="Réglages d'affichage" title="Réglages d'affichage"></button>
+  </div>
+</header>
+<main class="app accueil">
+  <section class="hero">
+    <p class="hero-date" id="date"></p>
+    <h1 id="salut">Bonjour.</h1>
+    <p class="hero-phrase" id="phrase"></p>
+    <div class="hero-actions" id="seance-accueil">
+      <a class="bouton grand" href="revision/index.html#seance?mode=jour">Commencer ma séance</a>
+      <a class="bouton secondaire" href="revision/index.html">Mon tableau de bord</a>
+      <span class="hero-seance" id="seance-info">Exercices d'abord, choisis selon tes contrôles et tes erreurs.</span>
+    </div>
+  </section>
+
+  <section class="reprise" aria-label="Continuer à travailler">
+    <div class="carte-reprise" id="continuer"></div>
+    <div class="carte-revision" id="revision"></div>
+  </section>
+  <section class="carte-planning" id="planning-jour" hidden aria-label="Au programme aujourd'hui"></section>
+
+  <section class="section">
+    <div class="section-tete"><h2>Mes matières</h2><p id="stats-matieres"></p></div>
+    <div class="grille-matieres" id="matieres"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-tete"><h2>Accès rapides</h2></div>
+    <div class="grille-acces" id="acces"></div>
+  </section>
+
+  <footer class="pied">
+    <span>Tout reste sur cet ordinateur : rien n'est envoyé en ligne.</span>
+    <button type="button" class="lien-discret" data-action="raccourcis">Raccourcis clavier <kbd>?</kbd></button>
+  </footer>
+</main>
+<noscript><p style="padding:24px">JavaScript est nécessaire pour afficher les cours.</p></noscript>
+<script src="data.js"></script>
+<script src="planning/planning-data.js?v=1"></script>
+<script src="assets/app.js?v=25"></script>
+</body>
+</html>

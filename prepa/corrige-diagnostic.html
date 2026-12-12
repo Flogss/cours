@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigé détaillé du diagnostic</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="corrige">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · diagnostic</p>
+  <h1>Corrigé détaillé du diagnostic</h1>
+  <ul class="objectifs">
+    <li>Comprendre chaque question : l'idée, le calcul étape par étape, et le piège qui fait se tromper.</li>
+    <li>Savoir refaire seul chaque question à la fin de la semaine.</li>
+  </ul>
+  <p class="doux petit-texte">Ne t'inquiète pas si tu as beaucoup de questions fausses : c'est le point de départ, pas une note. Pour chaque question, lis « L'idée », cache la suite, essaie de refaire le calcul, puis compare avec les étapes.</p>
+</header>
+<main>
+<!-- ===================== ÉLECTRONIQUE ===================== -->
+<section>
+<h2 id="q1">1. Le courant débité par le générateur</h2>
+<div class="carte question"><p><b>La question :</b> E = 12 V, \(R_1 = 4\ \Omega\) en série avec \(R_2 = 12\ \Omega \parallel R_3 = 6\ \Omega\). Courant débité ? <span class="puce ok">Réponse : 1,5 A</span></p></div>
+<figure class="schema"><!--schema diag_q1--><svg class="schema-svg" viewBox="0 0 391 234.6" width="391" role="img" xmlns="http://www.w3.org/2000/svg"><title>Question 1</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 12 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 4 Ω</text><polyline class="fil" points="142.6,27.6 276,27.6"/><circle class="noeud" cx="170.2" cy="27.6" r="4"/><circle class="noeud" cx="170.2" cy="165.6" r="4"/><line class="fil" x1="170.2" y1="27.6" x2="170.2" y2="73.6"/><line class="fil" x1="170.2" y1="119.6" x2="170.2" y2="165.6"/><rect class="comp fond" x="161.9" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="195.5" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 12 Ω</text><line class="fil" x1="276" y1="27.6" x2="276" y2="73.6"/><line class="fil" x1="276" y1="119.6" x2="276" y2="165.6"/><rect class="comp fond" x="267.7" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="301.3" y="96.6" text-anchor="start" dominant-baseline="middle">R₃ = 6 Ω</text><polyline class="fil" points="276,165.6 27.6,165.6"/><polygon class="courant" points="44.6,27.6 33.6,33.1 33.6,22.1"/><text class="lbl-courant" x="39.1" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Le générateur ne « voit » qu'une seule résistance : celle qui remplace tout le circuit. On la construit petit à petit, en commençant par le groupe parallèle, puis on applique \(I = \frac{E}{R_{eq}}\).</p></div>
+<ol class="etapes">
+  <li><b>Le groupe parallèle.</b> \(R_2\) et \(R_3\) sont branchées entre les deux mêmes points : \(R_{23} = \frac{12 \times 6}{12 + 6} = \frac{72}{18} = 4\ \Omega\).</li>
+  <li><b>La série.</b> \(R_1\) est sur le fil du haut, parcourue par tout le courant : \(R_{eq} = 4 + 4 = 8\ \Omega\).</li>
+  <li><b>Loi d'Ohm.</b> \(I = \frac{12}{8} = 1{,}5\) A.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Additionner les trois résistances (4 + 12 + 6 = 22 Ω). On n'additionne que les résistances <b>en série</b>. En parallèle, le résultat est plus petit que la plus petite (ici 4 Ω, plus petit que 6 Ω).</p></div>
+</section>
+
+<section>
+<h2 id="q2">2. La tension d'une pile qui débite</h2>
+<div class="carte question"><p><b>La question :</b> E = 6 V, r = 0,5 Ω, I = 2 A. Tension aux bornes ? <span class="puce ok">Réponse : 5 V</span></p></div>
+<figure class="schema"><!--schema generateur_reel--><svg class="schema-svg" viewBox="0 0 377.2 239.2" width="377.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Générateur réel = E en série avec r</title><rect class="boite" x="4.6" y="9.2" width="142.6" height="193.2" rx="8"/><text class="lbl-doux" x="75.9" y="190.9" text-anchor="middle" dominant-baseline="middle">générateur réel</text><line class="fil" x1="46" y1="165.6" x2="46" y2="115.9"/><line class="fil" x1="46" y1="77.3" x2="46" y2="27.6"/><circle class="comp fond" cx="46" cy="96.6" r="19.3"/><line class="comp" x1="46" y1="115.9" x2="46" y2="77.3"/><text class="lbl" x="78.2" y="96.6" text-anchor="start" dominant-baseline="middle">E</text><polyline class="fil" points="46,27.6 69,27.6"/><line class="fil" x1="69" y1="27.6" x2="80.5" y2="27.6"/><line class="fil" x1="126.5" y1="27.6" x2="138" y2="27.6"/><rect class="comp fond" x="80.5" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="103.5" y="2.3" text-anchor="middle" dominant-baseline="middle">r</text><polyline class="fil" points="138,27.6 193.2,27.6"/><circle class="borne" cx="193.2" cy="27.6" r="5"/><text class="lbl" x="209.3" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="46,165.6 193.2,165.6"/><circle class="borne" cx="193.2" cy="165.6" r="5"/><text class="lbl" x="209.3" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><polygon class="courant" points="171.1,27.6 160.1,33.1 160.1,22.1"/><text class="lbl-courant" x="165.6" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text><line class="tension" x1="227.7" y1="142.6" x2="227.7" y2="50.6"/><polygon class="tension-plein" points="227.7,50.6 233.2,61.6 222.2,61.6"/><text class="lbl-tension" x="236" y="96.6" text-anchor="start" dominant-baseline="middle">U</text><text class="lbl-cle" x="257.6" y="96.6" text-anchor="start" dominant-baseline="middle">U = E − r·I</text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Une vraie pile, c'est une pile parfaite E plus une petite résistance r cachée à l'intérieur. Quand le courant passe, cette résistance « mange » \(rI\) volts. Il reste \(E - rI\) pour l'extérieur.</p></div>
+<ol class="etapes">
+  <li>Perte dans la résistance interne : \(rI = 0{,}5 \times 2 = 1\) V.</li>
+  <li>Tension disponible : \(U = 6 - 1 = 5\) V.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Répondre 6 V : c'est la tension « à vide » (quand la pile ne débite rien). Dès qu'un courant sort, la tension baisse.</p></div>
+</section>
+
+<section>
+<h2 id="q3">3. La loi des nœuds</h2>
+<div class="carte question"><p><b>La question :</b> 3 A et 1,5 A arrivent ; \(I_3\) et 2 A repartent. \(I_3\) ? <span class="puce ok">Réponse : 2,5 A</span></p></div>
+<figure class="schema"><!--schema noeud--><svg class="schema-svg" viewBox="0 0 239.2 193.2" width="239.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Loi des nœuds</title><circle class="noeud" cx="119.6" cy="96.6" r="4"/><text class="lbl" x="131.1" y="82.8" text-anchor="middle" dominant-baseline="middle">N</text><polyline class="fil" points="27.6,41.4 119.6,96.6"/><polyline class="fil" points="27.6,151.8 119.6,96.6"/><polyline class="fil" points="119.6,96.6 211.6,96.6"/><polygon class="courant" points="79.1,72.3 66.9,71.4 72.5,61.9"/><text class="lbl-courant" x="73.6" y="51.5" text-anchor="middle" dominant-baseline="middle">I₁ = 3 A</text><polygon class="courant" points="79.1,120.9 72.5,131.3 66.9,121.8"/><text class="lbl-courant" x="73.6" y="141.7" text-anchor="middle" dominant-baseline="middle">I₂ = 2 A</text><polygon class="courant" points="171.1,96.6 160.1,102.1 160.1,91.1"/><text class="lbl-courant" x="165.6" y="79.1" text-anchor="middle" dominant-baseline="middle">I₃ = ?</text><text class="lbl-cle" x="119.6" y="177.1" text-anchor="middle" dominant-baseline="middle">ce qui entre = ce qui sort : I₃ = I₁ + I₂ = 5 A</text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Un nœud, c'est un carrefour de tuyaux : l'eau ne disparaît pas et ne s'accumule pas. Tout ce qui arrive doit repartir.</p></div>
+<ol class="etapes">
+  <li>Ce qui arrive : \(3 + 1{,}5 = 4{,}5\) A.</li>
+  <li>Ce qui repart : \(I_3 + 2\).</li>
+  <li>\(I_3 + 2 = 4{,}5\), donc \(I_3 = 2{,}5\) A.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Additionner tous les courants sans regarder leur sens. Avant d'écrire l'équation, sépare bien « flèche qui entre » et « flèche qui sort ».</p></div>
+</section>
+
+<section>
+<h2 id="q4">4. Le pont diviseur de tension</h2>
+<div class="carte question"><p><b>La question :</b> E = 15 V, \(R_1 = 2\) kΩ et \(R_2 = 3\) kΩ en série. Tension sur \(R_2\) ? <span class="puce ok">Réponse : 9 V</span></p></div>
+<figure class="schema"><!--schema diviseur_tension--><svg class="schema-svg" viewBox="0 0 285.2 248.4" width="285.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Pont diviseur de tension</title><line class="fil" x1="27.6" y1="211.6" x2="27.6" y2="138.9"/><line class="fil" x1="27.6" y1="100.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="119.6" r="19.3"/><line class="comp" x1="27.6" y1="138.9" x2="27.6" y2="100.3"/><text class="lbl" x="59.8" y="119.6" text-anchor="start" dominant-baseline="middle">E</text><polyline class="fil" points="27.6,27.6 165.6,27.6"/><line class="fil" x1="165.6" y1="27.6" x2="165.6" y2="50.6"/><line class="fil" x1="165.6" y1="96.6" x2="165.6" y2="119.6"/><rect class="comp fond" x="157.3" y="50.6" width="16.6" height="46" rx="2"/><text class="lbl" x="140.3" y="73.6" text-anchor="end" dominant-baseline="middle">R₁</text><circle class="noeud" cx="165.6" cy="119.6" r="4"/><line class="fil" x1="165.6" y1="119.6" x2="165.6" y2="142.6"/><line class="fil" x1="165.6" y1="188.6" x2="165.6" y2="211.6"/><rect class="comp fond" x="157.3" y="142.6" width="16.6" height="46" rx="2"/><text class="lbl" x="140.3" y="165.6" text-anchor="end" dominant-baseline="middle">R₂</text><polyline class="fil" points="165.6,211.6 27.6,211.6"/><line class="tension" x1="195.5" y1="193.2" x2="195.5" y2="138"/><polygon class="tension-plein" points="195.5,138 201,149 190,149"/><text class="lbl-tension" x="203.8" y="165.6" text-anchor="start" dominant-baseline="middle">U₂</text><polygon class="courant" points="102.1,27.6 91.1,33.1 91.1,22.1"/><text class="lbl-courant" x="96.6" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text><text class="lbl-cle" x="147.2" y="246.1" text-anchor="middle" dominant-baseline="middle">U₂ = R₂ / (R₁ + R₂) × E</text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Deux résistances en série se partagent les 15 V <b>proportionnellement à leur taille</b>. Au total il y a 2 + 3 = 5 « parts » ; \(R_2\) en a 3, donc elle prend \(\frac35\) de la tension.</p></div>
+<ol class="etapes">
+  <li>Formule : \(U_2 = E \times \frac{R_2}{R_1 + R_2}\).</li>
+  <li>\(U_2 = 15 \times \frac{3}{5} = 9\) V. (Les kΩ se simplifient : pas besoin de convertir.)</li>
+  <li>Vérification avec la loi des mailles : \(U_1 = 15 - 9 = 6\) V, et \(6 + 9 = 15\) ✔.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Mettre \(R_1\) en haut de la fraction. Pour la tension sur \(R_2\), c'est \(R_2\) en haut. (C'est l'inverse pour le diviseur de <b>courant</b>.)</p></div>
+</section>
+
+<section>
+<h2 id="q5">5. Millman</h2>
+<div class="carte question"><p><b>La question :</b> branches (12 V, 2 Ω), (6 V, 2 Ω) et 2 Ω vers la masse. \(V_X\) ? <span class="puce ok">Réponse : 6 V</span></p></div>
+<figure class="schema"><!--schema diag_q5--><svg class="schema-svg" viewBox="0 0 441.6 257.6" width="441.6" role="img" xmlns="http://www.w3.org/2000/svg"><title>Question 5</title><polyline class="fil" points="101.2,50.6 331.2,50.6"/><circle class="noeud" cx="216.2" cy="50.6" r="4"/><text class="lbl" x="216.2" y="34.5" text-anchor="middle" dominant-baseline="middle">X</text><line class="fil" x1="101.2" y1="50.6" x2="101.2" y2="66.7"/><line class="fil" x1="101.2" y1="112.7" x2="101.2" y2="128.8"/><rect class="comp fond" x="92.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="75.9" y="89.7" text-anchor="end" dominant-baseline="middle">R₁ = 2 Ω</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="182.6"/><line class="fil" x1="101.2" y1="144" x2="101.2" y2="128.8"/><circle class="comp fond" cx="101.2" cy="163.3" r="19.3"/><line class="comp" x1="101.2" y1="182.6" x2="101.2" y2="144"/><text class="lbl" x="69" y="163.3" text-anchor="end" dominant-baseline="middle">E₁ = 12 V</text><line class="fil" x1="101.2" y1="197.8" x2="101.2" y2="207.8"/><line class="fil" x1="85.2" y1="207.8" x2="117.2" y2="207.8"/><line class="fil" x1="91.2" y1="212.8" x2="111.2" y2="212.8"/><line class="fil" x1="97.2" y1="217.8" x2="105.2" y2="217.8"/><line class="fil" x1="216.2" y1="50.6" x2="216.2" y2="66.7"/><line class="fil" x1="216.2" y1="112.7" x2="216.2" y2="128.8"/><rect class="comp fond" x="207.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="241.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₃ = 2 Ω</text><polyline class="fil" points="216.2,128.8 216.2,197.8"/><line class="fil" x1="216.2" y1="197.8" x2="216.2" y2="207.8"/><line class="fil" x1="200.2" y1="207.8" x2="232.2" y2="207.8"/><line class="fil" x1="206.2" y1="212.8" x2="226.2" y2="212.8"/><line class="fil" x1="212.2" y1="217.8" x2="220.2" y2="217.8"/><line class="fil" x1="331.2" y1="50.6" x2="331.2" y2="66.7"/><line class="fil" x1="331.2" y1="112.7" x2="331.2" y2="128.8"/><rect class="comp fond" x="322.9" y="66.7" width="16.6" height="46" rx="2"/><text class="lbl" x="356.5" y="89.7" text-anchor="start" dominant-baseline="middle">R₂ = 2 Ω</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="182.6"/><line class="fil" x1="331.2" y1="144" x2="331.2" y2="128.8"/><circle class="comp fond" cx="331.2" cy="163.3" r="19.3"/><line class="comp" x1="331.2" y1="182.6" x2="331.2" y2="144"/><text class="lbl" x="363.4" y="163.3" text-anchor="start" dominant-baseline="middle">E₂ = 6 V</text><line class="fil" x1="331.2" y1="197.8" x2="331.2" y2="207.8"/><line class="fil" x1="315.2" y1="207.8" x2="347.2" y2="207.8"/><line class="fil" x1="321.2" y1="212.8" x2="341.2" y2="212.8"/><line class="fil" x1="327.2" y1="217.8" x2="335.2" y2="217.8"/></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Chaque branche tire le nœud X vers la tension de son générateur (12 V, 6 V, et 0 V pour la masse). Ici les trois résistances sont égales : elles tirent avec la même force, donc \(V_X\) est la <b>moyenne</b> : \(\frac{12 + 6 + 0}{3} = 6\) V.</p></div>
+<ol class="etapes">
+  <li><b>Haut :</b> \(\frac{12}{2} + \frac{6}{2} + \frac{0}{2} = 6 + 3 + 0 = 9\).</li>
+  <li><b>Bas :</b> \(\frac12 + \frac12 + \frac12 = 1{,}5\).</li>
+  <li>\(V_X = \frac{9}{1{,}5} = 6\) V.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Oublier la branche sans générateur. Elle ne met rien en haut (0), mais elle compte <b>en bas</b> : sans elle on trouverait 9 V, ce qui est faux.</p></div>
+</section>
+
+<section>
+<h2 id="q6">6. Thévenin</h2>
+<div class="carte question"><p><b>La question :</b> E = 10 V, \(R_1 = 5\ \Omega\), \(R_2 = 20\ \Omega\) entre A et B. \(E_{th}\) ? <span class="puce ok">Réponse : 8 V</span></p></div>
+<figure class="schema"><!--schema diag_q6--><svg class="schema-svg" viewBox="0 0 331.2 220.8" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Question 6</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 10 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 5 Ω</text><polyline class="fil" points="142.6,27.6 234.6,27.6"/><circle class="noeud" cx="174.8" cy="27.6" r="4"/><circle class="noeud" cx="174.8" cy="165.6" r="4"/><line class="fil" x1="174.8" y1="27.6" x2="174.8" y2="73.6"/><line class="fil" x1="174.8" y1="119.6" x2="174.8" y2="165.6"/><rect class="comp fond" x="166.5" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="200.1" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 20 Ω</text><circle class="borne" cx="234.6" cy="27.6" r="5"/><text class="lbl" x="250.7" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="27.6,165.6 234.6,165.6"/><circle class="borne" cx="234.6" cy="165.6" r="5"/><text class="lbl" x="250.7" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><line class="tension" x1="262.2" y1="142.6" x2="262.2" y2="50.6"/><polygon class="tension-plein" points="262.2,50.6 267.7,61.6 256.7,61.6"/><text class="lbl-tension" x="270.5" y="96.6" text-anchor="start" dominant-baseline="middle">U<tspan dy="5" font-size="11">AB</tspan><tspan dy="-5"> </tspan></text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>\(E_{th}\), c'est la tension qu'on mesurerait entre A et B avec un voltmètre, <b>sans rien brancher</b>. Rien ne part vers A, donc \(R_1\) et \(R_2\) sont en série : c'est un diviseur de tension.</p></div>
+<ol class="etapes">
+  <li>\(E_{th} = 10 \times \frac{20}{5 + 20} = 10 \times 0{,}8 = 8\) V.</li>
+  <li>Bonus : \(R_{th}\) (E remplacé par un fil) = \(5 \parallel 20 = \frac{100}{25} = 4\ \Omega\). Le circuit se comporte comme une pile de 8 V avec une résistance interne de 4 Ω.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Répondre 10 V : E n'arrive pas entière entre A et B, une partie est « consommée » par \(R_1\).</p></div>
+</section>
+
+<section>
+<h2 id="q7">7. Lire une sinusoïde</h2>
+<div class="carte question"><p><b>La question :</b> \(u(t) = 10\cos(100\pi t)\). Fréquence ? <span class="puce ok">Réponse : 50 Hz</span></p></div>
+<figure class="graphe" data-x="-2,45" data-y="-12,12" data-f="10*cos(PI*x/10)" data-noms="u(t)"></figure>
+<p class="doux petit-texte">Axe horizontal : le temps en millisecondes. Une vague complète dure 20 ms.</p>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Dans \(U_m\cos(\omega t)\), le nombre devant t est la <b>pulsation</b> ω. La fréquence est le nombre de vagues par seconde : \(f = \frac{\omega}{2\pi}\).</p></div>
+<ol class="etapes">
+  <li>On lit \(\omega = 100\pi\) rad/s.</li>
+  <li>\(f = \frac{100\pi}{2\pi} = 50\) Hz. Période \(T = \frac1{50} = 0{,}02\) s = 20 ms : c'est bien ce qu'on lit sur le graphe.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Répondre 100π ≈ 314 : c'est ω (en rad/s), pas f (en Hz).</p></div>
+</section>
+
+<section>
+<h2 id="q8">8. Module d'une impédance</h2>
+<div class="carte question"><p><b>La question :</b> R = 30 Ω en série avec \(\underline Z_C = -40\j\ \Omega\). \(|\underline Z|\) ? <span class="puce ok">Réponse : 50 Ω</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>En série, les impédances s'additionnent comme les résistances : \(\underline Z = 30 - 40\j\). C'est le point (30 ; −40) du plan ; son module est sa distance à l'origine (Pythagore).</p></div>
+<ol class="etapes">
+  <li>\(\underline Z = 30 + (-40\j) = 30 - 40\j\).</li>
+  <li>\(|\underline Z| = \sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50\ \Omega\).</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Faire \(30 + 40 = 70\) Ω. Une résistance et un condensateur ne s'additionnent pas « en ligne droite » : leurs effets sont perpendiculaires, d'où Pythagore.</p></div>
+</section>
+
+<section>
+<h2 id="q9">9. Loi d'Ohm complexe</h2>
+<div class="carte question"><p><b>La question :</b> \(|\underline Z| = 50\ \Omega\), tension d'amplitude 10 V. Amplitude du courant ? <span class="puce ok">Réponse : 0,2 A</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>C'est la loi d'Ohm \(U = RI\), avec l'impédance à la place de R : \(\underline U = \underline Z\,\underline I\). Avec les amplitudes (les « hauteurs max ») : \(U_m = |\underline Z| \times I_m\).</p></div>
+<ol class="etapes">
+  <li>\(I_m = \frac{U_m}{|\underline Z|}\).</li>
+  <li>\(I_m = \frac{10}{50} = 0{,}2\) A.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Multiplier au lieu de diviser (500). Pense à \(U = RI\) : pour trouver I, on divise U par R.</p></div>
+</section>
+
+<!-- ===================== ALGÈBRE ===================== -->
+<section>
+<h2 id="q10">10. Un quotient de complexes</h2>
+<div class="carte question"><p><b>La question :</b> \(\frac{5}{2 + i} = a + ib\). a ? <span class="puce ok">Réponse : 2</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>On ne sait pas diviser par un complexe directement. L'astuce : multiplier en haut et en bas par le <b>conjugué</b> du bas (\(2 - i\)), parce que \((2 + i)(2 - i) = 4 + 1 = 5\) est un nombre <b>réel</b>.</p></div>
+<ol class="etapes">
+  <li>\(\frac{5}{2 + i} = \frac{5(2 - i)}{(2 + i)(2 - i)}\).</li>
+  <li>Bas : \(2^2 + 1^2 = 5\). Haut : \(10 - 5i\).</li>
+  <li>\(\frac{10 - 5i}{5} = 2 - i\). Donc \(a = 2\) (et \(b = -1\)).</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Écrire \(\frac{5}{2 + i} = \frac52 + \frac5i\). C'est faux : on ne peut pas couper une fraction en deux par le bas.</p></div>
+</section>
+
+<section>
+<h2 id="q11">11. Une puissance de complexe</h2>
+<div class="carte question"><p><b>La question :</b> \((1 + i)^8\) ? <span class="puce ok">Réponse : 16</span></p></div>
+<figure class="schema"><!--schema exp_1_i--><svg class="schema-svg" viewBox="0 0 294.4 264.5" width="294.4" role="img" xmlns="http://www.w3.org/2000/svg"><title>1 + i = √2 · e^(iπ/4)</title><line class="grille" x1="27.6" y1="236.9" x2="27.6" y2="27.6"/><line class="grille" x1="87.4" y1="236.9" x2="87.4" y2="27.6"/><line class="grille" x1="147.2" y1="236.9" x2="147.2" y2="27.6"/><line class="grille" x1="207" y1="236.9" x2="207" y2="27.6"/><line class="grille" x1="266.8" y1="236.9" x2="266.8" y2="27.6"/><line class="grille" x1="27.6" y1="236.9" x2="266.8" y2="236.9"/><line class="grille" x1="27.6" y1="177.1" x2="266.8" y2="177.1"/><line class="grille" x1="27.6" y1="117.3" x2="266.8" y2="117.3"/><line class="grille" x1="27.6" y1="57.5" x2="266.8" y2="57.5"/><line class="axe" x1="27.6" y1="177.1" x2="266.8" y2="177.1"/><line class="axe" x1="87.4" y1="236.9" x2="87.4" y2="27.6"/><polygon class="axe-plein" points="266.8,177.1 258.8,181.1 258.8,173.1"/><polygon class="axe-plein" points="87.4,27.6 91.4,35.6 83.4,35.6"/><text class="lbl-doux" x="251.8" y="198" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="114.3" y="39.6" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="72.5" y="195" text-anchor="middle" dominant-baseline="middle">O</text><circle class="cercle" cx="87.4" cy="177.1" r="84.6"/><line class="pointilles" x1="147.2" y1="177.1" x2="147.2" y2="117.3"/><line class="vecteur" x1="87.4" y1="177.1" x2="147.2" y2="117.3"/><polygon class="vecteur-plein" points="147.2,117.3 143.3,129 135.5,121.2"/><text class="lbl-vecteur" x="90.4" y="129.3" text-anchor="middle" dominant-baseline="middle">r = √2</text><circle class="point" cx="147.2" cy="117.3" r="5"/><text class="lbl-point" x="168.1" y="102.3" text-anchor="middle" dominant-baseline="middle">1 + i</text><path class="arc" d="M117.3,177.1 A29.9,29.9 0 0 0 108.5,156"/><text class="lbl-arc" x="132.7" y="158.3" text-anchor="middle" dominant-baseline="middle">π/4</text></svg><!--/schema--></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Développer 8 fois serait très long. On écrit \(1 + i\) avec sa distance et son angle : distance \(\sqrt2\), angle 45° (\(\frac\pi4\)). Mettre à la puissance 8 : la distance est mise à la puissance 8, l'angle est multiplié par 8.</p></div>
+<ol class="etapes">
+  <li>\(1 + i = \sqrt2e^{i\pi/4}\).</li>
+  <li>Distance : \((\sqrt2)^8 = 2^4 = 16\).</li>
+  <li>Angle : \(8 \times \frac\pi4 = 2\pi\), c'est un tour complet : on revient sur l'axe des réels positifs.</li>
+  <li>\((1 + i)^8 = 16\).</li>
+</ol>
+<p class="res">Autre chemin : \((1 + i)^2 = 2i\), puis \((2i)^4 = 16i^4 = 16\).</p>
+<div class="bloc piege"><h4>Le piège</h4><p>Écrire \((1 + i)^8 = 1 + i^8\). Comme pour les réels, \((a + b)^8 \neq a^8 + b^8\).</p></div>
+</section>
+
+<section>
+<h2 id="q12">12. Second degré avec Δ négatif</h2>
+<div class="carte question"><p><b>La question :</b> \(z^2 - 2z + 5 = 0\). <span class="puce ok">Réponse : \(1 + 2i\) et \(1 - 2i\)</span></p></div>
+<figure class="graphe" data-x="-2,4" data-y="-1,10" data-f="x*x-2*x+5" data-noms="x² − 2x + 5"></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>La parabole ne touche jamais l'axe : pas de solution <b>réelle</b>. Mais dans ℂ, on sait prendre la racine d'un nombre négatif : \(\sqrt{-16}\) « devient » \(4i\). Il y a donc toujours deux solutions, conjuguées.</p></div>
+<ol class="etapes">
+  <li>\(\Delta = (-2)^2 - 4 \times 1 \times 5 = 4 - 20 = -16\).</li>
+  <li>\(\sqrt{16} = 4\), donc \(z = \frac{2 \pm 4i}{2} = 1 \pm 2i\).</li>
+  <li>Vérif : \((1 + 2i)^2 = 1 + 4i - 4 = -3 + 4i\) ; \(-2(1 + 2i) = -2 - 4i\) ; total \(-3 + 4i - 2 - 4i + 5 = 0\) ✔.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Répondre « pas de solution » : c'est vrai dans ℝ, faux dans ℂ. Ou oublier de diviser le \(4i\) par 2.</p></div>
+</section>
+
+<section>
+<h2 id="q13">13. Multiplicité d'une racine</h2>
+<div class="carte question"><p><b>La question :</b> \(P = X^3 - 3X + 2\), multiplicité de 1 ? <span class="puce ok">Réponse : 2</span></p></div>
+<figure class="graphe" data-x="-3,3" data-y="-4,6" data-f="x**3-3*x+2" data-pts="1,0,p;-2,0,p"></figure>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Sur le graphe, la courbe <b>touche</b> l'axe en 1 sans le traverser : c'est le signe d'une racine double. Pour le prouver : la courbe touche l'axe ET y est horizontale, donc \(P(1) = 0\) et \(P'(1) = 0\).</p></div>
+<ol class="etapes">
+  <li>\(P(1) = 1 - 3 + 2 = 0\) : 1 est racine.</li>
+  <li>\(P' = 3X^2 - 3\), \(P'(1) = 0\) : au moins double.</li>
+  <li>\(P'' = 6X\), \(P''(1) = 6 \neq 0\) : exactement double.</li>
+  <li>D'ailleurs \(P = (X - 1)^2(X + 2)\).</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>S'arrêter à \(P(1) = 0\) et répondre 1. Il faut regarder les dérivées pour connaître la multiplicité.</p></div>
+</section>
+
+<section>
+<h2 id="q14">14. Irréductible dans ℝ</h2>
+<div class="carte question"><p><b>La question :</b> \(X^2 + 4\) dans \(\R[X]\). <span class="puce ok">Réponse : irréductible</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Factoriser dans ℝ, c'est écrire \((X - a)(\dots)\) avec a <b>réel</b>, donc a doit être une racine réelle. Or \(x^2 + 4 \ge 4\) : la courbe ne coupe jamais l'axe, aucune racine réelle.</p></div>
+<ol class="etapes">
+  <li>\(\Delta = 0 - 16 = -16 \lt 0\) : pas de racine réelle.</li>
+  <li>Degré 2 sans racine réelle ⟹ irréductible dans \(\R[X]\).</li>
+  <li>Dans \(\C[X]\), en revanche : \(X^2 + 4 = (X - 2i)(X + 2i)\).</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Confondre avec \(X^2 - 4 = (X - 2)(X + 2)\). Le signe change tout.</p></div>
+</section>
+
+<section>
+<h2 id="q15">15. PGCD par Euclide</h2>
+<div class="carte question"><p><b>La question :</b> PGCD(84, 60) ? <span class="puce ok">Réponse : 12</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>Le PGCD de deux nombres est aussi celui du plus petit et du reste. On remplace donc le problème par un problème avec des nombres plus petits, jusqu'à tomber sur un reste nul.</p></div>
+<ol class="etapes">
+  <li>\(84 = 1 \times 60 + 24\) → PGCD(60, 24).</li>
+  <li>\(60 = 2 \times 24 + 12\) → PGCD(24, 12).</li>
+  <li>\(24 = 2 \times 12 + 0\) : reste nul. Le dernier reste non nul est <b>12</b>.</li>
+</ol>
+<p class="res">Vérif : \(84 = 12 \times 7\) et \(60 = 12 \times 5\), et 7 et 5 n'ont plus de diviseur commun.</p>
+<div class="bloc piege"><h4>Le piège</h4><p>Donner le dernier reste (0) ou le dernier quotient, au lieu du dernier reste <b>non nul</b>.</p></div>
+</section>
+
+<section>
+<h2 id="q16">16. Division euclidienne</h2>
+<div class="carte question"><p><b>La question :</b> reste de la division de 100 par 7 ? <span class="puce ok">Réponse : 2</span></p></div>
+<div class="bloc astuce"><h4>L'idée</h4>
+<p>On met le plus de paquets de 7 possible dans 100, et on regarde ce qui reste. Le reste doit être plus petit que 7.</p></div>
+<ol class="etapes">
+  <li>\(7 \times 14 = 98\) (et \(7 \times 15 = 105\) dépasse 100).</li>
+  <li>\(100 - 98 = 2\), donc \(100 = 7 \times 14 + 2\) : quotient 14, reste 2.</li>
+</ol>
+<div class="bloc piege"><h4>Le piège</h4><p>Donner un reste plus grand que 7 (par exemple \(100 = 7 \times 13 + 9\)) : ce n'est pas la division euclidienne, il reste encore un paquet de 7.</p></div>
+</section>
+
+<section>
+<h2>Et maintenant ?</h2>
+<div class="carte"><ol>
+  <li>Ce soir ou demain : relis seulement les encadrés « L'idée » et « Le piège ».</li>
+  <li>Fais les séances du planning : les notions que tu as ratées y reçoivent automatiquement des exercices de renforcement.</li>
+  <li>Si tu as un moment en fin de semaine : <a href="diagnostic.html">refais le diagnostic</a> (bouton « Refaire le diagnostic » en bas des résultats), sans regarder ce corrigé.</li>
+</ol></div>
+<div class="btns"><a class="btn" href="index.html">Tableau de bord</a><a class="btn sec" href="diagnostic.html">Retour au diagnostic</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

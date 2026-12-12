@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les bases : types, opérateurs, affichage — révision Python</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s1">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle de Python · Séance 1 · lundi 23 novembre · 45 min</p>
+  <h1>Les bases : types, opérateurs, affichage</h1>
+  <ul class="objectifs"><li>Connaître les 4 types et les conversions.</li><li>Calculer avec / // % ** et évaluer and / or / not.</li><li>Utiliser print (avec end) et input (avec int).</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes », puis fais les questions et les exercices sur une feuille avant de regarder la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s1-b1">
+<h2>Types, variables, opérateurs</h2>
+<p class="objectif-bloc">savoir ce que vaut chaque expression.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>4 types à connaître : <b>int</b> (entier : 7), <b>float</b> (réel : 3.5, avec un <b>point</b>), <b>str</b> (texte entre guillemets : "abc" ou 'abc'), <b>bool</b> (True / False, avec une majuscule). <code>type(x)</code> donne le type.</li><li>Pas de déclaration : <code>x = 5</code> crée x, et Python devine le type. <code>a, b = 1, 2</code> affecte deux variables d'un coup ; <code>a = b = 3</code> donne 3 aux deux.</li><li>Noms autorisés : lettres, chiffres, _ ; pas de chiffre au début, pas d'espace, pas d'accent (selon le cours), pas de mot réservé (if, for, print…). <b>note</b> et <b>Note</b> sont deux variables différentes.</li><li>Calculs : <code>7 / 2</code> = 3.5 (toujours un float) ; <code>7 // 2</code> = 3 (quotient entier) ; <code>7 % 2</code> = 1 (reste) ; <code>2 ** 3</code> = 8 (puissance). <code>x += 2</code> veut dire <code>x = x + 2</code>.</li><li>Comparaisons : <code>==</code> (égal, à ne pas confondre avec = qui range une valeur), <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>… Logique : <code>and</code> (les deux), <code>or</code> (au moins un), <code>not</code> (le contraire).</li><li>Sur les chaînes : <code>&quot;ab&quot; + &quot;cd&quot;</code> = "abcd" (on colle) et <code>3 * &quot;ab&quot;</code> = "ababab" (on répète).</li></ul></div><div class="exemple"><h4>suivre les variables ligne par ligne</h4><div class="correction"><pre class="python">a = 7
+b = a // 2
+c = a % 2
+a += b
+print(a, b, c)
+print(a / 2, 2 ** b)</pre><ol class="etapes"><li><b>b = 7 // 2</b> : quotient entier, b = 3.</li><li><b>c = 7 % 2</b> : reste, c = 1.</li><li><b>a += b</b> : a = 7 + 3 = 10.</li><li><b>a / 2 et 2 ** b</b> : 10 / 2 = 5.0 (la division / donne toujours un float) ; 2 ** 3 = 8.</li></ol><pre class="sortie">10 3 1
+5.0 8</pre></div></div><div class="rappels">
+<div class="rappel-q" id="q-s1-q1" data-id="s1-q1" data-notion="p1-operateurs"><p class="q">Que valent <code>17 // 5</code>, <code>17 % 5</code> et <code>17 / 5</code> ?</p><div class="rep">3, 2 et 3.4 (car 17 = 5 × 3 + 2).</div></div>
+<div class="rappel-q" id="q-s1-q2" data-id="s1-q2" data-notion="p1-types"><p class="q">Type de <code>x = 4.0</code> ? de <code>y = &quot;4&quot;</code> ? de <code>z = 4 &gt; 3</code> ?</p><div class="rep">float (il y a un point), str (guillemets), bool (une comparaison donne True ou False).</div></div>
+<div class="rappel-q" id="q-s1-q3" data-id="s1-q3" data-notion="p1-operateurs"><p class="q">Que vaut <code>&quot;ha&quot; * 3 + &quot;!&quot;</code> ?</p><div class="rep">"hahaha!"</div></div>
+<div class="rappel-q" id="q-s1-q4" data-id="s1-q4" data-notion="p1-operateurs"><p class="q">Que vaut <code>(5 &gt; 3) and not (2 == 2)</code> ?</p><div class="rep">True and not True = True and False = <b>False</b>.</div></div>
+<div class="rappel-q" id="q-s1-q5" data-id="s1-q5" data-notion="p1-types"><p class="q">Lesquels sont des noms de variables valides : <code>note_1</code>, <code>1note</code>, <code>ma note</code>, <code>_total</code>, <code>for</code> ?</p><div class="rep">Valides : note_1 et _total. 1note commence par un chiffre, ma note contient un espace, for est un mot réservé.</div></div>
+</div><article class="exo-p" id="s1-e1" data-id="s1-e1" data-notion="p1-operateurs" data-niv="1" data-methode="Affectation multiple : toute la partie droite d&#x27;abord, avec les anciennes valeurs.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Qu'affiche ce programme ?</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Donner exactement ce qu'affiche :</p><pre class="python">x = 5
+y = 2
+x, y = y, x + y
+x *= 3
+print(x, y)
+print(x == 6, y != 7, x % 4)</pre></div>
+  <div class="indice"><ul><li>L'affectation multiple <code>x, y = y, x + y</code> calcule <b>d'abord</b> toute la partie droite avec les anciennes valeurs, puis range.</li><li><code>x *= 3</code> veut dire <code>x = x * 3</code>.</li><li><code>print(a, b)</code> sépare les valeurs par un espace.</li></ul><p class="debut">Par où commencer : calcule la partie droite avec x = 5 et y = 2.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Ligne 3 :</b> à droite, y = 2 et x + y = 7. Donc x = 2 et y = 7.</li><li><b>Ligne 4 :</b> x = 2 × 3 = 6.</li><li><b>Ligne 6 :</b> x == 6 → True ; y != 7 → False ; 6 % 4 → 2.</li></ol><pre class="sortie">6 7
+True False 2</pre><p class="piege-court">calculer ligne 3 en deux temps (x = 2, puis y = 2 + 2 = 4) : faux, la partie droite est calculée avant de ranger quoi que ce soit.</p></div>
+</article>
+<article class="exo-p" id="s1-e2" data-id="s1-e2" data-notion="p1-operateurs" data-niv="1" data-methode="// = quotient, % = reste ; / donne un float.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Division, quotient, reste</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Qu'affiche ce code ?</p><pre class="python">prix = 19
+nb = 4
+total = prix * nb
+print(total // 10, total % 10)
+print(total / nb == prix)</pre></div>
+  <div class="indice"><ul><li><code>//</code> : combien de fois ça rentre (quotient entier). <code>%</code> : ce qui reste.</li><li><code>/</code> donne un float, mais un float peut être égal à un int : <code>19.0 == 19</code> vaut True.</li></ul><p class="debut">Par où commencer : calcule total.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>total</b> = 19 × 4 = 76.</li><li><b>76 // 10</b> = 7 et <b>76 % 10</b> = 6 (les dizaines et les unités).</li><li><b>76 / 4</b> = 19.0, et 19.0 == 19 vaut True.</li></ol><pre class="sortie">7 6
+True</pre></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b2">
+<h2>print, input et conversions</h2>
+<p class="objectif-bloc">afficher, demander une valeur et convertir.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li><code>print(a, b, &quot;texte&quot;)</code> : les morceaux sont séparés par des <b>virgules</b> ; Python met un espace entre eux et va à la ligne à la fin.</li><li><code>print(&quot;A&quot;, end=&quot; &quot;)</code> : on remplace le retour à la ligne par ce qu'on veut (ici un espace) ; le print suivant continue sur la même ligne.</li><li><code>x = input(&quot;Ton âge : &quot;)</code> : le programme attend la saisie. <b>input renvoie toujours un str</b>, même si on tape un nombre.</li><li>Pour un nombre : <code>n = int(input(&quot;…&quot;))</code> ou <code>float(input(&quot;…&quot;))</code>. Conversions : <code>int(2.8)</code> = 2 (on coupe, on n'arrondit pas), <code>int(&quot;3&quot;)</code> = 3, <code>float(&quot;4.2&quot;)</code> = 4.2, <code>str(3.0)</code> = "3.0".</li></ul></div><div class="exemple"><h4>print avec end</h4><div class="correction"><pre class="python">print(&quot;Bonjour&quot;, end=&quot; &quot;)
+print(&quot;le&quot;, &quot;monde&quot;, end=&quot;!&quot;)
+print()
+print(3, &quot;+&quot;, 4, &quot;=&quot;, 3 + 4)</pre><pre class="sortie">Bonjour le monde!
+3 + 4 = 7</pre><p>Le <code>print()</code> vide sert juste à aller à la ligne.</p></div></div><article class="exo-p" id="s1-e3" data-id="s1-e3" data-notion="p1-io" data-niv="1" data-methode="input renvoie un str : int(input()) pour un nombre.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après le CM1</span></div>
+  <h3>Le piège de input</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>L'utilisateur tape <b>5</b>. Qu'affiche ce code ?</p><pre class="python">a = input(&quot;Nombre : &quot;)
+print(a * 3)
+b = int(a)
+print(b * 3)</pre></div>
+  <div class="indice"><ul><li>input renvoie toujours un <b>str</b>.</li><li>str × entier = la chaîne répétée ; int × entier = une multiplication.</li></ul><p class="debut">Par où commencer : quel est le type de a ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>a</b> vaut "5" (une chaîne).</li><li><b>a * 3</b> répète la chaîne : "555".</li><li><b>b = int(a)</b> vaut 5, donc b * 3 = 15.</li></ol><pre class="sortie">Nombre : 5
+555
+15</pre></div>
+</article>
+<article class="exo-p" id="s1-e4" data-id="s1-e4" data-notion="p1-io" data-niv="2" data-methode="int(input()) puis print avec des virgules.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Âge dans 10 ans</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Écrire un programme qui demande l'âge de l'utilisateur et affiche « Dans 10 ans, tu auras … ans. ». Exemple : 18 → « Dans 10 ans, tu auras 28 ans. »</p></div>
+  <div class="indice"><ul><li>Saisie d'un nombre : <code>int(input(&quot;…&quot;))</code>.</li><li>print avec des virgules : texte et calcul mélangés, les espaces sont ajoutés tout seuls.</li></ul><p class="debut">Par où commencer : écris la ligne de saisie avec int().</p></div><!--/indice-->
+  <div class="correction"><pre class="python">age = int(input(&quot;Ton âge : &quot;))
+print(&quot;Dans 10 ans, tu auras&quot;, age + 10, &quot;ans.&quot;)</pre><p>Avec 18 :</p><pre class="sortie">Ton âge : 18
+Dans 10 ans, tu auras 28 ans.</pre><p class="piege-court">oublier int() : age + 10 donnerait une erreur (on ne peut pas additionner un str et un int).</p></div>
+</article>
+<article class="exo-p" id="s1-e5" data-id="s1-e5" data-notion="p1-types" data-niv="2" data-methode="int() coupe ; str() + str colle.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après le CM1</span></div>
+  <h3>Conversions</h3></header>
+  <p class="consigne">≈ 4 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Donner la valeur et le type de : a) <code>int(9.99)</code> b) <code>float(&quot;2&quot;)</code> c) <code>str(10) + &quot;1&quot;</code> d) <code>int(&quot;7&quot;) + 1</code></p></div>
+  <div class="indice"><ul><li><code>int()</code> coupe la partie décimale (pas d'arrondi).</li><li><code>str()</code> transforme en texte, et + entre deux textes colle.</li></ul><p class="debut">Par où commencer : a) on coupe après la virgule.</p></div><!--/indice-->
+  <div class="correction"><ul><li>a) <code>9</code> (int)</li><li>b) <code>2.0</code> (float)</li><li>c) <code>&#x27;101&#x27;</code> (str : on colle "10" et "1")</li><li>d) <code>8</code> (int)</li></ul></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s1-td">
+<h2>Exercices de ton TD (zyBooks)</h2>
+<p class="objectif-bloc">deux exercices de ton TP1, avec les notions d'aujourd'hui (10 minutes).</p>
+<p class="doux petit-texte">Énoncés reformulés d'après tes TP zyBooks. Tu peux aussi les refaire directement sur <a href="https://moodle.myefrei.fr/mod/lti/view.php?id=136997" target="_blank" rel="noopener">zyBooks (via Moodle)</a> pour avoir la correction automatique.</p><article class="exo-p" id="td-1-1-1" data-id="td-1-1-1" data-notion="p1-io" data-niv="1" data-methode="Lire → input (avec int pour un entier) ; Ecrire → print.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">TD zyBooks · TP1 Débutant · Ex. 1.1.1</span></div>
+  <h3>Traduire un pseudo-code en Python</h3></header>
+  <p class="consigne">≈ 5 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Traduire en Python cet algorithme : il demande l'identifiant (entier), le nom et le prénom, puis affiche « Votre identité est : » suivi des trois informations, une par ligne.</p></div>
+  <div class="indice"><ul><li><code>Lire(x)</code> devient <code>x = input(&quot;…&quot;)</code> ; pour un entier : <code>int(input(&quot;…&quot;))</code>.</li><li><code>Ecrire(…, &quot;\NL&quot;)</code> devient <code>print(…)</code> : print va déjà à la ligne.</li><li>Évite d'appeler une variable <code>id</code> (c'est un nom de fonction de Python) : préfère <code>identifiant</code>.</li></ul><p class="debut">Par où commencer : une ligne Python par ligne de pseudo-code.</p></div><!--/indice-->
+  <div class="correction"><pre class="python">identifiant = int(input(&quot;Saisir votre identifiant : &quot;))
+nom = input(&quot;Saisir votre nom : &quot;)
+prenom = input(&quot;Saisir votre prénom : &quot;)
+print(&quot;Votre identité est :&quot;)
+print(&quot;Identifiant :&quot;, identifiant)
+print(&quot;Nom :&quot;, nom)
+print(&quot;Prénom :&quot;, prenom)</pre><p>Avec 1234, Gabis, Asma :</p><pre class="sortie">Saisir votre identifiant : 1234
+Saisir votre nom : Gabis
+Saisir votre prénom : Asma
+Votre identité est :
+Identifiant : 1234
+Nom : Gabis
+Prénom : Asma</pre></div>
+</article>
+<article class="exo-p" id="td-1-3-1" data-id="td-1-3-1" data-notion="p1-operateurs" data-niv="2" data-methode="// pour le quotient, % pour le reste, d&#x27;abord les années puis les semaines.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">TD zyBooks · TP1 Avancé · Ex. 1.3.1</span></div>
+  <h3>Jours → années, semaines, jours</h3></header>
+  <p class="consigne">≈ 6 min. Cherche d'abord sur une feuille.</p>
+  <div class="enonce"><p>Lire un nombre de jours et le convertir en années (365 jours), semaines et jours. Exemple : 1329 → Années : 3, Semaines : 33, Jours : 3.</p></div>
+  <div class="indice"><ul><li><code>//</code> : combien de fois ça rentre ; <code>%</code> : ce qui reste.</li><li>D'abord les années dans le total, puis les semaines dans ce qui reste.</li></ul><p class="debut">Par où commencer : combien d'années dans 1329 jours ?</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Années</b> : 1329 // 365 = 3 ; il reste 1329 % 365 = 234 jours.</li><li><b>Semaines</b> : 234 // 7 = 33 ; il reste 234 % 7 = 3 jours.</li></ol><pre class="python">nb = int(input(&quot;Saisir un nombre de jours : &quot;))
+annees = nb // 365
+reste = nb % 365
+semaines = reste // 7
+jours = reste % 7
+print(&quot;Années :&quot;, annees)
+print(&quot;Semaines :&quot;, semaines)
+print(&quot;Jours :&quot;, jours)</pre><pre class="sortie">Saisir un nombre de jours : 1329
+Années : 3
+Semaines : 33
+Jours : 3</pre></div>
+</article>
+
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page.</p>
+<div class="resume-cols"><div class="resume-col"><h3>À retenir</h3><ul><li>/ donne un float ; // le quotient ; % le reste ; ** la puissance.</li><li>== compare, = range une valeur.</li><li>and : les deux ; or : au moins un ; not : le contraire.</li><li>input renvoie toujours un str : int(input()) ou float(input()).</li><li>int(2.8) = 2 : on coupe, on n'arrondit pas.</li><li>print(a, b) met un espace ; end="…" remplace le retour à la ligne.</li></ul></div><div class="resume-col"><h3>Pièges à éviter</h3><ul><li>Confondre / et //.</li><li>Additionner un str et un int (oubli de int()).</li><li>Affectation multiple calculée en deux temps.</li><li>True et False sans majuscule.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> input donne toujours du texte : convertis avec int() avant de calculer.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche Python complète</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b3">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir.</p>
+<p>Relis les corrections ratées. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s1">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s1" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

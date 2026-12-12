@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de révision complète SP106 (résumé + auto-test)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+/* Layout : feuille de révision — rail de navigation à gauche, colonne de lecture ~68ch, encadrés « à retenir » */
+:root{
+  --bg:#f5f6f3; --paper:#ffffff; --ink:#18212b; --muted:#5b6672; --line:#d9ddd6;
+  --accent:#1d5b86; --accent-soft:#e3edf5; --amber:#a86a12; --amber-soft:#fbf1df;
+  --grid:rgba(29,91,134,.06);
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161c; --paper:#182029; --ink:#e4e8ec; --muted:#97a3ae; --line:#2b3540;
+  --accent:#7fb6de; --accent-soft:#1c2c3a; --amber:#e3a94f; --amber-soft:#2b2318;
+  --grid:rgba(127,182,222,.05); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#11161c; --paper:#182029; --ink:#e4e8ec; --muted:#97a3ae; --line:#2b3540;
+  --accent:#7fb6de; --accent-soft:#1c2c3a; --amber:#e3a94f; --amber-soft:#2b2318;
+  --grid:rgba(127,182,222,.05); color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--f-body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* barre du haut */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 1.05rem var(--f-display);white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.tabs a{font:500 .85rem var(--f-body);text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.tabs a:hover{background:var(--accent-soft);color:var(--accent)}
+
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+
+.rail{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:.86rem}
+.rail h4{font:600 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 6px}
+.rail a{display:block;text-decoration:none;color:var(--ink);padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+.rail a:hover{border-color:var(--accent);color:var(--accent)}
+
+main{min-width:0}
+.hero{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(2rem,5vw,3.1rem)/1.05 var(--f-display);margin:.3em 0 .35em;text-wrap:balance;letter-spacing:-.01em}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font:500 .78rem var(--f-mono);border:1px solid var(--line);background:var(--paper);padding:3px 10px;border-radius:99px;color:var(--muted)}
+
+section.ch{padding-top:48px}
+.ch-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.ch-num{font:500 .9rem var(--f-mono);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 7px}
+h2{font:700 1.85rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h3{font:600 1.15rem var(--f-body);margin:34px 0 8px;text-wrap:balance}
+h3 .n{font:500 .85rem var(--f-mono);color:var(--muted);margin-right:8px}
+p,ul,ol{max-width:68ch}
+li{margin:.2em 0}
+.prose p{margin:.6em 0}
+
+.key{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:72ch;overflow-x:auto}
+.key .lbl,.warn .lbl{font:600 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:4px}
+.warn{background:var(--amber-soft);border-left:3px solid var(--amber);padding:12px 16px;margin:16px 0;max-width:72ch;border-radius:0 6px 6px 0}
+.warn .lbl{color:var(--amber)}
+.mathbox{overflow-x:auto;max-width:72ch}
+
+.dipoles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0;max-width:780px}
+.dip{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px}
+.dip b{font:600 1rem var(--f-display)}
+.dip .u{font:500 .75rem var(--f-mono);color:var(--muted)}
+.dip .f{margin-top:8px;font-size:.92rem}
+
+table{border-collapse:collapse;font-size:.92rem;min-width:520px}
+.tbl{overflow-x:auto;margin:16px 0;max-width:780px}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{font:600 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+figure{margin:18px 0;max-width:640px}
+figure svg{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+.w{stroke:var(--ink);stroke-width:2;fill:none}
+.comp{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.sv{fill:var(--ink);font:500 13px var(--f-mono)}
+.sa{fill:var(--accent);font:600 13px var(--f-mono)}
+.ar{stroke:var(--accent);stroke-width:1.6;fill:none}
+
+/* exercices */
+.td{margin-top:28px}
+.td h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.td h3 .tag{font:500 .72rem var(--f-mono);color:var(--muted);font-weight:400}
+details.ex{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin:8px 0;max-width:780px}
+details.ex summary{cursor:pointer;padding:11px 16px;display:flex;gap:12px;align-items:baseline;list-style:none}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary::before{content:"+";font:500 1rem var(--f-mono);color:var(--accent);width:12px}
+details.ex[open] summary::before{content:"−"}
+details.ex summary .t{font-weight:600}
+details.ex summary .c{font:400 .78rem var(--f-mono);color:var(--muted);margin-left:auto;white-space:nowrap}
+.ex-body{padding:0 16px 14px 40px;font-size:.94rem}
+.ex-body p{margin:.4em 0}
+.hint{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.hint b{font:600 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--amber)}
+@media (max-width:520px){details.ex summary .c{display:none}.ex-body{padding-left:16px}}
+
+/* auto-test */
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:640px;margin-top:16px}
+.qcount{font:500 .78rem var(--f-mono);color:var(--muted)}
+.qq{font:600 1.15rem var(--f-display);margin:8px 0 14px;min-height:2.6em}
+.qa{background:var(--accent-soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{font:500 .88rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+button:hover{border-color:var(--accent)}
+
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+</style>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top">SP106 <span>·</span> Élec</a>
+    <nav class="tabs" aria-label="Chapitres">
+      <a href="#ch1">1 · Intro</a><a href="#ch2">2 · Lois</a><a href="#ch3">3 · Sinusoïdal</a><a href="#ch4">4 · Puissance</a>
+      <a href="#annexes">Annexes</a><a href="#fiche">Fiche</a><a href="#td">TD</a><a href="#test">Auto-test</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <aside class="rail" aria-label="Sommaire">
+    <h4>Cours</h4>
+    <a href="#ch1">1. Introduction</a>
+    <a href="#s-assoc">Association de dipôles</a>
+    <a href="#s-gen">Générateurs réels</a>
+    <a href="#ch2">2. Lois et théorèmes</a>
+    <a href="#s-kirch">Kirchhoff</a>
+    <a href="#s-ponts">Ponts diviseurs</a>
+    <a href="#s-millman">Millman</a>
+    <a href="#s-thev">Thévenin / Norton</a>
+    <a href="#ch3">3. Régime sinusoïdal</a>
+    <a href="#s-imp">Impédances complexes</a>
+    <a href="#s-phase">Déphasages</a>
+    <a href="#s-rlc">Circuits RLC</a>
+    <a href="#ch4">4. Puissance</a>
+    <a href="#s-eff">Valeur efficace</a>
+    <a href="#s-pc">Puissance complexe</a>
+    <h4>Révision</h4>
+    <a href="#annexes">Annexes</a>
+    <a href="#fiche">Fiche formules</a>
+    <a href="#td">Exercices TD</a>
+    <a href="#tds">TD supplémentaires</a>
+    <a href="#test">Auto-test</a>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">EFREI · P1 · 2026/2027</div>
+      <h1>Électricité Générale</h1>
+      <p class="lede">Le cours SP106 de G. Morgado remis en forme pour réviser : les quatre chapitres, les formules à connaître, tous les exercices des TD avec la méthode à appliquer, et un auto-test pour finir.</p>
+      <div class="meta"><span class="chip">4 chapitres</span><span class="chip">TD 1 → 4</span><span class="chip">TD supp. 1 → 3</span><span class="chip">12 cartes d'auto-test</span></div>
+    </div>
+
+    <!-- ============ CHAPITRE 1 ============ -->
+    <section class="ch prose" id="ch1">
+      <div class="ch-head"><span class="ch-num">01</span><h2>Introduction à l'électrocinétique</h2></div>
+
+      <h3><span class="n">1.1</span>Définitions et généralités</h3>
+      <p>Un circuit relie un <strong>générateur</strong> (dipôle actif) à un ou plusieurs <strong>récepteurs</strong> (dipôles passifs) par des conducteurs. Le courant est un déplacement de charges ; dans les circuits usuels ce sont des électrons, donc <strong>le sens conventionnel du courant est opposé au flux d'électrons</strong>. À l'extérieur du générateur, le courant va de la borne + vers la borne −.</p>
+      <p>L'intensité \(i\) est la quantité de charge \(q\) qui traverse une section par unité de temps. Unités SI : ampère (A) pour \(i\), coulomb (C) pour \(q\), volt (V) pour la tension.</p>
+      <div class="key"><span class="lbl">À retenir</span>Plus la tension aux bornes d'un récepteur est grande, plus le courant qui le traverse est grand : ils sont proportionnels.</div>
+
+      <h3><span class="n">1.2</span>Générateur de tension parfait</h3>
+      <p>Il impose une tension \(E\) (force électromotrice) <em>quel que soit</em> le récepteur branché ; c'est le courant qui s'adapte. On écrit \(E = V_A - V_B\). La borne − est souvent prise comme <strong>masse</strong> : \(V_B = 0\) V, donc \(V_A = E\). Deux points reliés par un fil sont au même potentiel.</p>
+
+      <h3><span class="n">1.3</span>Conventions générateur et récepteur</h3>
+      <figure>
+        <svg viewBox="0 0 560 170" role="img" aria-label="Convention générateur : flèches de tension et de courant dans le même sens. Convention récepteur : sens opposés.">
+          <text class="sv" x="40" y="22">Convention générateur</text>
+          <circle class="comp" cx="90" cy="95" r="26"/><text class="sv" x="84" y="100">E</text>
+          <path class="w" d="M90 69 V40 H200 M90 121 V150 H200"/>
+          <path class="ar" d="M45 135 V60 m-5 8 l5 -8 5 8"/><text class="sa" x="20" y="100">U</text>
+          <path class="ar" d="M120 40 H170 m-8 -5 l8 5 -8 5"/><text class="sa" x="138" y="32">I</text>
+          <text class="sv" x="320" y="22">Convention récepteur</text>
+          <rect class="comp" x="390" y="70" width="28" height="56" rx="2"/>
+          <path class="w" d="M404 70 V40 H310 M404 126 V150 H310"/>
+          <path class="ar" d="M450 135 V60 m-5 8 l5 -8 5 8"/><text class="sa" x="462" y="100">U</text>
+          <path class="ar" d="M340 40 H385 m-8 -5 l8 5 -8 5"/><text class="sa" x="355" y="32">I</text>
+          <path class="ar" d="M404 55 V68 m-5 -8 l5 8 5 -8"/>
+        </svg>
+        <figcaption>La flèche de tension pointe toujours vers le potentiel le plus élevé. Générateur : U et I dans le même sens. Récepteur : sens opposés.</figcaption>
+      </figure>
+      <p>Si un circuit a plusieurs générateurs, un générateur placé côté récepteur prend la convention récepteur (et inversement).</p>
+
+      <h3><span class="n">1.4</span>Dipôles usuels</h3>
+      <div class="dipoles">
+        <div class="dip"><b>Résistance R</b> <span class="u">ohm (Ω)</span><div>S'oppose au passage du courant.</div><div class="f">\(u(t) = R\,i(t)\)</div></div>
+        <div class="dip"><b>Bobine L</b> <span class="u">henry (H)</span><div>S'oppose aux <em>variations</em> du courant.</div><div class="f">\(u(t) = L\,\dfrac{di}{dt}\)</div></div>
+        <div class="dip"><b>Condensateur C</b> <span class="u">farad (F)</span><div>Lisse les variations de tension (charge / décharge).</div><div class="f">\(u(t) = \dfrac{1}{C}\displaystyle\int i(t)\,dt\)</div></div>
+      </div>
+
+      <h3 id="s-assoc"><span class="n">1.5</span>Association de dipôles</h3>
+      <p><strong>En série</strong> : même courant, les tensions s'additionnent (\(E = E_1 + E_2\)). <strong>En parallèle</strong> : même tension, les courants s'additionnent (\(I = I_1 + I_2\)).</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Série</th><th>Parallèle</th></tr></thead>
+        <tbody>
+          <tr><td>Résistances</td><td>\(R_{eq} = R_1 + R_2\)</td><td>\(\dfrac{1}{R_{eq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}\) soit \(R_{eq}=\dfrac{R_1R_2}{R_1+R_2}\)</td></tr>
+          <tr><td>Condensateurs</td><td>\(\dfrac{1}{C_{eq}} = \dfrac{1}{C_1} + \dfrac{1}{C_2}\)</td><td>\(C_{eq} = C_1 + C_2\)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn"><span class="lbl">Piège</span>Les condensateurs se combinent « à l'envers » des résistances.</div>
+
+      <h3 id="s-gen"><span class="n">1.6</span>Autres générateurs</h3>
+      <p><strong>Générateur de courant parfait</strong> : impose \(I\) ; la tension dépend du récepteur.</p>
+      <p><strong>Générateur de tension réel</strong> : générateur parfait \(E\) <em>en série</em> avec une résistance interne \(r\).</p>
+      <div class="key mathbox">\[V_A - V_B = E - rI\]</div>
+      <p><strong>Générateur de courant réel</strong> : générateur parfait \(I\) <em>en parallèle</em> avec \(r\).</p>
+      <div class="key mathbox">\[I_{\text{réel}} = I - \frac{U}{r}\]</div>
+      <div class="warn"><span class="lbl">Court-circuit</span>Ne jamais relier directement les bornes d'un générateur de tension, ni laisser un générateur de courant en circuit ouvert.</div>
+    </section>
+
+    <!-- ============ CHAPITRE 2 ============ -->
+    <section class="ch prose" id="ch2">
+      <div class="ch-head"><span class="ch-num">02</span><h2>Lois et théorèmes généraux</h2></div>
+
+      <h3><span class="n">2.1</span>Loi d'Ohm</h3>
+      <div class="key mathbox">\[U = R\,I\]</div>
+
+      <h3 id="s-kirch"><span class="n">2.2</span>Lois de Kirchhoff</h3>
+      <p><strong>Vocabulaire.</strong> Réseau : dipôles interconnectés alimentés par un générateur. Branche : portion parcourue par un même courant. Nœud : point commun à plusieurs branches. Maille : boucle formée de branches.</p>
+      <div class="key"><span class="lbl">Loi des nœuds</span>La somme des courants entrants est égale à la somme des courants sortants (somme algébrique nulle). C'est la conservation de la charge.</div>
+      <div class="key"><span class="lbl">Loi des mailles</span>En parcourant une maille dans un sens, la somme algébrique des tensions est nulle : + si la flèche est dans le sens de parcours, − sinon.</div>
+      <p>Exemple du cours (fig. 2.1) : \(I_0 = I_1 + I_2\), \(I_2 = I_3 + I_4\) ; mailles \(E - U_1 = 0\), \(U_1 - U_2 - U_4 = 0\), \(U_4 - U_3 - U_5 = 0\).</p>
+
+      <h3 id="s-ponts"><span class="n">2.3</span>Ponts diviseurs</h3>
+      <figure>
+        <svg viewBox="0 0 560 190" role="img" aria-label="Pont diviseur de tension : E alimente R1 puis R2 en série, U2 aux bornes de R2.">
+          <circle class="comp" cx="70" cy="95" r="24"/><text class="sv" x="64" y="100">E</text>
+          <path class="w" d="M70 71 V30 H200 V48 M70 119 V165 H200 V142 M200 88 V102"/>
+          <rect class="comp" x="186" y="48" width="28" height="40" rx="2"/><text class="sv" x="224" y="73">R₁</text>
+          <rect class="comp" x="186" y="102" width="28" height="40" rx="2"/><text class="sv" x="224" y="127">R₂</text>
+          <path class="ar" d="M260 142 V102 m-5 8 l5 -8 5 8"/><text class="sa" x="270" y="127">U₂</text>
+          <text class="sv" x="330" y="80">U₂ = E · R₂ / (R₁ + R₂)</text>
+          <text class="sv" x="330" y="108">U₁ = E · R₁ / (R₁ + R₂)</text>
+        </svg>
+        <figcaption>Pont diviseur de tension : deux résistances en série, parcourues par le même courant.</figcaption>
+      </figure>
+      <div class="key"><span class="lbl">Diviseur de tension (série)</span>\[U_2 = \frac{R_2}{R_1 + R_2}\,E \qquad U_1 = \frac{R_1}{R_1 + R_2}\,E\]</div>
+      <div class="key"><span class="lbl">Diviseur de courant (parallèle)</span>\[I_1 = \frac{R_2}{R_1 + R_2}\,I \qquad I_2 = \frac{R_1}{R_1 + R_2}\,I\]</div>
+      <div class="warn"><span class="lbl">Piège</span>Diviseur de courant : c'est la résistance <em>de l'autre branche</em> qui est au numérateur. Et le diviseur de tension n'est valable que si aucun courant ne sort au point milieu.</div>
+
+      <h3><span class="n">2.4</span>Principe de superposition</h3>
+      <p>Dans un circuit <strong>linéaire</strong> à plusieurs générateurs indépendants, toute tension ou tout courant est la somme des réponses dues à chaque générateur pris seul. Pour « éteindre » un générateur : <strong>tension → fil</strong> (court-circuit), <strong>courant → interrupteur ouvert</strong>.</p>
+      <p>Exemple du cours (deux générateurs \(E_1\), \(E_2\) de part et d'autre de \(R_1\) et \(R_2\)) :</p>
+      <div class="mathbox">\[U_p = \frac{R_2}{R_1+R_2}E_1 + \frac{R_1}{R_1+R_2}E_2 = \frac{R_2E_1 + R_1E_2}{R_1+R_2}\]</div>
+
+      <h3 id="s-millman"><span class="n">2.5</span>Théorème de Millman</h3>
+      <p>Un nœud \(X\) relié à \(n\) points de potentiels \(V_i\) par des résistances \(R_i\) : son potentiel est la moyenne des potentiels voisins, pondérée par les conductances \(G_i = 1/R_i\) (en siemens, S).</p>
+      <div class="key mathbox">\[V_X = \frac{\displaystyle\sum_{i=1}^{n} \frac{V_i}{R_i}}{\displaystyle\sum_{i=1}^{n} \frac{1}{R_i}} = \frac{\sum G_iV_i}{\sum G_i}\]</div>
+      <p>Une branche reliée à la masse compte avec \(V_i = 0\) au numérateur, mais son \(1/R_i\) reste au dénominateur.</p>
+
+      <h3 id="s-thev"><span class="n">2.6</span>Théorème de Thévenin</h3>
+      <p>Tout réseau linéaire vu entre deux bornes A et B équivaut à un générateur \(E_{th}\) en série avec \(R_{th}\).</p>
+      <div class="key"><span class="lbl">Méthode</span>
+        <ol style="margin:.3em 0 0;padding-left:1.2em">
+          <li>\(R_{th}\) : éteindre tous les générateurs, calculer la résistance vue entre A et B.</li>
+          <li>\(E_{th}\) : tension <em>à vide</em> entre A et B (rien de branché, \(I = 0\)).</li>
+        </ol></div>
+      <p>Exemple du cours (E, R₁ en série, R₂ vers la masse, R₃ vers A) :</p>
+      <div class="mathbox">\[R_{th} = R_3 + \frac{R_1R_2}{R_1+R_2} \qquad E_{th} = E\,\frac{R_2}{R_1+R_2}\]</div>
+      <p>Aucun courant ne traverse \(R_3\) à vide, donc \(V_A\) est la tension aux bornes de \(R_2\).</p>
+
+      <h3><span class="n">2.7</span>Théorème de Norton</h3>
+      <p>Même réseau vu comme un générateur de courant \(I_{no}\) en parallèle avec \(R_{no}\).</p>
+      <div class="key mathbox">\[R_{no} = R_{th} \qquad I_{no} = \frac{E_{th}}{R_{th}} \;\;(\text{courant de court-circuit entre A et B})\]</div>
+    </section>
+
+    <!-- ============ CHAPITRE 3 ============ -->
+    <section class="ch prose" id="ch3">
+      <div class="ch-head"><span class="ch-num">03</span><h2>Circuits en régime sinusoïdal</h2></div>
+
+      <h3><span class="n">3.1</span>Les régimes électriques</h3>
+      <ul>
+        <li><strong>Continu (permanent)</strong> : tout est constant. La bobine équivaut à un <strong>fil</strong> (\(u = L\,di/dt = 0\)), le condensateur à un <strong>interrupteur ouvert</strong> (\(i = C\,du/dt = 0\)).</li>
+        <li><strong>Périodique</strong> : rectangulaire, triangulaire, sinusoïdal \(e(t) = E_m\cos(\omega t)\).</li>
+        <li><strong>Transitoire</strong> : passage d'un régime permanent à un autre (ouverture ou fermeture d'un interrupteur).</li>
+      </ul>
+      <p>Rappel : \(\cos(\omega t) = \sin(\omega t + \pi/2)\).</p>
+
+      <h3><span class="n">3.2</span>Grandeurs d'un signal sinusoïdal</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Grandeur</th><th>Symbole</th><th>Unité</th><th>Relation</th></tr></thead>
+        <tbody>
+          <tr><td>Amplitude</td><td>\(E_m\)</td><td>V</td><td>valeur max</td></tr>
+          <tr><td>Pulsation</td><td>\(\omega\)</td><td>rad·s⁻¹</td><td>\(\omega = 2\pi f\)</td></tr>
+          <tr><td>Fréquence</td><td>\(f\)</td><td>Hz</td><td>\(f = \omega / 2\pi\)</td></tr>
+          <tr><td>Période</td><td>\(T\)</td><td>s</td><td>\(T = 1/f = 2\pi/\omega\)</td></tr>
+          <tr><td>Déphasage</td><td>\(\varphi\)</td><td>rad</td><td>\(\varphi = \omega\,\Delta t\), dans \([-\pi;\pi]\)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Tous les signaux d'un circuit ont la même pulsation que la source, mais sont a priori déphasés : \(i(t) = I_1\cos(\omega t + \varphi_1)\). <strong>En phase</strong> : \(\varphi = 0\). <strong>Opposition de phase</strong> : \(\varphi = \pi\). <strong>Quadrature</strong> : \(\varphi = \pm\pi/2\).</p>
+      <div class="key"><span class="lbl">Lire un déphasage sur un graphe</span>Mesurer \(\Delta t\) entre deux maxima consécutifs des deux signaux, puis \(\varphi = \omega\,\Delta t = 2\pi\,\Delta t / T\). Le signal dont le maximum arrive en premier est <em>en avance</em>.</div>
+
+      <h3><span class="n">3.3</span>Notion d'impédance</h3>
+      <p>L'impédance \(Z\) (en Ω) généralise la résistance au régime alternatif : \(I_m = E_m / Z\). Elle dépend de la pulsation \(\omega\).</p>
+
+      <h3 id="s-imp"><span class="n">3.4</span>Modèle complexe</h3>
+      <p>On associe à \(u(t) = U_m\cos(\omega t + \varphi)\) le complexe \(\underline{U} = U_m e^{j(\omega t + \varphi)}\), dont \(u(t)\) est la partie réelle. En physique on note \(j\) l'unité imaginaire pour ne pas confondre avec le courant.</p>
+      <div class="key mathbox"><span class="lbl">Impédance complexe</span>\[\underline{Z} = R + jX = |Z|\,e^{j\varphi} \qquad |Z| = \sqrt{R^2 + X^2} = \frac{U_m}{I_m} \qquad \arg \underline{Z} = \varphi\]
+      \(R\) : résistance (partie réelle), \(X\) : réactance (partie imaginaire), \(\varphi\) : déphasage de \(u\) par rapport à \(i\).</div>
+      <div class="key"><span class="lbl">Loi d'Ohm complexe</span>\[\underline{U} = \underline{Z}\cdot\underline{I}\]</div>
+
+      <div class="dipoles">
+        <div class="dip"><b>Résistance</b><div class="f">\(Z_R = R\)</div><div class="u">φ = 0 · en phase</div></div>
+        <div class="dip"><b>Bobine</b><div class="f">\(Z_L = jL\omega\)</div><div class="u">φ = +π/2 · u en avance sur i</div></div>
+        <div class="dip"><b>Condensateur</b><div class="f">\(Z_C = \dfrac{1}{jC\omega}\)</div><div class="u">φ = −π/2 · i en avance sur u</div></div>
+      </div>
+      <p>Démonstration pour la bobine : \(\underline{U} = L\,\frac{d}{dt}\big(I_m e^{j\omega t}\big) = jL\omega\,\underline{I}\). Pour le condensateur : \(\underline{I} = C\,\frac{d}{dt}\big(U_m e^{j\omega t}\big) = jC\omega\,\underline{U}\).</p>
+
+      <h3 id="s-phase"><span class="n">3.4.3</span>Déphasages et représentation de Fresnel</h3>
+      <p>On utilise \(j = e^{j\pi/2}\) et \(1/j = -j = e^{-j\pi/2}\). Dans le plan complexe, \(\underline{Z}\) est un vecteur de composantes \((R, X)\) :</p>
+      <div class="mathbox">\[\cos\varphi = \frac{R}{|Z|} \qquad \sin\varphi = \frac{X}{|Z|} \qquad \tan\varphi = \frac{X}{R}\]</div>
+      <p>Associations : les impédances complexes se combinent comme les résistances (série : on additionne ; parallèle : on additionne les inverses).</p>
+      <div class="key"><span class="lbl">Module et argument d'un quotient</span>\[\left|\frac{Z_1}{Z_2}\right| = \frac{|Z_1|}{|Z_2|} \qquad \arg\frac{Z_1}{Z_2} = \varphi_1 - \varphi_2\]
+      Utile en TD : \(\arg(1 + ja) = \arctan(a)\).</div>
+
+      <h3 id="s-rlc"><span class="n">3.5</span>Circuits RLC et résonance</h3>
+      <p><strong>LC série</strong> :</p>
+      <div class="mathbox">\[Z_{LC} = jL\omega + \frac{1}{jC\omega} = \frac{1 - LC\omega^2}{jC\omega}\]</div>
+      <p>Elle s'annule à la <strong>pulsation de résonance</strong> : le couple LC laisse passer le courant comme un fil.</p>
+      <div class="key mathbox">\[\omega_0 = \frac{1}{\sqrt{LC}} \qquad f_0 = \frac{\omega_0}{2\pi}\]</div>
+      <p><strong>LC parallèle</strong> (en série avec R) :</p>
+      <div class="mathbox">\[\frac{1}{Z_{LC}} = jC\omega + \frac{1}{jL\omega} = \frac{1 - LC\omega^2}{jL\omega} \;\Rightarrow\; Z_{LC} = \frac{jL\omega}{1 - LC\omega^2}\]</div>
+      <p>À \(\omega_0\), \(Z_{LC} \to \infty\) : le couple bloque le courant, et la tension à ses bornes vaut \(U = \frac{Z_{LC}}{Z_{LC}+R}E \to E\). Le courant oscille entre L et C (oscillateur harmonique). D'où les filtres passe-bande et coupe-bande.</p>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>À ω₀</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>LC série</td><td>\(Z = 0\) (court-circuit)</td><td>laisse passer ω₀</td></tr>
+          <tr><td>LC parallèle</td><td>\(Z \to \infty\) (circuit ouvert)</td><td>bloque ω₀</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============ CHAPITRE 4 ============ -->
+    <section class="ch prose" id="ch4">
+      <div class="ch-head"><span class="ch-num">04</span><h2>Puissance électrique</h2></div>
+
+      <h3><span class="n">4.1</span>Généralités</h3>
+      <div class="key mathbox"><span class="lbl">Puissance instantanée, énergie, moyenne</span>\[p(t) = u(t)\,i(t) \qquad E = \int_{t_i}^{t_f} p(t)\,dt \qquad \langle P\rangle = \frac{1}{t_f - t_i}\int_{t_i}^{t_f} p(t)\,dt\]</div>
+      <p>En continu, pour une résistance : \(\langle P\rangle = UI = \dfrac{U^2}{R} = RI^2\).</p>
+      <p><strong>Conservation de l'énergie</strong> : la somme des puissances fournies par les générateurs égale la somme des puissances consommées par les récepteurs, dans tout régime.</p>
+
+      <h3 id="s-eff"><span class="n">4.2.1</span>Valeur efficace</h3>
+      <p>Une résistance sous \(u = U_m\cos(\omega t)\) consomme en moyenne \(\langle P\rangle = U_m^2/2R\), comme sous une tension continue \(U_m/\sqrt{2}\).</p>
+      <div class="key mathbox">\[U_{\text{eff}} = \frac{U_m}{\sqrt{2}} \qquad u(t) = U_{\text{eff}}\sqrt{2}\cos(\omega t + \varphi)\]</div>
+
+      <h3><span class="n">4.2.2</span>Puissance consommée par un dipôle</h3>
+      <div class="mathbox">\[p(t) = U_{\text{eff}}I_{\text{eff}}\cos\varphi + U_{\text{eff}}I_{\text{eff}}\cos(2\omega t + \varphi)\]</div>
+      <div class="key mathbox">\[\langle P\rangle = U_{\text{eff}}\,I_{\text{eff}}\,\cos\varphi\]
+      \(U_{\text{eff}}I_{\text{eff}}\) : puissance apparente. \(\cos\varphi\) : facteur de puissance.</div>
+      <p>Résistance : \(\varphi = 0\), \(\langle P\rangle = RI_{\text{eff}}^2\). Bobine ou condensateur parfait : \(\varphi = \pm\pi/2\), <strong>\(\langle P\rangle = 0\)</strong> : ils stockent puis restituent l'énergie.</p>
+
+      <h3 id="s-pc"><span class="n">4.2.3</span>Puissance complexe</h3>
+      <div class="mathbox">\[\langle u(t)\,i(t)\rangle = \tfrac{1}{2}\,\Re\big(\underline{U}\,\underline{I}^*\big)\]</div>
+      <div class="key mathbox">\[\underline{S} = U_{\text{eff}}I_{\text{eff}}e^{j\varphi} = P + jQ \qquad |S| = \sqrt{P^2 + Q^2}\]</div>
+      <div class="tbl"><table>
+        <thead><tr><th>Puissance</th><th>Expression</th><th>Unité</th><th>Sens physique</th></tr></thead>
+        <tbody>
+          <tr><td>Active P</td><td>\(U_{\text{eff}}I_{\text{eff}}\cos\varphi\)</td><td>W</td><td>réellement consommée (chaleur…)</td></tr>
+          <tr><td>Réactive Q</td><td>\(U_{\text{eff}}I_{\text{eff}}\sin\varphi\)</td><td>VAr</td><td>échangée avec L et C, nulle en moyenne</td></tr>
+          <tr><td>Apparente S</td><td>\(U_{\text{eff}}I_{\text{eff}}\)</td><td>VA</td><td>sert à dimensionner le générateur</td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn"><span class="lbl">Attention</span>Un générateur se dimensionne avec S, pas seulement avec P : il doit fournir temporairement l'énergie stockée par L et C.</div>
+    </section>
+
+    <!-- ============ ANNEXES ============ -->
+    <section class="ch prose" id="annexes">
+      <div class="ch-head"><span class="ch-num">A·B</span><h2>Annexes</h2></div>
+      <h3><span class="n">A</span>Rappels sur les complexes</h3>
+      <div class="tbl"><table>
+        <tbody>
+          <tr><td>Forme algébrique</td><td>\(z = x + jy\), \(j^2 = -1\)</td></tr>
+          <tr><td>Conjugué</td><td>\(z^* = x - jy\)</td></tr>
+          <tr><td>Module</td><td>\(|z| = \sqrt{x^2 + y^2}\)</td></tr>
+          <tr><td>Argument</td><td>\(\arctan(y/x)\) si \(x &gt; 0\), ou \(\arccos(x/|z|)\), ou \(\arcsin(y/|z|)\)</td></tr>
+          <tr><td>Forme exponentielle</td><td>\(z = |z|\,e^{j\varphi}\)</td></tr>
+        </tbody>
+      </table></div>
+      <h3><span class="n">B</span>Moyenne de cos² sur un temps infini</h3>
+      <p>Avec \(\cos^2 x = \frac{1 + \cos 2x}{2}\) :</p>
+      <div class="mathbox">\[\int_{-T}^{T}\cos^2(\omega t)\,dt = T + \frac{\sin(2\omega T)}{2\omega} \;\Rightarrow\; \langle u^2\rangle = U_m^2\lim_{T\to\infty}\left(\frac12 + \frac{\sin 2\omega T}{4\omega T}\right) = \frac{U_m^2}{2}\]</div>
+      <p>La moyenne d'un cosinus est nulle ; celle de son carré vaut 1/2.</p>
+    </section>
+
+    <!-- ============ FICHE ============ -->
+    <section class="ch prose" id="fiche">
+      <div class="ch-head"><span class="ch-num">∑</span><h2>Fiche formules</h2></div>
+      <p>Tout ce qu'il faut savoir par cœur, sur un seul écran.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Thème</th><th>Formule</th></tr></thead>
+        <tbody>
+          <tr><td>Ohm</td><td>\(U = RI\) · \(\underline U = \underline Z\,\underline I\)</td></tr>
+          <tr><td>Série / parallèle R</td><td>\(R_1 + R_2\) · \(\frac{R_1R_2}{R_1+R_2}\)</td></tr>
+          <tr><td>Série / parallèle C</td><td>\(\frac{C_1C_2}{C_1+C_2}\) · \(C_1 + C_2\)</td></tr>
+          <tr><td>Générateur réel</td><td>\(U = E - rI\)</td></tr>
+          <tr><td>Diviseur de tension</td><td>\(U_2 = \frac{R_2}{R_1+R_2}E\)</td></tr>
+          <tr><td>Diviseur de courant</td><td>\(I_1 = \frac{R_2}{R_1+R_2}I\)</td></tr>
+          <tr><td>Millman</td><td>\(V_X = \frac{\sum V_i/R_i}{\sum 1/R_i}\)</td></tr>
+          <tr><td>Thévenin ↔ Norton</td><td>\(R_{no} = R_{th}\), \(I_{no} = E_{th}/R_{th}\)</td></tr>
+          <tr><td>Sinus</td><td>\(\omega = 2\pi f = 2\pi/T\) · \(\varphi = \omega\Delta t\)</td></tr>
+          <tr><td>Impédances</td><td>\(R\) · \(jL\omega\) · \(\frac{1}{jC\omega}\)</td></tr>
+          <tr><td>Résonance</td><td>\(\omega_0 = 1/\sqrt{LC}\)</td></tr>
+          <tr><td>Valeur efficace</td><td>\(U_{\text{eff}} = U_m/\sqrt2\)</td></tr>
+          <tr><td>Puissances</td><td>\(P = UI\cos\varphi\) · \(Q = UI\sin\varphi\) · \(S = UI = \sqrt{P^2+Q^2}\)</td></tr>
+          <tr><td>Continu</td><td>bobine = fil · condensateur = circuit ouvert</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============ TD ============ -->
+    <section class="ch prose" id="td">
+      <div class="ch-head"><span class="ch-num">TD</span><h2>Exercices des TD</h2></div>
+      <p>Chaque exercice reprend l'énoncé en résumé, avec la méthode à appliquer. Les schémas complets sont dans le polycopié de TD.</p>
+
+      <div class="td">
+        <h3>TD 1 <span class="tag">Résistances équivalentes · ch. 1</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Calcul de résistances équivalentes</span><span class="c">R₁=100, R₂=50, R₃=60, R₄=25 Ω</span></summary>
+          <div class="ex-body"><p>Calculer \(R_{AB}\) d'une association de quatre résistances.</p>
+          <p class="hint"><b>Méthode</b> Partir du bout le plus éloigné de A et B, regrouper pas à pas (série puis parallèle) en redessinant le circuit à chaque étape.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Réseau de résistances (échelle)</span><span class="c">ordre 1, 2, 3, n</span></summary>
+          <div class="ex-body"><p>Calculer \(R_{AB}\) avec 1, 2, 3 puis n motifs ; trouver la limite quand \(n\to\infty\).</p>
+          <p class="hint"><b>Méthode</b> Écrire \(R_{n+1}\) en fonction de \(R_n\). Pour la limite, poser \(R_{n+1} = R_n = R_\infty\) et résoudre l'équation du second degré (garder la racine positive).</p></div></details>
+      </div>
+
+      <div class="td">
+        <h3>TD 2 <span class="tag">Lois et théorèmes · ch. 2</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Tension entre deux bornes</span><span class="c">R=8 Ω, I=0,3 A, E=5 V</span></summary>
+          <div class="ex-body"><p>Trouver U entre A et B (R en série avec E), puis avec I = 0,1 A, R = 30 Ω, E = −15 V.</p>
+          <p class="hint"><b>Méthode</b> Loi des mailles : U = somme algébrique de RI et E selon le sens des flèches. Attention au signe de E dans la 2ᵉ question.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Réseau R-2R</span><span class="c">dernière branche R-R</span></summary>
+          <div class="ex-body"><p>Calculer \(R_{eq}\), le courant I, l'effet d'un motif supplémentaire, puis le courant \(I_j\) dans la j-ième 2R.</p>
+          <p class="hint"><b>Méthode</b> Depuis le bout : R + R = 2R, en parallèle avec 2R donne R, puis + R = 2R… Le réseau vaut toujours 2R ∥ 2R + R. À chaque nœud le courant se divise par 2 : \(I_j = I/2^j\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 3 · Circuit à deux générateurs</span><span class="c">R=10 Ω, U=10 V, E=15 V</span></summary>
+          <div class="ex-body"><p>Identifier les conventions de U et E, trouver I.</p>
+          <p class="hint"><b>Méthode</b> Le générateur qui « débite » est en convention générateur, l'autre subit le courant (convention récepteur). Loi des mailles : \(E - U - RI = 0\) (selon l'orientation).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 4 · Deux générateurs, deux résistances</span><span class="c">R₁=40, R₂=10 Ω, U=5, E=15 V</span></summary>
+          <div class="ex-body"><p>Même question, puis U branché dans l'autre sens.</p>
+          <p class="hint"><b>Méthode</b> Une seule maille : \(I = \frac{E \mp U}{R_1 + R_2}\). Inverser U change le signe devant U.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 5 · Pont diviseur de tension</span><span class="c">E=20 V</span></summary>
+          <div class="ex-body"><p>Tension aux bornes des 4 résistances (R₁=10, R₂=30, R₃=5, R₄=10 Ω).</p>
+          <p class="hint"><b>Méthode</b> Remplacer le groupe en aval (R₃+R₄ en parallèle avec R₂) par sa résistance équivalente, appliquer le diviseur avec R₁, puis rediviser à l'intérieur du groupe.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 6 · Pont diviseur de courant</span><span class="c">I=1 A</span></summary>
+          <div class="ex-body"><p>Courant dans les 4 résistances, mêmes valeurs qu'à l'ex 5.</p>
+          <p class="hint"><b>Méthode</b> Diviser I entre les branches parallèles avec \(I_k = \frac{R_{\text{autre}}}{R_1+R_2}I\), en remplaçant chaque branche composée par sa résistance équivalente.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 7 · Pont de Wheatstone</span><span class="c">condition I₅ = 0</span></summary>
+          <div class="ex-body"><p>Si \(I_5 = 0\), relation entre \(V_A\) et \(V_B\) ; condition d'équilibre.</p>
+          <p class="hint"><b>Méthode</b> \(I_5 = 0 \Rightarrow V_A = V_B\). Écrire chaque potentiel avec un diviseur de tension et égaliser : on obtient \(R_1R_4 = R_2R_3\) (selon la disposition du schéma).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 8 · Le moyenneur de tension</span><span class="c">E₁=6, E₂=12, E₃=9 V</span></summary>
+          <div class="ex-body"><p>Millman au point A ; dépendance en R ; R de droite remplacée par 2R ; circuit qui calcule une moyenne pondérée de notes.</p>
+          <p class="hint"><b>Méthode</b> Résistances égales : \(V_A = (E_1+E_2+E_3)/3 = 9\) V, indépendant de R. Avec 2R, la 3ᵉ tension pèse moitié moins. Pour des coefficients, choisir \(R_i \propto 1/\text{coef}_i\) et des tensions égales aux notes.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 9 · Générateurs équivalents</span><span class="c">n générateurs en parallèle</span></summary>
+          <div class="ex-body"><p>Thévenin de deux branches (Eᵢ, Rᵢ) en parallèle, puis trois, puis n ; Norton.</p>
+          <p class="hint"><b>Méthode</b> \(E_{th}\) = Millman au point A : \(\frac{\sum E_i/R_i}{\sum 1/R_i}\). \(R_{th}\) = toutes les Rᵢ en parallèle. Norton : \(I_{no} = \sum E_i/R_i\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 10 · Autres générateurs équivalents</span><span class="c">Thévenin + Norton</span></summary>
+          <div class="ex-body"><p>Circuit de l'ex 5 vu entre A et B.</p>
+          <p class="hint"><b>Méthode</b> Éteindre E (fil) pour \(R_{th}\) ; tension à vide avec ponts diviseurs pour \(E_{th}\) ; \(I_{no} = E_{th}/R_{th}\).</p></div></details>
+      </div>
+
+      <div class="td">
+        <h3>TD 3 <span class="tag">Régime sinusoïdal · ch. 3</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Étude d'un signal sinusoïdal</span><span class="c">lecture graphique</span></summary>
+          <div class="ex-body"><p>Amplitude, période, fréquence, pulsation de \(u_A\) et \(u_B\) ; avance ou retard ; déphasage φ.</p>
+          <p class="hint"><b>Méthode</b> Lire T entre deux maxima, \(f = 1/T\), \(\omega = 2\pi f\). Mesurer Δt entre les maxima des deux courbes, \(\varphi = 2\pi\,\Delta t/T\), signe + si \(u_B\) est en avance.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Encore un signal sinusoïdal</span><span class="c">sin → cos</span></summary>
+          <div class="ex-body"><p>Identifier A et ω, réécrire avec un cosinus, tracer \(v(t) = 4\cos(\omega t)\) et son déphasage.</p>
+          <p class="hint"><b>Méthode</b> \(\sin(\omega t) = \cos(\omega t - \pi/2)\). Donc v est en avance de π/2 sur u.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 3 · Impédances complexes des dipôles usuels</span><span class="c">ω = 500 rad/s</span></summary>
+          <div class="ex-body"><p>Impédance complexe Z du dipôle, puis son module.</p>
+          <p class="hint"><b>Méthode</b> Combiner \(R\), \(jL\omega\), \(1/(jC\omega)\) comme des résistances, mettre sous forme d'une fraction, puis module = module du numérateur / module du dénominateur.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 4 · Circuit RC</span><span class="c">filtre passe-haut</span></summary>
+          <div class="ex-body"><p>Tension sur R par pont diviseur, amplitude et déphasage, tension sur C, limites ω → 0 et ∞.</p>
+          <p class="hint"><b>Méthode</b> \(\underline U = \frac{R}{R + 1/jC\omega}\underline E = \frac{jRC\omega}{1 + jRC\omega}\underline E\). Module : \(\frac{RC\omega}{\sqrt{1+R^2C^2\omega^2}}\). Argument : \(\pi/2 - \arctan(RC\omega)\). ω → 0 : C est ouvert, \(U_C \to E\) ; ω → ∞ : C est un fil, \(U_C \to 0\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 5 · Circuit RL</span><span class="c">filtre passe-bas</span></summary>
+          <div class="ex-body"><p>Même démarche avec une bobine.</p>
+          <p class="hint"><b>Méthode</b> \(\underline U = \frac{R}{R + jL\omega}\underline E\), \(U_m = \frac{R E_m}{\sqrt{R^2+L^2\omega^2}}\), \(\varphi = -\arctan(L\omega/R)\). ω → 0 : L est un fil ; ω → ∞ : L est ouverte, \(U_L \to E\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 6 · Circuit CRC</span><span class="c">C₁ = C₂ = C</span></summary>
+          <div class="ex-body"><p>Millman au point A pour la tension sur R, courant \(i_R(t)\), module \(|I_1|\).</p>
+          <p class="hint"><b>Méthode</b> Millman en complexe : remplacer \(1/R_i\) par \(1/Z_i\), soit \(jC\omega\) pour un condensateur.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 7 · Pont de Wien</span><span class="c">équilibre U_CD = 0</span></summary>
+          <div class="ex-body"><p>Calculer \(V_C\) et \(V_D\) par diviseurs, puis les conditions \(R_1C_1 = \frac{1}{R_2C_2\omega^2}\) et \(\frac{C_1}{C_2} = \frac{R_4}{R_3} - \frac{R_2}{R_1}\).</p>
+          <p class="hint"><b>Méthode</b> Égaliser \(V_C = V_D\), puis identifier parties réelle et imaginaire séparément : un complexe est nul si et seulement si ses deux parties le sont.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 8 · Pont de Nernst</span><span class="c">ω₀ = 1/√(R₁R₂C₁C₂)</span></summary>
+          <div class="ex-body"><p>Variante du Wien (R∥C après RC série). Montrer \(Z_2R_3 = Z_1R_4\) puis les deux conditions.</p>
+          <p class="hint"><b>Méthode</b> Même stratégie : produit en croix, puis parties réelle et imaginaire.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 9 · Pont de Sauty</span><span class="c">mesure de capacité</span></summary>
+          <div class="ex-body"><p>Montrer \(R_2Z_3 = Z_1R_4\), puis \(R_1 = \frac{R_2}{R_4}R_3\) et \(C_1 = \frac{R_4}{R_2}C_3\).</p>
+          <p class="hint"><b>Méthode</b> \(Z = R + \frac{1}{jC\omega}\) pour chaque branche RC série ; identifier réel et imaginaire.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 10 · RLC variante L-RC</span><span class="c">déphasage nul</span></summary>
+          <div class="ex-body"><p>Impédance de L en série avec R∥C, courant i(t), valeur \(L_0\) qui annule le déphasage.</p>
+          <p class="hint"><b>Méthode</b> \(Z = jL\omega + \frac{R}{1+jRC\omega}\). Déphasage nul ⇔ partie imaginaire de Z nulle : \(L_0 = \frac{R^2C}{1 + R^2C^2\omega^2}\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 11 · RLC variante C-RL</span><span class="c">déphasage nul</span></summary>
+          <div class="ex-body"><p>Même question avec C en série avec R∥L.</p>
+          <p class="hint"><b>Méthode</b> \(Z = \frac{1}{jC\omega} + \frac{jRL\omega}{R + jL\omega}\). Annuler la partie imaginaire et isoler \(C_0\).</p></div></details>
+      </div>
+
+      <div class="td">
+        <h3>TD 4 <span class="tag">Puissance · ch. 4</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Trois résistances en continu</span><span class="c">E=10 V · 120/80/200 Ω</span></summary>
+          <div class="ex-body"><p>Puissance de chaque résistance, puissance de la source, conservation de l'énergie.</p>
+          <p class="hint"><b>Méthode</b> Trouver I (ou les tensions) puis \(P = RI^2\) ou \(U^2/R\). Vérifier que \(\sum P_{R} = E\,I\). L'énergie est dissipée en chaleur (effet Joule).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Réseau de résistances</span><span class="c">E=15 V</span></summary>
+          <div class="ex-body"><p>Puissance de R₁ à R₄ et puissance du générateur via \(R_{eq}\).</p>
+          <p class="hint"><b>Méthode</b> \(P_{\text{gén}} = E^2/R_{eq}\) ; doit égaler la somme des quatre.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 3 · Puissance d'un circuit RC</span><span class="c">P, Q, S</span></summary>
+          <div class="ex-body"><p>Courant i(t), puissance instantanée et moyenne dans R, puissance complexe du dipôle.</p>
+          <p class="hint"><b>Méthode</b> \(\underline I = \underline E / (R + 1/jC\omega)\). \(\underline S = \underline U_{\text{eff}}\underline I_{\text{eff}}^*\) ; P = partie réelle = \(RI_{\text{eff}}^2\) (seule R consomme). Q &lt; 0 pour un circuit capacitif.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 4 · Puissance d'un circuit RL</span><span class="c">P, Q, S</span></summary>
+          <div class="ex-body"><p>Même démarche avec une bobine.</p>
+          <p class="hint"><b>Méthode</b> \(\underline I = \underline E / (R + jL\omega)\). Q &gt; 0 pour un circuit inductif ; \(S = \sqrt{P^2+Q^2}\).</p></div></details>
+      </div>
+
+      <div class="td" id="tds">
+        <h3>TD supplémentaire 1 <span class="tag">Résistances équivalentes</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Six réseaux de résistances</span><span class="c">toutes R = 100 Ω</span></summary>
+          <div class="ex-body"><p>Calculer \(R_{AB}\) pour les circuits 1 à 6.</p>
+          <p class="hint"><b>Méthode</b> Repérer les nœuds (tous les points reliés par un fil sont un seul nœud), redessiner, réduire. Une résistance dont les deux bornes sont au même nœud ne compte pas.</p></div></details>
+
+        <h3>TD supplémentaire 2 <span class="tag">Lois et théorèmes</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Calculs d'intensités</span><span class="c">9 circuits</span></summary>
+          <div class="ex-body"><p>Courant dans R₁ par la loi d'Ohm et les résistances équivalentes.</p>
+          <p class="hint"><b>Méthode</b> Réduire tout le circuit à une \(R_{eq}\), calculer le courant total, puis redescendre avec les diviseurs. Circuit 4 : six résistances de 10 kΩ en parallèle font 10/6 kΩ.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Ponts diviseurs de tension</span><span class="c">U₀</span></summary>
+          <div class="ex-body"><p>Tension U₀ aux bornes de la résistance désignée, 4 montages.</p>
+          <p class="hint"><b>Méthode</b> Diviseurs en cascade : d'abord la tension au nœud intermédiaire (avec la résistance équivalente en aval), puis un second diviseur.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 3 · Diviseur avec générateur réel</span><span class="c">r=5, R₁=20, R₂=40, R₃=10 Ω, E=20 V</span></summary>
+          <div class="ex-body"><p>Potentiel en A sans Kirchhoff, courants dans les branches, vérification de la loi des nœuds.</p>
+          <p class="hint"><b>Méthode</b> r et R₁ sont en série ; regrouper le reste en \(R_{eq}\) et faire un seul diviseur. Puis \(I = V_A / R\) dans chaque branche.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 4 · Théorème de Millman</span><span class="c">points A, B, C</span></summary>
+          <div class="ex-body"><p>Potentiels aux points désignés.</p>
+          <p class="hint"><b>Méthode</b> Pour deux nœuds inconnus (B et C), écrire Millman en B et en C : on obtient un système de deux équations à deux inconnues.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 5 · Thévenin équivalent</span><span class="c">2 circuits</span></summary>
+          <div class="ex-body"><p>Trouver \(E_{th}\) et \(R_{th}\).</p>
+          <p class="hint"><b>Méthode</b> Circuit 2 avec deux générateurs : \(E_{th}\) par Millman ou superposition, \(R_{th} = R_1 \parallel R_2\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 6 · Transformations Thévenin-Norton</span><span class="c">courant I₄</span></summary>
+          <div class="ex-body"><p>Courant dans R₄ (R₁=60, R₂=100, R₃=30, R₄=40 Ω, E₁=10 V, I₂=100 mA, E₃=7 V).</p>
+          <p class="hint"><b>Méthode</b> Convertir chaque (E, R) série en Norton (E/R ∥ R), additionner les sources de courant en parallèle, regrouper les résistances, reconvertir en Thévenin, puis \(I_4 = E_{th}/(R_{th}+R_4)\).</p></div></details>
+
+        <h3>TD supplémentaire 3 <span class="tag">Sinusoïdal avancé</span></h3>
+        <details class="ex"><summary><span class="t">Ex 1 · Le triphasé</span><span class="c">phases décalées de 2π/3</span></summary>
+          <div class="ex-body"><p>Tracer les trois tensions, montrer que leur somme est nulle, courant de neutre pour une charge équilibrée, tension composée \(U_0\sqrt3\).</p>
+          <p class="hint"><b>Méthode</b> Somme : utiliser \(\cos a + \cos b = 2\cos\frac{a+b}{2}\cos\frac{a-b}{2}\). Neutre : \(i = (u_1+u_2+u_3)/Z = 0\). Tension composée : \(|1 - e^{-j2\pi/3}| = |3/2 + j\sqrt3/2| = \sqrt3\).</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 2 · Calculs d'impédances complexes</span><span class="c">4 dipôles</span></summary>
+          <div class="ex-body"><p>Impédance apparente à 50 Hz, annulation du courant à \(\omega_1\) et \(\omega_2\), condition d'impédance réelle, limites ω → 0 et ∞.</p>
+          <p class="hint"><b>Méthode</b> Limites : en basse fréquence L = fil, C = ouvert ; en haute fréquence l'inverse. Impédance réelle : annuler la partie imaginaire.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 3 · Quadrature de phase</span><span class="c">i₁ ⟂ i₂</span></summary>
+          <div class="ex-body"><p>Condition pour que \(i_1\) et \(i_2\) soient déphasés de π/2 pour tout ω.</p>
+          <p class="hint"><b>Méthode</b> \(\arg I_1 - \arg I_2 = \pi/2\) ⇔ \(\tan\varphi_1\tan\varphi_2 = -1\) ; on obtient une relation entre R₁, R₂, L et C indépendante de ω.</p></div></details>
+        <details class="ex"><summary><span class="t">Ex 4 · Montage de Boucherot</span><span class="c">|E|=10 V, C=8,2 µF, L=7 mH, R=1,5 kΩ</span></summary>
+          <div class="ex-body"><p>Pulsation \(\omega_c\) qui maximise |U| (avec R ≫ Lω), rapport |U|/|E|, application numérique.</p>
+          <p class="hint"><b>Méthode</b> Exprimer U par diviseur, maximiser le module en annulant le terme qui dépend de ω au dénominateur : on retrouve \(\omega_c = 1/\sqrt{LC}\).</p></div></details>
+      </div>
+    </section>
+
+    <!-- ============ AUTO-TEST ============ -->
+    <section class="ch" id="test">
+      <div class="ch-head"><span class="ch-num">?</span><h2>Auto-test</h2></div>
+      <p>Réponds de tête, puis retourne la carte.</p>
+      <div class="quiz" aria-live="polite">
+        <div class="qcount" id="qcount"></div>
+        <div class="qq" id="qq"></div>
+        <div class="qa" id="qa" hidden></div>
+        <div class="qbtns">
+          <button class="primary" id="qshow" type="button">Voir la réponse</button>
+          <button id="qnext" type="button">Carte suivante</button>
+          <button id="qshuffle" type="button">Mélanger</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>D'après le polycopié SP106 – Électricité Générale (G. Morgado, EFREI, 2026/2027) et ses TD. Les indications de méthode sont un support de révision ; vérifie toujours avec la correction de ton chargé de TD.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const cards = [
+    ["Impédance complexe d'une bobine ?", "\\(Z_L = jL\\omega\\) — tension en avance de π/2 sur le courant."],
+    ["Impédance complexe d'un condensateur ?", "\\(Z_C = \\dfrac{1}{jC\\omega}\\) — courant en avance de π/2 sur la tension."],
+    ["Deux condensateurs en parallèle ?", "\\(C_{eq} = C_1 + C_2\\) (l'inverse des résistances)."],
+    ["Formule du pont diviseur de tension ?", "\\(U_2 = \\dfrac{R_2}{R_1+R_2}E\\), sans courant prélevé au point milieu."],
+    ["Formule du pont diviseur de courant ?", "\\(I_1 = \\dfrac{R_2}{R_1+R_2}I\\) — la résistance de l'autre branche au numérateur."],
+    ["Théorème de Millman ?", "\\(V_X = \\dfrac{\\sum V_i/R_i}{\\sum 1/R_i}\\)"],
+    ["Comment trouver R_th ?", "Éteindre les générateurs (tension → fil, courant → circuit ouvert) et calculer la résistance vue entre A et B."],
+    ["Passer de Thévenin à Norton ?", "\\(R_{no} = R_{th}\\) et \\(I_{no} = E_{th}/R_{th}\\)."],
+    ["Pulsation de résonance d'un LC ?", "\\(\\omega_0 = \\dfrac{1}{\\sqrt{LC}}\\) — Z nulle en série, infinie en parallèle."],
+    ["Valeur efficace d'une sinusoïde ?", "\\(U_{\\text{eff}} = U_m/\\sqrt{2}\\)"],
+    ["Puissance active consommée par un dipôle ?", "\\(P = U_{\\text{eff}}I_{\\text{eff}}\\cos\\varphi\\) en W ; nulle pour L ou C parfait."],
+    ["Unités de P, Q et S ?", "P en watts (W), Q en voltampères réactifs (VAr), S en voltampères (VA). \\(S = \\sqrt{P^2+Q^2}\\)."]
+  ];
+  let order = cards.map((_,i)=>i), k = 0;
+  const q = document.getElementById('qq'), a = document.getElementById('qa'), c = document.getElementById('qcount');
+  function typeset(el){ if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{}); }
+  function render(){
+    const card = cards[order[k]];
+    c.textContent = 'Carte ' + (k+1) + ' / ' + cards.length;
+    q.textContent = card[0];
+    a.innerHTML = card[1]; a.hidden = true;
+    typeset(a);
+  }
+  document.getElementById('qshow').onclick = () => { a.hidden = false; };
+  document.getElementById('qnext').onclick = () => { k = (k+1) % cards.length; render(); };
+  document.getElementById('qshuffle').onclick = () => {
+    for (let i = order.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+    k = 0; render();
+  };
+  render();
+})();
+</script>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

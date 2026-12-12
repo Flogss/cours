@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc d'algo — sujet A</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="examen">
+<div class="prepa-page">
+<nav class="prepa-nav"></nav>
+<main class="examen" data-exam="algo-a" data-duree="90">
+
+<section class="ex-intro">
+  <header class="chap">
+    <p class="surtitre">Examen blanc · Algorithmique · sujet A</p>
+    <h1>Examen blanc d'algo — sujet A</h1>
+  </header>
+  <div class="carte">
+    <p><b>Durée : 1 h 30.</b> Barème : <span class="bareme-total">20</span> points. Cours fermé, sur une copie, comme samedi.</p>
+    <ul>
+      <li>Exercice 1 — Trace d'exécution (4 points)</li>
+      <li>Exercice 2 — Conditions et boucles (4 points)</li>
+      <li>Exercice 3 — Tableaux et fonctions (5 points)</li>
+      <li>Exercice 4 — Chaînes de caractères (3 points)</li>
+      <li>Exercice 5 — Matrices et paramètres (4 points)</li>
+    </ul>
+    <p class="doux petit-texte">Sujet d'entraînement construit pour ce site avec les méthodes de tes TD 2 à 7 ; ce n'est pas un sujet officiel. Le vrai contrôle dure 2 h.</p>
+    <p>Écris les algorithmes sur ta copie ; saisis ici seulement les résultats demandés (nombres) et les QCM. Le chronomètre continue si tu fermes la page ; tes réponses sont sauvegardées.</p>
+    <div class="btns"><button type="button" class="btn ex-commencer">Commencer (90 min)</button><a class="btn sec" href="examens.html">Retour aux examens</a></div>
+    <div class="ex-historique"></div>
+  </div>
+</section>
+
+<section class="ex-bilan" hidden></section>
+
+<section class="ex-sujet" hidden>
+<div class="ex-barre"></div>
+
+<article class="ex-exo">
+<h2>Exercice 1 — Trace d'exécution <span class="pts-exo"></span></h2>
+<p>On considère l'algorithme suivant.</p><pre class="algo">Algorithme Mystere
+Variables :
+    a, b, i : entier
+Début
+    a ← 0
+    b ← 1
+    Pour i ← 1 à 5 Faire
+        Si (i % 2 = 0) alors
+            a ← a + i
+        Sinon
+            b ← b * i
+        Fin Si
+    Fin Pour
+    Ecrire(a, &quot; &quot;, b)
+Fin</pre><div class="ex-q" data-q="1a" data-type="num" data-rep="6" data-tol="0.001" data-label="a" data-chap="a3" data-notion="a3-trace" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 1" data-methode="Trace : une ligne par tour, avec les valeurs de chaque variable.">
+  <div class="q-tete"><span><b>1. a)</b> Faire la trace. Quelle est la valeur finale de a ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Trace : une ligne par tour de boucle ; on teste la condition avec la valeur de i du tour.</p><div class="tableau"><table class="centre trace"><tr><th>i</th><th>i % 2 = 0 ?</th><th>a</th><th>b</th></tr><tr><td>(départ)</td><td></td><td>0</td><td>1</td></tr><tr><td>1</td><td>non</td><td>0</td><td>1 × 1 = 1</td></tr><tr><td>2</td><td>oui</td><td>0 + 2 = 2</td><td>1</td></tr><tr><td>3</td><td>non</td><td>2</td><td>1 × 3 = 3</td></tr><tr><td>4</td><td>oui</td><td>2 + 4 = 6</td><td>3</td></tr><tr><td>5</td><td>non</td><td>6</td><td>3 × 5 = 15</td></tr></table></div><p>a = 6.</p><ul class="grille-pts"><li data-pts="1" data-auto>Résultat : a = 6</li></ul></div>
+</div>
+<div class="ex-q" data-q="1b" data-type="num" data-rep="15" data-tol="0.001" data-label="b" data-chap="a3" data-notion="a3-trace" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 1" data-methode="Trace : une ligne par tour.">
+  <div class="q-tete"><span><b>1. b)</b> Quelle est la valeur finale de b ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>Voir la trace : b = 1 × 1 × 3 × 5 = 15. L'algorithme affiche « 6 15 ».</p><ul class="grille-pts"><li data-pts="1" data-auto>Résultat : b = 15</li></ul></div>
+</div>
+<div class="ex-q" data-q="1c" data-type="num" data-rep="6" data-tol="0.001" data-label="i après la boucle" data-chap="a3" data-notion="a3-boucles" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 6" data-methode="Après une boucle Pour, le compteur vaut fin + pas.">
+  <div class="q-tete"><span><b>1. c)</b> Que vaut i juste après la boucle ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">À la sortie d'une boucle Pour, le compteur vaut fin + pas.</p><p>i = 5 + 1 = 6.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : i = 6</li></ul></div>
+</div>
+<div class="ex-q" data-q="1d" data-type="libre" data-chap="a3" data-notion="a3-schemas" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 4" data-methode="Lire la trace : quelles valeurs vont dans a, lesquelles dans b ?">
+  <div class="q-tete"><span><b>1. d)</b> Que calculent a et b en général (si on remplace 5 par n) ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>a reçoit les i pairs (2 + 4) : c'est la <b>somme des nombres pairs</b> de 1 à n. b reçoit les i impairs multipliés (1 × 3 × 5) : c'est le <b>produit des nombres impairs</b> de 1 à n.</p><ul class="grille-pts"><li data-pts="0.75">a = somme des nombres pairs de 1 à n</li><li data-pts="0.75">b = produit des nombres impairs de 1 à n</li></ul></div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 2 — Conditions et boucles <span class="pts-exo"></span></h2>
+<div class="ex-q" data-q="2a" data-type="qcm" data-rep="c" data-chap="a3" data-notion="a3-boucles" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 9" data-methode="Saisie contrôlée : au moins une lecture, test après → Répéter.">
+  <div class="q-tete"><span><b>2. a)</b> Pour redemander une saisie tant qu'elle est invalide, la boucle la plus adaptée est :</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="algo-2a" value="a"> Pour i ← 1 à 10</label><label><input type="radio" name="algo-2a" value="b"> Tant que, sans lecture avant la boucle</label><label><input type="radio" name="algo-2a" value="c"> Répéter … Tant que (valeur invalide)</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Répéter … Tant que : au moins un tour, test après.</p><p>Réponse c : on lit au moins une fois, puis on recommence si la valeur est invalide.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Bonne réponse : c</li></ul></div>
+</div>
+<div class="ex-q" data-q="2b" data-type="libre" data-chap="a3" data-notion="a3-schemas" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 7" data-methode="Répéter pour la saisie de n, puis schéma somme avec Pour.">
+  <div class="q-tete"><span><b>2. b)</b> Écrire un algorithme complet qui lit un entier n (en le redemandant tant que n ≤ 0) et affiche la somme 1 + 2 + … + n.</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Saisie contrôlée : Répéter … Tant que (valeur fausse). Somme : s ← 0 avant, s ← s + i dans la boucle.</p><pre class="algo">Algorithme SommeN
+Variables :
+    n, i, s : entier
+Début
+    Répéter
+        Ecrire(&quot;n (strictement positif) : &quot;)
+        Lire(n)
+    Tant que (n ≤ 0)
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + i
+    Fin Pour
+    Ecrire(&quot;Somme : &quot;, s, &quot;\NL&quot;)
+Fin</pre><ul class="grille-pts"><li data-pts="0.5">Déclarations (Variables : n, i, s : entier) et Début / Fin</li><li data-pts="0.5">Saisie contrôlée Répéter … Tant que (n ≤ 0)</li><li data-pts="0.5">s ← 0 avant la boucle</li><li data-pts="0.5">Boucle Pour i ← 1 à n avec s ← s + i, puis affichage</li></ul></div>
+</div>
+<div class="ex-q" data-q="2c" data-type="num" data-rep="21" data-tol="0.001" data-label="Somme affichée" data-chap="a3" data-notion="a3-trace" data-td="algorithmique/03-boucles-trace-execution.html|Ex. 1" data-methode="Trace de la somme.">
+  <div class="q-tete"><span><b>2. c)</b> Qu'affiche ton algorithme pour n = 6 ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>1 + 2 + 3 + 4 + 5 + 6 = 21.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : 21</li></ul></div>
+</div>
+<div class="ex-q" data-q="2d" data-type="qcm" data-rep="b" data-chap="a2" data-notion="a2-conditions" data-td="algorithmique/02-variables-operateurs-conditions.html|Ex. 6" data-methode="Entre deux bornes : les deux conditions doivent être vraies → ET.">
+  <div class="q-tete"><span><b>2. d)</b> La condition « x est entre 10 et 20 inclus » s'écrit :</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="algo-2d" value="a"> <code>(x ≥ 10 OU x ≤ 20)</code></label><label><input type="radio" name="algo-2d" value="b"> <code>(x ≥ 10 ET x ≤ 20)</code></label><label><input type="radio" name="algo-2d" value="c"> <code>(x &gt; 10 ET x &lt; 20)</code></label></div>
+  <div class="ex-corr"><p class="rappel-ex">ET : les deux vraies ; OU : au moins une.</p><p>Réponse b. Avec OU (a), tout nombre serait accepté (100 ≥ 10 est vrai).</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 3 — Tableaux et fonctions <span class="pts-exo"></span></h2>
+<p>Dans tout l'exercice, T est un tableau de n entiers. Pour les applications : T = {4, −2, 7, 0, 7, 3} et n = 6.</p><div class="ex-q" data-q="3a" data-type="libre" data-chap="a4" data-notion="a4-parcours" data-td="algorithmique/04-tableaux.html|Ex. 11" data-methode="Compteur : nb ← 0, Pour sur toutes les cases, +1 si T[i] = x.">
+  <div class="q-tete"><span><b>3. a)</b> Écrire la fonction <code>compter(T, n, x)</code> qui renvoie le nombre de cases de T égales à x.</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Fonction : prototype avec →, Paramètres copiés, Variables locales, Retourner.</p><pre class="algo">Fonction compter(T : tableau de entier, n : entier, x : entier) → entier
+Paramètres copiés : T, n, x
+Paramètres modifiés : aucun
+Variables locales :
+    i, nb : entier
+Début
+    nb ← 0
+    Pour i ← 1 à n Faire
+        Si (T[i] = x) alors
+            nb ← nb + 1
+        Fin Si
+    Fin Pour
+    Retourner nb
+Fin</pre><ul class="grille-pts"><li data-pts="0.5">Prototype correct (→ entier) et paramètres copiés</li><li data-pts="0.5">nb ← 0 puis Pour i ← 1 à n</li><li data-pts="0.5">Test T[i] = x, nb ← nb + 1, Retourner nb</li></ul></div>
+</div>
+<div class="ex-q" data-q="3b" data-type="num" data-rep="2" data-tol="0.001" data-label="compter(T, 6, 7)" data-chap="a4" data-notion="a4-parcours" data-td="algorithmique/04-tableaux.html|Ex. 11" data-methode="Compter les cases égales à x.">
+  <div class="q-tete"><span><b>3. b)</b> Que renvoie <code>compter(T, 6, 7)</code> ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>7 est en positions 3 et 5 : 2.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : 2</li></ul></div>
+</div>
+<div class="ex-q" data-q="3c" data-type="libre" data-chap="a4" data-notion="a4-parcours" data-td="algorithmique/04-tableaux.html|Ex. 7" data-methode="Minimum : partir de T[1], garder aussi la position.">
+  <div class="q-tete"><span><b>3. c)</b> Écrire la fonction <code>positionMin(T, n)</code> qui renvoie la position de la plus petite valeur (la première si plusieurs).</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Minimum : on part de la case 1 (jamais de 0), boucle de 2 à n, comparaison stricte pour garder la première.</p><pre class="algo">Fonction positionMin(T : tableau de entier, n : entier) → entier
+Paramètres copiés : T, n
+Paramètres modifiés : aucun
+Variables locales :
+    i, pos : entier
+Début
+    pos ← 1
+    Pour i ← 2 à n Faire
+        Si (T[i] &lt; T[pos]) alors
+            pos ← i
+        Fin Si
+    Fin Pour
+    Retourner pos
+Fin</pre><ul class="grille-pts"><li data-pts="0.5">Prototype correct</li><li data-pts="0.5">Initialisation sur la case 1 (pos ← 1), boucle de 2 à n</li><li data-pts="0.5">Comparaison T[i] &lt; T[pos] (ou avec une variable min), Retourner pos</li></ul></div>
+</div>
+<div class="ex-q" data-q="3d" data-type="num" data-rep="2" data-tol="0.001" data-label="positionMin(T, 6)" data-chap="a4" data-notion="a4-parcours" data-td="algorithmique/04-tableaux.html|Ex. 7" data-methode="Suivre la position du minimum.">
+  <div class="q-tete"><span><b>3. d)</b> Que renvoie <code>positionMin(T, 6)</code> ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>Le minimum est −2, en position 2.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : 2</li></ul></div>
+</div>
+<div class="ex-q" data-q="3e" data-type="qcm" data-rep="a" data-chap="a4" data-notion="a4-decaler" data-td="algorithmique/04-tableaux.html|Ex. 1" data-methode="Insérer : décaler à droite en partant de la fin.">
+  <div class="q-tete"><span><b>3. e)</b> Pour insérer une valeur en position p, on décale les cases :</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="algo-3e" value="a"> vers la droite, en partant de la fin (i de n à p)</label><label><input type="radio" name="algo-3e" value="b"> vers la droite, en partant de p (i de p à n)</label><label><input type="radio" name="algo-3e" value="c"> vers la gauche, en partant de p</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Insérer : on libère la case p en décalant vers la droite, en partant de la fin pour ne rien écraser.</p><p>Réponse a.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : a</li></ul></div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 4 — Chaînes de caractères <span class="pts-exo"></span></h2>
+<div class="ex-q" data-q="4a" data-type="libre" data-chap="a5" data-notion="a5-chaines" data-td="algorithmique/05-chaines-de-caracteres.html|Exemples corrigés" data-methode="Compteur sur Pour i de 1 à longueur(s), test avec OU.">
+  <div class="q-tete"><span><b>4. a)</b> Écrire la fonction <code>nbVoyelles(s)</code> qui renvoie le nombre de voyelles minuscules (a, e, i, o, u, y) de la chaîne s.</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Chaîne : s[1] à s[longueur(s)] ; caractère entre apostrophes.</p><pre class="algo">Fonction nbVoyelles(s : chaîne) → entier
+Paramètres copiés : s
+Paramètres modifiés : aucun
+Variables locales :
+    i, nb : entier
+    c : caractère
+Début
+    nb ← 0
+    Pour i ← 1 à longueur(s) Faire
+        c ← s[i]
+        Si (c = &#x27;a&#x27; OU c = &#x27;e&#x27; OU c = &#x27;i&#x27; OU c = &#x27;o&#x27; OU c = &#x27;u&#x27; OU c = &#x27;y&#x27;) alors
+            nb ← nb + 1
+        Fin Si
+    Fin Pour
+    Retourner nb
+Fin</pre><ul class="grille-pts"><li data-pts="0.5">Prototype correct (s : chaîne, → entier)</li><li data-pts="0.5">Boucle Pour i ← 1 à longueur(s)</li><li data-pts="0.5">Test avec OU sur les 6 voyelles (entre apostrophes), compteur, Retourner</li></ul></div>
+</div>
+<div class="ex-q" data-q="4b" data-type="num" data-rep="4" data-tol="0.001" data-label="nbVoyelles("algorithme")" data-chap="a5" data-notion="a5-chaines" data-td="algorithmique/05-chaines-de-caracteres.html|Exemples corrigés" data-methode="Parcourir la chaîne lettre par lettre.">
+  <div class="q-tete"><span><b>4. b)</b> Que renvoie <code>nbVoyelles("algorithme")</code> ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p><b>a</b>-l-g-<b>o</b>-r-<b>i</b>-t-h-m-<b>e</b> : les voyelles a, o, i, e.</p><p class="res">4.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : 4</li></ul></div>
+</div>
+<div class="ex-q" data-q="4c" data-type="qcm" data-rep="b" data-chap="a5" data-notion="a5-chaines" data-td="algorithmique/05-chaines-de-caracteres.html|Ex. 5" data-methode="Symétrique de s[i] : s[L − i + 1].">
+  <div class="q-tete"><span><b>4. c)</b> Dans une chaîne de longueur L, le caractère symétrique de s[i] est :</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="algo-4c" value="a"> <code>s[L - i]</code></label><label><input type="radio" name="algo-4c" value="b"> <code>s[L - i + 1]</code></label><label><input type="radio" name="algo-4c" value="c"> <code>s[L + i - 1]</code></label></div>
+  <div class="ex-corr"><p class="rappel-ex">Le 1ᵉʳ va avec le dernier : pour i = 1 on veut s[L], donc s[L − i + 1].</p><p>Réponse b.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+</article>
+
+<article class="ex-exo">
+<h2>Exercice 5 — Matrices et paramètres <span class="pts-exo"></span></h2>
+<p>M est la matrice 3 × 3 suivante :</p><div class="tableau"><table class="centre trace"><tr><th></th><th>col 1</th><th>col 2</th><th>col 3</th></tr><tr><td>ligne 1</td><td>2</td><td>0</td><td>1</td></tr><tr><td>ligne 2</td><td>3</td><td>5</td><td>4</td></tr><tr><td>ligne 3</td><td>6</td><td>1</td><td>8</td></tr></table></div><div class="ex-q" data-q="5a" data-type="libre" data-chap="a7" data-notion="a7-matrices" data-td="algorithmique/07-matrices-et-fonctions.html|Ex. 7–8" data-methode="Colonne fixée : boucle sur i, case M[i][k].">
+  <div class="q-tete"><span><b>5. a)</b> Écrire la fonction <code>sommeColonne(M, n, k)</code> qui renvoie la somme de la colonne k d'une matrice de n lignes.</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Colonne k fixée : c'est la ligne i qui bouge.</p><pre class="algo">Fonction sommeColonne(M : tableau de entier, n : entier, k : entier) → entier
+Paramètres copiés : M, n, k
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + M[i][k]
+    Fin Pour
+    Retourner s
+Fin</pre><ul class="grille-pts"><li data-pts="0.5">Prototype correct</li><li data-pts="0.5">Une seule boucle sur i de 1 à n</li><li data-pts="0.5">s ← s + M[i][k] et Retourner s</li></ul></div>
+</div>
+<div class="ex-q" data-q="5b" data-type="num" data-rep="6" data-tol="0.001" data-label="sommeColonne(M, 3, 2)" data-chap="a7" data-notion="a7-matrices" data-td="algorithmique/07-matrices-et-fonctions.html|Ex. 7–8" data-methode="Colonne k : M[1][k] + M[2][k] + …">
+  <div class="q-tete"><span><b>5. b)</b> Que renvoie <code>sommeColonne(M, 3, 2)</code> ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p>M[1][2] + M[2][2] + M[3][2] = 0 + 5 + 1 = 6.</p><ul class="grille-pts"><li data-pts="0.5" data-auto>Résultat : 6</li></ul></div>
+</div>
+<div class="ex-q" data-q="5c" data-type="num" data-rep="12" data-tol="0.001" data-label="Somme de l'anti-diagonale" data-chap="a7" data-notion="a7-matrices" data-td="algorithmique/07-matrices-et-fonctions.html|Ex. 5–6" data-methode="Anti-diagonale : M[i][n − i + 1].">
+  <div class="q-tete"><span><b>5. c)</b> Quelle est la somme de l'anti-diagonale de M ?</span><span class="pts"></span></div>
+  <div class="ex-corr"><p class="rappel-ex">Anti-diagonale : M[i][n − i + 1].</p><p>M[1][3] + M[2][2] + M[3][1] = 1 + 5 + 6 = 12.</p><ul class="grille-pts"><li data-pts="1" data-auto>Résultat : 12</li></ul></div>
+</div>
+<div class="ex-q" data-q="5d" data-type="qcm" data-rep="b" data-chap="a6" data-notion="a6-parametres" data-td="algorithmique/06-fonctions-procedures.html|Ex. 4" data-methode="Changer les variables de l&#x27;appelant : paramètres modifiés.">
+  <div class="q-tete"><span><b>5. d)</b> La procédure <code>echanger(a, b)</code> doit échanger deux variables de l'appelant. a et b sont :</span><span class="pts"></span></div>
+  <div class="qcm"><label><input type="radio" name="algo-5d" value="a"> des paramètres copiés</label><label><input type="radio" name="algo-5d" value="b"> des paramètres modifiés</label><label><input type="radio" name="algo-5d" value="c"> des variables locales</label></div>
+  <div class="ex-corr"><p class="rappel-ex">Copié : la procédure travaille sur une copie. Modifié : elle change la vraie variable.</p><p>Réponse b.</p><ul class="grille-pts"><li data-pts="1" data-auto>Bonne réponse : b</li></ul></div>
+</div>
+</article>
+
+</section>
+</main>
+</div>
+</body>
+</html>

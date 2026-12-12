@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 6 — Fonctions et procédures</title>
+<meta name="description" content="Prototype, corps, appel, portée, paramètres copiés et modifiés — CM4 + TD6 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM4 + TD6 · version simple</p>
+  <h1>Fonctions et procédures</h1>
+  <ul class="objectifs">
+    <li>Écrire le prototype d'une fonction ou d'une procédure à partir d'une description.</li>
+    <li>Choisir entre paramètre copié et paramètre modifié.</li>
+    <li>Prévoir ce qu'affiche un algorithme qui appelle des fonctions (portée).</li>
+    <li>Repérer une erreur d'appel : nombre, ordre ou type des arguments.</li>
+    <li>Découper un problème en fonctions qui s'appellent entre elles.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Déclarer et définir une fonction</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une fonction, c'est un <strong>sous-programme avec un nom</strong>, comme une recette dans un livre : « Pâte brisée, voir page 12 ». On l'écrit une fois, on l'appelle partout. Une <strong>fonction</strong> renvoie un résultat (un calcul) ; une <strong>procédure</strong> fait quelque chose sans rien renvoyer (afficher, remplir un tableau).</p>
+</div>
+
+<div class="bloc def">
+  <h4>Trois notions</h4>
+  <ul>
+    <li><strong>Prototype</strong> (déclaration) : nom, paramètres avec leur type, type de retour.</li>
+    <li><strong>Corps</strong> (définition) : les instructions entre <code>Début</code> et <code>Fin</code>.</li>
+    <li><strong>Appel</strong> : l'utilisation, <code>nom(arg1, arg2, …)</code>.</li>
+  </ul>
+</div>
+
+<div class="cote">
+<pre class="algo">Fonction nom(p1 : type1, p2 : type2) → type_retour
+Paramètres copiés : ...
+Paramètres modifiés : ...
+Variables locales :
+    ...
+Début
+    ...
+    Retourner valeur
+Fin</pre>
+<pre class="algo">Procédure nom(p1 : type1, p2 : type2)
+Paramètres copiés : ...
+Paramètres modifiés : ...
+Variables locales :
+    ...
+Début
+    ...
+Fin</pre>
+</div>
+
+<div class="bloc prop">
+  <h4>À retenir</h4>
+  <ul>
+    <li>Une <strong>procédure</strong> = une fonction <strong>sans valeur de retour</strong> (pas de <code>→ type</code>, pas de <code>Retourner</code>).</li>
+    <li>Les paramètres sont déjà des variables locales : <strong>on ne les redéclare pas</strong> et <strong>on ne les réinitialise pas</strong>.</li>
+    <li><code>Retourner</code> renvoie la valeur <strong>et arrête immédiatement</strong> la fonction. Il peut y en avoir plusieurs, un seul est exécuté.</li>
+    <li>Sauf demande explicite : <strong>pas de Lire ni d'Ecrire dans une fonction</strong>. Les entrées arrivent par les paramètres, la sortie part par <code>Retourner</code>.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>La fonction max d'un tableau, puis l'amplitude</h4>
+  <div class="enonce"><p>L'amplitude d'une série = plus grande valeur − plus petite. Écrire <code>max(L, k)</code>, puis <code>range(L, k)</code> qui l'utilise.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Prototype :</b> entrées = un tableau et sa taille ; sortie = un entier. On ne modifie rien → tout est copié.</li>
+      <li><b>Corps :</b> l'algorithme classique du maximum, avec <code>Retourner</code> à la fin.</li>
+      <li><b>Réutilisation :</b> <code>range</code> appelle <code>max</code> et <code>min</code> (écrite de la même façon) au lieu de tout réécrire.</li>
+    </ol>
+<div class="cote">
+<pre class="algo">Fonction max(L : tableau de entier, k : entier) → entier
+Paramètres copiés : L, k
+Paramètres modifiés : aucun
+Variables locales :
+    i, val_max : entier
+Début
+    val_max ← L[1]
+    Pour i ← 2 à k Faire
+        Si val_max &lt; L[i] Alors
+            val_max ← L[i]
+        Fin Si
+    Fin Pour
+    Retourner val_max
+Fin</pre>
+<pre class="algo">Fonction range(L : tableau de entier, k : entier) → entier
+Paramètres copiés : L, k
+Paramètres modifiés : aucun
+Début
+    Retourner max(L, k) - min(L, k)
+Fin
+
+Algorithme CalculerAmplitude
+Variables :
+    L[5] : Tableau de entier
+Début
+    L ← {1, 2, 3, 4, 5}
+    Ecrire("Amplitude : ", range(L, 5))
+Fin</pre>
+</div>
+    <p class="res">max = 5, min = 1 → affiche « Amplitude : 4 ».</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Appel et portée</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Chaque fonction a sa <strong>propre cuisine</strong> : les variables créées dedans n'existent que dedans. Si deux fonctions ont chacune une variable <code>x</code>, ce sont deux boîtes différentes qui ne se voient pas.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Appel</h4>
+  <p>Les <strong>arguments</strong> (valeurs données à l'appel) sont copiés <strong>dans l'ordre</strong> dans les paramètres : même nombre, même ordre, mêmes types que le prototype. L'appel d'une fonction est une <strong>expression</strong> : on garde le résultat avec <code>v ← f(...)</code>, ou on l'utilise directement (<code>Ecrire(f(...))</code>, <code>f(a) + 1</code>…).</p>
+</div>
+
+<div class="bloc def">
+  <h4>Portée</h4>
+  <p>Une fonction ne voit que <strong>ses</strong> variables : ses paramètres et ses variables locales. Elle ne voit pas celles de l'algorithme qui l'appelle. Ses variables locales sont détruites à la fin de l'appel.</p>
+</div>
+
+<div class="exemple">
+  <h4>Deux x différents</h4>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">Fonction incrementer(x : entier) → entier
+Paramètres copiés : x
+Paramètres modifiés : aucun
+Début
+    x ← x + 1
+    Retourner x
+Fin</pre>
+<pre class="algo">Algorithme Main
+Variables :
+    x : entier
+Début
+    x ← 5
+    Ecrire(incrementer(x), "\NL")
+    Ecrire(x)
+Fin</pre>
+</div>
+    <p>Qu'affiche Main ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>À l'appel</b>, la valeur 5 est <strong>copiée</strong> dans le x de la fonction (une autre case mémoire).</li>
+      <li><b>Dans la fonction</b>, son x passe à 6 et 6 est renvoyé → le premier Ecrire affiche 6.</li>
+      <li><b>Le x de Main n'a pas bougé</b> : le second Ecrire affiche 5.</li>
+    </ol>
+<pre>6
+5</pre>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Paramètres copiés et paramètres modifiés</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Paramètre <strong>copié</strong> = tu donnes une <strong>photocopie</strong> d'un document : la fonction peut griffonner dessus, ton original ne change pas. Paramètre <strong>modifié</strong> = tu donnes l'<strong>original</strong> : ce que la fonction change, tu le retrouves changé.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Règle</h4>
+  <ul>
+    <li><strong>Copié</strong> (par défaut) : la fonction travaille sur une copie ; la modifier ne change rien à l'extérieur. → accès en <strong>lecture</strong> (afficher, calculer).</li>
+    <li><strong>Modifié</strong> : déclaré dans le prototype ; la fonction agit sur la variable de l'appelant. → accès en <strong>écriture</strong> (échanger, remplir un tableau, mettre à jour une taille logique).</li>
+    <li>L'appel s'écrit <strong>pareil</strong> dans les deux cas : seul le prototype dit ce qui est modifié.</li>
+    <li>Une fonction ne renvoie pas de tableau : pour « produire » un tableau, on le passe en <strong>paramètre modifié</strong> d'une procédure.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>swap et incrementer</h4>
+  <div class="enonce"><p>1. Écrire une procédure qui échange deux entiers. 2. Écrire une procédure qui ajoute 1 à un compteur. 3. Que se passe-t-il si le paramètre de incrementer est copié ?</p></div>
+  <div class="correction">
+<div class="cote">
+<pre class="algo">Procédure swap(a : entier, b : entier)
+Paramètres copiés : aucun
+Paramètres modifiés : a, b
+Variables locales :
+    temp : entier
+Début
+    temp ← a
+    a ← b
+    b ← temp
+Fin</pre>
+<pre class="algo">Procédure incrementer(compteur : entier)
+Paramètres copiés : aucun
+Paramètres modifiés : compteur
+Début
+    compteur ← compteur + 1
+Fin</pre>
+</div>
+    <ol class="etapes">
+      <li><b>swap :</b> avec x = 5, y = 8, l'appel <code>swap(x, y)</code> donne x = 8, y = 5, car a et b sont modifiés.</li>
+      <li><b>incrementer :</b> avec a = 5, après <code>incrementer(a)</code>, a = 6.</li>
+      <li><b>Si compteur était copié :</b> la procédure augmenterait une copie, puis la copie serait détruite → a vaudrait toujours 5.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode : écrire un prototype</h4>
+  <ol>
+    <li>Y a-t-il <strong>une valeur à renvoyer</strong> ? Oui → Fonction + type de retour. Non (afficher, remplir, modifier) → Procédure.</li>
+    <li>Lister les <strong>entrées</strong> : pour un tableau, toujours ajouter sa taille logique.</li>
+    <li>Pour chaque paramètre : est-il <strong>modifié</strong> pour l'appelant ? Oui → modifié. Sinon → copié.</li>
+  </ol>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD6 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Donner les 9 prototypes</summary>
+  <div class="enonce"><p>1. produit de deux entiers ; 2. somme d'un tableau ; 3. remplir un tableau par saisie ; 4. afficher un tableau ; 5. ajouter un élément à la fin ; 6. présence d'un entier ; 7. chaîne en majuscules ; 8. sous-chaîne ; 9. somme d'une ligne de matrice.</p></div>
+  <div class="correction">
+<pre class="algo">1. Fonction produit(a : entier, b : entier) → entier
+   Paramètres copiés : a, b       Paramètres modifiés : aucun
+
+2. Fonction somme(T : tableau de entier, n : entier) → entier
+   Paramètres copiés : T, n       Paramètres modifiés : aucun
+
+3. Procédure remplir(T : tableau de entier, n : entier)
+   Paramètres copiés : n          Paramètres modifiés : T
+
+4. Procédure afficher(T : tableau de entier, n : entier)
+   Paramètres copiés : T, n       Paramètres modifiés : aucun
+
+5. Procédure ajouter_fin(T : tableau de entier, n : entier, x : entier)
+   Paramètres copiés : x          Paramètres modifiés : T, n
+
+6. Fonction est_present(T : tableau de entier, n : entier, x : entier) → booléen
+   Paramètres copiés : T, n, x    Paramètres modifiés : aucun
+
+7. Fonction majuscules(s : chaîne de caractères) → chaîne de caractères
+   Paramètres copiés : s          Paramètres modifiés : aucun
+
+8. Fonction est_sous_chaine(s : chaîne de caractères, u : chaîne de caractères) → booléen
+   Paramètres copiés : s, u       Paramètres modifiés : aucun
+
+9. Fonction somme_ligne(M : tableau de entier, n : entier, m : entier, i : entier) → entier
+   Paramètres copiés : M, n, m, i Paramètres modifiés : aucun</pre>
+    <ol class="etapes">
+      <li><b>3 :</b> remplir change le contenu de T → T modifié ; c'est une procédure (rien à renvoyer). C'est le cas « explicitement demandé » où Lire est autorisé.</li>
+      <li><b>5 :</b> ajouter à la fin change T <strong>et</strong> sa taille logique n (n ← n + 1) → les deux sont modifiés.</li>
+      <li><b>7 :</b> une chaîne n'est pas modifiable caractère par caractère : on construit et on <strong>renvoie</strong> une nouvelle chaîne.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Erreurs d'appel (ALGO7 à ALGO10)</summary>
+  <div class="enonce">
+    <p>Prototypes : <code>Fonction f(a : entier, b : réel) → réel</code> et <code>Fonction g(a : tableau de réel, b : réel, c : entier) → booléen</code>.</p>
+    <p>ALGO7 : x : entier, y : booléen ; x ← 5 ; y ← f(x, 0.7). ALGO8 : x : réel ; x ← 0.7 ; x ← f(x, Vrai). ALGO9 : x : réel ; f(5, x). ALGO10 : x : réel, tab[10] : Tableau de réel, ans : booléen ; tab ← {1.0, 13.8} ; ans ← g(5, 0.5, tab).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>ALGO7 :</b> f renvoie un <strong>réel</strong>, rangé dans y <strong>booléen</strong>. → déclarer <code>y : réel</code>.</li>
+      <li><b>ALGO8 :</b> 1er argument : x est un réel alors qu'il faut un entier ; 2e argument : Vrai est un booléen alors qu'il faut un réel. → par exemple <code>x ← f(2, x)</code>.</li>
+      <li><b>ALGO9 :</b> x est utilisé sans avoir de valeur, et le résultat de f est perdu (appel seul, non affecté). → <code>x ← 0.7</code> puis <code>x ← f(5, x)</code> (ou <code>Ecrire(f(5, x))</code>).</li>
+      <li><b>ALGO10 :</b> arguments dans le mauvais ordre : il faut (tableau, réel, entier). → <code>ans ← g(tab, 0.5, 2)</code> (2 = taille logique de tab).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo" data-notions="declarer-et-definir-une-fonction appel-et-portee">
+  <summary><span class="tag">Ex. 3</span>max2 et max3</summary>
+  <div class="enonce"><p>max2(4, 7) = 7 ; max3(4, 7, 5) = 7 ; max3(8, 3, 10) = 10, en utilisant max2.</p></div>
+  <div class="correction">
+<div class="cote">
+<pre class="algo">Fonction max2(a : entier, b : entier) → entier
+Paramètres copiés : a, b
+Paramètres modifiés : aucun
+Début
+    Si (a &gt; b) Alors
+        Retourner a
+    Sinon
+        Retourner b
+    Fin Si
+Fin</pre>
+<pre class="algo">Fonction max3(a : entier, b : entier, c : entier) → entier
+Paramètres copiés : a, b, c
+Paramètres modifiés : aucun
+Début
+    Retourner max2(max2(a, b), c)
+Fin</pre>
+</div>
+    <p class="res">max3(8, 3, 10) : max2(8, 3) = 8, puis max2(8, 10) = 10.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>divisionEntiere (reste en paramètre modifié) et convertirSecondes</summary>
+  <div class="enonce"><p>q ← divisionEntiere(17, 5, r) donne q = 3 et r = 2. convertirSecondes(3672) affiche « 1 heure(s), 1 minute(s) et 12 seconde(s) ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Deux résultats</b> (quotient et reste) mais un seul <code>Retourner</code> → le quotient est renvoyé, le reste passe par le <strong>paramètre modifié</strong> r.</li>
+      <li><b>convertirSecondes</b> : n / 3600 donne les heures (reste = secondes restantes), puis reste / 60 donne les minutes (reste = secondes). L'affichage est demandé explicitement → Ecrire autorisé.</li>
+    </ol>
+<div class="cote">
+<pre class="algo">Fonction divisionEntiere(a : entier, b : entier, r : entier) → entier
+Paramètres copiés : a, b
+Paramètres modifiés : r
+Début
+    r ← a % b
+    Retourner a / b
+Fin</pre>
+<pre class="algo">Procédure convertirSecondes(n : entier)
+Paramètres copiés : n
+Paramètres modifiés : aucun
+Variables locales :
+    h, m, s, reste : entier
+Début
+    h ← divisionEntiere(n, 3600, reste)
+    m ← divisionEntiere(reste, 60, s)
+    Ecrire(h, " heure(s), ", m, " minute(s) et ", s, " seconde(s)")
+Fin</pre>
+</div>
+    <p class="res">3672 : h = 1, reste = 72 ; m = 1, s = 12.</p>
+  </div>
+</details>
+
+<details class="exo" data-notions="declarer-et-definir-une-fonction appel-et-portee">
+  <summary><span class="tag">Ex. 5</span>Solde bancaire et découvert</summary>
+  <div class="enonce"><p>solde({200, −100, 50, −300}, 4, 500) = 350 ; solde({−50, −30, 20}, 3, 50) = −10. estADecouvert renvoie Vrai si le solde final est négatif.</p></div>
+  <div class="correction">
+<div class="cote">
+<pre class="algo">Fonction solde(operations : tableau de entier, n : entier, soldeInitial : entier) → entier
+Paramètres copiés : operations, n, soldeInitial
+Paramètres modifiés : aucun
+Variables locales :
+    i, s : entier
+Début
+    s ← soldeInitial
+    Pour i ← 1 à n Faire
+        s ← s + operations[i]
+    Fin Pour
+    Retourner s
+Fin</pre>
+<pre class="algo">Fonction estADecouvert(operations : tableau de entier, n : entier, soldeInitial : entier) → booléen
+Paramètres copiés : operations, n, soldeInitial
+Paramètres modifiés : aucun
+Début
+    Retourner solde(operations, n, soldeInitial) &lt; 0
+Fin</pre>
+</div>
+    <p class="res">500 + 200 − 100 + 50 − 300 = 350 → pas de découvert (Faux). 50 − 50 − 30 + 20 = −10 → découvert (Vrai).</p>
+    <p>Un retrait est déjà négatif : on <strong>ajoute</strong> toujours l'opération, pas besoin de Si.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Nombre de façons de monter un escalier</summary>
+  <div class="enonce"><p>On monte 1 ou 2 marches à la fois. T[i] = nombre de façons de monter i marches. Pour 4 marches : 5 façons.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a)</b> 1 marche : une seule façon (1) → T[1] = 1. 2 marches : 1 + 1 ou 2 → T[2] = 2.</li>
+      <li><b>(b)</b> Le résultat pour n marches est dans <strong>T[n]</strong>.</li>
+      <li><b>(c)</b> On arrive sur la marche i soit depuis i − 1 (pas de 1), soit depuis i − 2 (pas de 2). Les façons s'additionnent : <strong>T[i] = T[i − 1] + T[i − 2]</strong>.</li>
+      <li><b>(d)</b> On remplit T de 3 à n, puis on renvoie T[n].</li>
+    </ol>
+<pre class="algo">Fonction nombreDeFacons(n : entier) → entier
+Paramètres copiés : n
+Paramètres modifiés : aucun
+Variables locales :
+    T[100] : Tableau de entier      (* on suppose n ≤ 100 *)
+    i : entier
+Début
+    T[1] ← 1
+    T[2] ← 2
+    Pour i ← 3 à n Faire
+        T[i] ← T[i - 1] + T[i - 2]
+    Fin Pour
+    Retourner T[n]
+Fin</pre>
+    <p class="res">T = 1, 2, 3, 5, 8, 13… → T[4] = 5 ✔.</p>
+  </div>
+</details>
+
+<details class="exo" data-notions="declarer-et-definir-une-fonction">
+  <summary><span class="tag">Ex. 7</span>Découpe de tige : revenu maximal</summary>
+  <div class="enonce"><p>prix[i] = prix d'un morceau de longueur i. prix = {1, 5, 8, 9}, n = 4 → meilleur revenu 10 (2 + 2). R[i] = revenu max pour une tige de longueur i.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>(a)</b> Une tige de longueur 1 ne se coupe pas : R[1] = prix[1].</li>
+      <li><b>(b)</b> Le résultat est dans <strong>R[n]</strong>.</li>
+      <li><b>(c)</b> Première coupe en j : on vend le morceau j (prix[j]) et on découpe au mieux le reste de longueur i − j (R[i − j]) → revenu prix[j] + R[i − j]. On prend le meilleur choix de j, sans oublier de ne pas couper du tout :
+        \[R[i] = \max\Big(\text{prix}[i],\ \max_{1\le j\lt i}\big(\text{prix}[j] + R[i-j]\big)\Big)\]</li>
+      <li><b>(d)</b> On calcule R[1], R[2], … R[n] dans l'ordre (chaque R[i] utilise des R plus petits, déjà calculés).</li>
+    </ol>
+<pre class="algo">Fonction revenuMaximal(n : entier, prix : tableau de entier) → entier
+Paramètres copiés : n, prix
+Paramètres modifiés : aucun
+Variables locales :
+    R[100] : Tableau de entier
+    i, j : entier
+Début
+    Pour i ← 1 à n Faire
+        R[i] ← prix[i]                       (* pas de coupe *)
+        Pour j ← 1 à i - 1 Faire
+            Si (prix[j] + R[i - j] &gt; R[i]) Alors
+                R[i] ← prix[j] + R[i - j]
+            Fin Si
+        Fin Pour
+    Fin Pour
+    Retourner R[n]
+Fin</pre>
+    <div class="tableau"><table class="centre">
+      <tr><th>i</th><th>sans coupe</th><th>avec coupe (j = 1, 2, 3)</th><th>R[i]</th></tr>
+      <tr><td>1</td><td>1</td><td>—</td><td>1</td></tr>
+      <tr><td>2</td><td>5</td><td>1 + R[1] = 2</td><td>5</td></tr>
+      <tr><td>3</td><td>8</td><td>1 + 5 = 6 ; 5 + 1 = 6</td><td>8</td></tr>
+      <tr><td>4</td><td>9</td><td>1 + 8 = 9 ; <strong>5 + 5 = 10</strong> ; 8 + 1 = 9</td><td>10</td></tr>
+    </table></div>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Fonction / procédure</h4><p>Fonction : <code>→ type</code> + <code>Retourner</code>. Procédure : rien à renvoyer.</p></div>
+  <div class="bloc prop"><h4>Portée</h4><p>Une fonction ne voit que ses paramètres et ses variables locales.</p></div>
+  <div class="bloc methode"><h4>Copié / modifié</h4><p>Lecture → copié (par défaut). Écriture (swap, remplir, taille n) → modifié.</p></div>
+  <div class="bloc astuce"><h4>Appel</h4><p>Même nombre, ordre, types que le prototype. Garder le résultat : <code>v ← f(…)</code>.</p></div>
+  <div class="bloc methode"><h4>Programmation dynamique</h4><p>Tableau T[i] rempli dans l'ordre à partir des cas de base (escalier, tige).</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Lire/Ecrire dans une fonction ; réinitialiser un paramètre ; renvoyer un tableau ; oublier n.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

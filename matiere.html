@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Matière — Mes cours</title>
+<script src="assets/core.js"></script>
+<link rel="stylesheet" href="assets/cours.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=23">
+</head>
+<body data-page="matiere">
+<header class="haut">
+  <a class="marque" href="index.html" aria-label="Mes cours — accueil"><span class="marque-logo" aria-hidden="true"></span>Mes cours</a>
+  <button type="button" class="recherche-pilule" data-action="recherche"><span class="rp-ico" aria-hidden="true"></span><span>Rechercher un chapitre, une fiche…</span><kbd>⌘K</kbd></button>
+  <div class="haut-droite">
+    <button type="button" class="bouton-icone recherche-mobile" data-action="recherche" aria-label="Rechercher"></button>
+    <button type="button" class="bouton-icone" data-action="reglages" aria-label="Réglages d'affichage" title="Réglages d'affichage"></button>
+  </div>
+</header>
+<main class="app page-matiere">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html" id="fil-accueil">Accueil</a></nav>
+  <section class="m-entete" id="entete"></section>
+  <div class="m-reprise" id="reprise" hidden></div>
+  <div class="m-outils" id="outils"></div>
+  <ol class="chapitres" id="cours"></ol>
+</main>
+<script src="data.js"></script>
+<script src="assets/app.js?v=23"></script>
+</body>
+</html>

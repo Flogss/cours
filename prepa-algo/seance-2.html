@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableaux et chaînes de caractères — révision algo</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=1" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s2">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle d'algo · Séance 2 · mardi 10 novembre · 1 h 45</p>
+  <h1>Tableaux et chaînes de caractères</h1>
+  <ul class="objectifs"><li>Parcourir un tableau : somme, moyenne, minimum, maximum, compter.</li><li>Chercher une valeur (Tant que + drapeau), insérer et supprimer en décalant.</li><li>Parcourir une chaîne et en construire une nouvelle.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes » et l'exemple, puis fais les exercices sur une feuille. Bloqué ? Ouvre l'indice (rappel de cours) avant la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s2-b1">
+<h2>Rappel d'hier</h2>
+<p class="objectif-bloc">vérifier que lundi est encore là (5 minutes).</p>
+<div class="rappels">
+<div class="rappel-q" id="q-s2-q1" data-id="s2-q1" data-notion="a2-variables"><p class="q">Que valent <code>17 / 5</code> et <code>17 % 5</code> ?</p><div class="rep">17 = 5 × 3 + 2 : quotient 3, reste 2.</div></div>
+<div class="rappel-q" id="q-s2-q2" data-id="s2-q2" data-notion="a3-boucles"><p class="q">Quelle boucle pour redemander une saisie tant qu'elle est fausse ?</p><div class="rep"><code>Répéter … Tant que (saisie fausse)</code> : au moins un tour.</div></div>
+<div class="rappel-q" id="q-s2-q3" data-id="s2-q3" data-notion="a3-trace"><p class="q"><code>s ← 0</code> puis <code>Pour i ← 1 à 3 Faire s ← s + 2 * i Fin Pour</code>. s ?</p><div class="rep">2 + 4 + 6 = 12.</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b2">
+<h2>Tableaux</h2>
+<p class="objectif-bloc">parcourir un tableau, chercher, compter, insérer et supprimer.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Un <b>tableau</b> est une rangée de cases numérotées <b>de 1 à n</b> : <code>T[1]</code>, <code>T[2]</code>, …, <code>T[n]</code>. Déclaration : <code>T[100] : Tableau de entier</code>.</li><li>100 = <b>taille physique</b> (cases réservées). n = <b>taille logique</b> (cases vraiment remplies), avec 1 ≤ n ≤ 100. Un tableau donné à un algorithme vient toujours avec son n.</li><li>Pour visiter toutes les cases : <code>Pour i ← 1 à n Faire … T[i] … Fin Pour</code>. On ne peut pas traiter un tableau « d'un coup » : toujours une boucle.</li><li>Choisir la boucle : <b>tout visiter</b> (somme, minimum, compter) → Pour ; <b>s'arrêter dès qu'on a trouvé</b> (recherche) → Tant que + drapeau.</li><li>Insérer : décaler vers la <b>droite</b> en partant de la <b>fin</b>. Supprimer : décaler vers la <b>gauche</b> à partir de la case supprimée.</li></ul></div><div class="exemple"><h4>le minimum de T = {6, 2, 0, −1, 4}</h4><pre class="algo">min ← T[1]
+Pour i ← 2 à n Faire
+    Si (T[i] &lt; min) alors
+        min ← T[i]
+    Fin Si
+Fin Pour
+Ecrire(&quot;Le minimum est &quot;, min, &quot;\NL&quot;)</pre><p>min : 6 → 2 → 0 → −1 → −1. Affiche « Le minimum est −1 ».</p><p class="piege-court">initialiser min à 0 : avec {5, 8, 3}, on trouverait 0, qui n'est même pas dans le tableau. On part toujours de <code>T[1]</code>.</p></div><article class="exo-p" id="s2-e1" data-id="s2-e1" data-notion="a4-parcours" data-niv="1" data-methode="Répéter pour n, Pour pour remplir, Pour + somme.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD4 Ex. 6</span></div>
+  <h3>Saisir un tableau, somme et moyenne</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire un algorithme qui lit n (entre 1 et 100), puis n entiers rangés dans un tableau, et affiche leur somme et leur moyenne entière. Exemple : n = 4 et {4, 7, 1, 8} → somme 20, moyenne 5.</p></div>
+  <div class="indice"><ul><li>Déclaration : <code>T[100] : Tableau de entier</code>.</li><li>Saisie contrôlée de n avec <code>Répéter … Tant que (n &lt; 1 OU n &gt; 100)</code>.</li><li>Remplir : <code>Pour i ← 1 à n Faire Lire(T[i])</code>. Somme : <code>s ← 0</code> puis <code>s ← s + T[i]</code>.</li><li>Moyenne entière : <code>s / n</code>.</li></ul><p class="debut">Par où commencer : déclare le tableau et les variables n, i, s.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Lire n</b> avec une saisie contrôlée.</li><li><b>Remplir</b> le tableau avec une boucle Pour.</li><li><b>Additionner</b> les cases (schéma somme), puis afficher s et s / n.</li></ol><pre class="algo">Algorithme Moyenne
+Variables :
+    T[100] : Tableau de entier
+    n, i, s : entier
+Début
+    Répéter
+        Ecrire(&quot;Nombre de valeurs (1 à 100) : &quot;)
+        Lire(n)
+    Tant que (n &lt; 1 OU n &gt; 100)
+    Pour i ← 1 à n Faire
+        Lire(T[i])
+    Fin Pour
+    s ← 0
+    Pour i ← 1 à n Faire
+        s ← s + T[i]
+    Fin Pour
+    Ecrire(&quot;Somme : &quot;, s, &quot; ; moyenne : &quot;, s / n, &quot;\NL&quot;)
+Fin</pre><p class="res">Avec {4, 7, 1, 8} : s = 4 + 7 + 1 + 8 = 20 et 20 / 4 = 5.</p></div>
+</article>
+<article class="exo-p" id="s2-e2" data-id="s2-e2" data-notion="a4-parcours" data-niv="1" data-methode="max ← T[1], pos ← 1, puis Pour i de 2 à n avec &gt;.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD4 Ex. 7</span></div>
+  <h3>Le maximum et sa position</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>T contient n entiers. Écrire la partie d'algorithme qui trouve la plus grande valeur et sa position (la première si elle apparaît plusieurs fois). Tester avec T = {3, 9, 2, 9, 5}.</p></div>
+  <div class="indice"><ul><li>Comme le minimum, mais avec <code>&gt;</code>.</li><li>Deux variables : <code>max ← T[1]</code> et <code>pos ← 1</code> ; on met à jour les deux quand on trouve plus grand.</li><li>Avec <code>&gt;</code> (strict), on garde la <b>première</b> position ; avec <code>≥</code>, on garderait la dernière.</li></ul><p class="debut">Par où commencer : initialise max et pos avec la case 1.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">max ← T[1]
+pos ← 1
+Pour i ← 2 à n Faire
+    Si (T[i] &gt; max) alors
+        max ← T[i]
+        pos ← i
+    Fin Si
+Fin Pour
+Ecrire(&quot;Maximum &quot;, max, &quot; en position &quot;, pos, &quot;\NL&quot;)</pre><div class="tableau"><table class="centre trace"><tr><th>i</th><th>T[i]</th><th>T[i] &gt; max ?</th><th>max</th><th>pos</th></tr><tr><td>(départ)</td><td></td><td></td><td>3</td><td>1</td></tr><tr><td>2</td><td>9</td><td>oui</td><td>9</td><td>2</td></tr><tr><td>3</td><td>2</td><td>non</td><td>9</td><td>2</td></tr><tr><td>4</td><td>9</td><td>non (9 &gt; 9 faux)</td><td>9</td><td>2</td></tr><tr><td>5</td><td>5</td><td>non</td><td>9</td><td>2</td></tr></table></div><p class="res">Maximum 9 en position 2.</p></div>
+</article>
+<article class="exo-p" id="s2-e3" data-id="s2-e3" data-notion="a4-parcours" data-niv="2" data-methode="Tant que (i ≤ n ET NON trouve), drapeau trouve.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD4 Ex. 10</span></div>
+  <h3>Recherche : présent ou absent</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui dit si x est dans T (n cases) et, si oui, à quelle position. On doit s'arrêter dès qu'on l'a trouvé. Tester avec T = {5, 8, 3}, x = 8 puis x = 4.</p></div>
+  <div class="indice"><ul><li>S'arrêter dès qu'on a trouvé → <b>Tant que</b> + drapeau <code>trouve</code>.</li><li>Deux raisons de s'arrêter : on a dépassé la fin (<code>i &gt; n</code>) ou on a trouvé. Donc on continue <code>Tant que (i ≤ n ET NON trouve)</code>.</li><li>Initialiser : <code>i ← 1</code> et <code>trouve ← faux</code>.</li></ul><p class="debut">Par où commencer : écris la condition du Tant que.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">trouve ← faux
+i ← 1
+Tant que (i ≤ n ET NON trouve) Faire
+    Si (T[i] = x) alors
+        trouve ← vrai
+    Sinon
+        i ← i + 1
+    Fin Si
+Fin Tant que
+Si (trouve) alors
+    Ecrire(x, &quot; est présent en position &quot;, i, &quot;\NL&quot;)
+Sinon
+    Ecrire(x, &quot; est absent&quot;, &quot;\NL&quot;)
+Fin Si</pre><p>x = 8 : i = 1, T[1] = 5 ≠ 8 → i = 2 ; T[2] = 8 → trouve. Affiche « 8 est présent en position 2 ».</p><p>x = 4 : i = 1, 2, 3 sans le trouver, puis i = 4 &gt; 3 : sortie. Affiche « 4 est absent ».</p><p class="piege-court">on n'augmente i que si on n'a pas trouvé : ainsi i garde la bonne position.</p></div>
+</article>
+<article class="exo-p" id="s2-e4" data-id="s2-e4" data-notion="a4-parcours" data-niv="1" data-methode="Compteur : nb ← 0, Pour sur toutes les cases, +1 si T[i] = x.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD4 Ex. 11</span></div>
+  <h3>Compter les occurrences</h3></header>
+  <p class="consigne">≈ 5 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui compte combien de fois x apparaît dans T. Tester avec T = {2, 5, 2, 2, 7} et x = 2.</p></div>
+  <div class="indice"><ul><li>Il faut regarder <b>toutes</b> les cases → Pour.</li><li>Schéma compteur : <code>nb ← 0</code> avant, <code>nb ← nb + 1</code> quand <code>T[i] = x</code>.</li></ul><p class="debut">Par où commencer : nb ← 0, puis une boucle Pour sur toutes les cases.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">nb ← 0
+Pour i ← 1 à n Faire
+    Si (T[i] = x) alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour
+Ecrire(x, &quot; apparaît &quot;, nb, &quot; fois&quot;, &quot;\NL&quot;)</pre><p class="res">Cases 1, 3 et 4 : nb = 3.</p></div>
+</article>
+<article class="exo-p" id="s2-e5" data-id="s2-e5" data-notion="a4-decaler" data-niv="2" data-methode="Insérer : décaler à droite en partant de la fin, puis T[p] ← v, n ← n + 1.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD4 Ex. 1</span></div>
+  <h3>Insérer une valeur</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>T contient n valeurs. Écrire la partie d'algorithme qui insère v en position p (les valeurs suivantes se décalent). Tester avec T = {10, 20, 30, 40}, n = 4, v = 15, p = 2.</p></div>
+  <div class="indice"><ul><li>Il faut libérer la case p : chaque valeur de p à n avance d'une case vers la droite.</li><li>On décale <b>en partant de la fin</b> : <code>Pour i ← n à p [Pas -1] Faire T[i + 1] ← T[i]</code>.</li><li>Puis <code>T[p] ← v</code> et <code>n ← n + 1</code>.</li></ul><p class="debut">Par où commencer : quelle case faut-il déplacer en premier pour ne rien écraser ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Pour i ← n à p [Pas -1] Faire
+    T[i + 1] ← T[i]
+Fin Pour
+T[p] ← v
+n ← n + 1</pre><div class="tableau"><table class="centre trace"><tr><th>Étape</th><th>T</th></tr><tr><td>départ</td><td>{10, 20, 30, 40}</td></tr><tr><td>i = 4 : T[5] ← T[4]</td><td>{10, 20, 30, 40, 40}</td></tr><tr><td>i = 3 : T[4] ← T[3]</td><td>{10, 20, 30, 30, 40}</td></tr><tr><td>i = 2 : T[3] ← T[2]</td><td>{10, 20, 20, 30, 40}</td></tr><tr><td>T[2] ← 15</td><td>{10, 15, 20, 30, 40}</td></tr></table></div><p class="res">T = {10, 15, 20, 30, 40} et n = 5.</p><p class="piege-court">décaler de gauche à droite (i de p à n) : T[3] ← 20, puis T[4] ← 20… tout devient 20.</p></div>
+</article>
+<article class="exo-p" id="s2-e6" data-id="s2-e6" data-notion="a4-decaler" data-niv="2" data-methode="Supprimer : décaler à gauche à partir de p jusqu&#x27;à n − 1, puis n ← n − 1.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD4 Ex. 1</span></div>
+  <h3>Supprimer une case</h3></header>
+  <p class="consigne">≈ 6 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui supprime la case p de T (n valeurs). Tester avec T = {10, 15, 20, 30, 40}, n = 5, p = 2.</p></div>
+  <div class="indice"><ul><li>Les valeurs après p reculent d'une case vers la gauche : <code>T[i] ← T[i + 1]</code>.</li><li>On part de p et on va jusqu'à n − 1 (pour que i + 1 ne dépasse pas n).</li><li>Puis <code>n ← n − 1</code>.</li></ul><p class="debut">Par où commencer : quelle valeur doit arriver dans la case p ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">Pour i ← p à n - 1 Faire
+    T[i] ← T[i + 1]
+Fin Pour
+n ← n - 1</pre><p>i = 2 : T[2] ← 20 ; i = 3 : T[3] ← 30 ; i = 4 : T[4] ← 40. Puis n = 4.</p><p class="res">T = {10, 20, 30, 40} et n = 4.</p><p class="piege-court">aller jusqu'à n : on lirait <code>T[n + 1]</code>, une case vide.</p></div>
+</article>
+<article class="exo-p" id="s2-e7" data-id="s2-e7" data-notion="a4-parcours" data-niv="3" data-methode="Comparer T[i] et T[i + 1] pour i de 1 à n − 1, drapeau.">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">D'après TD4 Ex. 9</span></div>
+  <h3>Le tableau est-il croissant ?</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui affiche « croissant » si chaque case est inférieure ou égale à la suivante, « non croissant » sinon. Tester avec {1, 3, 3, 8} et {1, 5, 2}.</p></div>
+  <div class="indice"><ul><li>On compare chaque case avec la <b>suivante</b> : <code>T[i] &gt; T[i + 1]</code> veut dire « pas croissant ».</li><li>i va de 1 à <b>n − 1</b> (sinon <code>T[i + 1]</code> sort du tableau).</li><li>Drapeau <code>ok ← vrai</code>, et on s'arrête dès qu'il devient faux.</li></ul><p class="debut">Par où commencer : écris la condition qui montre que le tableau n'est pas croissant.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">ok ← vrai
+i ← 1
+Tant que (i ≤ n - 1 ET ok) Faire
+    Si (T[i] &gt; T[i + 1]) alors
+        ok ← faux
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (ok) alors
+    Ecrire(&quot;croissant&quot;, &quot;\NL&quot;)
+Sinon
+    Ecrire(&quot;non croissant&quot;, &quot;\NL&quot;)
+Fin Si</pre><p>{1, 3, 3, 8} : 1 ≤ 3, 3 ≤ 3, 3 ≤ 8 → « croissant ». {1, 5, 2} : 5 &gt; 2 → ok devient faux → « non croissant ».</p></div>
+</article>
+
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b3">
+<h2>Chaînes de caractères</h2>
+<p class="objectif-bloc">parcourir une chaîne et en fabriquer une nouvelle.</p>
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4><ul><li>Une <b>chaîne</b> est comme un tableau de caractères : <code>s[1]</code>, …, <code>s[longueur(s)]</code>. On peut lire <code>s[i]</code>, mais <b>pas le modifier</b>.</li><li>Pour fabriquer une nouvelle chaîne : <code>res ← ""</code> (chaîne vide), puis <code>res ← res + caractère</code> dans une boucle. Le <code>+</code> colle les morceaux.</li><li><code>'c'</code> (apostrophes) est un caractère ; <code>"c"</code> (guillemets) est une chaîne.</li><li>Code ASCII : 'A' = 65 … 'Z' = 90, 'a' = 97 … 'z' = 122, écart 32. Minuscule → majuscule : <code>s[i] - 32</code>. « s[i] est une minuscule » : <code>(s[i] ≥ 'a' ET s[i] ≤ 'z')</code>.</li><li>Dans une chaîne de longueur L, le caractère <b>symétrique</b> de <code>s[i]</code> est <code>s[L - i + 1]</code> (le 1ᵉʳ avec le dernier, le 2ᵉ avec l'avant-dernier…).</li></ul></div><div class="exemple"><h4>inverser une chaîne</h4><pre class="algo">rev ← &quot;&quot;
+Pour i ← longueur(s) à 1 [Pas -1] Faire
+    rev ← rev + s[i]
+Fin Pour
+Ecrire(&quot;La chaîne renversée est &quot;, rev, &quot;\NL&quot;)</pre><p>s = "algo" : on prend s[4] = 'o', puis 'g', 'l', 'a' : rev = "ogla".</p></div><article class="exo-p" id="s2-e8" data-id="s2-e8" data-notion="a5-chaines" data-niv="1" data-methode="Compteur sur Pour i de 1 à longueur(s).">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">D'après TD5 Ex. 3</span></div>
+  <h3>Compter un caractère</h3></header>
+  <p class="consigne">≈ 5 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui compte combien de fois le caractère c apparaît dans la chaîne s. Tester avec s = "banane" et c = 'a'.</p></div>
+  <div class="indice"><ul><li>Comme compter dans un tableau : <code>Pour i ← 1 à longueur(s)</code>.</li><li>Compteur : <code>nb ← 0</code>, puis +1 si <code>s[i] = c</code>.</li></ul><p class="debut">Par où commencer : nb ← 0, puis une boucle sur toutes les positions de s.</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] = c) alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour
+Ecrire(c, &quot; apparaît &quot;, nb, &quot; fois&quot;, &quot;\NL&quot;)</pre><p class="res">"banane" : 'a' en positions 2 et 4 : nb = 2.</p></div>
+</article>
+<article class="exo-p" id="s2-e9" data-id="s2-e9" data-notion="a5-chaines" data-niv="2" data-methode="Comparer s[i] et s[L − i + 1] jusqu&#x27;au milieu, drapeau.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD5 Ex. 5</span></div>
+  <h3>Palindrome</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Un palindrome se lit pareil dans les deux sens (« radar »). Écrire la partie d'algorithme qui dit si s est un palindrome. Tester avec "radar" et "algo".</p></div>
+  <div class="indice"><ul><li>On compare <code>s[i]</code> avec son symétrique <code>s[L - i + 1]</code>, où L = longueur(s).</li><li>Il suffit d'aller jusqu'au milieu : i de 1 à L / 2.</li><li>Drapeau <code>pal ← vrai</code>, qui passe à faux à la première différence.</li></ul><p class="debut">Par où commencer : pour "radar" (L = 5), quel caractère compare-t-on à s[1] ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">L ← longueur(s)
+pal ← vrai
+i ← 1
+Tant que (i ≤ L / 2 ET pal) Faire
+    Si (s[i] ≠ s[L - i + 1]) alors
+        pal ← faux
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (pal) alors
+    Ecrire(s, &quot; est un palindrome&quot;, &quot;\NL&quot;)
+Sinon
+    Ecrire(s, &quot; n&#x27;est pas un palindrome&quot;, &quot;\NL&quot;)
+Fin Si</pre><p>"radar" (L = 5, L / 2 = 2) : s[1] = 'r' et s[5] = 'r' ; s[2] = 'a' et s[4] = 'a' → palindrome. "algo" : s[1] = 'a' ≠ s[4] = 'o' → pas un palindrome.</p></div>
+</article>
+<article class="exo-p" id="s2-e10" data-id="s2-e10" data-notion="a5-chaines" data-niv="2" data-methode="res ← &quot;&quot; puis res ← res + (s[i] − 32) pour les minuscules.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">D'après TD5 Ex. 2</span></div>
+  <h3>Tout en majuscules</h3></header>
+  <p class="consigne">≈ 7 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Écrire la partie d'algorithme qui fabrique la chaîne res : s avec toutes ses minuscules passées en majuscules (les autres caractères ne changent pas). Tester avec s = "Algo 2".</p></div>
+  <div class="indice"><ul><li>On ne peut pas modifier s : on construit <code>res ← ""</code>, puis <code>res ← res + …</code>.</li><li>Minuscule : <code>(s[i] ≥ 'a' ET s[i] ≤ 'z')</code> ; sa majuscule : <code>s[i] - 32</code>.</li><li>Sinon on recopie <code>s[i]</code> tel quel.</li></ul><p class="debut">Par où commencer : écris le test « s[i] est une minuscule ».</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">res ← &quot;&quot;
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≥ &#x27;a&#x27; ET s[i] ≤ &#x27;z&#x27;) alors
+        res ← res + (s[i] - 32)
+    Sinon
+        res ← res + s[i]
+    Fin Si
+Fin Pour
+Ecrire(res, &quot;\NL&quot;)</pre><p>"Algo 2" : 'A' recopié, 'l' → 'L', 'g' → 'G', 'o' → 'O', ' ' et '2' recopiés.</p><p class="res">res = "ALGO 2".</p><p class="piege-court">écrire <code>s[i] ← s[i] - 32</code> : interdit, une chaîne ne se modifie pas.</p></div>
+</article>
+<article class="exo-p" id="s2-e11" data-id="s2-e11" data-notion="a5-chaines" data-niv="3" data-methode="Compter les débuts de mots : s[i] ≠ espace et (i = 1 ou s[i − 1] = espace).">
+  <header><div class="etiquettes"><span class="niv niv-3">Bonus : plus difficile</span><span class="src">D'après TD5 Ex. 11</span></div>
+  <h3>Compter les mots</h3></header>
+  <p class="consigne">≈ 8 min. Sur une feuille, avant de regarder la correction.</p>
+  <div class="enonce"><p>Les mots de s sont séparés par un ou plusieurs espaces. Écrire la partie d'algorithme qui compte les mots. Tester avec s = "le  chat dort" (deux espaces après « le »).</p></div>
+  <div class="indice"><ul><li>Un mot <b>commence</b> en position i si <code>s[i]</code> n'est pas un espace et que c'est la première position, ou que le caractère d'avant est un espace.</li><li>On compte les débuts de mots : chaque mot est compté une fois, même avec plusieurs espaces.</li></ul><p class="debut">Par où commencer : en position 1, quand un mot commence-t-il ?</p></div><!--/indice-->
+  <div class="correction"><pre class="algo">nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≠ &#x27; &#x27;) alors
+        Si (i = 1) alors
+            nb ← nb + 1
+        Sinon
+            Si (s[i - 1] = &#x27; &#x27;) alors
+                nb ← nb + 1
+            Fin Si
+        Fin Si
+    Fin Si
+Fin Pour
+Ecrire(nb, &quot; mots&quot;, &quot;\NL&quot;)</pre><p>Débuts de mots : 'l' (i = 1), 'c' (après un espace), 'd' (après un espace).</p><p class="res">3 mots.</p><p class="piege-court">compter les espaces + 1 : avec deux espaces de suite, on trouverait 4.</p></div>
+</article>
+
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚙ À retenir</h3><ul><li>Tableau : cases de 1 à n ; toujours une boucle ; un tableau en entrée vient avec son n.</li><li>Tout visiter → Pour ; s'arrêter dès qu'on a trouvé → Tant que (i ≤ n ET NON trouve).</li><li>Min / max : partir de <code>T[1]</code>, boucle de 2 à n.</li><li>Insérer : décaler à droite depuis la fin, puis <code>T[p] ← v</code>, n + 1. Supprimer : décaler à gauche depuis p, n − 1.</li><li>Chaîne : <code>s[1]</code> à <code>s[longueur(s)]</code>, lecture seule ; construire avec <code>res ← ""</code> puis <code>res ← res + …</code>.</li><li>Majuscule : <code>s[i] - 32</code> ; symétrique : <code>s[L - i + 1]</code>.</li></ul></div><div class="resume-col"><h3>⚠ Pièges à éviter</h3><ul><li>Indice 0 ou plus grand que n.</li><li>Minimum initialisé à 0.</li><li><code>T[i + 1]</code> avec i = n : la boucle doit s'arrêter à n − 1.</li><li>Décaler dans le mauvais sens (tout devient la même valeur).</li><li>Modifier <code>s[i]</code> ; confondre 'c' et "c".</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> un tableau ou une chaîne se traite toujours case par case, avec une boucle de 1 à n.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Fiche méthodes complète</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s2-b4">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir demain.</p>
+<p>Relis les corrections des exercices ratés. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s2">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s2" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

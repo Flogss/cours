@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 1 — Circuits électriques + complexes (1)</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s1">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · Séance 1 · mardi 3 novembre · 1 h 35</p>
+  <h1>Circuits électriques + complexes (1)</h1>
+  <ul class="objectifs">
+    <li>Trouver le courant dans un circuit de résistances.</li>
+    <li>Calculer avec le nombre i (somme, produit, division, module).</li>
+  </ul>
+  <p class="doux petit-texte">Comment faire : lis chaque règle et son petit exemple, puis fais les exercices sur une feuille <b>avant</b> d'ouvrir la correction. Pas besoin de tout comprendre du premier coup : la méthode revient dans les exercices.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s1-b1">
+<h2>Circuits : courant, tension, résistances</h2>
+<p class="objectif-bloc">savoir lire un circuit simple et trouver le courant.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<p>Pense à de l'eau dans des tuyaux :</p>
+<ul>
+  <li><b>Courant I</b> = le <b>débit</b> d'eau. Unité : ampère (A).</li>
+  <li><b>Tension U</b> = la <b>pente</b> qui fait couler l'eau, mesurée entre deux points. Unité : volt (V).</li>
+  <li><b>Résistance R</b> = un <b>tuyau étroit</b> qui freine. Unité : ohm (Ω).</li>
+</ul>
+</div>
+
+<div class="schemas-cote">
+  <figure class="schema"><!--schema circuit_base--><svg class="schema-svg" viewBox="0 0 285.2 230" width="285.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Un générateur alimente une résistance</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><polyline class="fil" points="27.6,27.6 211.6,27.6"/><line class="fil" x1="211.6" y1="27.6" x2="211.6" y2="73.6"/><line class="fil" x1="211.6" y1="119.6" x2="211.6" y2="165.6"/><rect class="comp fond" x="203.3" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="186.3" y="96.6" text-anchor="end" dominant-baseline="middle">R</text><polyline class="fil" points="211.6,165.6 27.6,165.6"/><polygon class="courant" points="125.1,27.6 114.1,33.1 114.1,22.1"/><text class="lbl-courant" x="119.6" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text><line class="tension" x1="2.3" y1="138" x2="2.3" y2="55.2"/><polygon class="tension-plein" points="2.3,55.2 7.8,66.2 -3.2,66.2"/><text class="lbl-tension" x="-6" y="96.6" text-anchor="end" dominant-baseline="middle">E</text><line class="tension" x1="239.2" y1="142.6" x2="239.2" y2="50.6"/><polygon class="tension-plein" points="239.2,50.6 244.7,61.6 233.7,61.6"/><text class="lbl-tension" x="247.5" y="96.6" text-anchor="start" dominant-baseline="middle">U</text><polygon class="courant" points="211.6,79.1 206.1,68.1 217.1,68.1"/><text class="lbl-doux" x="119.6" y="195.5" text-anchor="middle" dominant-baseline="middle">générateur (à gauche) → récepteur R (à droite)</text></svg><!--/schema--><figcaption>Courant en rouge, tension en bleu.</figcaption></figure>
+  <figure class="schema"><!--schema conventions--><svg class="schema-svg" viewBox="0 0 423.2 184" width="423.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Conventions générateur et récepteur</title><polyline class="fil" points="27.6,73.6 50.6,73.6"/><line class="fil" x1="50.6" y1="73.6" x2="73.6" y2="73.6"/><line class="fil" x1="119.6" y1="73.6" x2="142.6" y2="73.6"/><rect class="comp fond" x="73.6" y="65.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="98.9" text-anchor="middle" dominant-baseline="middle">dipôle</text><polyline class="fil" points="142.6,73.6 165.6,73.6"/><polygon class="courant" points="46.9,73.6 35.9,79.1 35.9,68.1"/><text class="lbl-courant" x="41.4" y="56.1" text-anchor="middle" dominant-baseline="middle">I</text><line class="tension" x1="69" y1="43.7" x2="124.2" y2="43.7"/><polygon class="tension-plein" points="124.2,43.7 113.2,49.2 113.2,38.2"/><text class="lbl-tension" x="96.6" y="29.9" text-anchor="middle" dominant-baseline="middle">U</text><text class="lbl" x="96.6" y="126.5" text-anchor="middle" dominant-baseline="middle">Convention générateur</text><text class="lbl-doux" x="96.6" y="147.2" text-anchor="middle" dominant-baseline="middle">flèches dans le même sens</text><polyline class="fil" points="257.6,73.6 280.6,73.6"/><line class="fil" x1="280.6" y1="73.6" x2="303.6" y2="73.6"/><line class="fil" x1="349.6" y1="73.6" x2="372.6" y2="73.6"/><rect class="comp fond" x="303.6" y="65.3" width="46" height="16.6" rx="2"/><text class="lbl" x="326.6" y="98.9" text-anchor="middle" dominant-baseline="middle">dipôle</text><polyline class="fil" points="372.6,73.6 395.6,73.6"/><polygon class="courant" points="276.9,73.6 265.9,79.1 265.9,68.1"/><text class="lbl-courant" x="271.4" y="56.1" text-anchor="middle" dominant-baseline="middle">I</text><line class="tension" x1="354.2" y1="43.7" x2="299" y2="43.7"/><polygon class="tension-plein" points="299,43.7 310,38.2 310,49.2"/><text class="lbl-tension" x="326.6" y="29.9" text-anchor="middle" dominant-baseline="middle">U</text><text class="lbl" x="326.6" y="126.5" text-anchor="middle" dominant-baseline="middle">Convention récepteur</text><text class="lbl-doux" x="326.6" y="147.2" text-anchor="middle" dominant-baseline="middle">flèches en sens contraires</text></svg><!--/schema--><figcaption>Résistance : flèches U et I opposées. Générateur : même sens.</figcaption></figure>
+</div>
+
+<h3>Les 6 règles, avec un mini-exemple chacune</h3>
+
+<div class="bloc methode"><h4>1. Loi d'Ohm : U = R × I</h4>
+<p>R = 10 Ω traversée par I = 2 A : \(U = 10 \times 2 = 20\) V. Et dans l'autre sens : \(I = \frac UR\).</p>
+</div>
+
+<div class="schemas-cote">
+  <figure class="schema"><!--schema serie--><svg class="schema-svg" viewBox="0 0 331.2 138" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Deux résistances en série</title><circle class="borne" cx="27.6" cy="73.6" r="5"/><text class="lbl" x="13.8" y="73.6" text-anchor="middle" dominant-baseline="middle">A</text><line class="fil" x1="27.6" y1="73.6" x2="62.1" y2="73.6"/><line class="fil" x1="108.1" y1="73.6" x2="142.6" y2="73.6"/><rect class="comp fond" x="62.1" y="65.3" width="46" height="16.6" rx="2"/><text class="lbl" x="85.1" y="48.3" text-anchor="middle" dominant-baseline="middle">R₁</text><circle class="noeud" cx="142.6" cy="73.6" r="4"/><line class="fil" x1="142.6" y1="73.6" x2="177.1" y2="73.6"/><line class="fil" x1="223.1" y1="73.6" x2="257.6" y2="73.6"/><rect class="comp fond" x="177.1" y="65.3" width="46" height="16.6" rx="2"/><text class="lbl" x="200.1" y="48.3" text-anchor="middle" dominant-baseline="middle">R₂</text><circle class="borne" cx="257.6" cy="73.6" r="5"/><text class="lbl" x="271.4" y="73.6" text-anchor="middle" dominant-baseline="middle">B</text><polygon class="courant" points="49.2,73.6 38.2,79.1 38.2,68.1"/><text class="lbl-courant" x="43.7" y="91.1" text-anchor="middle" dominant-baseline="middle">I</text><polygon class="courant" points="164.2,73.6 153.2,79.1 153.2,68.1"/><text class="lbl-courant" x="158.7" y="91.1" text-anchor="middle" dominant-baseline="middle">I</text><text class="lbl-cle" x="142.6" y="117.3" text-anchor="middle" dominant-baseline="middle">même courant I · Réq = R₁ + R₂</text></svg><!--/schema--></figure>
+  <figure class="schema"><!--schema parallele--><svg class="schema-svg" viewBox="0 0 331.2 216.2" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Deux résistances en parallèle</title><circle class="borne" cx="27.6" cy="96.6" r="5"/><text class="lbl" x="13.8" y="96.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="27.6,96.6 73.6,96.6"/><circle class="noeud" cx="73.6" cy="96.6" r="4"/><polyline class="fil" points="73.6,50.6 73.6,142.6"/><polyline class="fil" points="211.6,50.6 211.6,142.6"/><line class="fil" x1="73.6" y1="50.6" x2="119.6" y2="50.6"/><line class="fil" x1="165.6" y1="50.6" x2="211.6" y2="50.6"/><rect class="comp fond" x="119.6" y="42.3" width="46" height="16.6" rx="2"/><text class="lbl" x="142.6" y="25.3" text-anchor="middle" dominant-baseline="middle">R₁</text><line class="fil" x1="73.6" y1="142.6" x2="119.6" y2="142.6"/><line class="fil" x1="165.6" y1="142.6" x2="211.6" y2="142.6"/><rect class="comp fond" x="119.6" y="134.3" width="46" height="16.6" rx="2"/><text class="lbl" x="142.6" y="167.9" text-anchor="middle" dominant-baseline="middle">R₂</text><circle class="noeud" cx="211.6" cy="96.6" r="4"/><polyline class="fil" points="211.6,96.6 257.6,96.6"/><circle class="borne" cx="257.6" cy="96.6" r="5"/><text class="lbl" x="271.4" y="96.6" text-anchor="middle" dominant-baseline="middle">B</text><polygon class="courant" points="56.1,96.6 45.1,102.1 45.1,91.1"/><text class="lbl-courant" x="50.6" y="114.1" text-anchor="middle" dominant-baseline="middle">I</text><text class="lbl-cle" x="142.6" y="96.6" text-anchor="middle" dominant-baseline="middle">même tension U</text><text class="lbl-cle" x="142.6" y="193.2" text-anchor="middle" dominant-baseline="middle">1/Réq = 1/R₁ + 1/R₂</text></svg><!--/schema--></figure>
+</div>
+<div class="bloc methode"><h4>2. En série (l'une après l'autre) : on additionne</h4>
+<p>10 Ω puis 20 Ω sur le même fil : \(10 + 20 = 30\ \Omega\).</p>
+</div>
+<div class="bloc methode"><h4>3. En parallèle (côte à côte) : produit ÷ somme</h4>
+<p>6 Ω et 3 Ω côte à côte : \(\frac{6 \times 3}{6 + 3} = \frac{18}{9} = 2\ \Omega\). Le résultat est toujours <b>plus petit</b> que la plus petite. Astuce : deux résistances <b>égales</b> en parallèle donnent <b>la moitié</b> (10 Ω ∥ 10 Ω = 5 Ω).</p>
+</div>
+
+<div class="schemas-cote">
+  <figure class="schema"><!--schema noeud--><svg class="schema-svg" viewBox="0 0 239.2 193.2" width="239.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Loi des nœuds</title><circle class="noeud" cx="119.6" cy="96.6" r="4"/><text class="lbl" x="131.1" y="82.8" text-anchor="middle" dominant-baseline="middle">N</text><polyline class="fil" points="27.6,41.4 119.6,96.6"/><polyline class="fil" points="27.6,151.8 119.6,96.6"/><polyline class="fil" points="119.6,96.6 211.6,96.6"/><polygon class="courant" points="79.1,72.3 66.9,71.4 72.5,61.9"/><text class="lbl-courant" x="73.6" y="51.5" text-anchor="middle" dominant-baseline="middle">I₁ = 3 A</text><polygon class="courant" points="79.1,120.9 72.5,131.3 66.9,121.8"/><text class="lbl-courant" x="73.6" y="141.7" text-anchor="middle" dominant-baseline="middle">I₂ = 2 A</text><polygon class="courant" points="171.1,96.6 160.1,102.1 160.1,91.1"/><text class="lbl-courant" x="165.6" y="79.1" text-anchor="middle" dominant-baseline="middle">I₃ = ?</text><text class="lbl-cle" x="119.6" y="177.1" text-anchor="middle" dominant-baseline="middle">ce qui entre = ce qui sort : I₃ = I₁ + I₂ = 5 A</text></svg><!--/schema--></figure>
+  <figure class="schema"><!--schema maille--><svg class="schema-svg" viewBox="0 0 312.8 239.2" width="312.8" role="img" xmlns="http://www.w3.org/2000/svg"><title>Loi des mailles</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 12 V</text><polyline class="fil" points="27.6,27.6 55.2,27.6"/><line class="fil" x1="55.2" y1="27.6" x2="96.6" y2="27.6"/><line class="fil" x1="142.6" y1="27.6" x2="184" y2="27.6"/><rect class="comp fond" x="96.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="119.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁</text><polyline class="fil" points="184,27.6 211.6,27.6"/><line class="fil" x1="211.6" y1="27.6" x2="211.6" y2="73.6"/><line class="fil" x1="211.6" y1="119.6" x2="211.6" y2="165.6"/><rect class="comp fond" x="203.3" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="186.3" y="96.6" text-anchor="end" dominant-baseline="middle">R₂</text><polyline class="fil" points="211.6,165.6 27.6,165.6"/><line class="tension" x1="165.6" y1="55.2" x2="73.6" y2="55.2"/><polygon class="tension-plein" points="73.6,55.2 84.6,49.7 84.6,60.7"/><text class="lbl-tension" x="119.6" y="71.3" text-anchor="middle" dominant-baseline="middle">U₁ = 4 V</text><line class="tension" x1="239.2" y1="142.6" x2="239.2" y2="50.6"/><polygon class="tension-plein" points="239.2,50.6 244.7,61.6 233.7,61.6"/><text class="lbl-tension" x="247.5" y="96.6" text-anchor="start" dominant-baseline="middle">U₂ = ?</text><path class="parcours" d="M129.3,102.9 A19.3,19.3 0 1 1 104.8,107.2"/><polygon class="parcours-plein" points="106.1,105.6 104.1,115.8 96.5,109.3"/><text class="lbl-doux" x="119.6" y="119.6" text-anchor="middle" dominant-baseline="middle">sens</text><text class="lbl-cle" x="128.8" y="204.7" text-anchor="middle" dominant-baseline="middle">tour de la boucle : E − U₁ − U₂ = 0 → U₂ = 8 V</text></svg><!--/schema--></figure>
+</div>
+<div class="bloc methode"><h4>4. Nœud (carrefour) : ce qui entre = ce qui sort</h4>
+<p>3 A arrivent, 1 A part d'un côté : il part \(3 - 1 = 2\) A de l'autre côté.</p>
+</div>
+<div class="bloc methode"><h4>5. Maille (boucle) : le générateur = la somme des tensions</h4>
+<p>E = 12 V et deux résistances. L'une a 5 V : l'autre a \(12 - 5 = 7\) V.</p>
+</div>
+
+<figure class="schema"><!--schema diviseur_tension--><svg class="schema-svg" viewBox="0 0 285.2 248.4" width="285.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Pont diviseur de tension</title><line class="fil" x1="27.6" y1="211.6" x2="27.6" y2="138.9"/><line class="fil" x1="27.6" y1="100.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="119.6" r="19.3"/><line class="comp" x1="27.6" y1="138.9" x2="27.6" y2="100.3"/><text class="lbl" x="59.8" y="119.6" text-anchor="start" dominant-baseline="middle">E</text><polyline class="fil" points="27.6,27.6 165.6,27.6"/><line class="fil" x1="165.6" y1="27.6" x2="165.6" y2="50.6"/><line class="fil" x1="165.6" y1="96.6" x2="165.6" y2="119.6"/><rect class="comp fond" x="157.3" y="50.6" width="16.6" height="46" rx="2"/><text class="lbl" x="140.3" y="73.6" text-anchor="end" dominant-baseline="middle">R₁</text><circle class="noeud" cx="165.6" cy="119.6" r="4"/><line class="fil" x1="165.6" y1="119.6" x2="165.6" y2="142.6"/><line class="fil" x1="165.6" y1="188.6" x2="165.6" y2="211.6"/><rect class="comp fond" x="157.3" y="142.6" width="16.6" height="46" rx="2"/><text class="lbl" x="140.3" y="165.6" text-anchor="end" dominant-baseline="middle">R₂</text><polyline class="fil" points="165.6,211.6 27.6,211.6"/><line class="tension" x1="195.5" y1="193.2" x2="195.5" y2="138"/><polygon class="tension-plein" points="195.5,138 201,149 190,149"/><text class="lbl-tension" x="203.8" y="165.6" text-anchor="start" dominant-baseline="middle">U₂</text><polygon class="courant" points="102.1,27.6 91.1,33.1 91.1,22.1"/><text class="lbl-courant" x="96.6" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text><text class="lbl-cle" x="147.2" y="246.1" text-anchor="middle" dominant-baseline="middle">U₂ = R₂ / (R₁ + R₂) × E</text></svg><!--/schema--></figure>
+<div class="bloc methode"><h4>6. Deux résistances en série se partagent la tension</h4>
+<p>\(U_2 = E \times \dfrac{R_2}{R_1 + R_2}\) : la grosse résistance prend la grosse part.</p>
+<p>E = 12 V, \(R_1 = 2\) kΩ, \(R_2 = 4\) kΩ : \(U_2 = 12 \times \frac46 = 8\) V (et \(R_1\) prend les 4 V qui restent).</p>
+</div>
+
+<div class="bloc astuce"><h4>Bonus : une vraie pile</h4>
+<p>Une pile a une petite résistance cachée r. Elle perd \(r \times I\) volts : \(U = E - rI\). Pile de 9 V, r = 1 Ω, I = 1 A : \(U = 9 - 1 = 8\) V.</p>
+<figure class="schema"><!--schema generateur_reel--><svg class="schema-svg" viewBox="0 0 377.2 239.2" width="377.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Générateur réel = E en série avec r</title><rect class="boite" x="4.6" y="9.2" width="142.6" height="193.2" rx="8"/><text class="lbl-doux" x="75.9" y="190.9" text-anchor="middle" dominant-baseline="middle">générateur réel</text><line class="fil" x1="46" y1="165.6" x2="46" y2="115.9"/><line class="fil" x1="46" y1="77.3" x2="46" y2="27.6"/><circle class="comp fond" cx="46" cy="96.6" r="19.3"/><line class="comp" x1="46" y1="115.9" x2="46" y2="77.3"/><text class="lbl" x="78.2" y="96.6" text-anchor="start" dominant-baseline="middle">E</text><polyline class="fil" points="46,27.6 69,27.6"/><line class="fil" x1="69" y1="27.6" x2="80.5" y2="27.6"/><line class="fil" x1="126.5" y1="27.6" x2="138" y2="27.6"/><rect class="comp fond" x="80.5" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="103.5" y="2.3" text-anchor="middle" dominant-baseline="middle">r</text><polyline class="fil" points="138,27.6 193.2,27.6"/><circle class="borne" cx="193.2" cy="27.6" r="5"/><text class="lbl" x="209.3" y="27.6" text-anchor="middle" dominant-baseline="middle">A</text><polyline class="fil" points="46,165.6 193.2,165.6"/><circle class="borne" cx="193.2" cy="165.6" r="5"/><text class="lbl" x="209.3" y="165.6" text-anchor="middle" dominant-baseline="middle">B</text><polygon class="courant" points="171.1,27.6 160.1,33.1 160.1,22.1"/><text class="lbl-courant" x="165.6" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text><line class="tension" x1="227.7" y1="142.6" x2="227.7" y2="50.6"/><polygon class="tension-plein" points="227.7,50.6 233.2,61.6 222.2,61.6"/><text class="lbl-tension" x="236" y="96.6" text-anchor="start" dominant-baseline="middle">U</text><text class="lbl-cle" x="257.6" y="96.6" text-anchor="start" dominant-baseline="middle">U = E − r·I</text></svg><!--/schema--></figure>
+</div>
+
+<div class="exemple"><h4>trouver le courant I (la méthode complète)</h4>
+<figure class="schema"><!--schema exemple_req--><svg class="schema-svg" viewBox="0 0 391 234.6" width="391" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exemple : R₁ puis R₂ ∥ R₃</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 11 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₁ = 10 Ω</text><polyline class="fil" points="142.6,27.6 276,27.6"/><circle class="noeud" cx="170.2" cy="27.6" r="4"/><circle class="noeud" cx="170.2" cy="165.6" r="4"/><line class="fil" x1="170.2" y1="27.6" x2="170.2" y2="73.6"/><line class="fil" x1="170.2" y1="119.6" x2="170.2" y2="165.6"/><rect class="comp fond" x="161.9" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="195.5" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 20 Ω</text><line class="fil" x1="276" y1="27.6" x2="276" y2="73.6"/><line class="fil" x1="276" y1="119.6" x2="276" y2="165.6"/><rect class="comp fond" x="267.7" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="301.3" y="96.6" text-anchor="start" dominant-baseline="middle">R₃ = 30 Ω</text><polyline class="fil" points="276,165.6 27.6,165.6"/><polygon class="courant" points="44.6,27.6 33.6,33.1 33.6,22.1"/><text class="lbl-courant" x="39.1" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text></svg><!--/schema--></figure>
+<ol class="etapes">
+  <li><b>Le groupe côte à côte :</b> \(R_2\) et \(R_3\) sont en parallèle : \(\frac{20 \times 30}{20 + 30} = \frac{600}{50} = 12\ \Omega\).</li>
+  <li><b>On ajoute celle du haut :</b> \(R_1\) est en série : \(10 + 12 = 22\ \Omega\).</li>
+  <li><b>Loi d'Ohm :</b> \(I = \frac{11}{22} = 0{,}5\) A.</li>
+  <li><b>Tension sur le groupe :</b> \(12 \times 0{,}5 = 6\) V. Donc dans \(R_2\) : \(\frac{6}{20} = 0{,}3\) A, et dans \(R_3\) : \(\frac{6}{30} = 0{,}2\) A. Vérif nœud : \(0{,}3 + 0{,}2 = 0{,}5\) ✔.</li>
+</ol>
+</div>
+
+<h3>Teste-toi (sans regarder au-dessus)</h3>
+<div class="rappels">
+  <div class="rappel-q" id="q-s1-q1" data-id="s1-q1" data-notion="e1-grandeurs"><p class="q">Unité du courant ? de la tension ? Formule de la loi d'Ohm ?</p><div class="rep">Ampère (A), volt (V), \(U = RI\).</div></div>
+  <div class="rappel-q" id="q-s1-q2" data-id="s1-q2" data-notion="e1-associations"><p class="q">4 Ω et 4 Ω : en série ? en parallèle ?</p><div class="rep">Série : 8 Ω. Parallèle : la moitié, 2 Ω.</div></div>
+  <div class="rappel-q" id="q-s1-q3" data-id="s1-q3" data-notion="e2-kirchhoff"><p class="q">5 A arrivent à un nœud, 2 A partent d'un côté. Et de l'autre ?</p><div class="rep">\(5 - 2 = 3\) A.</div></div>
+</div>
+
+<article class="exo-p" id="s1-e1" data-id="s1-e1" data-notion="e1-associations" data-niv="1" data-methode="Série : on additionne. Parallèle : produit ÷ somme (deux égales : la moitié).">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Série ou parallèle ?</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>a) 30 Ω et 60 Ω en série. b) 30 Ω et 60 Ω en parallèle. c) 10 Ω et 10 Ω en parallèle.</p></div>
+  <div class="indice"><ul><li><b>Série</b> (l'une après l'autre, sur le même fil) : on additionne, \(R_{eq} = R_1 + R_2\).</li><li><b>Parallèle</b> (côte à côte, entre les deux mêmes points) : produit ÷ somme, \(R_{eq} = \dfrac{R_1 \times R_2}{R_1 + R_2}\).</li><li>Deux résistances <b>égales</b> en parallèle : la moitié.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>a) Série, on additionne :</b> \(30 + 60 = 90\ \Omega\).</li><li><b>b) Parallèle, produit ÷ somme :</b> produit \(30 \times 60 = 1800\) ; somme \(30 + 60 = 90\) ; \(\frac{1800}{90} = 20\ \Omega\).</li><li><b>c) Deux égales en parallèle, la moitié :</b> \(\frac{10}{2} = 5\ \Omega\). Avec la formule : \(\frac{10 \times 10}{10 + 10} = \frac{100}{20} = 5\) ✔.</li></ol><p class="res">a) 90 Ω ; b) 20 Ω ; c) 5 Ω.</p><p class="verif">Vérification : en parallèle, le résultat est toujours plus petit que la plus petite résistance (20 &lt; 30 et 5 &lt; 10) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s1-e2" data-id="s1-e2" data-notion="e2-kirchhoff" data-niv="1" data-methode="Nœud : entrées = sorties. Maille : E = somme des tensions.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Un nœud et une maille</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>a) À un nœud, 2 A et 5 A arrivent ; 4 A et I repartent. I ? b) E = 15 V alimente trois résistances en série ; deux d'entre elles ont 4 V et 6 V. Tension de la troisième ?</p></div>
+  <div class="indice"><ul><li><b>Loi des nœuds</b> : la somme des courants qui <b>arrivent</b> = la somme des courants qui <b>repartent</b>.</li><li><b>Loi des mailles</b> (un seul générateur) : la tension du générateur = la somme des tensions des résistances, \(E = U_1 + U_2 + \dots\)</li></ul><p class="debut">Par où commencer : écris l'égalité avec l'inconnue, puis isole-la.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>a) On trie :</b> arrivent 2 A et 5 A ; repartent 4 A et I.</li><li><b>Loi des nœuds :</b> \(2 + 5 = 4 + I\), soit \(7 = 4 + I\).</li><li><b>On isole I :</b> \(I = 7 - 4 = 3\) A.</li><li><b>b) Loi des mailles :</b> \(E = U_1 + U_2 + U_3\), donc \(15 = 4 + 6 + U_3 = 10 + U_3\).</li><li><b>On isole :</b> \(U_3 = 15 - 10 = 5\) V.</li></ol><p class="res">a) I = 3 A ; b) U₃ = 5 V.</p><p class="piege-court">mélanger arrivées et départs. Écris toujours « ce qui arrive » d'un côté du signe =, « ce qui repart » de l'autre.</p></div>
+</article>
+
+<article class="exo-p" id="s1-e3" data-id="s1-e3" data-notion="e2-diviseurs" data-niv="1" data-methode="U₂ = E × R₂ / (R₁ + R₂).">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Partage de tension</h3></header>
+  <p class="consigne">≈ 2 min.</p>
+  <div class="enonce"><p>E = 20 V, \(R_1 = 10\ \Omega\) et \(R_2 = 30\ \Omega\) en série. Tension sur \(R_2\) ?</p></div>
+  <div class="indice"><p>Deux résistances <b>en série</b> se partagent la tension E selon leur taille :</p><p>\(U_2 = E \times \dfrac{R_2}{R_1 + R_2}\)</p><p class="debut">La résistance dont tu veux la tension va <b>en haut</b> de la fraction.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>C'est bien un partage :</b> \(R_1\) et \(R_2\) sont en série et rien ne part du point du milieu ✔.</li><li><b>Formule :</b> \(U_2 = E \times \frac{R_2}{R_1 + R_2}\).</li><li><b>On remplace :</b> \(U_2 = 20 \times \frac{30}{10 + 30} = 20 \times \frac{30}{40} = 20 \times 0{,}75 = 15\) V.</li></ol><p class="res">\(U_2 = 15\) V.</p><p class="verif">Vérification : \(R_1\) prend \(20 \times \frac{10}{40} = 5\) V, et \(5 + 15 = 20\) V = E ✔ (loi des mailles).</p></div>
+</article>
+
+<article class="exo-p" id="s1-e4" data-id="s1-e4" data-notion="e1-associations" data-niv="2" data-methode="Le groupe parallèle d'abord, puis on ajoute la série, puis I = E / Réq.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Comme l'exemple</h3></header>
+  <p class="consigne">≈ 5 min.</p>
+  <div class="enonce"><figure class="schema"><!--schema ex_trois--><svg class="schema-svg" viewBox="0 0 391 234.6" width="391" role="img" xmlns="http://www.w3.org/2000/svg"><title>Exercice : trois résistances</title><line class="fil" x1="27.6" y1="165.6" x2="27.6" y2="115.9"/><line class="fil" x1="27.6" y1="77.3" x2="27.6" y2="27.6"/><circle class="comp fond" cx="27.6" cy="96.6" r="19.3"/><line class="comp" x1="27.6" y1="115.9" x2="27.6" y2="77.3"/><text class="lbl" x="-4.6" y="96.6" text-anchor="end" dominant-baseline="middle">E = 10 V</text><polyline class="fil" points="27.6,27.6 50.6,27.6"/><line class="fil" x1="50.6" y1="27.6" x2="73.6" y2="27.6"/><line class="fil" x1="119.6" y1="27.6" x2="142.6" y2="27.6"/><rect class="comp fond" x="73.6" y="19.3" width="46" height="16.6" rx="2"/><text class="lbl" x="96.6" y="2.3" text-anchor="middle" dominant-baseline="middle">R₃ = 5 Ω</text><polyline class="fil" points="142.6,27.6 276,27.6"/><circle class="noeud" cx="170.2" cy="27.6" r="4"/><circle class="noeud" cx="170.2" cy="165.6" r="4"/><line class="fil" x1="170.2" y1="27.6" x2="170.2" y2="73.6"/><line class="fil" x1="170.2" y1="119.6" x2="170.2" y2="165.6"/><rect class="comp fond" x="161.9" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="195.5" y="96.6" text-anchor="start" dominant-baseline="middle">R₁ = 30 Ω</text><line class="fil" x1="276" y1="27.6" x2="276" y2="73.6"/><line class="fil" x1="276" y1="119.6" x2="276" y2="165.6"/><rect class="comp fond" x="267.7" y="73.6" width="16.6" height="46" rx="2"/><text class="lbl" x="301.3" y="96.6" text-anchor="start" dominant-baseline="middle">R₂ = 60 Ω</text><polyline class="fil" points="276,165.6 27.6,165.6"/><polygon class="courant" points="44.6,27.6 33.6,33.1 33.6,22.1"/><text class="lbl-courant" x="39.1" y="10.1" text-anchor="middle" dominant-baseline="middle">I</text></svg><!--/schema--></figure>
+  <p>1) Résistance totale. 2) Courant I. 3) Tension sur le groupe \(R_1 \parallel R_2\).</p></div>
+  <div class="indice"><ul><li>Parallèle : \(\dfrac{R_1R_2}{R_1 + R_2}\) ; série : on additionne.</li><li>Loi d'Ohm sur tout le circuit : \(I = \dfrac{E}{R_{eq}}\).</li><li>Tension sur un morceau du circuit : \(U = R_{\text{morceau}} \times I\).</li></ul><p class="debut">Par où commencer : remplace d'abord le groupe côte à côte (\(R_1\) et \(R_2\)) par une seule résistance.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Repérer :</b> \(R_1\) et \(R_2\) sont côte à côte, entre les deux mêmes points : parallèle. \(R_3\) est sur le fil du haut, tout le courant la traverse : série.</li><li><b>Groupe parallèle :</b> \(R_{12} = \frac{30 \times 60}{30 + 60} = \frac{1800}{90} = 20\ \Omega\).</li><li><b>Série :</b> \(R_{eq} = R_3 + R_{12} = 5 + 20 = 25\ \Omega\).</li><li><b>Loi d'Ohm sur tout le circuit :</b> \(I = \frac{E}{R_{eq}} = \frac{10}{25} = 0{,}4\) A.</li><li><b>Tension sur le groupe :</b> \(U_{12} = R_{12} \times I = 20 \times 0{,}4 = 8\) V.</li></ol><p class="res">\(R_{eq} = 25\ \Omega\) ; \(I = 0{,}4\) A ; \(U_{12} = 8\) V.</p><p class="verif">Vérification : \(R_3\) prend \(5 \times 0{,}4 = 2\) V, et \(2 + 8 = 10\) V = E ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s1-e5" data-id="s1-e5" data-notion="e1-generateurs" data-niv="2" data-methode="r et R en série : I = E / (r + R), puis U = E − rI.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Une batterie et une lampe</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Batterie : E = 12 V, r = 0,5 Ω. Lampe : R = 5,5 Ω. Courant ? Tension aux bornes de la batterie ?</p></div>
+  <div class="indice"><ul><li>Une vraie batterie = un générateur parfait E <b>en série</b> avec sa petite résistance interne r.</li><li>Tension à ses bornes : \(U = E - rI\).</li><li>Série : on additionne les résistances, puis \(I = \dfrac{E}{R_{total}}\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Le courant traverse r puis la lampe :</b> elles sont en série. \(R_{total} = r + R = 0{,}5 + 5{,}5 = 6\ \Omega\).</li><li><b>Loi d'Ohm :</b> \(I = \frac{E}{R_{total}} = \frac{12}{6} = 2\) A.</li><li><b>Tension de la batterie :</b> \(U = E - rI = 12 - 0{,}5 \times 2 = 12 - 1 = 11\) V.</li></ol><p class="res">\(I = 2\) A et \(U = 11\) V.</p><p class="verif">Vérification : c'est aussi la tension de la lampe, \(5{,}5 \times 2 = 11\) V ✔.</p><p class="piege-court">oublier r dans la résistance totale (on trouverait \(\frac{12}{5{,}5} \approx 2{,}18\) A, faux).</p></div>
+</article>
+
+<h3>L'exercice du TD (le plus utile pour le contrôle)</h3>
+<template class="td-indice" data-pour="s1-t1"><ul><li>Série : on additionne. Parallèle : produit ÷ somme.</li><li>Deux résistances sont en parallèle quand leurs deux bouts touchent les <b>deux mêmes nœuds</b>.</li></ul><p class="debut">Par où commencer : pars du bout le plus loin de A et B (\(R_3\) et \(R_4\)) et reviens vers A en regroupant.</p></template>
+<template class="td-correction" data-pour="s1-t1"><ol class="etapes"><li><b>Lire le schéma :</b> \(R_1\) part de A. Après \(R_1\), un nœud : de là partent \(R_2\) (qui descend vers le fil du bas, relié à B) et \(R_3\). \(R_3\) est suivie de \(R_4\), qui redescend aussi sur le fil du bas.</li><li><b>Au fond, \(R_3\) et \(R_4\) :</b> même fil, l'une après l'autre : série. \(60 + 25 = 85\ \Omega\).</li><li><b>Ce bloc de 85 Ω et \(R_2\) :</b> ils partent du même nœud et arrivent sur le même fil du bas : parallèle. \(\frac{50 \times 85}{50 + 85} = \frac{4250}{135} \approx 31{,}5\ \Omega\).</li><li><b>Avec \(R_1\) :</b> tout le courant passe par \(R_1\) : série. \(100 + 31{,}5 = 131{,}5\ \Omega\).</li></ol><p class="res">\(R_{AB} = R_1 + R_2 \parallel (R_3 + R_4) \approx 131{,}5\ \Omega\).</p><p class="verif">Vérification : le groupe parallèle (31,5 Ω) est plus petit que 50 Ω, la plus petite des deux ✔.</p></template>
+<!--td id="s1-t1" notion="e1-associations" niv="2" src="electricite/01-dipoles-et-associations.html" tag="TD1 · Ex. 1" consigne="≈ 8 min. Commence par le bout du circuit le plus loin de A et B, et regroupe petit à petit." methode="Partir du fond du circuit : regrouper série et parallèle petit à petit en revenant vers A et B." -->
+<article class="exo-p" id="s1-t1" data-id="s1-t1" data-notion="e1-associations" data-niv="2" data-methode="Partir du fond du circuit : regrouper série et parallèle petit à petit en revenant vers A et B.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Électricité · TD1 · Ex. 1</span></div>
+  <h3>Résistance équivalente de quatre résistances</h3></header>
+  <p class="consigne">≈ 8 min. Commence par le bout du circuit le plus loin de A et B, et regroupe petit à petit.</p>
+  <div class="enonce"><figure><img class="petit" src="../matieres/electricite/img/td-p01-1.png" alt="Schéma TD1 exercice 1"></figure>
+    <p>\(R_1 = 100\ \Omega\), \(R_2 = 50\ \Omega\), \(R_3 = 60\ \Omega\), \(R_4 = 25\ \Omega\). Calculer \(R_{AB}\).</p></div>
+  <div class="indice"><ul><li>Série : on additionne. Parallèle : produit ÷ somme.</li><li>Deux résistances sont en parallèle quand leurs deux bouts touchent les <b>deux mêmes nœuds</b>.</li></ul><p class="debut">Par où commencer : pars du bout le plus loin de A et B (\(R_3\) et \(R_4\)) et reviens vers A en regroupant.</p></div>
+  <div class="correction"><ol class="etapes"><li><b>Lire le schéma :</b> \(R_1\) part de A. Après \(R_1\), un nœud : de là partent \(R_2\) (qui descend vers le fil du bas, relié à B) et \(R_3\). \(R_3\) est suivie de \(R_4\), qui redescend aussi sur le fil du bas.</li><li><b>Au fond, \(R_3\) et \(R_4\) :</b> même fil, l'une après l'autre : série. \(60 + 25 = 85\ \Omega\).</li><li><b>Ce bloc de 85 Ω et \(R_2\) :</b> ils partent du même nœud et arrivent sur le même fil du bas : parallèle. \(\frac{50 \times 85}{50 + 85} = \frac{4250}{135} \approx 31{,}5\ \Omega\).</li><li><b>Avec \(R_1\) :</b> tout le courant passe par \(R_1\) : série. \(100 + 31{,}5 = 131{,}5\ \Omega\).</li></ol><p class="res">\(R_{AB} = R_1 + R_2 \parallel (R_3 + R_4) \approx 131{,}5\ \Omega\).</p><p class="verif">Vérification : le groupe parallèle (31,5 Ω) est plus petit que 50 Ω, la plus petite des deux ✔.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>Lire le schéma :</b> \(R_1\) part de A ; après \(R_1\), un nœud d'où partent \(R_2\) (vers le fil du bas, relié à B) et \(R_3\) ; \(R_3\) est suivie de \(R_4\) qui redescend sur le fil du bas.</li>
+      <li><b>Au fond :</b> \(R_3\) et \(R_4\) en série : \(60 + 25 = 85\ \Omega\).</li>
+      <li><b>En parallèle avec \(R_2\)</b> (mêmes deux nœuds) : \(\dfrac{50 \times 85}{50 + 85} = \dfrac{4250}{135} \approx 31{,}5\ \Omega\).</li>
+      <li><b>En série avec \(R_1\) :</b> \(100 + 31{,}5\).</li>
+    </ol>
+    <p class="res">\(R_{AB} = R_1 + R_2 \parallel (R_3 + R_4) \approx 131{,}5\ \Omega\).</p></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/01-dipoles-et-associations.html#exercices-du-td1-corriges">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="e1-associations,e2-kirchhoff">
+<template class="td-indice" data-pour="s1-r1"><ul><li>Série : on additionne.</li><li>n résistances <b>égales</b> R en parallèle : \(\dfrac{R}{n}\) (deux égales : la moitié).</li></ul></template>
+<template class="td-correction" data-pour="s1-r1"><ol class="etapes"><li><b>Circuit 1 :</b> les deux résistances (100 Ω chacune) sont l'une après l'autre : série. \(100 + 100 = 200\ \Omega\).</li><li><b>Circuit 2 :</b> elles sont côte à côte entre A et B : parallèle, deux égales donc la moitié. \(\frac{100}{2} = 50\ \Omega\).</li></ol><p class="res">Circuit 1 : 200 Ω ; circuit 2 : 50 Ω.</p></template>
+<!--td id="s1-r1" notion="e1-associations" niv="1" pour="renfort" src="electricite/01-dipoles-et-associations.html" tag="Supp. 1" cherche="Circuits 1 à 4" consigne="Pour t'entraîner encore : circuits 1 et 2 (≈ 6 min)." -->
+<article class="exo-p" id="s1-r1" data-id="s1-r1" data-notion="e1-associations" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Électricité · TD supplémentaire 1 corrigé · Supp. 1</span></div>
+  <h3>Circuits 1 à 4</h3></header>
+  <p class="consigne">Pour t'entraîner encore : circuits 1 et 2 (≈ 6 min).</p>
+  <div class="enonce"><div class="cote">
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p01-1.png" alt="Circuit 1"><figcaption>Circuit 1</figcaption></figure>
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p01-2.png" alt="Circuit 2"><figcaption>Circuit 2</figcaption></figure>
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p01-3.png" alt="Circuit 3"><figcaption>Circuit 3</figcaption></figure>
+      <figure><img class="petit" src="../matieres/electricite/img/sup-p01-4.png" alt="Circuit 4"><figcaption>Circuit 4</figcaption></figure>
+    </div></div>
+  <div class="indice"><ul><li>Série : on additionne.</li><li>n résistances <b>égales</b> R en parallèle : \(\dfrac{R}{n}\) (deux égales : la moitié).</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>Circuit 1 :</b> les deux résistances (100 Ω chacune) sont l'une après l'autre : série. \(100 + 100 = 200\ \Omega\).</li><li><b>Circuit 2 :</b> elles sont côte à côte entre A et B : parallèle, deux égales donc la moitié. \(\frac{100}{2} = 50\ \Omega\).</li></ol><p class="res">Circuit 1 : 200 Ω ; circuit 2 : 50 Ω.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>Circuit 1</b> : 2 en série : \(2R = 200\ \Omega\).</li>
+      <li><b>Circuit 2</b> : 2 en parallèle : \(R/2 = 50\ \Omega\).</li>
+      <li><b>Circuit 3</b> : 3 en parallèle : \(R/3 \approx 33{,}3\ \Omega\).</li>
+      <li><b>Circuit 4</b> : le fil horizontal du milieu forme un nœud. Entre A et ce nœud : 3 R en parallèle (\(R/3\)) ; entre ce nœud et B : 2 R en parallèle (\(R/2\)). Les deux groupes sont en série : \(\dfrac{R}{3} + \dfrac{R}{2} = \dfrac{5R}{6} \approx 83{,}3\ \Omega\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/01-dipoles-et-associations.html#td-supplementaire-1-corrige">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b2">
+<h2>Complexes : calculer avec i</h2>
+<p class="objectif-bloc">faire les calculs de base avec i, sans paniquer.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<ul>
+  <li>i est un nombre spécial avec <b>une seule règle : \(i^2 = -1\)</b>.</li>
+  <li>Un complexe s'écrit \(z = a + ib\). Exemple : \(3 + 2i\). On peut le voir comme le <b>point (3 ; 2)</b> : 3 vers la droite, 2 vers le haut.</li>
+  <li>On calcule <b>exactement comme avec x</b> (\(3 + 2x\)), et à la fin on remplace \(i^2\) par −1. C'est tout.</li>
+</ul>
+</div>
+
+<div class="schemas-cote">
+  <figure class="schema"><!--schema plan_z--><svg class="schema-svg" viewBox="0 0 331.2 285.2" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Le complexe z = 3 + 2i</title><line class="grille" x1="27.6" y1="257.6" x2="27.6" y2="27.6"/><line class="grille" x1="73.6" y1="257.6" x2="73.6" y2="27.6"/><line class="grille" x1="119.6" y1="257.6" x2="119.6" y2="27.6"/><line class="grille" x1="165.6" y1="257.6" x2="165.6" y2="27.6"/><line class="grille" x1="211.6" y1="257.6" x2="211.6" y2="27.6"/><line class="grille" x1="257.6" y1="257.6" x2="257.6" y2="27.6"/><line class="grille" x1="303.6" y1="257.6" x2="303.6" y2="27.6"/><line class="grille" x1="27.6" y1="257.6" x2="303.6" y2="257.6"/><line class="grille" x1="27.6" y1="211.6" x2="303.6" y2="211.6"/><line class="grille" x1="27.6" y1="165.6" x2="303.6" y2="165.6"/><line class="grille" x1="27.6" y1="119.6" x2="303.6" y2="119.6"/><line class="grille" x1="27.6" y1="73.6" x2="303.6" y2="73.6"/><line class="grille" x1="27.6" y1="27.6" x2="303.6" y2="27.6"/><line class="axe" x1="27.6" y1="211.6" x2="303.6" y2="211.6"/><line class="axe" x1="73.6" y1="257.6" x2="73.6" y2="27.6"/><polygon class="axe-plein" points="303.6,211.6 295.6,215.6 295.6,207.6"/><polygon class="axe-plein" points="73.6,27.6 77.6,35.6 69.6,35.6"/><text class="lbl-doux" x="292.1" y="227.7" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="94.3" y="36.8" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="62.1" y="225.4" text-anchor="middle" dominant-baseline="middle">O</text><line class="pointilles" x1="211.6" y1="211.6" x2="211.6" y2="119.6"/><line class="pointilles" x1="73.6" y1="119.6" x2="211.6" y2="119.6"/><line class="vecteur" x1="73.6" y1="211.6" x2="211.6" y2="119.6"/><polygon class="vecteur-plein" points="211.6,119.6 205.5,130.3 199.4,121.1"/><text class="lbl-vecteur" x="117.3" y="144.9" text-anchor="middle" dominant-baseline="middle">|z| = √13</text><circle class="point" cx="211.6" cy="119.6" r="5"/><text class="lbl-point" x="220.8" y="101.2" text-anchor="middle" dominant-baseline="middle">z = 3 + 2i</text><path class="arc" d="M119.6,211.6 A46,46 0 0 0 111.9,186.1"/><text class="lbl-arc" x="131.7" y="194" text-anchor="middle" dominant-baseline="middle">θ</text><text class="lbl-doux" x="211.6" y="230" text-anchor="middle" dominant-baseline="middle">3 = Re z</text><text class="lbl-doux" x="66.7" y="119.6" text-anchor="end" dominant-baseline="middle">2 = Im z</text></svg><!--/schema--><figcaption>z = a + ib est un point.</figcaption></figure>
+  <figure class="schema"><!--schema conjugue--><svg class="schema-svg" viewBox="0 0 331.2 423.2" width="331.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>z et son conjugué</title><line class="grille" x1="27.6" y1="395.6" x2="27.6" y2="27.6"/><line class="grille" x1="73.6" y1="395.6" x2="73.6" y2="27.6"/><line class="grille" x1="119.6" y1="395.6" x2="119.6" y2="27.6"/><line class="grille" x1="165.6" y1="395.6" x2="165.6" y2="27.6"/><line class="grille" x1="211.6" y1="395.6" x2="211.6" y2="27.6"/><line class="grille" x1="257.6" y1="395.6" x2="257.6" y2="27.6"/><line class="grille" x1="303.6" y1="395.6" x2="303.6" y2="27.6"/><line class="grille" x1="27.6" y1="395.6" x2="303.6" y2="395.6"/><line class="grille" x1="27.6" y1="349.6" x2="303.6" y2="349.6"/><line class="grille" x1="27.6" y1="303.6" x2="303.6" y2="303.6"/><line class="grille" x1="27.6" y1="257.6" x2="303.6" y2="257.6"/><line class="grille" x1="27.6" y1="211.6" x2="303.6" y2="211.6"/><line class="grille" x1="27.6" y1="165.6" x2="303.6" y2="165.6"/><line class="grille" x1="27.6" y1="119.6" x2="303.6" y2="119.6"/><line class="grille" x1="27.6" y1="73.6" x2="303.6" y2="73.6"/><line class="grille" x1="27.6" y1="27.6" x2="303.6" y2="27.6"/><line class="axe" x1="27.6" y1="211.6" x2="303.6" y2="211.6"/><line class="axe" x1="73.6" y1="395.6" x2="73.6" y2="27.6"/><polygon class="axe-plein" points="303.6,211.6 295.6,215.6 295.6,207.6"/><polygon class="axe-plein" points="73.6,27.6 77.6,35.6 69.6,35.6"/><text class="lbl-doux" x="292.1" y="227.7" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="94.3" y="36.8" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="62.1" y="225.4" text-anchor="middle" dominant-baseline="middle">O</text><line class="vecteur" x1="73.6" y1="211.6" x2="165.6" y2="73.6"/><polygon class="vecteur-plein" points="165.6,73.6 164.1,85.8 154.9,79.7"/><circle class="point" cx="165.6" cy="73.6" r="5"/><text class="lbl-point" x="177.1" y="57.5" text-anchor="middle" dominant-baseline="middle">z = 2 + 3i</text><line class="vecteur2" x1="73.6" y1="211.6" x2="165.6" y2="349.6"/><polygon class="vecteur2-plein" points="165.6,349.6 154.9,343.5 164.1,337.4"/><circle class="point2" cx="165.6" cy="349.6" r="5"/><text class="lbl-point" x="177.1" y="365.7" text-anchor="middle" dominant-baseline="middle">z̄ = 2 − 3i</text><line class="pointilles" x1="165.6" y1="73.6" x2="165.6" y2="349.6"/><text class="lbl-doux" x="239.2" y="190.9" text-anchor="middle" dominant-baseline="middle">miroir</text></svg><!--/schema--><figcaption>Le conjugué : on change le signe devant i (effet miroir).</figcaption></figure>
+</div>
+
+<h3>Les 4 calculs</h3>
+
+<div class="bloc methode"><h4>1. Additionner : les nombres ensemble, les i ensemble</h4>
+<p>\((2 + 3i) + (1 - i) = (2 + 1) + (3 - 1)i = 3 + 2i\).</p>
+</div>
+
+<div class="bloc methode"><h4>2. Multiplier : on développe, puis \(i^2 = -1\)</h4>
+<p>\((2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2\). Or \(-3i^2 = -3 \times (-1) = +3\). Donc \(= 2 + 3 + i = 5 + i\).</p>
+</div>
+
+<div class="bloc methode"><h4>3. Module = la distance au centre (Pythagore)</h4>
+<p>\(|a + ib| = \sqrt{a^2 + b^2}\). Exemple : \(|3 + 4i| = \sqrt{9 + 16} = \sqrt{25} = 5\).</p>
+</div>
+
+<div class="bloc methode"><h4>4. Diviser : on multiplie en haut et en bas par le conjugué du bas</h4>
+<p>Pourquoi ? Parce que \((a + ib)(a - ib) = a^2 + b^2\) : le bas devient un nombre normal (sans i).</p>
+<p>\(\dfrac{1}{1 + i}\) : on multiplie par \(1 - i\). Bas : \(1^2 + 1^2 = 2\). Haut : \(1 - i\). Résultat : \(\dfrac{1 - i}{2} = \frac12 - \frac12 i\).</p>
+</div>
+
+<div class="schemas-cote">
+  <figure class="schema"><!--schema fois_i--><svg class="schema-svg" viewBox="0 0 377.2 285.2" width="377.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Multiplier par i = tourner de 90°</title><line class="grille" x1="27.6" y1="257.6" x2="27.6" y2="27.6"/><line class="grille" x1="73.6" y1="257.6" x2="73.6" y2="27.6"/><line class="grille" x1="119.6" y1="257.6" x2="119.6" y2="27.6"/><line class="grille" x1="165.6" y1="257.6" x2="165.6" y2="27.6"/><line class="grille" x1="211.6" y1="257.6" x2="211.6" y2="27.6"/><line class="grille" x1="257.6" y1="257.6" x2="257.6" y2="27.6"/><line class="grille" x1="303.6" y1="257.6" x2="303.6" y2="27.6"/><line class="grille" x1="349.6" y1="257.6" x2="349.6" y2="27.6"/><line class="grille" x1="27.6" y1="257.6" x2="349.6" y2="257.6"/><line class="grille" x1="27.6" y1="211.6" x2="349.6" y2="211.6"/><line class="grille" x1="27.6" y1="165.6" x2="349.6" y2="165.6"/><line class="grille" x1="27.6" y1="119.6" x2="349.6" y2="119.6"/><line class="grille" x1="27.6" y1="73.6" x2="349.6" y2="73.6"/><line class="grille" x1="27.6" y1="27.6" x2="349.6" y2="27.6"/><line class="axe" x1="27.6" y1="211.6" x2="349.6" y2="211.6"/><line class="axe" x1="165.6" y1="257.6" x2="165.6" y2="27.6"/><polygon class="axe-plein" points="349.6,211.6 341.6,215.6 341.6,207.6"/><polygon class="axe-plein" points="165.6,27.6 169.6,35.6 161.6,35.6"/><text class="lbl-doux" x="338.1" y="227.7" text-anchor="middle" dominant-baseline="middle">Re</text><text class="lbl-doux" x="186.3" y="36.8" text-anchor="middle" dominant-baseline="middle">Im</text><text class="lbl-doux" x="154.1" y="225.4" text-anchor="middle" dominant-baseline="middle">O</text><line class="vecteur" x1="165.6" y1="211.6" x2="303.6" y2="165.6"/><polygon class="vecteur-plein" points="303.6,165.6 294.9,174.3 291.4,163.9"/><circle class="point" cx="303.6" cy="165.6" r="5"/><text class="lbl-point" x="312.8" y="181.7" text-anchor="middle" dominant-baseline="middle">z = 3 + i</text><line class="vecteur2" x1="165.6" y1="211.6" x2="119.6" y2="73.6"/><polygon class="vecteur2-plein" points="119.6,73.6 128.3,82.3 117.9,85.8"/><circle class="point2" cx="119.6" cy="73.6" r="5"/><text class="lbl-point" x="119.6" y="55.2" text-anchor="middle" dominant-baseline="middle">iz = −1 + 3i</text><path class="arc" d="M204.9,198.5 A41.4,41.4 0 0 0 152.5,172.3"/><text class="lbl-arc" x="190.7" y="161.4" text-anchor="middle" dominant-baseline="middle">90°</text></svg><!--/schema--><figcaption>Multiplier par i = tourner d'un quart de tour.</figcaption></figure>
+  <figure class="schema"><!--schema cycle_i--><svg class="schema-svg" viewBox="0 0 294.4 294.4" width="294.4" role="img" xmlns="http://www.w3.org/2000/svg"><title>Les puissances de i tournent : i, −1, −i, 1, i, …</title><circle class="cadran" cx="147.2" cy="147.2" r="92"/><circle class="point fort" cx="147.2" cy="55.2" r="7"/><text class="lbl" x="147.2" y="35.9" text-anchor="middle" dominant-baseline="middle">1</text><circle class="point fort" cx="239.2" cy="147.2" r="7"/><text class="lbl" x="258.5" y="147.2" text-anchor="middle" dominant-baseline="middle">i</text><circle class="point fort" cx="147.2" cy="239.2" r="7"/><text class="lbl" x="147.2" y="258.5" text-anchor="middle" dominant-baseline="middle">−1</text><circle class="point fort" cx="55.2" cy="147.2" r="7"/><text class="lbl" x="35.9" y="147.2" text-anchor="middle" dominant-baseline="middle">−i</text><line class="vecteur" x1="158.2" y1="66.2" x2="226.3" y2="134.3"/><polygon class="vecteur-plein" points="226.3,134.3 215.7,130.8 222.8,123.7"/><line class="vecteur" x1="228.2" y1="158.2" x2="160.1" y2="226.3"/><polygon class="vecteur-plein" points="160.1,226.3 163.6,215.7 170.7,222.8"/><line class="vecteur" x1="136.2" y1="228.2" x2="68.1" y2="160.1"/><polygon class="vecteur-plein" points="68.1,160.1 78.7,163.6 71.6,170.7"/><line class="vecteur" x1="66.2" y1="136.2" x2="134.3" y2="68.1"/><polygon class="vecteur-plein" points="134.3,68.1 130.8,78.7 123.7,71.6"/></svg><!--/schema--><figcaption>\(i^1 = i\), \(i^2 = -1\), \(i^3 = -i\), \(i^4 = 1\), puis ça recommence.</figcaption></figure>
+</div>
+
+<h3>Teste-toi</h3>
+<div class="rappels">
+  <div class="rappel-q" id="q-s1-q4" data-id="s1-q4" data-notion="al1-calcul"><p class="q">\(i^2\) ? \(i^4\) ?</p><div class="rep">\(i^2 = -1\), \(i^4 = 1\).</div></div>
+  <div class="rappel-q" id="q-s1-q5" data-id="s1-q5" data-notion="al1-calcul"><p class="q">Conjugué et module de \(3 - 4i\) ?</p><div class="rep">Conjugué \(3 + 4i\). Module \(\sqrt{9 + 16} = 5\).</div></div>
+</div>
+
+<article class="exo-p" id="s1-e6" data-id="s1-e6" data-notion="al1-calcul" data-niv="1" data-methode="Somme : séparer nombres et i. Produit : développer puis i² = −1. Module : √(a² + b²).">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Échauffement</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>\(z = 3 + 4i\) et \(w = 1 - 2i\). Calculer \(z + w\), \(zw\), \(\bar z\) et \(|z|\).</p></div>
+  <div class="indice"><ul><li>\(i^2 = -1\).</li><li>Somme : les nombres ensemble, les i ensemble.</li><li>Produit : on développe \((a + b)(c + d) = ac + ad + bc + bd\), puis on remplace \(i^2\) par −1.</li><li>Conjugué de \(a + ib\) : \(a - ib\). Module : \(\sqrt{a^2 + b^2}\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Somme :</b> \(z + w = (3 + 1) + (4 - 2)i = 4 + 2i\).</li><li><b>Produit, on développe :</b> \((3 + 4i)(1 - 2i) = 3 - 6i + 4i - 8i^2\).</li><li><b>On remplace \(i^2\) :</b> \(-8i^2 = -8 \times (-1) = +8\). Donc \(zw = 3 + 8 - 2i = 11 - 2i\).</li><li><b>Conjugué :</b> on change le signe devant i : \(\bar z = 3 - 4i\).</li><li><b>Module :</b> \(|z| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5\).</li></ol><p class="res">\(z + w = 4 + 2i\) ; \(zw = 11 - 2i\) ; \(\bar z = 3 - 4i\) ; \(|z| = 5\).</p><p class="piege-court">\(-8i^2\) vaut \(+8\), pas \(-8\) : moins par moins donne plus.</p></div>
+</article>
+
+<article class="exo-p" id="s1-e7" data-id="s1-e7" data-notion="al1-calcul" data-niv="2" data-methode="Multiplier en haut et en bas par le conjugué du bas ; le bas devient a² + b².">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Deux divisions</h3></header>
+  <p class="consigne">≈ 5 min.</p>
+  <div class="enonce"><p>Écrire sous la forme \(a + ib\) : a) \(\dfrac{5}{2 + i}\) ; b) \(\dfrac{3 + i}{1 + 2i}\).</p></div>
+  <div class="indice"><ul><li>Pour diviser par \(a + ib\), on multiplie <b>en haut et en bas</b> par son conjugué \(a - ib\).</li><li>Le bas devient un nombre normal : \((a + ib)(a - ib) = a^2 + b^2\).</li><li>On développe le haut (avec \(i^2 = -1\)), puis on divise chaque partie par le bas.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>a) Conjugué du bas :</b> \(2 - i\). Donc \(\frac{5}{2 + i} = \frac{5(2 - i)}{(2 + i)(2 - i)}\).</li><li><b>Bas :</b> \(2^2 + 1^2 = 5\). <b>Haut :</b> \(5(2 - i) = 10 - 5i\).</li><li><b>On divise :</b> \(\frac{10 - 5i}{5} = 2 - i\).</li><li><b>b) Conjugué du bas :</b> \(1 - 2i\). Bas : \(1^2 + 2^2 = 5\).</li><li><b>Haut :</b> \((3 + i)(1 - 2i) = 3 - 6i + i - 2i^2 = 3 - 5i + 2 = 5 - 5i\).</li><li><b>On divise :</b> \(\frac{5 - 5i}{5} = 1 - i\).</li></ol><p class="res">a) \(2 - i\) ; b) \(1 - i\).</p><p class="verif">Vérification de b) : \((1 - i)(1 + 2i) = 1 + 2i - i - 2i^2 = 3 + i\) ✔ (on retrouve le haut).</p></div>
+</article>
+
+<article class="exo-p" id="s1-e8" data-id="s1-e8" data-notion="al1-calcul" data-niv="2" data-methode="Poser z = a + ib, puis : partie sans i = partie sans i, partie avec i = partie avec i.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Une équation avec \(\bar z\)</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>Trouver z tel que \(z + 2\bar z = 3 - i\).</p></div>
+  <div class="indice"><ul><li>Si l'équation contient \(\bar z\), on pose \(z = a + ib\) (a et b réels). Alors \(\bar z = a - ib\).</li><li>Deux complexes sont égaux quand leurs parties sans i sont égales <b>et</b> leurs parties avec i sont égales.</li></ul><p class="debut">Par où commencer : remplace z et \(\bar z\) dans l'équation, puis regroupe.</p></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>On pose</b> \(z = a + ib\), donc \(\bar z = a - ib\).</li><li><b>On remplace :</b> \(z + 2\bar z = (a + ib) + 2(a - ib) = a + ib + 2a - 2ib = 3a - ib\).</li><li><b>On compare avec \(3 - i\).</b> Parties sans i : \(3a = 3\), donc \(a = 1\). Parties avec i : \(-b = -1\), donc \(b = 1\).</li></ol><p class="res">\(z = 1 + i\).</p><p class="verif">Vérification : \((1 + i) + 2(1 - i) = 1 + i + 2 - 2i = 3 - i\) ✔.</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s1-t2"><ul><li>Produit : on développe, puis \(i^2 = -1\).</li><li>\(\frac1i = -i\) (car \(i \times (-i) = -i^2 = 1\)).</li><li>Partie réelle = le nombre sans i ; partie imaginaire = le nombre devant i.</li><li>Conjugué : on change le signe devant i. Module : \(\sqrt{a^2 + b^2}\).</li><li>Inverse : \(\dfrac{1}{a + ib} = \dfrac{a - ib}{a^2 + b^2}\).</li></ul></template>
+<template class="td-correction" data-pour="s1-t2"><p><b>a) \(z_1 = (3 + i)(2 - 3i)\)</b></p><ol class="etapes"><li><b>Développer :</b> \(6 - 9i + 2i - 3i^2 = 6 - 7i + 3 = 9 - 7i\).</li><li>Partie réelle 9, partie imaginaire −7.</li><li>Module \(\sqrt{9^2 + 7^2} = \sqrt{81 + 49} = \sqrt{130}\). Conjugué \(9 + 7i\).</li><li>Inverse : \(\frac{1}{9 - 7i} = \frac{9 + 7i}{81 + 49} = \frac{9 + 7i}{130}\).</li></ol><p><b>d) \(z_4 = \frac{1 + i}{i}\)</b></p><ol class="etapes"><li><b>Diviser par i, c'est multiplier par −i :</b> \((1 + i)(-i) = -i - i^2 = -i + 1 = 1 - i\).</li><li>Partie réelle 1, partie imaginaire −1.</li><li>Module \(\sqrt{1 + 1} = \sqrt2\). Conjugué \(1 + i\).</li><li>Inverse : \(\frac{1}{1 - i} = \frac{1 + i}{1 + 1} = \frac{1 + i}{2}\).</li></ol><p class="res">a) \(9 - 7i\), module \(\sqrt{130}\), inverse \(\frac{9 + 7i}{130}\) ; d) \(1 - i\), module \(\sqrt2\), inverse \(\frac{1 + i}{2}\).</p></template>
+<!--td id="s1-t2" notion="al1-calcul" niv="2" src="algebre/01-nombres-complexes.html" tag="Ex. 1 ♦" consigne="≈ 8 min. Fais seulement a) et d)." methode="Développer avec i² = −1 ; pour une division ou un inverse, multiplier par le conjugué du bas." -->
+<article class="exo-p" id="s1-t2" data-id="s1-t2" data-notion="al1-calcul" data-niv="2" data-methode="Développer avec i² = −1 ; pour une division ou un inverse, multiplier par le conjugué du bas.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Algèbre · TD 1.1 · Ex. 1 ♦</span></div>
+  <h3>Forme algébrique : a, b, d, e, f</h3></header>
+  <p class="consigne">≈ 8 min. Fais seulement a) et d).</p>
+  <div class="enonce"><p>Calculer la partie réelle, la partie imaginaire, le module, le conjugué et l'inverse de :</p><p>a) \(z_1 = (3 + i)(2 - 3i)\) ; b) \(z_2 = (1 + i)(3 - 4i)(1 - i)(3 + 4i)\) ; d) \(z_4 = \frac{1 + i}{i}\) ; e) \(z_5 = \frac{4 + i}{3 + 2i}\) ; f) \(z_6 = (1 + i)^{150} - (1 - i)^{1240}\).</p></div>
+  <div class="indice"><ul><li>Produit : on développe, puis \(i^2 = -1\).</li><li>\(\frac1i = -i\) (car \(i \times (-i) = -i^2 = 1\)).</li><li>Partie réelle = le nombre sans i ; partie imaginaire = le nombre devant i.</li><li>Conjugué : on change le signe devant i. Module : \(\sqrt{a^2 + b^2}\).</li><li>Inverse : \(\dfrac{1}{a + ib} = \dfrac{a - ib}{a^2 + b^2}\).</li></ul></div>
+  <div class="correction"><p><b>a) \(z_1 = (3 + i)(2 - 3i)\)</b></p><ol class="etapes"><li><b>Développer :</b> \(6 - 9i + 2i - 3i^2 = 6 - 7i + 3 = 9 - 7i\).</li><li>Partie réelle 9, partie imaginaire −7.</li><li>Module \(\sqrt{9^2 + 7^2} = \sqrt{81 + 49} = \sqrt{130}\). Conjugué \(9 + 7i\).</li><li>Inverse : \(\frac{1}{9 - 7i} = \frac{9 + 7i}{81 + 49} = \frac{9 + 7i}{130}\).</li></ol><p><b>d) \(z_4 = \frac{1 + i}{i}\)</b></p><ol class="etapes"><li><b>Diviser par i, c'est multiplier par −i :</b> \((1 + i)(-i) = -i - i^2 = -i + 1 = 1 - i\).</li><li>Partie réelle 1, partie imaginaire −1.</li><li>Module \(\sqrt{1 + 1} = \sqrt2\). Conjugué \(1 + i\).</li><li>Inverse : \(\frac{1}{1 - i} = \frac{1 + i}{1 + 1} = \frac{1 + i}{2}\).</li></ol><p class="res">a) \(9 - 7i\), module \(\sqrt{130}\), inverse \(\frac{9 + 7i}{130}\) ; d) \(1 - i\), module \(\sqrt2\), inverse \(\frac{1 + i}{2}\).</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>a) Développer :</b> \(6 - 9i + 2i - 3i^2 = 6 - 7i + 3 = 9 - 7i\). Module \(\sqrt{81 + 49} = \sqrt{130}\). Conjugué 9 + 7i. Inverse \(\frac{9 + 7i}{130}\).</li>
+      <li><b>b) Regrouper les conjugués</b> (au lieu de tout développer) : \((1 + i)(1 - i) = 1 + 1 = 2\) et \((3 - 4i)(3 + 4i) = 9 + 16 = 25\). Donc \(z_2 = 50\) : réel, module 50, conjugué 50, inverse \(\frac1{50}\).</li>
+      <li><b>d)</b> \(\frac1i = -i\) (car \(i \times (-i) = -i^2 = 1\)). Donc \((1 + i)(-i) = -i - i^2 = 1 - i\). Module √2, conjugué 1 + i, inverse \(\frac{1 + i}{2}\).</li>
+      <li><b>e)</b> Exemple du cours : \(\frac{14 - 5i}{13}\), module \(\sqrt{17/13}\), conjugué \(\frac{14 + 5i}{13}\), inverse \(\frac{3 + 2i}{4 + i} = \frac{14 + 5i}{17}\).</li>
+      <li><b>f)</b> \((1 + i)^{150} = -2^{75}i\) (exemple du cours). \((1 - i)^{1240} = 2^{620}e^{-i310\pi}\) ; 310π = 155 tours, donc = \(2^{620}\). \(z_6 = -2^{620} - 2^{75}i\), conjugué \(-2^{620} + 2^{75}i\), module \(\sqrt{2^{1240} + 2^{150}}\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/01-nombres-complexes.html#exercices-du-td-1-1-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="al1-calcul">
+<template class="td-indice" data-pour="s1-r2"><ul><li>Dans \(az = b\), on trouve \(z = \dfrac ba\).</li><li>Diviser par un complexe : multiplier en haut et en bas par le conjugué du bas ; \((a + ib)(a - ib) = a^2 + b^2\).</li></ul></template>
+<template class="td-correction" data-pour="s1-r2"><ol class="etapes"><li><b>On isole z :</b> \(z = \frac{2 - i}{2 + i}\).</li><li><b>Conjugué du bas :</b> \(2 - i\). Bas : \(2^2 + 1^2 = 5\).</li><li><b>Haut :</b> \((2 - i)(2 - i) = 4 - 4i + i^2 = 3 - 4i\).</li><li>\(z = \frac{3 - 4i}{5} = \frac35 - \frac45 i\).</li></ol><p class="res">\(z = \frac35 - \frac45 i\).</p><p class="verif">Vérification : \((2 + i)(3 - 4i) = 6 - 8i + 3i + 4 = 10 - 5i\), et \(\frac{10 - 5i}{5} = 2 - i\) ✔.</p></template>
+<!--td id="s1-r2" notion="al1-calcul" niv="1" pour="renfort" src="algebre/01-nombres-complexes.html" tag="Ex. 7–8 ♦" consigne="Pour t'entraîner encore : seulement l'Ex. 7 a) (≈ 4 min)." -->
+<article class="exo-p" id="s1-r2" data-id="s1-r2" data-notion="al1-calcul" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Algèbre · TD 1.2 · Ex. 7–8 ♦</span></div>
+  <h3>Équation linéaire, racines carrées</h3></header>
+  <p class="consigne">Pour t'entraîner encore : seulement l'Ex. 7 a) (≈ 4 min).</p>
+  <div class="enonce"><p><strong>Ex. 7 a)</strong> — Résoudre \((2 + i)z = 2 - i\) (forme algébrique).</p><p><strong>Ex. 8</strong> — Trouver les racines carrées de : a) \(-3 - 4i\) ; b) \(i\) ; c) \(9(1 + i)^{10}\).</p></div>
+  <div class="indice"><ul><li>Dans \(az = b\), on trouve \(z = \dfrac ba\).</li><li>Diviser par un complexe : multiplier en haut et en bas par le conjugué du bas ; \((a + ib)(a - ib) = a^2 + b^2\).</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>On isole z :</b> \(z = \frac{2 - i}{2 + i}\).</li><li><b>Conjugué du bas :</b> \(2 - i\). Bas : \(2^2 + 1^2 = 5\).</li><li><b>Haut :</b> \((2 - i)(2 - i) = 4 - 4i + i^2 = 3 - 4i\).</li><li>\(z = \frac{3 - 4i}{5} = \frac35 - \frac45 i\).</li></ol><p class="res">\(z = \frac35 - \frac45 i\).</p><p class="verif">Vérification : \((2 + i)(3 - 4i) = 6 - 8i + 3i + 4 = 10 - 5i\), et \(\frac{10 - 5i}{5} = 2 - i\) ✔.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>7 a)</b> \(z = \frac{2 - i}{2 + i}\). On multiplie par le conjugué \(2 - i\) : haut \((2 - i)^2 = 4 - 4i + i^2 = 3 - 4i\), bas \(4 + 1 = 5\). \(z = \frac35 - \frac45i\).</li>
+      <li><b>8 a) −3 − 4i :</b> \(a^2 - b^2 = -3\) et \(a^2 + b^2 = |{-3 - 4i}| = 5\). Donc \(a^2 = 1\), \(b^2 = 4\). 2ab = −4 &lt; 0 : signes contraires. Racines \(\pm(1 - 2i)\). Vérif : \((1 - 2i)^2 = 1 - 4i - 4 = -3 - 4i\) ✔.</li>
+      <li><b>8 b) i :</b> \(a^2 - b^2 = 0\), \(a^2 + b^2 = 1\), donc \(a^2 = b^2 = \frac12\). 2ab = 1 &gt; 0 : même signe. \(\pm\frac{\sqrt2}{2}(1 + i)\).</li>
+      <li><b>8 c)</b> Astuce : \(9(1 + i)^{10} = \left(3(1 + i)^5\right)^2\). Donc les racines sont \(\pm3(1 + i)^5\). Or \((1 + i)^2 = 2i\), \((1 + i)^4 = -4\), \((1 + i)^5 = -4(1 + i)\). Racines \(\pm12(1 + i)\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/01-nombres-complexes.html#exercices-du-td-1-2-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚡ Circuits électriques</h3><ul><li>Loi d'Ohm : \(U = R \times I\) (V = Ω × A). Convertir d'abord : 20 mA = 0,02 A.</li><li>Série : \(R_1 + R_2\). Parallèle : \(\dfrac{R_1R_2}{R_1 + R_2}\) (plus petit que la plus petite).</li><li>Nœud : ce qui arrive = ce qui repart. Maille : la pile = la somme des tensions des résistances.</li><li>Partage de tension : \(U_2 = E\dfrac{R_2}{R_1 + R_2}\).</li><li>Vraie pile : \(U = E - rI\).</li><li>Pour trouver I : tout simplifier en une seule résistance, \(I = \dfrac{E}{R_{eq}}\), puis redescendre.</li></ul></div><div class="resume-col"><h3>∑ Complexes : calculer avec i</h3><ul><li>\(i^2 = -1\). Additionner : les nombres ensemble, les i ensemble.</li><li>Multiplier : on développe, puis on remplace \(i^2\) par −1.</li><li>Module (distance) : \(|a + ib| = \sqrt{a^2 + b^2}\).</li><li>Diviser : multiplier en haut et en bas par le conjugué du bas (on change le signe devant i).</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> \(U = RI\) en électronique, \(i^2 = -1\) en algèbre.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Toutes les formules expliquées</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s1-b3">
+<h2>Bilan</h2>
+<p class="objectif-bloc">savoir ce qui est acquis et ce qui doit revenir demain.</p>
+<p>Relis les corrections des exercices ratés. Sous chaque correction, un bouton permet de noter l'erreur : elle reviendra dans « Mes erreurs ».</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s1">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s1" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+<p class="doux petit-texte">Demain : 5 minutes de rappel, puis Millman, Thévenin, la suite des complexes et les polynômes.</p>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

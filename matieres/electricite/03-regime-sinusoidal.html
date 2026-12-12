@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 3 — Régime sinusoïdal et impédances complexes</title>
+<meta name="description" content="Amplitude, pulsation, déphasage, impédances complexes, RC, RL, RLC, ponts — TD3 + TD supplémentaire 3 corrigés">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Électricité générale · SP106 · Chapitre 3 · version simple</p>
+  <h1>Régime sinusoïdal et impédances complexes</h1>
+  <ul class="objectifs">
+    <li>Lire sur un graphe l'amplitude, la période, la fréquence, la pulsation et le déphasage.</li>
+    <li>Écrire les impédances complexes de R, L, C et les associer.</li>
+    <li>Calculer une tension par diviseur ou Millman en complexes, puis en déduire amplitude et déphasage.</li>
+    <li>Prévoir le comportement en basse et haute fréquence, et trouver une résonance.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Le signal sinusoïdal</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La prise de courant ne donne pas une tension fixe : elle <strong>oscille</strong> entre +325 V et −325 V, 50 fois par seconde (50 Hz). C'est une sinusoïde. On décrit une sinusoïde par trois nombres : sa hauteur (amplitude), sa vitesse (fréquence) et son retard sur une autre (déphasage).</p>
+</div>
+
+<div class="bloc def">
+  <h4>Écriture</h4>
+  \[u(t) = U_m\cos(\omega t + \varphi)\]
+  <ul>
+    <li>\(U_m\) : <strong>amplitude</strong> (valeur maximale, en V).</li>
+    <li>\(\omega\) : <strong>pulsation</strong> (rad/s). \(f = \dfrac{\omega}{2\pi}\) : <strong>fréquence</strong> (Hz). \(T = \dfrac1f = \dfrac{2\pi}{\omega}\) : <strong>période</strong> (s).</li>
+    <li>\(\varphi\) : <strong>phase à l'origine</strong> (rad). Passer de sinus à cosinus : \(\sin x = \cos\left(x - \frac\pi2\right)\).</li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode : lire un déphasage sur un graphe</h4>
+  <ol>
+    <li>Mesurer la période \(T\) (entre deux maxima d'une même courbe).</li>
+    <li>Mesurer le décalage \(\Delta t\) entre deux maxima voisins des deux courbes.</li>
+    <li>\(|\varphi| = 2\pi\dfrac{\Delta t}{T}\) (= \(\omega\Delta t\)).</li>
+    <li>Signe : la courbe dont le maximum arrive <strong>en premier</strong> est <strong>en avance</strong> (déphasage positif par rapport à l'autre).</li>
+  </ol>
+  <p>Vocabulaire : \(\varphi = 0\) : en phase ; \(\pm\pi/2\) : en quadrature ; \(\pi\) : en opposition de phase.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>En régime continu (ω = 0)</h4>
+  <p>Bobine = <strong>fil</strong> (\(u = L\,\d i/\d t = 0\)). Condensateur = <strong>interrupteur ouvert</strong> (\(i = C\,\d u/\d t = 0\)).</p>
+</div>
+</section>
+
+<section>
+<h2>Les impédances complexes</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>L'<strong>impédance</strong> Z, c'est une « résistance » qui dépend de la fréquence. Une bobine freine plus les signaux rapides, un condensateur freine plus les signaux lents.</p>
+  <p>L'astuce des nombres complexes : ils transforment les dérivées en simples multiplications par jω. Ensuite on calcule <strong>exactement comme en continu</strong> (série, parallèle, diviseurs, Millman…), avec Z à la place de R.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Le modèle complexe</h4>
+  <p>On associe à \(u(t) = U_m\cos(\omega t + \varphi)\) le complexe \(\underline U = U_m e^{\j(\omega t + \varphi)}\) (en physique \(\j^2 = -1\), pour ne pas confondre avec le courant). Alors :</p>
+  <ul>
+    <li><strong>module</strong> de \(\underline U\) = amplitude \(U_m\) ;</li>
+    <li><strong>argument</strong> = phase.</li>
+  </ul>
+  <p>Loi d'Ohm complexe : \(\underline U = \underline Z\,\underline I\), avec \(|\underline Z| = \dfrac{U_m}{I_m}\) (impédance apparente, en Ω) et \(\arg\underline Z\) = avance de \(u\) sur \(i\).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Dipôle</th><th>\(\underline Z\)</th><th>Module</th><th>Déphasage de u sur i</th><th>ω → 0</th><th>ω → ∞</th></tr>
+  <tr><td>R</td><td>\(R\)</td><td>\(R\)</td><td>0 (en phase)</td><td>R</td><td>R</td></tr>
+  <tr><td>L</td><td>\(\j L\omega\)</td><td>\(L\omega\)</td><td>\(+\pi/2\) (u en avance)</td><td>0 : fil</td><td>∞ : ouvert</td></tr>
+  <tr><td>C</td><td>\(\dfrac{1}{\j C\omega}\)</td><td>\(\dfrac1{C\omega}\)</td><td>\(-\pi/2\) (u en retard)</td><td>∞ : ouvert</td><td>0 : fil</td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Ce qui ne change pas</h4>
+  <p>Les impédances s'associent <strong>comme des résistances</strong> (série : on additionne ; parallèle : on additionne les inverses), et <strong>toutes les lois du chapitre 2</strong> restent vraies en complexes : Kirchhoff, diviseurs, Millman (avec \(1/\underline Z_i\)), Thévenin.</p>
+</div>
+
+<div class="bloc astuce">
+  <h4>Rappels de calcul complexe</h4>
+  <ul>
+    <li>\(\underline z = a + \j b\) : \(|\underline z| = \sqrt{a^2 + b^2}\) ; \(\arg\underline z = \arctan\dfrac ba\) si \(a &gt; 0\).</li>
+    <li>\(\dfrac1{\j} = -\j\), donc \(\dfrac1{\j C\omega} = -\dfrac{\j}{C\omega}\).</li>
+    <li>Quotient : \(\left|\dfrac{\underline z_1}{\underline z_2}\right| = \dfrac{|\underline z_1|}{|\underline z_2|}\) et \(\arg\dfrac{\underline z_1}{\underline z_2} = \arg\underline z_1 - \arg\underline z_2\).</li>
+    <li>\(\arg(\j a) = \pi/2\) (a &gt; 0) ; \(\arg(1 + \j a) = \arctan a\).</li>
+  </ul>
+</div>
+
+<figure><img class="petit" src="img/cours-p26-1.png" alt="Diagramme de Fresnel de l'impédance"><figcaption>Fresnel : \(\underline Z = R + \j X\), \(\cos\varphi = R/|Z|\), \(\tan\varphi = X/R\).</figcaption></figure>
+
+<div class="bloc methode">
+  <h4>Méthode : étudier un circuit en sinusoïdal</h4>
+  <ol>
+    <li>Remplacer chaque dipôle par son impédance.</li>
+    <li>Appliquer la loi adaptée (diviseur, Millman…) comme en continu.</li>
+    <li>Mettre le résultat sous la forme \(\underline U = \underline H\,\underline E\), puis <strong>module</strong> → amplitude, <strong>argument</strong> → déphasage.</li>
+    <li>Revenir au temps : \(u(t) = |\underline H|E_m\cos(\omega t + \arg\underline H)\).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Circuit RC avec des nombres</h4>
+  <div class="enonce"><p>\(e(t) = 10\cos(1000t)\) alimente \(C = 1\ \mu\text{F}\) en série avec \(R = 1\ \text{k}\Omega\). Trouver \(u_R(t)\), la tension aux bornes de R.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Impédance de C :</b> \(\underline Z_C = \dfrac{1}{\j \times 10^{-6} \times 1000} = \dfrac{1}{\j \times 10^{-3}} = -1000\j\ \Omega\).</li>
+      <li><b>Diviseur :</b> \(\underline U_R = \dfrac{R}{R + \underline Z_C}\underline E = \dfrac{1000}{1000 - 1000\j}\underline E = \dfrac{1}{1 - \j}\underline E\).</li>
+      <li><b>Module :</b> \(\left|\dfrac1{1-\j}\right| = \dfrac{1}{\sqrt{1+1}} = \dfrac1{\sqrt2}\), donc \(U_m = \dfrac{10}{\sqrt2} \approx 7{,}07\) V.</li>
+      <li><b>Argument :</b> \(\arg 1 - \arg(1 - \j) = 0 - (-\pi/4) = +\pi/4\).</li>
+    </ol>
+    <p class="res">\(u_R(t) \approx 7{,}07\cos(1000t + \pi/4)\) : \(u_R\) est en avance de 45° sur \(e\).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Circuits RLC et résonance</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Comme une <strong>balançoire</strong> : si tu pousses au bon rythme (sa fréquence propre), elle monte très haut. Un circuit LC a aussi une fréquence préférée \(f_0 = \frac{1}{2\pi\sqrt{LC}}\) : la résonance. C'est ce qu'on utilise pour régler une radio sur une station.</p>
+</div>
+
+<div class="cote">
+<div class="bloc prop">
+  <h4>LC en série</h4>
+  <figure><img class="petit" src="img/cours-p27-1.png" alt="RLC série"></figure>
+  \[\underline Z_{LC} = \j L\omega + \frac{1}{\j C\omega} = \frac{1 - LC\omega^2}{\j C\omega}\]
+  <p>S'annule pour \(\omega_0 = \dfrac{1}{\sqrt{LC}}\) : le couple LC laisse tout passer.</p>
+</div>
+<div class="bloc prop">
+  <h4>LC en parallèle</h4>
+  <figure><img class="petit" src="img/cours-p27-2.png" alt="RLC parallèle"></figure>
+  \[\underline Z_{LC} = \frac{\j L\omega}{1 - LC\omega^2}\]
+  <p>Devient <strong>infinie</strong> pour \(\omega_0 = \dfrac{1}{\sqrt{LC}}\) : plus aucun courant ne passe.</p>
+</div>
+</div>
+<p>\(\omega_0\) est la <strong>pulsation de résonance</strong>, \(f_0 = \dfrac{\omega_0}{2\pi}\). C'est le principe des filtres qui sélectionnent une fréquence.</p>
+
+<div class="exemple">
+  <h4>Fréquence de résonance</h4>
+  <div class="enonce"><p>\(L = 10\) mH, \(C = 100\) nF. Calculer \(\omega_0\) et \(f_0\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li>\(LC = 10^{-2} \times 10^{-7} = 10^{-9}\), donc \(\omega_0 = \dfrac{1}{\sqrt{10^{-9}}} \approx 31\,623\) rad/s.</li>
+      <li>\(f_0 = \dfrac{31\,623}{2\pi} \approx 5{,}03\) kHz.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD3 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 1</span>Lecture de deux sinusoïdes</summary>
+  <div class="enonce">
+    <figure><img class="grand" src="img/td-p06-1.png" alt="Signaux uA et uB"></figure>
+    <p>\(u_A(t) = A\sin(\omega_A t)\), \(u_B(t) = B\sin(\omega_B t + \varphi)\). 1) Amplitude, période, fréquence, pulsation. 2) \(u_B\) en avance ou en retard ? 3) \(\varphi\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Amplitudes :</b> \(u_A\) monte à 10 V, \(u_B\) à 2 V.</li>
+      <li><b>Périodes :</b> \(u_A\) a ses maxima à 0,1 ms, 0,5 ms, 0,9 ms : \(T = 0{,}4\) ms. Idem pour \(u_B\) (0,15 ms ; 0,55 ms ; 0,95 ms).</li>
+    </ol>
+    <div class="tableau"><table class="centre">
+      <tr><th></th><th>Amplitude</th><th>T</th><th>f = 1/T</th><th>ω = 2πf</th></tr>
+      <tr><td>\(u_A\)</td><td>10 V</td><td>0,4 ms</td><td>2 500 Hz</td><td>\(5000\pi \approx 15\,708\) rad/s</td></tr>
+      <tr><td>\(u_B\)</td><td>2 V</td><td>0,4 ms</td><td>2 500 Hz</td><td>\(5000\pi \approx 15\,708\) rad/s</td></tr>
+    </table></div>
+    <ol class="etapes">
+      <li><b>Avance ou retard :</b> le maximum de \(u_B\) (0,15 ms) arrive <strong>après</strong> celui de \(u_A\) (0,1 ms) → \(u_B\) est <strong>en retard</strong>.</li>
+      <li><b>Déphasage :</b> \(\Delta t = 0{,}05\) ms, \(|\varphi| = 2\pi \times \dfrac{0{,}05}{0{,}4} = \dfrac{\pi}{4}\). En retard → \(\varphi = -\dfrac\pi4\).</li>
+    </ol>
+    <p class="res">\(u_A = 10\sin(5000\pi t)\) et \(u_B = 2\sin(5000\pi t - \pi/4)\). Vérification : à t = 0, \(u_B = 2\sin(-\pi/4) \approx -1{,}4\) V, comme sur le graphe ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 2</span>Sinus → cosinus</summary>
+  <div class="enonce">
+    <figure><img class="grand" src="img/td-p06-2.png" alt="Signal u(t)"></figure>
+    <p>\(u(t) = A\sin(\omega t)\). 1) A ? 2) ω ? 3) Écrire avec un cosinus. 4) Tracer \(v(t) = 4\cos(\omega t)\) ; déphasage par rapport à u ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>A</b> = amplitude = <strong>5 V</strong>.</li>
+      <li><b>ω</b> = pulsation : \(T = 0{,}4\) ms → \(\omega = \dfrac{2\pi}{T} = 5000\pi \approx 15\,708\) rad/s.</li>
+      <li><b>Cosinus :</b> \(u(t) = 5\cos\left(\omega t - \dfrac\pi2\right)\).</li>
+      <li><b>v(t)</b> : amplitude 4 V, maximum à t = 0 (un quart de période avant celui de u, à 0,1 ms). \(v\) a une phase de 0, \(u\) de \(-\pi/2\) : <strong>v est en avance de \(\pi/2\) sur u</strong> (quadrature).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 3</span>R, C, L en parallèle</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p07-1.png" alt="R C L en parallèle"></figure>
+    <p>ω = 500 rad/s. 1) Impédance complexe \(\underline Z\). 2) Impédance apparente.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>En parallèle, on additionne les inverses :</b> \(\dfrac1{\underline Z} = \dfrac1R + \j C\omega + \dfrac{1}{\j L\omega} = \dfrac1R + \j\left(C\omega - \dfrac{1}{L\omega}\right)\) (car \(\frac1\j = -\j\)).</li>
+      <li><b>Donc</b> \(\underline Z = \dfrac{1}{\frac1R + \j\left(C\omega - \frac1{L\omega}\right)} = \dfrac{R}{1 + \j R\left(C\omega - \frac{1}{L\omega}\right)}\).</li>
+      <li><b>Module</b> (module d'un quotient) : \(Z = \dfrac{R}{\sqrt{1 + R^2\left(C\omega - \frac1{L\omega}\right)^2}}\), avec ω = 500 rad/s.</li>
+    </ol>
+    <p class="res">Remarque : si \(LC\omega^2 = 1\), le terme entre parenthèses s'annule et \(Z = R\) (résonance du LC parallèle).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 4</span>Circuit RC : tension sur R puis sur C</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p07-2.png" alt="Circuit RC"></figure>
+    <p>\(e(t) = E_m\cos(\omega t)\). 1) \(\underline Z_C\) et \(\underline U\) sur R. 2) Pulsation de u. 3) Montrer \(U_m = E_m\dfrac{RC\omega}{\sqrt{R^2C^2\omega^2+1}}\) et \(\varphi = \dfrac\pi2 - \arctan(RC\omega)\). 4) \(\underline U_C\). 5) Limites.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Diviseur :</b> \(\underline Z_C = \dfrac1{\j C\omega}\) ; \(\underline U = \dfrac{R}{R + \frac1{\j C\omega}}\underline E\). On multiplie haut et bas par \(\j C\omega\) : \(\underline U = \dfrac{\j RC\omega}{1 + \j RC\omega}\underline E\).</li>
+      <li><b>Pulsation :</b> la même que la source, \(\omega\) (circuit linéaire).</li>
+      <li><b>Module :</b> \(U_m = E_m\dfrac{|\j RC\omega|}{|1 + \j RC\omega|} = E_m\dfrac{RC\omega}{\sqrt{1 + R^2C^2\omega^2}}\). <b>Argument :</b> \(\arg(\j RC\omega) - \arg(1 + \j RC\omega) = \dfrac\pi2 - \arctan(RC\omega)\).</li>
+      <li><b>Sur C :</b> \(\underline U_C = \dfrac{\frac1{\j C\omega}}{R + \frac1{\j C\omega}}\underline E = \dfrac{1}{1 + \j RC\omega}\underline E\) : module \(\dfrac{E_m}{\sqrt{1 + R^2C^2\omega^2}}\), argument \(-\arctan(RC\omega)\).</li>
+      <li><b>Limites :</b> ω → 0 : \(U_C \to E_m\) (C ouvert, toute la tension est sur C). ω → ∞ : \(U_C \to 0\) (C devient un fil).</li>
+    </ol>
+    <p class="res">La tension sur C passe les basses fréquences (filtre passe-bas), celle sur R les hautes fréquences (passe-haut).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 5</span>Circuit RL</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p08-1.png" alt="Circuit RL"></figure>
+    <p>Mêmes questions avec une bobine : montrer \(U_m = E_m\dfrac{R}{\sqrt{R^2 + L^2\omega^2}}\) et \(\varphi = -\arctan\dfrac{L\omega}{R}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Diviseur :</b> \(\underline Z_L = \j L\omega\) ; \(\underline U = \dfrac{R}{R + \j L\omega}\underline E\). Pulsation : ω.</li>
+      <li><b>Module :</b> \(U_m = E_m\dfrac{R}{\sqrt{R^2 + L^2\omega^2}}\). <b>Argument :</b> \(0 - \arctan\dfrac{L\omega}{R} = -\arctan\dfrac{L\omega}{R}\) (u en retard sur e).</li>
+      <li><b>Sur L :</b> \(\underline U_L = \dfrac{\j L\omega}{R + \j L\omega}\underline E\) : module \(E_m\dfrac{L\omega}{\sqrt{R^2 + L^2\omega^2}}\), argument \(\dfrac\pi2 - \arctan\dfrac{L\omega}{R}\).</li>
+      <li><b>Limites :</b> ω → 0 : \(U_L \to 0\) (L = fil). ω → ∞ : \(U_L \to E_m\) (L = ouvert).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 6</span>Circuit CRC (Millman en complexes)</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p08-2.png" alt="Circuit CRC"></figure>
+    <p>\(e(t) = E_{eff}\sqrt2\cos(\omega t)\), \(C_1 = C_2 = C\). 1) Tension sur R par Millman en A. 2) \(i_R(t)\). 3) \(|\underline I_1|\) dans \(C_1\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Branches reliées à A :</b> \(C_1\) vers la source (potentiel \(\underline E\)), \(R\) vers la masse, \(C_2\) vers la masse. Millman avec \(\dfrac1{\underline Z_C} = \j C\omega\) :
+        \[\underline V_A = \frac{\j C\omega\,\underline E + 0 + 0}{\j C\omega + \frac1R + \j C\omega} = \frac{\j RC\omega}{1 + 2\j RC\omega}\,\underline E\]</li>
+      <li><b>Courant dans R :</b> \(\underline I_R = \dfrac{\underline V_A}{R} = \dfrac{\j C\omega}{1 + 2\j RC\omega}\underline E\). Module \(\dfrac{C\omega\,E_{eff}\sqrt2}{\sqrt{1 + 4R^2C^2\omega^2}}\), argument \(\dfrac\pi2 - \arctan(2RC\omega)\) :
+        \[i_R(t) = \frac{E_{eff}\sqrt2\,C\omega}{\sqrt{1 + 4R^2C^2\omega^2}}\cos\left(\omega t + \frac\pi2 - \arctan(2RC\omega)\right)\]</li>
+      <li><b>Courant dans \(C_1\)</b> : \(\underline I_1 = \j C\omega(\underline E - \underline V_A) = \j C\omega\,\underline E\,\dfrac{1 + \j RC\omega}{1 + 2\j RC\omega}\).</li>
+    </ol>
+    <p class="res">\(|\underline I_1| = C\omega\,E_{eff}\sqrt2\,\dfrac{\sqrt{1 + R^2C^2\omega^2}}{\sqrt{1 + 4R^2C^2\omega^2}}\) (amplitude ; diviser par \(\sqrt2\) pour la valeur efficace).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 7</span>Pont de Wien</summary>
+  <div class="enonce">
+    <figure><img src="img/td-p09-1.png" alt="Pont de Wien"></figure>
+    <p>1–2) \(\underline V_C\) et \(\underline V_D\). 3) Montrer que \(U_{CD} = 0\) donne \(R_1C_1 = \dfrac{1}{R_2C_2\omega^2}\) et \(\dfrac{C_1}{C_2} = \dfrac{R_4}{R_3} - \dfrac{R_2}{R_1}\). 4) Expression de \(R_1\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Branche de gauche</b> (\(R_3\) puis \(R_4\)) : \(\underline V_C = \dfrac{R_4}{R_3 + R_4}\underline E\).</li>
+      <li><b>Branche de droite :</b> \(\underline Z_1 = R_1 \parallel C_1 = \dfrac{R_1}{1 + \j R_1C_1\omega}\) en haut, \(\underline Z_2 = R_2 + \dfrac1{\j C_2\omega}\) en bas : \(\underline V_D = \dfrac{\underline Z_2}{\underline Z_1 + \underline Z_2}\underline E\).</li>
+      <li><b>Équilibre</b> \(\underline V_C = \underline V_D\) ⟺ \(R_4(\underline Z_1 + \underline Z_2) = \underline Z_2(R_3 + R_4)\) ⟺ \(R_4\underline Z_1 = R_3\underline Z_2\).</li>
+      <li><b>Remplacer et chasser les fractions</b> (multiplier par \((1 + \j R_1C_1\omega)\,\j C_2\omega\)) :
+        \[\j R_1R_4C_2\omega = R_3(1 + \j R_2C_2\omega)(1 + \j R_1C_1\omega) = R_3\left[1 - R_1R_2C_1C_2\omega^2 + \j(R_1C_1 + R_2C_2)\omega\right]\]</li>
+      <li><b>Un complexe est nul ⟺ partie réelle et partie imaginaire nulles :</b>
+        <ul>
+          <li>Réelle : \(1 - R_1R_2C_1C_2\omega^2 = 0\) ⟹ \(R_1C_1 = \dfrac{1}{R_2C_2\omega^2}\).</li>
+          <li>Imaginaire : \(R_1R_4C_2 = R_3(R_1C_1 + R_2C_2)\) ; on divise par \(R_1R_3C_2\) : \(\dfrac{R_4}{R_3} = \dfrac{C_1}{C_2} + \dfrac{R_2}{R_1}\) ⟹ \(\dfrac{C_1}{C_2} = \dfrac{R_4}{R_3} - \dfrac{R_2}{R_1}\).</li>
+        </ul>
+      </li>
+      <li><b>Expression de \(R_1\)</b> : de la 2<sup>e</sup> condition, \(C_1 = C_2\left(\frac{R_4}{R_3} - \frac{R_2}{R_1}\right)\) ; de la 1<sup>re</sup>, \(C_1 = \frac{1}{R_1R_2C_2\omega^2}\). En égalant puis en multipliant par \(R_1\) : \(C_2\frac{R_1R_4}{R_3} - R_2C_2 = \frac{1}{R_2C_2\omega^2}\).</li>
+    </ol>
+    <p class="res">\(R_1 = \dfrac{R_3}{R_4C_2}\left(R_2C_2 + \dfrac{1}{R_2C_2\omega^2}\right)\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 8</span>Pont de Nernst</summary>
+  <div class="enonce">
+    <figure><img src="img/td-p09-2.png" alt="Pont de Nernst"></figure>
+    <p>Comme Wien, mais \(R_1\) série \(C_1\) en haut et \(R_2 \parallel C_2\) en bas. Montrer \(\underline Z_2R_3 = \underline Z_1R_4\), puis \(\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}\) et \(\omega_0 = \dfrac{1}{\sqrt{R_1R_2C_1C_2}}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Potentiels :</b> \(\underline V_C = \dfrac{R_4}{R_3+R_4}\underline E\), \(\underline V_D = \dfrac{\underline Z_2}{\underline Z_1+\underline Z_2}\underline E\) avec \(\underline Z_1 = R_1 + \dfrac1{\j C_1\omega}\), \(\underline Z_2 = \dfrac{R_2}{1 + \j R_2C_2\omega}\).</li>
+      <li><b>Équilibre :</b> comme pour Wien, \(R_4\underline Z_1 = R_3\underline Z_2\), c'est-à-dire \(\underline Z_2R_3 = \underline Z_1R_4\).</li>
+      <li><b>Développer</b> (multiplier par \(\j C_1\omega(1 + \j R_2C_2\omega)\)) : \(\j R_2R_3C_1\omega = R_4\left[1 - R_1R_2C_1C_2\omega^2 + \j(R_1C_1 + R_2C_2)\omega\right]\).</li>
+      <li><b>Réelle :</b> \(R_1R_2C_1C_2\omega^2 = 1\) ⟹ \(\omega_0 = \dfrac1{\sqrt{R_1R_2C_1C_2}}\). <b>Imaginaire :</b> \(R_2R_3C_1 = R_4(R_1C_1 + R_2C_2)\) ; on divise par \(R_2R_4C_1\).</li>
+    </ol>
+    <p class="res">\(\dfrac{R_3}{R_4} = \dfrac{R_1}{R_2} + \dfrac{C_2}{C_1}\) et l'équilibre n'existe qu'à la pulsation \(\omega_0\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 9</span>Pont de Sauty</summary>
+  <div class="enonce">
+    <figure><img src="img/td-p10-1.png" alt="Pont de Sauty"></figure>
+    <p>\(\underline Z_3 = R_3 \parallel C_3\) et \(\underline Z_1 = R_1 \parallel C_1\) en haut, \(R_4\) et \(R_2\) en bas. Montrer \(R_2\underline Z_3 = \underline Z_1R_4\), puis \(R_1 = \dfrac{R_2}{R_4}R_3\) et \(C_1 = \dfrac{R_4}{R_2}C_3\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Potentiels :</b> \(\underline V_C = \dfrac{R_4}{\underline Z_3 + R_4}\underline E\), \(\underline V_D = \dfrac{R_2}{\underline Z_1 + R_2}\underline E\).</li>
+      <li><b>Égalité :</b> \(R_4(\underline Z_1 + R_2) = R_2(\underline Z_3 + R_4)\) ⟹ \(R_4\underline Z_1 = R_2\underline Z_3\).</li>
+      <li><b>Avec</b> \(\underline Z = \dfrac{R}{1 + \j RC\omega}\) : \(R_1R_4(1 + \j R_3C_3\omega) = R_2R_3(1 + \j R_1C_1\omega)\).</li>
+      <li><b>Réelle :</b> \(R_1R_4 = R_2R_3\). <b>Imaginaire :</b> \(R_1R_4R_3C_3 = R_2R_3R_1C_1\) ⟹ \(R_4C_3 = R_2C_1\).</li>
+    </ol>
+    <p class="res">\(R_1 = \dfrac{R_2}{R_4}R_3\) et \(C_1 = \dfrac{R_4}{R_2}C_3\) : indépendantes de ω, ce qui permet de mesurer \(C_1\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 10</span>RLC variante L–RC : déphasage nul</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p10-2.png" alt="L en série avec R parallèle C"></figure>
+    <p>1) Impédance de L en série avec \(R \parallel C\). 2) \(i(t)\). 3) Valeur \(L_0\) qui donne un déphasage nul entre e et i.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Impédance :</b> \(\underline Z = \j L\omega + \dfrac{R}{1 + \j RC\omega}\). On rend le dénominateur réel (× conjugué) : \(\dfrac{R(1 - \j RC\omega)}{1 + R^2C^2\omega^2}\), donc
+        \[\underline Z = \frac{R}{1 + R^2C^2\omega^2} + \j\left(L\omega - \frac{R^2C\omega}{1 + R^2C^2\omega^2}\right)\]</li>
+      <li><b>Courant :</b> \(\underline I = \underline E/\underline Z\) ⟹ \(i(t) = \dfrac{E_m}{|\underline Z|}\cos(\omega t - \arg\underline Z)\).</li>
+      <li><b>Déphasage nul</b> ⟺ \(\arg\underline Z = 0\) ⟺ partie imaginaire nulle : \(L_0\omega = \dfrac{R^2C\omega}{1 + R^2C^2\omega^2}\).</li>
+    </ol>
+    <p class="res">\(L_0 = \dfrac{R^2C}{1 + R^2C^2\omega^2}\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD3 · Ex. 11</span>RLC variante C–RL : déphasage nul</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p11-1.png" alt="C en série avec R parallèle L"></figure>
+    <p>Même étude avec C en série avec \(R \parallel L\) : trouver \(C_0\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>R ∥ L :</b> \(\dfrac{\j RL\omega}{R + \j L\omega} = \dfrac{\j RL\omega(R - \j L\omega)}{R^2 + L^2\omega^2} = \dfrac{RL^2\omega^2 + \j R^2L\omega}{R^2 + L^2\omega^2}\).</li>
+      <li><b>Avec C :</b> \(\underline Z = \dfrac{RL^2\omega^2}{R^2 + L^2\omega^2} + \j\left(\dfrac{R^2L\omega}{R^2 + L^2\omega^2} - \dfrac1{C\omega}\right)\) ; \(i(t) = \dfrac{E_m}{|\underline Z|}\cos(\omega t - \arg\underline Z)\).</li>
+      <li><b>Partie imaginaire nulle :</b> \(\dfrac{1}{C_0\omega} = \dfrac{R^2L\omega}{R^2 + L^2\omega^2}\).</li>
+    </ol>
+    <p class="res">\(C_0 = \dfrac{R^2 + L^2\omega^2}{R^2L\omega^2}\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD supplémentaire 3 corrigé</h2>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 3 · Ex. 1</span>Le triphasé</summary>
+  <div class="enonce">
+    <p>\(u_1 = U_0\cos(\omega t)\), \(u_2 = U_0\cos(\omega t - \frac{2\pi}3)\), \(u_3 = U_0\cos(\omega t - \frac{4\pi}3)\). 1) Tracé. 2) Somme nulle. 3) Courant de neutre pour \(Z_1 = Z_2 = Z_3\). 4) \(|\underline U_1 - \underline U_2| = U_0\sqrt3\).</p>
+    <figure><img class="petit" src="img/sup-p08-1.png" alt="Montage étoile"></figure>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Tracé :</b> trois sinusoïdes de même amplitude \(U_0\) et même période \(T = 2\pi/\omega\), décalées d'un tiers de période : maxima à \(t = 0\), \(T/3\), \(2T/3\).</li>
+      <li><b>Somme :</b> \(u_2 + u_3 = 2U_0\cos\left(\omega t - \pi\right)\cos\left(\frac\pi3\right) = 2U_0(-\cos\omega t)(0{,}5) = -U_0\cos\omega t\), donc \(u_1 + u_2 + u_3 = 0\).</li>
+      <li><b>Neutre :</b> loi des nœuds au centre : \(i = i_1 + i_2 + i_3 = \dfrac{u_1 + u_2 + u_3}{Z} = 0\). Pas de courant dans le neutre si la charge est équilibrée.</li>
+      <li><b>Tension composée :</b> \(\underline U_1 - \underline U_2 = U_0e^{\j\omega t}\left(1 - e^{-\j 2\pi/3}\right)\) et \(1 - e^{-\j2\pi/3} = 1 - (-0{,}5 - \j\frac{\sqrt3}2) = \frac32 + \j\frac{\sqrt3}2\), de module \(\sqrt{\frac94 + \frac34} = \sqrt3\).</li>
+    </ol>
+    <p class="res">\(|\underline U_1 - \underline U_2| = U_0\sqrt3\) : c'est pourquoi 230 V entre phase et neutre donnent 400 V entre deux phases.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 3 · Ex. 2</span>Quatre calculs d'impédances</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p09-1.png" alt="Dipôle 1"><figcaption>1 : C₁ = C₂ = 10 µF, R₁ = R₂ = 300 Ω, f = 50 Hz</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p09-2.png" alt="Dipôle 2"><figcaption>2 : aucun courant si ω = ω₁ ou ω₂</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p09-3.png" alt="Dipôle 3"><figcaption>3 : impédance réelle</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p09-4.png" alt="Dipôle 4"><figcaption>4 : limites ω → 0 et ∞</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <p><strong>1.</strong> \(\underline Z = \underline Z_{C_1} + R_1 \parallel (R_2 + \underline Z_{C_2})\) avec \(\omega = 2\pi \times 50 \approx 314\) rad/s.</p>
+    <ol class="etapes">
+      <li>\(\underline Z_C = \dfrac{1}{\j \times 10^{-5} \times 314} \approx -318\j\ \Omega\).</li>
+      <li>\(R_1 \parallel (300 - 318\j) = \dfrac{300(300 - 318\j)}{600 - 318\j} \approx 183 - 62\j\ \Omega\).</li>
+      <li>\(\underline Z \approx 183 - 380\j\ \Omega\), d'où \(|\underline Z| = \sqrt{183^2 + 380^2} \approx 422\ \Omega\).</li>
+    </ol>
+    <p><strong>2.</strong> Le dipôle est \((L_1 \parallel C_1)\) en série avec C et avec \((L_2 \parallel C_2)\). Un LC parallèle vaut \(\dfrac{\j L\omega}{1 - LC\omega^2}\), <strong>infini</strong> quand \(LC\omega^2 = 1\). À \(\omega_1 = 1/\sqrt{L_1C_1}\) (ou \(\omega_2\)), l'impédance totale est infinie : aucun courant.</p>
+    <p><strong>3.</strong> Deux branches : \(\underline Z_1 = R_1 + \frac{1}{\j C\omega}\) et \(\underline Z_2 = R_2 + \j L\omega\). \(\underline Z\) réelle ⟺ \(\frac1{\underline Z} = \frac1{\underline Z_1} + \frac1{\underline Z_2}\) réelle ⟺ les parties imaginaires s'annulent :</p>
+    \[\frac{1/(C\omega)}{R_1^2 + \frac1{C^2\omega^2}} = \frac{L\omega}{R_2^2 + L^2\omega^2} \iff \omega^2 = \frac{L - R_2^2C}{LC\,(L - R_1^2C)}\]
+    <p>(Si \(R_1 = R_2 = \sqrt{L/C}\), l'impédance est réelle pour <strong>toute</strong> pulsation.)</p>
+    <p><strong>4.</strong> \(\underline Z = R_1 + \dfrac{\j L\omega R_2}{R_2 + \j L\omega}\). ω → 0 : L est un fil qui court-circuite \(R_2\) → \(\underline Z \to R_1\). ω → ∞ : L est ouverte → \(\underline Z \to R_1 + R_2\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 3 · Ex. 3</span>Courants en quadrature</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/sup-p09-5.png" alt="Deux branches R-L et C-R"></figure>
+    <p>Condition pour que \(i_1\) (branche \(R_1\), L) et \(i_2\) (branche C, \(R_2\)) soient déphasés de \(\pi/2\) quel que soit ω.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Arguments :</b> \(\underline I_1 = \dfrac{\underline E}{R_1 + \j L\omega}\) ⟹ \(\arg\underline I_1 = -\arctan\dfrac{L\omega}{R_1}\). \(\underline I_2 = \dfrac{\underline E}{R_2 - \frac{\j}{C\omega}}\) ⟹ \(\arg\underline I_2 = +\arctan\dfrac{1}{R_2C\omega}\).</li>
+      <li><b>Quadrature :</b> \(\arctan\dfrac{1}{R_2C\omega} + \arctan\dfrac{L\omega}{R_1} = \dfrac\pi2\). Avec la formule de \(\tan(a + b)\), la tangente est infinie quand le dénominateur est nul : \(1 - \tan a\tan b = 0\).</li>
+      <li><b>Condition :</b> \(\dfrac{1}{R_2C\omega} \times \dfrac{L\omega}{R_1} = 1\) : ω se simplifie.</li>
+    </ol>
+    <p class="res">\(L = R_1R_2C\), valable pour toute pulsation.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 3 · Ex. 4</span>Montage de Boucherot</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/sup-p10-1.png" alt="Montage de Boucherot"></figure>
+    <p>1) Pulsation \(\omega_c\) qui rend \(|\underline U|\) maximal (\(R \gg L\omega\)). 2) Rapport \(|\underline U|/|\underline E|\). 3) A.N. : \(E = 10\) V, \(C = 8{,}2\ \mu\)F, \(L = 7\) mH, \(R = 1{,}5\ \text{k}\Omega\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Diviseur :</b> \(\dfrac{\underline U}{\underline E} = \dfrac{\underline Z_{LR}}{\underline Z_C + \underline Z_{LR}} = \dfrac{1}{1 + \underline Z_C\left(\frac1R + \frac{1}{\j L\omega}\right)} = \dfrac{1}{1 - \frac{1}{LC\omega^2} - \frac{\j}{RC\omega}}\).</li>
+      <li><b>Maximum :</b> le module est maximal quand le dénominateur est le plus petit. Avec \(R \gg L\omega\), le terme imaginaire est petit ; on annule la partie réelle : \(LC\omega^2 = 1\), soit \(\omega_c = \dfrac1{\sqrt{LC}}\).</li>
+      <li><b>Rapport :</b> alors \(\dfrac{\underline U}{\underline E} = \dfrac{1}{-\j/(RC\omega_c)} = \j RC\omega_c\), donc \(\dfrac{|\underline U|}{|\underline E|} = RC\omega_c = R\sqrt{\dfrac CL}\).</li>
+      <li><b>A.N. :</b> \(\omega_c = \dfrac1{\sqrt{7\cdot10^{-3} \times 8{,}2\cdot10^{-6}}} \approx 4174\) rad/s (\(f_c \approx 664\) Hz) ; on vérifie \(L\omega_c \approx 29\ \Omega \ll R\) ✔ ; \(RC\omega_c \approx 51{,}3\).</li>
+    </ol>
+    <p class="res">\(|\underline U| \approx 513\) V. Propriété de Boucherot : à \(\omega_c\), le courant dans R vaut \(|\underline U|/R = C\omega_c|\underline E| \approx 0{,}34\) A, <strong>quelle que soit R</strong>.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'électricité du 17/12/2025, 1 h 50, calculatrice autorisée. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="les-impedances-complexes circuits-rlc-et-resonance le-signal-sinusoidal" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex2 A ♦</span>Ligne de transmission : filtre RC puis RLC</summary>
+  <div class="enonce"><p>Une portion de ligne à deux fils est modélisée par une résistance \(R_a\) sur le fil aller, \(R_b\) sur le fil retour, et un condensateur \(C\) entre les deux fils en sortie ; \(\underline U_0 = U_me^{j\omega t}\) en entrée, \(\underline U_1\) aux bornes de \(C\).</p><p>1) Avec le pont diviseur, montrer que \(\underline U_1 = \frac1{1 + jRC\omega}\underline U_0\) (donner \(R\)). 2) Module et argument de \(\underline U_1\) ? 3) Que se passe-t-il en sortie quand \(\omega \to +\infty\) ?</p><p>Modèle plus réaliste : \(R\) et une inductance \(L\) en série sur la ligne, puis \(C\) en sortie. 4) Exprimer \(\underline U_1\) en fonction de \(\underline U_0\). 5) Module de \(\underline U_1\) quand \(\omega \to 0\) et \(\omega \to +\infty\). 6) Conclure sur l'utilité du courant continu pour transporter l'énergie sur de longues distances.</p></div>
+  <div class="indices" hidden>
+    <p>Impédances : \(Z_R = R\), \(Z_L = jL\omega\), \(Z_C = \frac1{jC\omega}\). Des impédances en série s'additionnent.</p>
+    <p>Pont diviseur en complexe (aucun courant prélevé en sortie) : \(\underline U_1 = \underline U_0\frac{Z_{sortie}}{Z_{total}}\).</p>
+    <p>Multiplier en haut et en bas par \(jC\omega\) pour faire disparaître la fraction dans la fraction.</p>
+    <p>Module de \(\frac1{a + jb}\) : \(\frac1{\sqrt{a^2 + b^2}}\) ; argument : \(-\arg(a + jb)\), soit \(-\arctan\frac ba\) si \(a &gt; 0\).</p>
+    <p>Comportements limites : en continu (\(\omega = 0\)), un condensateur est un interrupteur ouvert et une bobine un fil ; à très haute fréquence, c'est l'inverse.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une ligne électrique modélisée d'abord par des résistances et un condensateur, puis par \(R\), \(L\) et \(C\). On cherche le rapport \(\frac{\underline U_1}{\underline U_0}\) (sortie sur entrée), son module, son argument, et son comportement aux basses et hautes fréquences.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Tous les dipôles sont parcourus par le même courant (une seule boucle) : pont diviseur avec les impédances complexes, puis on multiplie haut et bas pour obtenir une forme \(1 + \dots\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(Z_C = \frac{1}{jC\omega}\), \(Z_L = jL\omega\) ; \(|a + jb| = \sqrt{a^2 + b^2}\) ; argument d'un quotient = différence des arguments ; \(j^2 = -1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1)</b> \(R_a\), \(C\) et \(R_b\) forment une seule boucle, donc sont en série. \(\underline U_1 = \underline U_0\frac{Z_C}{R_a + R_b + Z_C}\). On multiplie par \(jC\omega\) : \(\underline U_1 = \frac{\underline U_0}{1 + jRC\omega}\) avec \(R = R_a + R_b\).</li>
+      <li><b>2)</b> \(|\underline U_1| = \frac{U_m}{\sqrt{1 + (RC\omega)^2}}\) ; \(\arg\underline U_1 = \omega t - \arctan(RC\omega)\) (déphasage \(-\arctan(RC\omega)\) par rapport à \(\underline U_0\) : la sortie est en retard).</li>
+      <li><b>3)</b> \(\omega \to +\infty\) : \(|\underline U_1| \approx \frac{U_m}{RC\omega} \to 0\). Le condensateur se comporte comme un fil (court-circuit) : plus rien n'arrive en sortie. C'est un filtre passe-bas.</li>
+      <li><b>4)</b> \(R\), \(L\), \(C\) en série : \(\underline U_1 = \underline U_0\frac{Z_C}{R + jL\omega + Z_C}\). Fois \(jC\omega\) : \(\underline U_1 = \frac{\underline U_0}{1 - LC\omega^2 + jRC\omega}\) (car \(jL\omega \cdot jC\omega = -LC\omega^2\)).</li>
+      <li><b>5)</b> \(|\underline U_1| = \frac{U_m}{\sqrt{(1 - LC\omega^2)^2 + (RC\omega)^2}}\). \(\omega \to 0\) : \(|\underline U_1| \to U_m\), toute la tension passe. \(\omega \to +\infty\) : le terme \(LC\omega^2\) domine, \(|\underline U_1| \approx \frac{U_m}{LC\omega^2} \to 0\).</li>
+      <li><b>6)</b> En continu (\(\omega = 0\)), le condensateur ne conduit pas et la bobine est un fil : la tension arrive entière (aux pertes de \(R\) près si une charge prélève du courant). En alternatif, les effets capacitifs et inductifs de la ligne, qui augmentent avec sa longueur, atténuent et déphasent le signal. D'où l'intérêt du courant continu (lignes HVDC) pour les très longues distances.</li>
+    </ol>
+    <p class="res">\(\underline U_1 = \frac{\underline U_0}{1 + jRC\omega}\), \(R = R_a + R_b\) ; module \(\frac{U_m}{\sqrt{1 + (RC\omega)^2}}\), déphasage \(-\arctan(RC\omega)\) ; RLC : \(\underline U_1 = \frac{\underline U_0}{1 - LC\omega^2 + jRC\omega}\), \(U_m\) en continu, 0 à haute fréquence.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Quand \(\omega\) grandit, \(Z_C = \frac1{jC\omega}\) tend vers 0 : le condensateur devient un fil et court-circuite la sortie. La bobine, elle, a une impédance \(L\omega\) qui grandit et bloque le passage. Les deux effets coupent les hautes fréquences : c'est un filtre passe-bas.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier \(R_b\), la résistance du fil retour.</li><li>Écrire \(jL\omega \times jC\omega = +LC\omega^2\) : comme \(j^2 = -1\), c'est \(-LC\omega^2\).</li><li>Se tromper de signe sur le déphasage : la sortie est en retard, l'argument est \(-\arctan(RC\omega)\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Filtre : écrire \(\underline H = \frac{\underline U_1}{\underline U_0}\) par pont diviseur, simplifier en \(\frac{1}{1 + \dots}\), puis regarder \(\omega \to 0\) et \(\omega \to +\infty\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">En \(\omega = 0\) : \(\underline H = 1\). Normal : en continu le condensateur est un interrupteur ouvert, aucun courant, aucune chute de tension dans \(R\). \(RC\omega\) et \(LC\omega^2\) sont sans unité ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Filtre RC avec \(R = 1\) kΩ et \(C = 1\) µF. Calculer \(|\underline H|\) et le déphasage pour \(\omega = 1000\) rad/s, puis \(|\underline H|\) pour \(\omega = 10\,000\) rad/s. <i>Réponses :</i> \(RC\omega = 1\), \(|\underline H| = \frac1{\sqrt2} \approx 0{,}707\), déphasage \(-\frac\pi4\) ; puis \(RC\omega = 10\), \(|\underline H| = \frac{1}{\sqrt{101}} \approx 0{,}0995\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité du 13 janvier 2024 (Ef'Réussite), 1 h 50. Corrections rédigées pour ce site à partir du sujet, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-impedances-complexes" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex3 ♦</span>Pont de Maxwell (mesure d'une inductance)</summary>
+  <div class="enonce"><p>Une source \(e(t) = E_0\cos(\omega t)\) est branchée entre A (en haut) et B (masse, \(V_B = 0\)). Branche de gauche : de A à C, \(R_3\) en série avec la bobine \(L_3\) (impédance \(\underline{Z_3}\)), puis \(R_4\) de C à B. Branche de droite : \(R_1\) de A à D, puis \(R_2\) en parallèle avec \(C_2\) (impédance \(\underline{Z_2}\)) de D à B.</p><p>1) Avec un pont diviseur, exprimer \(\underline{U_4}\) (aux bornes de \(R_4\)) en fonction de \(\underline{Z_3}\), \(R_4\), \(\underline E\), puis \(\underline{V_C}\). 2) Idem pour \(\underline{U_2}\) et \(\underline{V_D}\). 3) Montrer que \(\underline{U_{CD}} = 0\) impose \(\frac{\underline{Z_3}}{R_4} = \frac{R_1}{\underline{Z_2}}\). 4) (Bonus) En déduire \(R_2R_3 = R_1R_4\) et \(L_3 = R_1R_4C_2\).</p></div>
+  <div class="indices" hidden>
+    <p>Pont diviseur de tension (même courant dans les deux impédances) : \(\underline U_k = \underline E\frac{\underline Z_k}{\underline Z_1 + \underline Z_2}\).</p>
+    <p>Série : \(\underline Z = R + jL\omega\). Parallèle : on additionne les admittances, \(\frac1{\underline Z} = \frac1R + jC\omega\).</p>
+    <p>Avec \(V_B = 0\), le potentiel d'un point est la tension entre ce point et B.</p>
+    <p>\(\underline{U_{CD}} = \underline{V_C} - \underline{V_D}\) : l'équilibre veut dire \(\underline{V_C} = \underline{V_D}\).</p>
+    <p>Deux complexes sont égaux si leurs parties réelles sont égales ET leurs parties imaginaires sont égales.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Même courant dans \(\underline{Z_3}\) et \(R_4\) : \(\underline{U_4} = \underline E\frac{R_4}{\underline{Z_3} + R_4}\), avec \(\underline{Z_3} = R_3 + jL_3\omega\). Comme \(V_B = 0\) : \(\underline{V_C} = \underline{U_4}\).</li>
+      <li><b>2)</b> De même : \(\underline{U_2} = \underline E\frac{\underline{Z_2}}{R_1 + \underline{Z_2}}\), avec \(\frac1{\underline{Z_2}} = \frac1{R_2} + jC_2\omega\), et \(\underline{V_D} = \underline{U_2}\).</li>
+      <li><b>3)</b> \(\underline{U_{CD}} = 0 \iff \frac{R_4}{\underline{Z_3} + R_4} = \frac{\underline{Z_2}}{R_1 + \underline{Z_2}}\). Produit en croix : \(R_4R_1 + R_4\underline{Z_2} = \underline{Z_2}\underline{Z_3} + \underline{Z_2}R_4\).</li>
+      <li>Les termes \(R_4\underline{Z_2}\) se simplifient : \(R_1R_4 = \underline{Z_2}\underline{Z_3}\), c'est-à-dire \(\frac{\underline{Z_3}}{R_4} = \frac{R_1}{\underline{Z_2}}\).</li>
+      <li><b>4)</b> \(\underline{Z_3} = R_1R_4 \times \frac1{\underline{Z_2}} = R_1R_4\left(\frac1{R_2} + jC_2\omega\right)\), donc \(R_3 + jL_3\omega = \frac{R_1R_4}{R_2} + jR_1R_4C_2\omega\).</li>
+      <li>Parties réelles : \(R_3 = \frac{R_1R_4}{R_2}\), soit \(R_2R_3 = R_1R_4\). Parties imaginaires (on divise par \(\omega\)) : \(L_3 = R_1R_4C_2\).</li>
+      <li><b>Intérêt.</b> Ces conditions ne dépendent pas de \(\omega\) : on règle \(R_2\) et \(C_2\) jusqu'à \(U_{CD} = 0\), puis on lit \(L_3\) et \(R_3\) (la résistance du fil de la bobine).</li>
+    </ol>
+    <p class="res">\(\underline{V_C} = \frac{R_4\underline E}{\underline{Z_3} + R_4}\), \(\underline{V_D} = \frac{\underline{Z_2}\underline E}{R_1 + \underline{Z_2}}\) ; équilibre \(R_1R_4 = \underline{Z_2}\underline{Z_3}\) ⇒ \(R_2R_3 = R_1R_4\) et \(L_3 = R_1R_4C_2\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-impedances-complexes" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex3a ♦</span>Impédances de R, L, C et d'un R ∥ L</summary>
+  <div class="enonce"><p>On prend \(\omega = 314\) rad/s.</p><p>1) Donner l'impédance complexe, son module et son argument pour : une résistance \(R = 100\ \Omega\), un condensateur \(C = 100\ \mu\)F, une bobine \(L = 10\) mH (valeurs numériques des modules). 2) Déphasage de la tension aux bornes d'une bobine par rapport au courant ? Justifier. 3) Déphasage du courant dans un condensateur par rapport à la tension ? Justifier. 4) Forme module-argument de l'impédance d'une bobine \(L = 200\) mH en parallèle avec \(R = 45\ \Omega\).</p></div>
+  <div class="indices" hidden>
+    <p>\(\underline{Z_R} = R\), \(\underline{Z_L} = jL\omega\), \(\underline{Z_C} = \frac1{jC\omega} = -\frac{j}{C\omega}\).</p>
+    <p>Module et argument : \(|a + jb| = \sqrt{a^2 + b^2}\) ; \(\arg(jb) = +\frac\pi2\) si \(b > 0\), \(-\frac\pi2\) si \(b < 0\).</p>
+    <p>\(\underline u = \underline Z\,\underline i\) : l'argument de \(\underline Z\) est l'avance de la tension sur le courant.</p>
+    <p>Parallèle : \(\underline Z = \frac{\underline{Z_1}\underline{Z_2}}{\underline{Z_1} + \underline{Z_2}}\).</p>
+    <p>\(\arg\frac{z_1}{z_2} = \arg z_1 - \arg z_2\) et \(\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Résistance.</b> \(\underline{Z_R} = 100 = 100\,e^{j0}\) : module 100 Ω, argument 0.</li>
+      <li><b>Bobine.</b> \(\underline{Z_L} = jL\omega = L\omega\,e^{j\pi/2}\) : module \(0{,}01 \times 314 = 3{,}14\ \Omega\), argument \(+\frac\pi2\).</li>
+      <li><b>Condensateur.</b> \(\underline{Z_C} = -\frac{j}{C\omega} = \frac1{C\omega}e^{-j\pi/2}\) : module \(\frac1{10^{-4} \times 314} \approx 31{,}8\ \Omega\), argument \(-\frac\pi2\).</li>
+      <li><b>2) Bobine.</b> \(\underline u = jL\omega\,\underline i\) : multiplier par \(j\) ajoute \(\frac\pi2\) à l'argument. La tension est <b>en avance de \(\frac\pi2\)</b> sur le courant.</li>
+      <li><b>3) Condensateur.</b> \(i = C\frac{du}{dt}\) : si \(u = U_m\cos(\omega t)\), \(i = -CU_m\omega\sin(\omega t) = CU_m\omega\cos(\omega t + \frac\pi2)\). Le courant est <b>en avance de \(\frac\pi2\)</b> sur la tension.</li>
+      <li><b>4) \(R \parallel L\).</b> \(\underline Z = \frac{jL\omega R}{R + jL\omega}\). Module : \(|\underline Z| = \frac{L\omega R}{\sqrt{R^2 + L^2\omega^2}}\). Argument : \(\frac\pi2 - \arctan\frac{L\omega}R\).</li>
+      <li><b>A.N.</b> \(L\omega = 0{,}2 \times 314 = 62{,}8\ \Omega\) : \(|\underline Z| = \frac{62{,}8 \times 45}{\sqrt{45^2 + 62{,}8^2}} \approx 36{,}6\ \Omega\), argument \(90° - 54{,}4° \approx 35{,}6°\). (Le corrigé officiel écrit \(L^2\omega^2R^2\) au numérateur du module : il manque la racine.)</li>
+    </ol>
+    <p class="res">\(|Z_R| = 100\ \Omega\) (0), \(|Z_L| = 3{,}14\ \Omega\) (\(+\frac\pi2\)), \(|Z_C| \approx 31{,}8\ \Omega\) (\(-\frac\pi2\)) ; \(R \parallel L\) : \(\frac{L\omega R}{\sqrt{R^2 + L^2\omega^2}} \approx 36{,}6\ \Omega\), argument \(\frac\pi2 - \arctan\frac{L\omega}R \approx 35{,}6°\).</p>
+  </div>
+</details>
+<details class="exo" data-notions="le-signal-sinusoidal" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex3b ♦</span>Lire un signal sinusoïdal avec composante continue</summary>
+  <div class="enonce"><p>Un signal \(x(t)\) (en volts, \(t\) en ms) oscille entre un maximum de 2,5 V et un minimum de −1,5 V. Deux maxima successifs sont séparés de 0,04 ms. À \(t = 0\), \(x(0) = 2\) V et le signal monte (le premier maximum arrive juste après \(t = 0\)).</p><p>a) Période \(T\) et fréquence \(f\). b) Composante continue. c) Amplitude \(E\) de la composante alternative. d) Déphasage \(\varphi\) à l'origine (modèle \(x = x_0 + E\cos(\omega t + \varphi)\)). e) Expression temporelle. f) Expression complexe.</p></div>
+  <div class="indices" hidden>
+    <p>Période = durée entre deux maxima successifs ; \(f = \frac1T\) ; \(\omega = 2\pi f\).</p>
+    <p>Composante continue = valeur moyenne = milieu entre le max et le min : \(\frac{x_{max} + x_{min}}2\).</p>
+    <p>Amplitude de la partie alternative : \(\frac{x_{max} - x_{min}}2\).</p>
+    <p>À \(t = 0\) : \(x(0) = x_0 + E\cos\varphi\) donne \(\cos\varphi\). Le signe de \(\varphi\) : si le signal monte à \(t = 0\), la dérivée \(-E\omega\sin\varphi\) est positive, donc \(\sin\varphi < 0\).</p>
+    <p>Forme complexe : \(\underline x = E\,e^{j(\omega t + \varphi)}\), et la partie alternative est \(\operatorname{Re}(\underline x)\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> \(T = 0{,}04\) ms \(= 4 \times 10^{-5}\) s, donc \(f = \frac1{4 \times 10^{-5}} = 25\,000\) Hz \(= 25\) kHz ; \(\omega = 2\pi f \approx 1{,}57 \times 10^5\) rad/s.</li>
+      <li><b>b)</b> \(x_0 = \frac{2{,}5 + (-1{,}5)}2 = 0{,}5\) V.</li>
+      <li><b>c)</b> \(E = \frac{2{,}5 - (-1{,}5)}2 = 2\) V.</li>
+      <li><b>d)</b> \(x(0) = 0{,}5 + 2\cos\varphi = 2\), donc \(\cos\varphi = 0{,}75\) et \(|\varphi| = \arccos 0{,}75 \approx 41{,}4°\) (0,72 rad).</li>
+      <li><b>Signe.</b> Le signal monte à \(t = 0\) : \(x'(0) = -2\omega\sin\varphi > 0\), donc \(\sin\varphi < 0\) : \(\varphi \approx -41{,}4°\). Contrôle : le maximum arrive quand \(\omega t + \varphi = 0\), soit \(t = \frac{41{,}4}{360} \times 0{,}04 \approx 0{,}0046\) ms, juste après 0 ✔. (Le corrigé officiel donne +41,4° sans discuter le signe ; avec +41,4°, le signal descendrait à \(t = 0\).)</li>
+      <li><b>e)</b> \(x(t) = 0{,}5 + 2\cos(\omega t - 0{,}72)\), avec \(\omega \approx 1{,}57 \times 10^5\) rad/s (et \(t\) en s).</li>
+      <li><b>f)</b> Partie alternative : \(\underline x = 2\,e^{j(\omega t - 0{,}72)}\), et \(x(t) = 0{,}5 + \operatorname{Re}(\underline x)\).</li>
+    </ol>
+    <p class="res">\(T = 0{,}04\) ms, \(f = 25\) kHz, \(x_0 = 0{,}5\) V, \(E = 2\) V, \(\varphi \approx -41{,}4°\) ; \(x(t) = 0{,}5 + 2\cos(\omega t + \varphi)\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE P1-PLUS 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit d'électricité de la filière P1-PLUS, 2023-2024 (Ef'Réussite). Pas de corrigé officiel en ligne : corrections rédigées pour ce site, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-impedances-complexes le-signal-sinusoidal" data-niveau="6">
+  <summary><span class="tag">P1+ 23-24 Ex3 ♦</span>Bobine en série avec R ∥ C : impédance et déphasage nul</summary>
+  <div class="enonce"><p>Une source \(e(t) = 5\sin(\omega t)\) (en V) alimente, entre A et B, une bobine \(L\) (de A à D) en série avec un condensateur \(C\) en parallèle avec une résistance \(R\) (entre D et B). \(i\) est le courant principal.</p><p>1) Amplitude et valeur efficace de \(e(t)\). 2) Impédance \(\underline{Z_{RC}}\) entre D et B, son module et son argument. 3) Impédance \(\underline{Z_{eq}}\) entre A et B sous la forme \(R_{eq} + jX_{eq}\). 4) Argument de \(\underline{Z_{eq}}\) ; que représente-t-il ? 5) Exprimer \(L\) en fonction de \(R\), \(C\), \(\omega\) pour que le déphasage entre \(i(t)\) et \(e(t)\) soit nul.</p></div>
+  <div class="indices" hidden>
+    <p>Valeur efficace d'un signal sinusoïdal d'amplitude \(E_m\) : \(\frac{E_m}{\sqrt2}\).</p>
+    <p>Parallèle : \(\frac1{\underline Z} = \frac1R + jC\omega\). Série : on additionne, \(\underline{Z_L} = jL\omega\).</p>
+    <p>Pour séparer partie réelle et imaginaire de \(\frac R{1 + ja}\), on multiplie en haut et en bas par le conjugué \(1 - ja\).</p>
+    <p>\(\underline e = \underline{Z_{eq}}\,\underline i\) : \(\arg\underline{Z_{eq}}\) est l'avance de la tension sur le courant.</p>
+    <p>Déphasage nul ⟺ \(\underline{Z_{eq}}\) réelle ⟺ \(X_{eq} = 0\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Amplitude \(E_m = 5\) V ; valeur efficace \(E_{eff} = \frac5{\sqrt2} \approx 3{,}54\) V.</li>
+      <li><b>2)</b> \(\frac1{\underline{Z_{RC}}} = \frac1R + jC\omega = \frac{1 + jRC\omega}R\), donc \(\underline{Z_{RC}} = \frac R{1 + jRC\omega}\).</li>
+      <li>Module : \(|\underline{Z_{RC}}| = \frac R{\sqrt{1 + R^2C^2\omega^2}}\). Argument : \(0 - \arctan(RC\omega) = -\arctan(RC\omega)\) (comportement capacitif).</li>
+      <li><b>3)</b> \(\underline{Z_{RC}} = \frac{R(1 - jRC\omega)}{1 + R^2C^2\omega^2}\). Donc \(\underline{Z_{eq}} = jL\omega + \underline{Z_{RC}}\) donne \(R_{eq} = \frac R{1 + R^2C^2\omega^2}\) et \(X_{eq} = L\omega - \frac{R^2C\omega}{1 + R^2C^2\omega^2}\).</li>
+      <li><b>4)</b> \(R_{eq} > 0\), donc \(\arg\underline{Z_{eq}} = \arctan\frac{X_{eq}}{R_{eq}} = \arctan\left(\frac{L\omega(1 + R^2C^2\omega^2)}R - RC\omega\right)\). C'est le déphasage \(\varphi\) de la tension \(e\) par rapport au courant \(i\) (\(\varphi > 0\) : la tension est en avance, circuit inductif).</li>
+      <li><b>5)</b> \(\varphi = 0 \iff X_{eq} = 0 \iff L\omega = \frac{R^2C\omega}{1 + R^2C^2\omega^2} \iff L = \frac{R^2C}{1 + R^2C^2\omega^2}\).</li>
+      <li><b>Contrôle numérique.</b> \(R = 100\ \Omega\), \(C = 10\ \mu\)F, \(\omega = 1000\) rad/s : \(RC\omega = 1\), \(|\underline{Z_{RC}}| \approx 70{,}7\ \Omega\) et argument \(-45°\) ; \(L = \frac{10^4 \times 10^{-5}}2 = 50\) mH donne bien \(\underline{Z_{eq}} = 50\ \Omega\), réelle.</li>
+    </ol>
+    <p class="res">\(E_{eff} = \frac5{\sqrt2} \approx 3{,}54\) V ; \(\underline{Z_{RC}} = \frac R{1 + jRC\omega}\) ; \(R_{eq} = \frac R{1 + R^2C^2\omega^2}\), \(X_{eq} = L\omega - \frac{R^2C\omega}{1 + R^2C^2\omega^2}\) ; déphasage nul si \(L = \frac{R^2C}{1 + R^2C^2\omega^2}\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Sinusoïde</h4><p>\(U_m\cos(\omega t + \varphi)\), \(\omega = 2\pi f = 2\pi/T\), \(\varphi = 2\pi\Delta t/T\).</p></div>
+  <div class="bloc prop"><h4>Impédances</h4><p>\(R\), \(\j L\omega\), \(\frac1{\j C\omega}\). Associations et lois comme en continu.</p></div>
+  <div class="bloc methode"><h4>Résultat</h4><p>Module → amplitude ; argument → déphasage ; \(\arg(1 + \j a) = \arctan a\).</p></div>
+  <div class="bloc astuce"><h4>Limites</h4><p>ω → 0 : L fil, C ouvert. ω → ∞ : L ouvert, C fil.</p></div>
+  <div class="bloc prop"><h4>Résonance</h4><p>\(\omega_0 = 1/\sqrt{LC}\) : LC série → 0 ; LC parallèle → ∞.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>\(1/\j = -\j\) ; confondre \(f\) et \(\omega\) ; oublier qu'une égalité complexe donne deux équations (réelle et imaginaire).</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

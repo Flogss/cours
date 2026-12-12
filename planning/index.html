@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mon planning de révision — Mes cours</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../assets/style.css?v=23">
+</head>
+<body data-page="planning">
+<header class="haut">
+  <a class="marque" href="../index.html" aria-label="Mes cours — accueil"><span class="marque-logo" aria-hidden="true"></span>Mes cours</a>
+  <button type="button" class="recherche-pilule" data-action="recherche"><span class="rp-ico" aria-hidden="true"></span><span>Rechercher un chapitre, une fiche…</span><kbd>⌘K</kbd></button>
+  <div class="haut-droite">
+    <button type="button" class="bouton-icone recherche-mobile" data-action="recherche" aria-label="Rechercher"></button>
+    <button type="button" class="bouton-icone" data-action="reglages" aria-label="Réglages d'affichage" title="Réglages d'affichage"></button>
+  </div>
+</header>
+<main class="app page-planning">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="../index.html" id="fil-accueil">Accueil</a></nav>
+  <section class="hero">
+    <h1>Mon planning de révision</h1>
+    <p class="hero-phrase">Un peu de chaque matière chaque jour, calé sur tes cours et tes contrôles. Les soirs de salle restent légers : le gros du travail passe sur les matins et après-midi libres.</p>
+    <p class="hero-phrase"><a href="../revision/index.html">Plan adaptatif des 7 prochains jours (recalculé d'après tes résultats et tes erreurs) et séance du jour →</a></p>
+  </section>
+  <div class="pl-examens" id="examens"></div>
+  <section class="pl-aujourdhui" id="aujourdhui" aria-live="polite"></section>
+  <section class="section">
+    <div class="section-tete"><h2>Jour par jour</h2><p id="pl-stats"></p></div>
+    <div class="pl-legende" id="legende"></div>
+    <div id="semaines"></div>
+    <p class="pl-passe-btn"><button type="button" class="bouton fantome petit" id="voir-passe" hidden>Afficher les jours passés</button></p>
+  </section>
+  <footer class="pied">
+    <span>Construit à partir de ton emploi du temps Efrei (exporté le 24 novembre). Les permanences ne sont pas comptées.</span>
+  </footer>
+</main>
+<script src="planning-data.js?v=1"></script>
+<script src="planning.js?v=1"></script>
+</body>
+</html>

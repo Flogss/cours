@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 — Polynômes</title>
+<meta name="description" content="Version simple : division de polynômes, Ruffini, racines et multiplicité, factorisation dans C et R, éléments simples — TD 2.1 et 2.2 (♦) corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algèbre générale · SM102 · Chapitre 2 · version simple</p>
+  <h1>Polynômes</h1>
+  <ul class="objectifs">
+    <li>Diviser un polynôme par un autre, comme une division posée à l'école.</li>
+    <li>Trouver les racines et combien de fois elles comptent.</li>
+    <li>Factoriser au maximum, puis découper une fraction en morceaux simples.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>La division de polynômes</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Comme \(17 = 5 \times 3 + 2\) (quotient 3, reste 2, et le reste est plus petit que 5), on écrit \(A = B \times Q + R\), avec R de degré plus petit que B.</p>
+  <p>On procède comme une division posée : on regarde le plus gros terme de A, on le divise par le plus gros terme de B, on soustrait, et on recommence.</p>
+</div>
+
+<div class="exemple">
+  <h4>Division posée</h4>
+  <div class="enonce"><p>Diviser \(A = X^3 + 2X^2 + 5\) par \(B = X + 1\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Étape 1 :</b> \(X^3 \div X = X^2\). On soustrait \(X^2(X + 1) = X^3 + X^2\) : il reste \(X^2 + 5\).</li>
+      <li><b>Étape 2 :</b> \(X^2 \div X = X\). On soustrait \(X(X + 1) = X^2 + X\) : il reste \(-X + 5\).</li>
+      <li><b>Étape 3 :</b> \(-X \div X = -1\). On soustrait \(-1(X + 1) = -X - 1\) : il reste 6.</li>
+    </ol>
+    <p class="res">\(Q = X^2 + X - 1\), R = 6. Vérif : \(A(-1) = -1 + 2 + 5 = 6\) = le reste ✔.</p>
+  </div>
+</div>
+
+<div class="bloc methode">
+  <h4>Raccourci : la méthode de Ruffini (diviser par X − a)</h4>
+  <p>On écrit les coefficients (sans oublier les 0). On descend le premier, puis à chaque fois : <strong>× a, puis + le coefficient suivant</strong>.</p>
+</div>
+
+<div class="exemple">
+  <h4>Ruffini</h4>
+  <div class="enonce"><p>\(X^4 + X^2 - 2\) divisé par \(X - 1\) (a = 1).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Coefficients</b> (degré 4 à 0) : 1, 0, 1, 0, −2. Attention aux 0 pour \(X^3\) et X.</li>
+      <li><b>Calcul :</b> on descend 1 ; 1 × 1 + 0 = 1 ; 1 × 1 + 1 = 2 ; 2 × 1 + 0 = 2 ; 2 × 1 + (−2) = 0.</li>
+      <li><b>Lire :</b> les premiers nombres (1, 1, 2, 2) sont le quotient, le dernier (0) est le reste.</li>
+    </ol>
+    <p class="res">\(X^4 + X^2 - 2 = (X - 1)(X^3 + X^2 + 2X + 2)\). Reste 0 : 1 est racine.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Racines et multiplicité</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>a est une <strong>racine</strong> de P si P(a) = 0. Alors on peut « sortir » le facteur (X − a). Exemple : \(X^2 - 5X + 6\) s'annule en 2, donc \(= (X - 2)(X - 3)\).</p>
+  <p>La <strong>multiplicité</strong> = combien de fois on peut sortir (X − a). Dans \((X - 1)^3(X + 2)\), 1 est racine triple et −2 racine simple.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Trouver la multiplicité avec les dérivées</h4>
+  <p>On calcule P(a), P'(a), P''(a)… La multiplicité est le numéro de la <strong>première dérivée qui n'est pas nulle</strong>. Exemple : P(a) = 0, P'(a) = 0, P''(a) ≠ 0 ⟹ racine double.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Racines complexes d'un polynôme réel : elles vont par deux</h4>
+  <p>Si P a des coefficients réels et que 1 + i est racine, alors 1 − i aussi. Et en regroupant : \((X - z)(X - \bar z) = X^2 - 2\,\text{Re}(z)\,X + |z|^2\). Exemple : \((X - (1 + i))(X - (1 - i)) = X^2 - 2X + 2\).</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Factoriser au maximum…</th><th>On s'arrête aux morceaux</th><th>Exemple : \(X^4 - 1\)</th></tr>
+  <tr><td>dans ℂ[X]</td><td>de degré 1</td><td>\((X - 1)(X + 1)(X - i)(X + i)\)</td></tr>
+  <tr><td>dans ℝ[X]</td><td>de degré 1, ou de degré 2 avec Δ &lt; 0</td><td>\((X - 1)(X + 1)(X^2 + 1)\)</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Découper une fraction (éléments simples)</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>On transforme une grosse fraction en somme de petites, plus faciles à utiliser (pour intégrer par exemple). Comme \(\frac{5}{6} = \frac12 + \frac13\).</p>
+</div>
+
+<div class="bloc methode">
+  <h4>La recette</h4>
+  <ol>
+    <li>Si le haut a un degré ≥ au bas : <strong>division</strong> d'abord.</li>
+    <li>Factoriser le bas. Chaque morceau donne une petite fraction :
+      <ul>
+        <li>\((X - a)\) → \(\frac{A}{X - a}\) ;</li>
+        <li>\((X - a)^2\) → \(\frac{A}{X - a} + \frac{B}{(X - a)^2}\) ;</li>
+        <li>\(X^2 + pX + q\) (Δ &lt; 0) → \(\frac{cX + d}{X^2 + pX + q}\).</li>
+      </ul>
+    </li>
+    <li>Trouver les nombres : <strong>multiplier par le facteur, puis remplacer X par sa racine</strong>. Pour ceux qui restent, utiliser X = 0 ou la limite de X·F en l'infini.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Avec une racine double et un X² + 1</h4>
+  <div class="enonce"><p>\(F = \dfrac{2}{(X - 1)^2(X^2 + 1)} = \dfrac{a}{X - 1} + \dfrac{b}{(X - 1)^2} + \dfrac{cX + d}{X^2 + 1}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>b :</b> on multiplie par \((X - 1)^2\) et on met X = 1 : \(b = \frac{2}{1^2 + 1} = 1\).</li>
+      <li><b>c et d :</b> on multiplie par \((X^2 + 1)\) et on met X = i (racine de \(X^2 + 1\)) : \(ci + d = \frac{2}{(i - 1)^2}\). Or \((i - 1)^2 = i^2 - 2i + 1 = -2i\), donc \(\frac{2}{-2i} = -\frac1i = i\). Ainsi c = 1, d = 0.</li>
+      <li><b>a :</b> on multiplie F par X et on fait X → ∞ : à gauche ≈ \(\frac{2X}{X^4} \to 0\) ; à droite \(a + 0 + c\). Donc a + c = 0, a = −1.</li>
+    </ol>
+    <p class="res">\(F = -\dfrac{1}{X - 1} + \dfrac{1}{(X - 1)^2} + \dfrac{X}{X^2 + 1}\). Vérif en X = 0 : gauche 2 ; droite 1 + 1 + 0 = 2 ✔.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 2.1 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>Divisions euclidiennes a, b, d, f, h</summary>
+  <div class="enonce"><p>Effectuer la division euclidienne de : a) \(X^4 + X^2 - 2\) par \(X - 1\) ; b) \(2X^4 + 3iX^2 - 3X + 2\) par \(X^3 - 2X^2 + 2\) ; f) \(X^7 - 1\) par \(X - 1\) ; h) \(X^6 + 1\) par \(X + 1\).</p><p>d) Soient \(A = 6X^4 - X^3 - 5X^2 - 4X + a\) et \(B = 2X^3 + X^2 - X - 2\) : déterminer a pour que B divise A.</p></div>
+  <div class="indices" hidden>
+    <p>Diviser \(A\) par \(B\), c'est écrire \(A = BQ + R\) avec \(\deg R \lt \deg B\) (comme \(17 = 5 \times 3 + 2\) avec les entiers).</p>
+    <p>À chaque étape : (terme de plus haut degré de ce qui reste) ÷ (terme de plus haut degré de \(B\)) donne le terme suivant du quotient ; on soustrait ce terme × \(B\). En divisant par \(X - a\), le reste vaut \(A(a)\) (Ruffini).</p>
+    <p>Poser la division comme à l'école, en écrivant tous les degrés (0 pour les termes absents), et s'arrêter quand le degré du reste est plus petit que celui de \(B\). d) Faire la division avec \(a\) comme une lettre, puis écrire « reste = 0 ».</p>
+    <p>a) Ruffini sur les coefficients 1, 0, 1, 0, −2 avec \(a = 1\). b) Premier terme du quotient : \(2X^4 \div X^3 = 2X\) ; soustrais \(2X(X^3 - 2X^2 + 2)\).</p>
+    <p>b) Après \(2X\), il reste \(4X^3 + 3iX^2 - 7X + 2\) ; terme suivant \(4X^3 \div X^3 = 4\). Soustrais \(4(X^3 - 2X^2 + 2)\) : le reste est de degré 2 &lt; 3, on s'arrête.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Des divisions euclidiennes de polynômes (par \(X - a\) ou par un polynôme de degré 3), et un paramètre \(a\) à choisir pour que la division tombe juste.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Division posée : diviser le terme de plus haut degré, multiplier, soustraire, recommencer tant que le degré du reste est au moins celui du diviseur. Par \(X - a\) : schéma de Ruffini, et le reste vaut \(P(a)\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(A = BQ + R\) avec \(\deg R &lt; \deg B\) ; reste de la division par \(X - a\) : \(R = A(a)\) ; \(B\) divise \(A\) ⟺ \(R = 0\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> Exemple de Ruffini : \(Q = X^3 + X^2 + 2X + 2\), R = 0.</li>
+      <li><b>b)</b> \(2X^4 \div X^3 = 2X\) ; on soustrait \(2X(X^3 - 2X^2 + 2) = 2X^4 - 4X^3 + 4X\) : il reste \(4X^3 + 3iX^2 - 7X + 2\). Puis \(4X^3 \div X^3 = 4\) ; on soustrait \(4X^3 - 8X^2 + 8\) : il reste \((8 + 3i)X^2 - 7X - 6\). Donc \(Q = 2X + 4\), \(R = (8 + 3i)X^2 - 7X - 6\).</li>
+      <li><b>d)</b> \(6X^4 \div 2X^3 = 3X\) ; on soustrait \(3X \cdot B = 6X^4 + 3X^3 - 3X^2 - 6X\) : il reste \(-4X^3 - 2X^2 + 2X + a\). Puis \(-4X^3 \div 2X^3 = -2\) ; on soustrait \(-2B = -4X^3 - 2X^2 + 2X + 4\) : reste \(a - 4\). B divise A si le reste est 0 : <strong>a = 4</strong>.</li>
+      <li><b>f)</b> Ruffini avec a = 1 sur 1, 0, 0, 0, 0, 0, 0, −1 : que des 1. \(X^7 - 1 = (X - 1)(X^6 + X^5 + X^4 + X^3 + X^2 + X + 1)\).</li>
+      <li><b>h)</b> Ruffini avec a = −1 : quotient \(X^5 - X^4 + X^3 - X^2 + X - 1\), reste \((-1)^6 + 1 = 2\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Chaque étape fait disparaître le terme de plus haut degré : le degré baisse à chaque fois, donc la division s'arrête forcément.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier les coefficients nuls dans Ruffini (\(X^7 - 1\) : 1, 0, 0, 0, 0, 0, 0, −1).</li><li>Erreur de signe en soustrayant (mettre des parenthèses).</li><li>S'arrêter alors que le degré du reste est encore ≥ celui du diviseur.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Division par \(X - a\) : Ruffini et \(R = P(a)\) ; sinon division posée ; « \(B\) divise \(A\) » ⟺ reste nul.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">h) reste \(= (-1)^6 + 1 = 2\) ✔ (c'est \(P(-1)\)) ; d) avec \(a = 4\), \(A = B(3X - 2)\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Diviser \(X^3 - 2X + 1\) par \(X - 1\) ; trouver \(a\) pour que \(X^2 + 1\) divise \(X^3 + X^2 + X + a\). <i>Réponses :</i> \(Q = X^2 + X - 1\), \(R = 0\) ; \(X^3 + X^2 + X + a = (X^2 + 1)(X + 1) + (a - 1)\), donc \(a = 1\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2–3 ♦</span>Racines doubles ; racine triple de \(X^5 + 5X^4 + 11X^3 + 13X^2 + 8X + 2\)</summary>
+  <div class="enonce"><p><strong>Ex. 2</strong> — Déterminer un polynôme unitaire de \(\R[X]\) de degré minimal ayant pour racines doubles 5 et −5.</p><p><strong>Ex. 3</strong> — Soit \(P = X^5 + 5X^4 + 11X^3 + 13X^2 + 8X + 2\). a) Vérifier que −1 est racine. b) Sa multiplicité. c) Factoriser par \((X + 1)\) à la plus haute puissance possible. d) Expliquer pourquoi P n'a pas d'autre racine réelle. e) Ses racines non réelles.</p></div>
+  <div class="indices" hidden>
+    <p>\(a\) est racine de multiplicité \(m\) si \((X - a)^m\) divise \(P\) mais pas \((X - a)^{m+1}\). « Racine double » = facteur au carré.</p>
+    <p>Test par les dérivées : \(P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0\) et \(P^{(m)}(a) \ne 0\). Dans \(\R[X]\), un polynôme de degré 2 avec \(\Delta \lt 0\) n'a pas de racine réelle.</p>
+    <p>Ex. 2 : écrire le produit des facteurs au carré. Ex. 3 : vérifier \(P(-1) = 0\), dériver et remplacer par −1 jusqu'à une dérivée non nulle, diviser par \((X + 1)^m\), puis étudier le quotient de degré 2.</p>
+    <p>Ex. 2 : \((X - 5)^2(X + 5)^2 = \left((X - 5)(X + 5)\right)^2\). Ex. 3 b) \(P' = 5X^4 + 20X^3 + 33X^2 + 26X + 8\) : calcule \(P'(-1)\).</p>
+    <p>\(P'(-1) = 5 - 20 + 33 - 26 + 8 = 0\). Puis \(P'' = 20X^3 + 60X^2 + 66X + 26\) : \(P''(-1) = 0\) ; \(P'''(-1) = 60 - 120 + 66 = 6 \ne 0\) : racine triple.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Construire un polynôme de racines doubles données, puis trouver la multiplicité d'une racine et factoriser complètement un polynôme de degré 5.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Racine \(a\) de multiplicité \(m\) ⟺ facteur \((X - a)^m\). Multiplicité : dériver jusqu'à la première dérivée non nulle en \(a\). Puis diviser par \((X - a)^m\) et étudier le quotient (discriminant).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(a\) racine de multiplicité \(m\) ⟺ \(P(a) = P'(a) = \dots = P^{(m-1)}(a) = 0\) et \(P^{(m)}(a) \ne 0\) ; \(\Delta &lt; 0\) : deux racines complexes conjuguées \(\frac{-b \pm i\sqrt{-\Delta}}{2a}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Ex. 2</b> « Double » = facteur au carré : \((X - 5)^2(X + 5)^2 = \left((X - 5)(X + 5)\right)^2 = (X^2 - 25)^2 = X^4 - 50X^2 + 625\).</li>
+      <li><b>3 a)</b> On remplace X par −1 : \(-1 + 5 - 11 + 13 - 8 + 2 = 0\) ✔.</li>
+      <li><b>3 b) Dérivées en −1 :</b> \(P' = 5X^4 + 20X^3 + 33X^2 + 26X + 8\) → \(5 - 20 + 33 - 26 + 8 = 0\). \(P'' = 20X^3 + 60X^2 + 66X + 26\) → \(-20 + 60 - 66 + 26 = 0\). \(P''' = 60X^2 + 120X + 66\) → \(60 - 120 + 66 = 6 \neq 0\). La 3e dérivée est la première non nulle : <strong>racine triple</strong>.</li>
+      <li><b>3 c)</b> On divise P par \((X + 1)^3 = X^3 + 3X^2 + 3X + 1\) : \(P = (X + 1)^3(X^2 + 2X + 2)\).</li>
+      <li><b>3 d–e)</b> \(X^2 + 2X + 2\) : Δ = 4 − 8 = −4 &lt; 0, pas de racine réelle. Racines complexes : \(\frac{-2 \pm 2i}{2} = -1 \pm i\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une racine multiple est aussi racine des dérivées : la courbe touche l'axe sans le traverser (double) ou en s'aplatissant (triple).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire \((X - 5)(X + 5)\) pour des racines doubles (il faut les carrés).</li><li>Arrêter le test des dérivées trop tôt.</li><li>Oublier que le quotient de degré 2 peut encore avoir des racines complexes.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Multiplicité : dérivées successives en \(a\) ; factorisation : diviser par \((X - a)^m\), puis discriminant du quotient.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">3 c) \((X + 1)^3(X^2 + 2X + 2)\) développé donne bien \(X^5 + 5X^4 + 11X^3 + 13X^2 + 8X + 2\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Polynôme unitaire de degré minimal avec 1 et −2 racines doubles ; multiplicité de 1 dans \(X^3 - 3X + 2\). <i>Réponses :</i> \((X^2 + X - 2)^2 = X^4 + 2X^3 - 3X^2 - 4X + 4\) ; \(P'(1) = 0\), \(P''(1) = 6 \ne 0\) : double, \(X^3 - 3X + 2 = (X - 1)^2(X + 2)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4 ♦</span>Irréductibilité dans ℝ[X]</summary>
+  <div class="enonce"><p>a) Montrer que \(X^2 - 2X + 6\) est irréductible dans \(\R[X]\). b) Montrer que \(X^7 - 1\) ne l'est pas. c) Montrer qu'aucun polynôme de degré 3 de \(\R[X]\) n'est irréductible.</p></div>
+  <div class="indices" hidden>
+    <p>Irréductible = impossible à écrire comme produit de deux polynômes de degré au moins 1.</p>
+    <p>Dans \(\R[X]\), les irréductibles sont les polynômes de degré 1 et ceux de degré 2 avec \(\Delta \lt 0\). Si \(P(a) = 0\), alors \((X - a)\) divise \(P\).</p>
+    <p>Pour montrer « irréductible » (degré 2) : calculer \(\Delta\). Pour montrer « pas irréductible » : trouver une racine réelle, donc un facteur \(X - a\).</p>
+    <p>a) \(\Delta = (-2)^2 - 4 \times 6\). b) Essaie \(X = 1\) dans \(X^7 - 1\). c) Que fait un polynôme de degré 3 en \(-\infty\) et en \(+\infty\) ?</p>
+    <p>a) \(\Delta = -20 \lt 0\) : pas de racine réelle et degré 2, donc irréductible. c) De degré 3, il va de \(-\infty\) à \(+\infty\) (ou l'inverse) ; continu, il s'annule en un \(a\) (TVI) : \(X - a\) le divise.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer qu'un polynôme de degré 2 est irréductible dans \(\R[X]\), qu'un autre ne l'est pas, et qu'aucun polynôme réel de degré 3 ne l'est.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Degré 2 : irréductible ⟺ pas de racine réelle (\(\Delta &lt; 0\)). Pour « pas irréductible », exhiber une racine. Degré 3 impair : limites \(\pm\infty\) et TVI donnent une racine réelle.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Dans \(\R[X]\), les irréductibles sont les polynômes de degré 1 et ceux de degré 2 avec \(\Delta &lt; 0\) ; \(a\) racine ⟹ \((X - a)\) divise \(P\) ; théorème des valeurs intermédiaires.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p>« Irréductible » = on ne peut pas le factoriser davantage.</p>
+    <ol class="etapes">
+      <li><b>a)</b> Degré 2 et Δ = 4 − 24 = −20 &lt; 0 : pas de racine réelle, donc pas factorisable dans ℝ.</li>
+      <li><b>b)</b> 1 est racine (\(1^7 - 1 = 0\)), donc on peut sortir (X − 1) : il est factorisable.</li>
+      <li><b>c)</b> Un polynôme de degré 3 (comme \(X^3\)) va de −∞ à +∞ : sa courbe coupe forcément l'axe des x (TVI). Il a donc une racine réelle a, et (X − a) se factorise.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Avoir une racine \(a\) permet de sortir le facteur \(X - a\) ; à l'inverse, un polynôme de degré 2 sans racine ne peut pas s'écrire comme produit de deux facteurs de degré 1.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Dire « pas de racine ⟹ irréductible » pour un degré 4 (\(X^4 + 4\) n'a pas de racine réelle mais se factorise).</li><li>Oublier que l'argument de c) marche pour tout degré impair.</li><li>Confondre irréductible dans \(\R[X]\) et dans \(\C[X]\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Irréductible dans \(\R[X]\) : degré 1, ou degré 2 avec \(\Delta &lt; 0\) ; tout le reste se factorise.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \(\Delta = (-2)^2 - 4 \times 6 = -20 &lt; 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(X^2 + X + 1\) est-il irréductible dans \(\R[X]\) ? Et \(X^4 + 1\) ? <i>Réponses :</i> oui, \(\Delta = -3 &lt; 0\) ; non, \(X^4 + 1 = (X^2 - \sqrt2X + 1)(X^2 + \sqrt2X + 1)\) (degré 4 jamais irréductible dans \(\R[X]\)).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="racines-et-multiplicite la-division-de-polynomes">
+  <summary><span class="tag">Ex. 5 ♦</span>\(X^6 - 1\) et \(Q = X^5 + X^4 + X^3 + X^2 + X + 1\)</summary>
+  <div class="enonce"><p>a) Factoriser \(P = X^6 - 1\) en irréductibles dans \(\C[X]\). b) Montrer que \(Q = X^5 + X^4 + X^3 + X^2 + X + 1\) divise P. c) En déduire la factorisation de Q dans \(\C[X]\), puis d) dans \(\R[X]\).</p></div>
+  <div class="indices" hidden>
+    <p>Les racines de \(X^n - 1\) sont les \(n\) racines \(n\)-ièmes de l'unité \(e^{2ik\pi/n}\). Dans \(\C[X]\), tout polynôme se factorise en facteurs de degré 1.</p>
+    <p>Avec \(z = e^{i\theta}\) : \((X - z)(X - \bar z) = X^2 - 2\cos\theta\,X + 1\) (car \(z + \bar z = 2\,\text{Re}(z)\) et \(z\bar z = |z|^2 = 1\)).</p>
+    <p>a) Lister les 6 racines \(e^{ik\pi/3}\). b) Développer \((X - 1)Q\). c) Q = P sans le facteur \(X - 1\). d) Regrouper les racines conjuguées deux par deux.</p>
+    <p>a) \(k = 0\) à 5 : \(1\), \(e^{i\pi/3}\), \(e^{2i\pi/3}\), \(-1\), \(e^{-2i\pi/3}\), \(e^{-i\pi/3}\). b) Dans \((X - 1)(X^5 + \dots + 1)\), presque tous les termes s'annulent deux à deux.</p>
+    <p>d) \(e^{\pm i\pi/3}\) : \(2\cos\frac\pi3 = 1\), d'où \(X^2 - X + 1\). \(e^{\pm 2i\pi/3}\) : \(2\cos\frac{2\pi}{3} = -1\), d'où \(X^2 + X + 1\). Il reste le facteur \(X + 1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Factoriser \(X^6 - 1\) dans \(\C[X]\), montrer que \(Q = X^5 + \dots + 1\) le divise, puis factoriser \(Q\) dans \(\C[X]\) et \(\R[X]\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Les racines de \(X^n - 1\) sont les racines \(n\)-ièmes de 1 ; \(X^n - 1 = (X - 1)(X^{n-1} + \dots + 1)\) ; dans \(\R[X]\), regrouper chaque racine avec sa conjuguée.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(e^{ik\pi/3}\), \(k = 0, \dots, 5\) ; \((X - z)(X - \bar z) = X^2 - 2\,\text{Re}(z)X + |z|^2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> Les racines de \(X^6 = 1\) sont les 6 racines 6-ièmes de 1 : \(e^{ik\pi/3}\) (voir ch. 1). \(X^6 - 1 = (X - 1)(X + 1)(X - e^{i\pi/3})(X - e^{-i\pi/3})(X - e^{2i\pi/3})(X - e^{-2i\pi/3})\).</li>
+      <li><b>b)</b> \((X - 1)(X^5 + \dots + 1) = X^6 - 1\) (ça se télescope ; vérifie en développant). Donc Q divise P.</li>
+      <li><b>c)</b> Q = P sans le facteur (X − 1) : les 5 autres facteurs.</li>
+      <li><b>d) Regrouper les conjugués :</b> \(e^{\pm i\pi/3}\) ont Re = ½ et module 1 → \(X^2 - X + 1\). \(e^{\pm 2i\pi/3}\) ont Re = −½ → \(X^2 + X + 1\). Donc \(Q = (X + 1)(X^2 - X + 1)(X^2 + X + 1)\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Regrouper deux racines conjuguées donne un facteur de degré 2 à coefficients réels : c'est ainsi qu'on passe de \(\C[X]\) à \(\R[X]\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier la racine \(-1\) (\(k = 3\)).</li><li>Se tromper de signe : \(\text{Re}(e^{i\pi/3}) = \frac12\) donne \(X^2 - X + 1\).</li><li>Laisser des facteurs complexes dans la factorisation réelle.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(X^n - 1\) : racines \(n\)-ièmes de 1 ; \(\R[X]\) : paires conjuguées ⟶ \(X^2 - 2\cos\theta\,X + 1\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\((X + 1)(X^2 - X + 1)(X^2 + X + 1) = (X^3 + 1)(X^2 + X + 1)\) donne \(X^5 + X^4 + X^3 + X^2 + X + 1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Factoriser \(X^4 - 1\) dans \(\C[X]\), puis \(X^3 + X^2 + X + 1\) dans \(\R[X]\). <i>Réponses :</i> \((X - 1)(X + 1)(X - i)(X + i)\) ; \((X + 1)(X^2 + 1)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6 ♦</span>\(P = X^4 + 4\)</summary>
+  <div class="enonce"><p>Soit \(P = X^4 + 4\). a) Calculer \(P(-1 + i)\). b) Trouver une autre racine et sa multiplicité. c) Calculer \(P(1 + i)\). d) Factoriser P dans \(\C[X]\) puis dans \(\R[X]\). e) Même question pour \(X^8 + 8X^4 + 16\).</p></div>
+  <div class="indices" hidden>
+    <p>Si \(P\) est à coefficients réels et \(z\) est racine, alors \(\bar z\) est aussi racine. Un polynôme de degré 4 a 4 racines dans ℂ (comptées avec leur multiplicité).</p>
+    <p>\((-1 + i)^2 = -2i\) et \((1 + i)^2 = 2i\). Et \((X - z)(X - \bar z) = X^2 - 2\,\text{Re}(z)X + |z|^2\).</p>
+    <p>Calculer \(z^4\) en passant par \(z^2\) ; utiliser les conjugués pour avoir les 4 racines ; regrouper les paires conjuguées pour factoriser dans \(\R[X]\).</p>
+    <p>a) \((-1 + i)^4 = \left((-1 + i)^2\right)^2 = (-2i)^2\). b) P est réel : quel autre nombre est forcément racine ?</p>
+    <p>a) \((-2i)^2 = -4\), donc \(P(-1 + i) = -4 + 4 = 0\). b) \(-1 - i\) est racine. d) Paires \(1 \pm i\) et \(-1 \pm i\) : \(X^2 - 2X + 2\) et \(X^2 + 2X + 2\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Vérifier que des complexes sont racines de \(X^4 + 4\), en déduire toutes les racines et les factorisations dans \(\C[X]\) et \(\R[X]\), puis le cas \((X^4 + 4)^2\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer \(P(z)\) en passant par \(z^2\) ; un polynôme réel a ses racines par paires conjuguées ; 4 racines pour un degré 4 ; puis regrouper les conjuguées.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(P \in \R[X]\), \(P(z) = 0 \Rightarrow P(\bar z) = 0\) ; \((X - (a + ib))(X - (a - ib)) = X^2 - 2aX + a^2 + b^2\) ; \(a^2 + 2ab + b^2 = (a + b)^2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \((-1 + i)^2 = 1 - 2i + i^2 = -2i\). Puis \((-2i)^2 = 4i^2 = -4\). Donc \(P(-1 + i) = -4 + 4 = 0\).</li>
+      <li><b>b)</b> P est réel, donc le conjugué \(-1 - i\) est aussi racine (simple, car P a 4 racines distinctes au total).</li>
+      <li><b>c)</b> \((1 + i)^2 = 2i\), \((2i)^2 = -4\), donc \(P(1 + i) = 0\). Et \(1 - i\) aussi.</li>
+      <li><b>d)</b> ℂ : \((X - 1 - i)(X - 1 + i)(X + 1 - i)(X + 1 + i)\). ℝ (on regroupe) : \((X^2 - 2X + 2)(X^2 + 2X + 2)\). Vérif : en développant, \(X^4 + 4\) ✔.</li>
+      <li><b>e)</b> \(X^8 + 8X^4 + 16 = (X^4 + 4)^2\) (identité \(a^2 + 2ab + b^2\)). Donc \((X^2 - 2X + 2)^2(X^2 + 2X + 2)^2\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un polynôme de degré 4 a exactement 4 racines (avec multiplicité) : en trouvant 4 racines distinctes, on a toute la factorisation.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \((-1 + i)^4\) en développant tout au lieu de passer par le carré.</li><li>Oublier que les conjugués sont aussi racines.</li><li>Au e), oublier de mettre les facteurs au carré.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Polynôme réel : chaque racine complexe vient avec sa conjuguée ; regrouper en \(X^2 - 2aX + (a^2 + b^2)\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\((X^2 - 2X + 2)(X^2 + 2X + 2) = (X^2 + 2)^2 - 4X^2 = X^4 + 4\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer que \(2 + 2i\) est racine de \(X^4 + 64\) et factoriser dans \(\R[X]\). <i>Réponses :</i> \((2 + 2i)^2 = 8i\), \((8i)^2 = -64\) ✔ ; \((X^2 - 4X + 8)(X^2 + 4X + 8)\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD 2.2 corrigés pas à pas</h2>
+
+<details class="exo" data-notions="racines-et-multiplicite">
+  <summary><span class="tag">Ex. 7 ♦</span>Factorisations a, c, d</summary>
+  <div class="enonce"><p>Factoriser en irréductibles dans \(\C[X]\) puis dans \(\R[X]\) : a) \(X^4 + 1\) ; c) \(X^6 + X^3 + 1\) ; d) \(X^8 + X^4 + 1\).</p></div>
+  <div class="indices" hidden>
+    <p>Factoriser dans \(\C[X]\) = trouver toutes les racines complexes ; dans \(\R[X]\) = regrouper les racines conjuguées en facteurs de degré 2.</p>
+    <p>\((X - e^{i\theta})(X - e^{-i\theta}) = X^2 - 2\cos\theta\,X + 1\). Différence de carrés : \(A^2 - B^2 = (A - B)(A + B)\).</p>
+    <p>a) Résoudre \(X^4 = -1 = e^{i\pi}\) (racines 4-ièmes). c) Poser \(Y = X^3\) pour revenir au second degré. d) Écrire \(X^8 + X^4 + 1 = (X^4 + 1)^2 - X^4\).</p>
+    <p>a) Les racines sont \(e^{i(\pi/4 + k\pi/2)}\), \(k = 0, 1, 2, 3\). Regroupe \(e^{\pm i\pi/4}\) d'un côté et \(e^{\pm 3i\pi/4}\) de l'autre.</p>
+    <p>a) \(2\cos\frac\pi4 = \sqrt2\) : \(X^2 - \sqrt2X + 1\) ; \(2\cos\frac{3\pi}{4} = -\sqrt2\) : \(X^2 + \sqrt2X + 1\). Donc \(X^4 + 1 = (X^2 - \sqrt2X + 1)(X^2 + \sqrt2X + 1)\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Factoriser \(X^4 + 1\), \(X^6 + X^3 + 1\) et \(X^8 + X^4 + 1\) en irréductibles dans \(\C[X]\) et \(\R[X]\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Racines \(n\)-ièmes pour \(X^4 = -1\) ; changement d'inconnue \(Y = X^3\) ; astuce « différence de deux carrés » \(A^2 - B^2 = (A - B)(A + B)\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(X^n = re^{i\theta}\) : racines \(\sqrt[n]r\,e^{i(\theta + 2k\pi)/n}\) ; \((X - e^{i\theta})(X - e^{-i\theta}) = X^2 - 2\cos\theta\,X + 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(X^4 = -1 = e^{i\pi}\) : racines \(e^{i\pi/4}, e^{3i\pi/4}, e^{5i\pi/4}, e^{7i\pi/4}\). On regroupe les conjuguées : \(e^{\pm i\pi/4}\) (Re = \(\frac{\sqrt2}{2}\)) → \(X^2 - \sqrt2X + 1\) ; les deux autres → \(X^2 + \sqrt2X + 1\).</li>
+      <li><b>c)</b> On pose \(Y = X^3\) : \(Y^2 + Y + 1 = 0\), donc \(Y = e^{\pm 2i\pi/3}\). Puis les racines cubiques : \(e^{\pm2i\pi/9}, e^{\pm8i\pi/9}, e^{\pm14i\pi/9} = e^{\mp4i\pi/9}\). ℝ : \((X^2 - 2\cos\frac{2\pi}{9}X + 1)(X^2 - 2\cos\frac{4\pi}{9}X + 1)(X^2 - 2\cos\frac{8\pi}{9}X + 1)\).</li>
+      <li><b>d) Astuce :</b> \(X^8 + X^4 + 1 = (X^4 + 1)^2 - X^4\), une différence de carrés : \((X^4 + 1 - X^2)(X^4 + 1 + X^2)\).</li>
+      <li><b>On recommence :</b> \(X^4 + X^2 + 1 = (X^2 + 1)^2 - X^2 = (X^2 + X + 1)(X^2 - X + 1)\). Et \(X^4 - X^2 + 1 = (X^2 + 1)^2 - 3X^2 = (X^2 - \sqrt3X + 1)(X^2 + \sqrt3X + 1)\).</li>
+      <li><b>ℂ :</b> les racines sont \(e^{\pm i\pi/6}, e^{\pm i\pi/3}, e^{\pm2i\pi/3}, e^{\pm5i\pi/6}\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Ajouter et retirer un même terme (\(X^4\), \(3X^2\)…) fait apparaître une différence de carrés : on factorise sans chercher les racines.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier une racine cubique pour chaque valeur de \(Y\).</li><li>Écrire \(X^4 + 1 = (X^2 + 1)^2\) (il manque \(-2X^2\)).</li><li>Garder \(e^{14i\pi/9}\) au lieu de le ramener à \(e^{-4i\pi/9}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Factoriser dans \(\R[X]\) : racines en exponentielle puis paires conjuguées, ou différences de carrés astucieuses.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">d) \((X^2 + X + 1)(X^2 - X + 1) = X^4 + X^2 + 1\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Factoriser \(X^4 + X^2 + 1\) et \(X^6 - 1\) dans \(\R[X]\). <i>Réponses :</i> \((X^2 + 1)^2 - X^2 = (X^2 + X + 1)(X^2 - X + 1)\) ; \((X - 1)(X + 1)(X^2 + X + 1)(X^2 - X + 1)\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8–9 ♦</span>Éléments simples</summary>
+  <div class="enonce"><p><strong>Ex. 8</strong> — Décomposer sur ℝ : a) \(\frac{X + 5}{X^2 - 2X - 3}\) ; b) \(\frac{4X^2 + X - 1}{X + 1}\) ; c) \(\frac{4X^4 + X^2 - 1}{X^2(X + 1)}\) ; d) \(\frac{2}{(X - 1)^2(X^2 + 1)}\).</p><p><strong>Ex. 9 a)</strong> — Décomposer sur ℂ : \(\frac{5X}{(X + i)^2}\).</p></div>
+  <div class="indices" hidden>
+    <p>Décomposer en éléments simples = écrire la fraction comme un polynôme (partie entière) plus une somme de fractions simples dont le bas est une puissance d'un facteur irréductible.</p>
+    <p>Un facteur \((X - a)\) donne \(\frac{\alpha}{X - a}\) ; \((X - a)^2\) donne \(\frac{\alpha}{X - a} + \frac{\beta}{(X - a)^2}\) ; un facteur de degré 2 sans racine réelle donne \(\frac{cX + d}{X^2 + pX + q}\).</p>
+    <p>Si le degré du haut est ≥ au degré du bas : division euclidienne d'abord. Puis factoriser le bas, écrire la forme avec des inconnues, et trouver chaque coefficient en « cachant » son facteur et en remplaçant \(X\) par la racine.</p>
+    <p>8 a) Factorise \(X^2 - 2X - 3 = (X - 3)(X + 1)\), puis cherche \(\frac{a}{X - 3} + \frac{b}{X + 1}\).</p>
+    <p>8 a) \(a\) : cache \(X - 3\) et prends \(X = 3\) : \(\frac{3 + 5}{3 + 1} = 2\). \(b\) : cache \(X + 1\) et prends \(X = -1\) : \(\frac{-1 + 5}{-1 - 3} = -1\). Donc \(\frac{2}{X - 3} - \frac{1}{X + 1}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Écrire chaque fraction comme une somme de morceaux simples : un polynôme + des fractions dont le bas est une puissance d'un facteur irréductible. « Sur ℝ » : bas de degré 1, ou de degré 2 sans racine réelle. « Sur ℂ » : seulement des bas de degré 1.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p"><ul><li>Si deg(haut) ≥ deg(bas) : division euclidienne (partie entière).</li><li>Factoriser le bas.</li><li>Écrire la forme avec des inconnues.</li><li>Trouver les coefficients : « cacher » un facteur et remplacer \(X\) par sa racine ; pour les autres, la limite de \(X \cdot F\) en \(+\infty\) ou une valeur particulière.</li></ul></div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Division euclidienne de polynômes ; factorisation (racines, \(\Delta\)) ; calcul avec \(i\) pour les facteurs \(X^2 + 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>8 a)</b> Le bas : \(X^2 - 2X - 3 = (X - 3)(X + 1)\). On cache (X − 3), X = 3 : \(\frac{8}{4} = 2\). On cache (X + 1), X = −1 : \(\frac{4}{-4} = -1\). Résultat \(\frac{2}{X - 3} - \frac{1}{X + 1}\).</li>
+      <li><b>8 b)</b> Haut de degré 2 &gt; bas : division. \(4X^2 + X - 1 = (X + 1)(4X - 3) + 2\). Résultat \(4X - 3 + \frac{2}{X + 1}\).</li>
+      <li><b>8 c)</b> Division : partie entière \(4X - 4\). Puis \(\frac{a}{X} + \frac{b}{X^2} + \frac{c}{X + 1}\) : b (X = 0 après × \(X^2\)) = \(\frac{-1}{1} = -1\) ; c (X = −1) = \(\frac{4 + 1 - 1}{1} = 4\) ; a avec X = 1. Résultat \(4X - 4 + \frac1X - \frac{1}{X^2} + \frac{4}{X + 1}\). Vérif X = 1 : gauche \(\frac{4}{2} = 2\), droite \(0 + 1 - 1 + 2 = 2\) ✔.</li>
+      <li><b>8 d)</b> Forme : \(\frac{a}{X - 1} + \frac{b}{(X - 1)^2} + \frac{cX + d}{X^2 + 1}\). \(b\) : on cache \((X - 1)^2\), \(X = 1\) : \(\frac22 = 1\). \(c, d\) : on cache \(X^2 + 1\) et on prend \(X = i\) : \(\frac{2}{(i - 1)^2} = \frac{2}{-2i} = i\), donc \(ci + d = i\) : \(c = 1\), \(d = 0\). \(a\) : on multiplie par \(X\) et \(X \to +\infty\) : \(0 = a + c\), \(a = -1\). Résultat \(-\frac{1}{X - 1} + \frac{1}{(X - 1)^2} + \frac{X}{X^2 + 1}\). Vérif \(X = 0\) : gauche 2, droite \(1 + 1 + 0 = 2\) ✔.</li>
+      <li><b>9 a) Astuce :</b> on écrit \(X = (X + i) - i\). Alors \(\frac{5(X + i) - 5i}{(X + i)^2} = \frac{5}{X + i} - \frac{5i}{(X + i)^2}\).</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Multiplier les deux écritures par \((X - a)\), puis remplacer \(X\) par \(a\), annule tous les autres morceaux : il ne reste que le coefficient cherché. La limite de \(X \cdot F\) en \(+\infty\) compare les termes en \(\frac1X\) des deux côtés.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier la division quand le haut a un degré ≥ au bas (8 b, 8 c).</li><li>Oublier le morceau \(\frac{a}{X}\) quand il y a \(X^2\) en bas : un facteur au carré donne DEUX morceaux.</li><li>Mettre une constante au-dessus de \(X^2 + 1\) au lieu de \(cX + d\) (sur ℝ).</li><li>« Cacher » un facteur au carré pour trouver le morceau de degré 1 : ça ne donne que le coefficient du carré.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Division si besoin → factoriser le bas → une fraction par puissance de chaque facteur (\(cX + d\) sur les degrés 2) → cacher-remplacer → limite ou valeur particulière pour le reste → vérifier en une valeur.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Remplacer \(X\) par une valeur simple des deux côtés (en 8 d, \(X = 0\) : 2 et 2 ✔), ou tout remettre au même dénominateur.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Décomposer sur ℝ \(\frac{3X + 1}{(X - 1)(X + 1)}\), puis \(\frac{X^2}{X - 2}\). <i>Réponses :</i> \(\frac{2}{X - 1} + \frac{1}{X + 1}\) ; \(X + 2 + \frac{4}{X - 2}\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo" data-notions="racines-et-multiplicite decouper-une-fraction-elements-simples">
+  <summary><span class="tag">Ex. 10 ♦</span>DE 2024-2025</summary>
+  <div class="enonce"><p>\(P = (X + i)^2\left(X^4 - (1 + i)X^3 + (i - 1)X^2 + (1 + i)X - i\right)^2\).</p></div>
+  <div class="indices" hidden>
+    <p>Les multiplicités se multiplient avec les puissances : une racine simple de \(Q\) est double dans \(Q^2\).</p>
+    <p>Puissances de \(i\) : \(i^2 = -1\), \(i^3 = -i\), \(i^4 = 1\). Et \((X + i)(X - i) = X^2 + 1\).</p>
+    <p>Tester les candidats simples (\(i\), 1, −1) dans le facteur de degré 4, le factoriser, puis tenir compte du carré dans \(P\). Pour \(\R[X]\) : regrouper \(X + i\) et \(X - i\).</p>
+    <p>Remplace \(X\) par \(i\) dans \(X^4 - (1 + i)X^3 + (i - 1)X^2 + (1 + i)X - i\), terme par terme.</p>
+    <p>\(i^4 = 1\) ; \(-(1 + i)i^3 = i - 1\) ; \((i - 1)i^2 = 1 - i\) ; \((1 + i)i = i - 1\). Total : \(1 + (i - 1) + (1 - i) + (i - 1) - i = 0\) ✔. Teste ensuite 1 et −1.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Un polynôme donné sous forme de produit : trouver ses racines, leurs multiplicités, ses factorisations, puis décomposer une fraction en éléments simples.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Tester des racines simples (\(i\), \(1\), \(-1\)) dans le grand facteur, le factoriser, puis tenir compte du carré ; enfin regrouper \((X + i)(X - i) = X^2 + 1\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Multiplicités : si \(Q = (X - a)^m \dots\) alors dans \(Q^2\) la multiplicité devient \(2m\) ; décomposition : \(\frac{a}{(X - 1)^2} + \frac{b}{X - 1} + \frac{cX + d}{X^2 + 1}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) i est racine du 2e facteur :</b> avec \(i^2 = -1\), \(i^3 = -i\), \(i^4 = 1\), on trouve \(1 + (i - 1) + (1 - i) + (i - 1) - i = 0\) ✔.</li>
+      <li><b>b) Autres racines :</b> on teste 1 et −1, ils annulent aussi ce facteur. On trouve qu'il vaut \((X - 1)^2(X + 1)(X - i)\). Comme il est au carré dans P : \(P = (X + i)^2(X - i)^2(X - 1)^4(X + 1)^2\). Donc i et −i doubles, 1 de multiplicité 4, −1 double.</li>
+      <li><b>c) Dans ℝ[X] :</b> \((X + i)(X - i) = X^2 + 1\). \(P = (X^2 + 1)^2(X - 1)^4(X + 1)^2\).</li>
+      <li><b>d)</b> Après simplification : \(F = \frac{5X}{(X^2 + 1)(X - 1)^2} = \frac{5/2}{(X - 1)^2} - \frac{5/2}{X^2 + 1}\). Vérif X = 0 : gauche 0, droite \(\frac52 - \frac52 = 0\) ✔.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Élever un facteur au carré double toutes les multiplicités de ses racines : il suffit de factoriser le facteur une seule fois.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de doubler les multiplicités à cause du carré.</li><li>Laisser \(X + i\) dans la factorisation réelle.</li><li>Ne pas vérifier la décomposition en une valeur simple.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Racines évidentes \(\pm1, \pm i\) ; multiplicités via les puissances ; éléments simples : un terme par puissance de chaque facteur.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">d) en \(X = 0\) : \(\frac{0}{1} = 0\) et \(\frac52 - \frac52 = 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(P = (X^2 - 1)(X^3 - X^2)\) : racines et multiplicités ; décomposer \(\frac1{X(X - 1)}\). <i>Réponses :</i> \(X^2(X - 1)^2(X + 1)\) : 0 double, 1 double, −1 simple ; \(\frac1{X - 1} - \frac1X\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du DE d'algèbre du 19/12/2025 (Ef'Réussite). Cherche d'abord sans aide, comme le jour J : les indices et la correction sont là si tu bloques.</p>
+<details class="exo" data-notions="la-division-de-polynomes racines-et-multiplicite decouper-une-fraction-elements-simples" data-niveau="6">
+  <summary><span class="tag">DE 25-26 · Ex. I ♦</span>Division par X − 2i, racines, factorisation, éléments simples (6 pts)</summary>
+  <div class="enonce"><p>On considère \(A(X) = X^5 - X^4 + 5X^3 - 5X^2 + 4X - 4\) et \(B(X) = X - 2i\).</p><ol><li>Déterminer le quotient \(Q(X)\) et le reste \(R(X)\) de la division euclidienne de \(A\) par \(B\).</li><li>Montrer que \(a = -i\) est une racine de \(Q\).</li><li>Déterminer toutes les racines complexes de \(Q\) et leur ordre de multiplicité.</li><li>Factoriser \(A\) en facteurs irréductibles dans \(\C[X]\) et dans \(\R[X]\).</li><li>Décomposer en éléments simples dans \(\R[X]\) la fraction \(F(X) = \dfrac{2X(X^2 + 4)}{(X - 1)A(X)}\).</li></ol></div>
+  <div class="indices" hidden>
+    <p>Diviser par \(X - a\) : le reste vaut \(A(a)\). Une racine simple = le facteur \(X - a\) une seule fois. Dans \(\R[X]\), les irréductibles sont les degrés 1 et les degrés 2 avec \(\Delta \lt 0\).</p>
+    <p>\((2i)^2 = -4\), \((2i)^3 = -8i\), \((2i)^4 = 16\), \((2i)^5 = 32i\). Regroupement : \(A = X^4(X - 1) + 5X^2(X - 1) + 4(X - 1)\). Forme : \(\frac{a}{X - 1} + \frac{b}{(X - 1)^2} + \frac{cX + d}{X^2 + 1}\).</p>
+    <p>1) Calculer \(A(2i)\) (le reste), puis le quotient par Ruffini avec \(2i\). 2) Remplacer \(X\) par \(-i\). 3) et 4) Factoriser \(A\) par regroupement, puis poser \(Y = X^2\). 5) Simplifier \(F\) avant de décomposer.</p>
+    <p>\(A(2i) = 32i - 16 - 40i + 20 + 8i - 4\) : regroupe les parties réelles et imaginaires. Ensuite \(A = (X - 1)(X^4 + 5X^2 + 4)\) : pose \(Y = X^2\).</p>
+    <p>\(A(2i) = 0\), donc \(R = 0\). \(Y^2 + 5Y + 4 = (Y + 1)(Y + 4)\), donc \(A = (X - 1)(X^2 + 1)(X^2 + 4)\) et \(F = \dfrac{2X}{(X - 1)^2(X^2 + 1)}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Division de \(A\) par \(X - 2i\), racine d'un quotient, toutes les racines, factorisations dans \(\C[X]\) et \(\R[X]\), puis éléments simples.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Reste = \(A(2i)\), quotient par Ruffini avec \(2i\). Puis l'astuce : grouper \(A = (X - 1)(X^4 + 5X^2 + 4)\) et poser \(Y = X^2\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Reste de la division par \(X - a\) : \(A(a)\) ; puissances de \(2i\) ; \(Y^2 + 5Y + 4 = (Y + 1)(Y + 4)\) ; \(X^2 + 4 = (X - 2i)(X + 2i)\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1) Le reste</b> de la division par \(X - 2i\) est \(A(2i)\). Avec \((2i)^2 = -4\), \((2i)^3 = -8i\), \((2i)^4 = 16\), \((2i)^5 = 32i\) : \(A(2i) = 32i - 16 + 5(-8i) - 5(-4) + 4(2i) - 4 = 32i - 16 - 40i + 20 + 8i - 4\). Parties réelles \(-16 + 20 - 4 = 0\) ; parties imaginaires \(32 - 40 + 8 = 0\). Donc \(R = 0\).</li>
+      <li><b>Le quotient (Ruffini avec 2i)</b> sur les coefficients 1, −1, 5, −5, 4, −4 : \(1\) ; \(-1 + 2i \times 1 = -1 + 2i\) ; \(5 + 2i(-1 + 2i) = 1 - 2i\) ; \(-5 + 2i(1 - 2i) = -1 + 2i\) ; \(4 + 2i(-1 + 2i) = -2i\) ; reste \(-4 + 2i(-2i) = 0\) ✔. Donc \(Q = X^4 + (-1 + 2i)X^3 + (1 - 2i)X^2 + (-1 + 2i)X - 2i\).</li>
+      <li><b>2)</b> \((-i)^2 = -1\), \((-i)^3 = i\), \((-i)^4 = 1\). \(Q(-i) = 1 + (-1 + 2i)i + (1 - 2i)(-1) + (-1 + 2i)(-i) - 2i = 1 + (-2 - i) + (-1 + 2i) + (2 + i) - 2i = 0\) ✔.</li>
+      <li><b>L'astuce qui donne tout :</b> \(A = X^4(X - 1) + 5X^2(X - 1) + 4(X - 1) = (X - 1)(X^4 + 5X^2 + 4)\). Avec \(Y = X^2\) : \(Y^2 + 5Y + 4 = (Y + 1)(Y + 4)\). Donc \(A = (X - 1)(X^2 + 1)(X^2 + 4) = (X - 1)(X - i)(X + i)(X - 2i)(X + 2i)\).</li>
+      <li><b>3)</b> \(Q = \dfrac{A}{X - 2i} = (X - 1)(X - i)(X + i)(X + 2i)\). Racines de \(Q\) : \(1\), \(i\), \(-i\), \(-2i\), toutes <b>simples</b> (ordre 1) : 4 racines distinctes pour un degré 4.</li>
+      <li><b>4)</b> Dans \(\C[X]\) : \(A = (X - 1)(X - i)(X + i)(X - 2i)(X + 2i)\). Dans \(\R[X]\) : \(A = (X - 1)(X^2 + 1)(X^2 + 4)\) (\(X^2 + 1\) et \(X^2 + 4\) ont \(\Delta \lt 0\) : irréductibles).</li>
+      <li><b>5) Simplifier :</b> \(F = \dfrac{2X(X^2 + 4)}{(X - 1)(X - 1)(X^2 + 1)(X^2 + 4)} = \dfrac{2X}{(X - 1)^2(X^2 + 1)}\). Degré du haut 1 &lt; degré du bas 4 : pas de partie entière. Forme : \(\frac{a}{X - 1} + \frac{b}{(X - 1)^2} + \frac{cX + d}{X^2 + 1}\).</li>
+      <li><b>Les coefficients :</b> \(b\) : on cache \((X - 1)^2\) et \(X = 1\) : \(\frac{2}{2} = 1\). \(c, d\) : on cache \(X^2 + 1\) et \(X = i\) : \(\frac{2i}{(i - 1)^2} = \frac{2i}{-2i} = -1\), donc \(ci + d = -1\) : \(c = 0\), \(d = -1\). \(a\) : on multiplie par \(X\) et \(X \to +\infty\) : \(0 = a + c\), donc \(a = 0\).</li>
+      <li><b>Vérif :</b> \(X = 0\) : \(F(0) = 0\) et \(1 - 1 = 0\) ✔. \(X = 2\) : \(F(2) = \frac{4}{1 \times 5} = 0{,}8\) et \(1 - \frac15 = 0{,}8\) ✔.</li>
+    </ol>
+    <p class="res">\(R = 0\) ; racines de \(Q\) : \(1, i, -i, -2i\) (simples) ; \(A = (X - 1)(X^2 + 1)(X^2 + 4)\) dans \(\R[X]\) ; \(F = \dfrac{1}{(X - 1)^2} - \dfrac{1}{X^2 + 1}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Mettre en facteur dès qu'on voit des paires de coefficients opposés (\(X^5 - X^4\), \(5X^3 - 5X^2\), \(4X - 4\)) donne toutes les racines sans calcul compliqué.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Se tromper dans les puissances de \(2i\) (\((2i)^4 = 16\), \((2i)^5 = 32i\)).</li><li>Oublier que la racine \(2i\) de \(A\) n'est plus racine de \(Q\) si elle est simple.</li><li>Ne pas simplifier \(F\) avant de décomposer.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Polynôme à coefficients « par paires » : factoriser par groupement ; puis \(Y = X^2\) pour un bicarré.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(A(2i)\) : parties réelles \(-16 + 20 - 4 = 0\), imaginaires \(32 - 40 + 8 = 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(A = X^3 - X^2 + X - 1\) : reste de la division par \(X - i\), factorisation, éléments simples de \(\frac{X}{A}\). <i>Réponses :</i> \(A(i) = -i + 1 + i - 1 = 0\) ; \(A = (X - 1)(X^2 + 1) = (X - 1)(X - i)(X + i)\) ; \(\frac{X}{A} = \frac{1/2}{X - 1} + \frac{-\frac12X + \frac12}{X^2 + 1}\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'algèbre du 11/12/2023, 1 h 50, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="racines-et-multiplicite la-division-de-polynomes" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex1 ♦</span>Factoriser \((X + 1)^7 - X^7 - 1\)</summary>
+  <div class="enonce"><p>\(P(X) = (X + 1)^7 - X^7 - 1\). a) Avec \(j = e^{2i\pi/3}\), montrer que \(j^2 = -j - 1\). b) Montrer que \(j\) est racine de \(P\) de multiplicité 2. c) Trouver deux racines réelles évidentes et leur multiplicité. d) Factorisation irréductible dans ℂ. e) Factorisation irréductible dans ℝ.</p></div>
+  <div class="indices" hidden>
+    <p>a) \(j^3 = e^{2i\pi} = 1\), donc \(j^3 - 1 = (j - 1)(j^2 + j + 1) = 0\) avec \(j \ne 1\).</p>
+    <p>b) \(a\) est racine de multiplicité exactement 2 ⇔ \(P(a) = 0\), \(P'(a) = 0\) et \(P''(a) \ne 0\).</p>
+    <p>b) Astuce : \(j + 1 = -j^2\) (d'après a), et les puissances de \(j\) se réduisent avec \(j^3 = 1\) : \(j^7 = j\), \(j^{14} = j^2\).</p>
+    <p>c) Tester \(0\) et \(-1\). d) Compter les degrés : \(\deg P = 6\) (les \(X^7\) s'annulent). Si \(P\) est réel et \(j\) racine double, alors \(\bar j\) aussi.</p>
+    <p>e) \((X - j)(X - \bar j) = X^2 - (j + \bar j)X + j\bar j = X^2 + X + 1\) (discriminant négatif : irréductible dans ℝ).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Factoriser \((X + 1)^7 - X^7 - 1\) en utilisant \(j = e^{2i\pi/3}\) : montrer que \(j\) est racine double, trouver les racines réelles, puis factoriser.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Simplifier les puissances de \(j\) avec \(j^3 = 1\) et \(j + 1 = -j^2\) ; multiplicité par les dérivées ; compter les racines pour être sûr d'être complet ; coefficient dominant par le binôme.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(j^3 = 1\), \(1 + j + j^2 = 0\), \(\bar j = j^2\) ; \(P\) réel ⟹ \(\bar j\) racine de même multiplicité ; \((X - j)(X - \bar j) = X^2 + X + 1\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a)</b> \(j^3 = e^{2i\pi} = 1\). Or \(j^3 - 1 = (j - 1)(j^2 + j + 1)\) et \(j \ne 1\), donc \(j^2 + j + 1 = 0\), c'est-à-dire \(j^2 = -j - 1\).</li>
+      <li><b>b) P(j).</b> \(j + 1 = -j^2\), donc \((j + 1)^7 = -j^{14} = -j^2\) (car \(j^{12} = 1\)). Et \(j^7 = j^6 \cdot j = j\). Donc \(P(j) = -j^2 - j - 1 = 0\).</li>
+      <li><b>b) P'(j).</b> \(P'(X) = 7(X + 1)^6 - 7X^6\). \((j + 1)^6 = (-j^2)^6 = j^{12} = 1\) et \(j^6 = 1\), donc \(P'(j) = 7 - 7 = 0\).</li>
+      <li><b>b) P''(j).</b> \(P''(X) = 42(X + 1)^5 - 42X^5\). \((j + 1)^5 = -j^{10} = -j\) et \(j^5 = j^2\). Donc \(P''(j) = 42(-j - j^2) = 42 \times 1 = 42 \ne 0\). \(j\) est racine de multiplicité exactement 2.</li>
+      <li><b>c)</b> \(P(0) = 1 - 0 - 1 = 0\) et \(P(-1) = 0 + 1 - 1 = 0\). \(P'(0) = 7 - 0 = 7 \ne 0\) et \(P'(-1) = 0 - 7 = -7 \ne 0\) : 0 et −1 sont racines simples.</li>
+      <li><b>d) Degré et coefficient dominant.</b> Binôme : \(P = 7X^6 + 21X^5 + 35X^4 + 35X^3 + 21X^2 + 7X\), degré 6, coefficient dominant 7. \(P\) est à coefficients réels, donc \(\bar j = j^2\) est aussi racine double. Total : 1 + 1 + 2 + 2 = 6 racines comptées avec multiplicité, c'est complet.</li>
+      <li><b>d) Dans ℂ :</b> \(P = 7X(X + 1)(X - j)^2(X - \bar j)^2\).</li>
+      <li><b>e) Dans ℝ :</b> on regroupe \((X - j)(X - \bar j) = X^2 + X + 1\) (discriminant \(-3 &lt; 0\)). \(P = 7X(X + 1)(X^2 + X + 1)^2\). Vérif en développant : \((X^2 + X + 1)^2 = X^4 + 2X^3 + 3X^2 + 2X + 1\), fois \(X^2 + X\) : \(X^6 + 3X^5 + 5X^4 + 5X^3 + 3X^2 + X\), fois 7 : on retrouve \(P\) ✔.</li>
+    </ol>
+    <p class="res">\(P = 7X(X + 1)(X - j)^2(X - \bar j)^2\) dans ℂ ; \(P = 7X(X + 1)(X^2 + X + 1)^2\) dans ℝ.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le degré est 6 et on trouve \(1 + 1 + 2 + 2 = 6\) racines avec multiplicité : il n'en manque aucune, la factorisation est complète.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le coefficient dominant 7.</li><li>Ne pas réduire les exposants de \(j\) modulo 3.</li><li>Croire que le degré est 7 (les \(X^7\) s'annulent).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Racines \(j\) : réduire modulo 3, utiliser \(1 + j + j^2 = 0\) ; compléter par conjugaison et vérifier le compte avec le degré.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(7X(X + 1)(X^2 + X + 1)^2\) développé redonne \(7X^6 + 21X^5 + 35X^4 + 35X^3 + 21X^2 + 7X\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Factoriser \((X + 1)^5 - X^5 - 1\) dans \(\R[X]\). <i>Réponse :</i> \(5X^4 + 10X^3 + 10X^2 + 5X = 5X(X + 1)(X^2 + X + 1)\) ; racines \(0, -1, j, \bar j\), toutes simples.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : RAT 2023-2024 corrigé</h2>
+<p class="intro">Sujet du rattrapage (RAT) d'algèbre du 16/02/2024, 1 h, sans calculatrice. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="la-division-de-polynomes racines-et-multiplicite" data-niveau="6">
+  <summary><span class="tag">RAT 23-24 Ex2 ♦</span>Factoriser \(X^5 + X^4 + 3X^3 + 3X^2 - 4X - 4\)</summary>
+  <div class="enonce"><p>\(P(X) = X^5 + X^4 + 3X^3 + 3X^2 - 4X - 4\). a) Division euclidienne de \(P\) par \(X^2 + 4\). b) Montrer que 1 et −1 sont racines de \(P\) ; multiplicités ? c) Factorisation irréductible de \(P\) dans ℝ et dans ℂ.</p></div>
+  <div class="indices" hidden>
+    <p>a) Division posée : à chaque étape, diviser le terme de plus haut degré du reste par \(X^2\), multiplier \(X^2 + 4\) par ce terme, soustraire. On s'arrête quand le reste est de degré &lt; 2.</p>
+    <p>b) \(a\) racine ⇔ \(P(a) = 0\). Multiplicité : dérivées successives, ou factoriser le quotient.</p>
+    <p>b) Si \(R = 0\) en a), alors \(P = (X^2 + 4)Q\) et \(X^2 + 4\) n'a pas de racine réelle : les racines réelles de \(P\) sont celles de \(Q\).</p>
+    <p>b) Factoriser \(Q\) par groupement : \(X^3 + X^2 - X - 1 = X^2(X + 1) - (X + 1)\).</p>
+    <p>c) Dans ℝ, \(X^2 + 4\) (discriminant \(-16 &lt; 0\)) est irréductible ; dans ℂ, \(X^2 + 4 = (X - 2i)(X + 2i)\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Diviser un polynôme de degré 5 par \(X^2 + 4\), montrer que 1 et −1 sont racines (avec leur multiplicité), puis factoriser dans \(\R[X]\) et \(\C[X]\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Division posée ; le quotient de degré 3 se factorise par groupement ; \(X^2 + 4\) n'a pas de racine réelle et donne \((X - 2i)(X + 2i)\) dans \(\C\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(X^2(X + 1) - (X + 1) = (X + 1)(X^2 - 1)\) ; multiplicité par les dérivées ; \(X^2 + a^2 = (X - ia)(X + ia)\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>a) Étape 1.</b> \(X^5 \div X^2 = X^3\) : \(P - X^3(X^2 + 4) = X^4 - X^3 + 3X^2 - 4X - 4\).</li>
+      <li><b>a) Étape 2.</b> \(X^4 \div X^2 = X^2\) : reste \(-X^3 - X^2 - 4X - 4\).</li>
+      <li><b>a) Étape 3.</b> \(-X^3 \div X^2 = -X\) : \(-X^3 - X^2 - 4X - 4 - (-X)(X^2 + 4) = -X^2 - 4\).</li>
+      <li><b>a) Étape 4.</b> \(-X^2 \div X^2 = -1\) : \(-X^2 - 4 - (-1)(X^2 + 4) = 0\). Quotient \(Q = X^3 + X^2 - X - 1\), reste \(R = 0\).</li>
+      <li><b>b) Racines.</b> \(P(1) = 1 + 1 + 3 + 3 - 4 - 4 = 0\) ✔ ; \(P(-1) = -1 + 1 - 3 + 3 + 4 - 4 = 0\) ✔.</li>
+      <li><b>b) Multiplicités.</b> \(Q = X^2(X + 1) - (X + 1) = (X + 1)(X^2 - 1) = (X - 1)(X + 1)^2\). Comme \(X^2 + 4\) ne s'annule ni en 1 ni en −1 : 1 est racine simple, −1 est racine double.</li>
+      <li><b>b) Contrôle par la dérivée.</b> \(P' = 5X^4 + 4X^3 + 9X^2 + 6X - 4\) : \(P'(1) = 20 \ne 0\) (simple) ; \(P'(-1) = 5 - 4 + 9 - 6 - 4 = 0\) et \(P'' = 20X^3 + 12X^2 + 18X + 6\), \(P''(-1) = -20 + 12 - 18 + 6 = -20 \ne 0\) (double) ✔.</li>
+      <li><b>c)</b> Dans ℝ : \(P = (X - 1)(X + 1)^2(X^2 + 4)\). Dans ℂ : \(P = (X - 1)(X + 1)^2(X - 2i)(X + 2i)\). Degrés : 1 + 2 + 2 = 5 ✔.</li>
+    </ol>
+    <p class="res">\(P = (X^2 + 4)(X^3 + X^2 - X - 1)\) ; 1 simple, −1 double ; \(P = (X - 1)(X + 1)^2(X^2 + 4)\) dans ℝ, \((X - 1)(X + 1)^2(X - 2i)(X + 2i)\) dans ℂ.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fois \(P = (X^2 + 4)Q\), les racines de \(P\) sont celles de \(Q\) plus \(\pm2i\) : il suffit de factoriser \(Q\), de degré 3.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Erreur de signe dans la 3e étape de la division.</li><li>Annoncer −1 simple alors qu'il apparaît dans \((X + 1)(X^2 - 1)\).</li><li>Factoriser \(X^2 + 4\) dans \(\R[X]\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Diviser par le facteur connu, factoriser le quotient (groupement, racines évidentes), puis dériver pour confirmer les multiplicités.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Degrés : \(1 + 2 + 2 = 5\) ✔ ; \(P''(-1) = -20 \ne 0\) confirme la racine double ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(P = X^4 + X^3 + X + 1\) : diviser par \(X^2 - X + 1\), puis factoriser dans \(\R[X]\). <i>Réponses :</i> \(Q = X^2 + 2X + 1\), \(R = 0\) ; \(P = (X + 1)^2(X^2 - X + 1)\) (−1 double).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc methode"><h4>Diviser</h4><p>Plus gros terme ÷ plus gros terme, soustraire, recommencer. Par X − a : Ruffini.</p></div>
+  <div class="bloc prop"><h4>Racine</h4><p>P(a) = 0 ⟺ (X − a) se factorise. Multiplicité = 1re dérivée non nulle en a.</p></div>
+  <div class="bloc def"><h4>Factoriser</h4><p>ℂ : jusqu'au degré 1. ℝ : regrouper les conjuguées en \(X^2 - 2\text{Re}(z)X + |z|^2\).</p></div>
+  <div class="bloc methode"><h4>Éléments simples</h4><p>Cacher le facteur et remplacer X par sa racine.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Oublier les coefficients 0 dans Ruffini ; oublier la division quand le haut est trop gros.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

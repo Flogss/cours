@@ -1,0 +1,91 @@
+/* Lecteur d'exercices (assets/exercice.js) — chargé à la demande, sur les chapitres et la page Révision. */
+.exo-joueur { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.ej-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .82rem; }
+.ej-puce { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-full); font-weight: 600;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.ej-niv { padding: 3px 10px; border-radius: var(--r-full); background: var(--surface-2); color: var(--texte-2); font-weight: 600; }
+.ej-niv[data-n="1"], .ej-niv[data-n="2"] { color: var(--ok); }
+.ej-niv[data-n="5"], .ej-niv[data-n="6"], .ej-niv[data-n="7"] { color: var(--erreur); }
+.ej-prio { padding: 3px 10px; border-radius: var(--r-full); background: color-mix(in srgb, var(--attention) 14%, transparent); color: var(--texte-1); font-weight: 600; }
+.ej-chrono { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: var(--texte-3); font-variant-numeric: tabular-nums; }
+.ej-chrono .ico { width: 15px; height: 15px; }
+.ej-titre { margin: 0; font: 650 1.2rem/1.3 var(--font-titre); letter-spacing: -.01em; }
+.ej-modes .segment { max-width: 100%; overflow-x: auto; }
+.ej-enonce { padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--ligne); box-shadow: var(--ombre-1); line-height: 1.6; }
+.ej-enonce > :first-child { margin-top: 0; } .ej-enonce > :last-child { margin-bottom: 0; }
+.ej-enonce.flash { animation: ej-flash 1.4s var(--ease); }
+@keyframes ej-flash { 0%, 60% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: var(--ombre-1); } }
+.ej-zone { display: flex; flex-direction: column; gap: 12px; }
+.ej-lbl { font-size: .8rem; font-weight: 650; color: var(--texte-2); text-transform: uppercase; letter-spacing: .04em; }
+.ej-tentative { width: 100%; box-sizing: border-box; resize: vertical; min-height: 92px; padding: 12px 14px; font: inherit; font-size: .95rem; line-height: 1.5;
+  color: var(--texte-1); background: var(--bg-creux, var(--surface-2)); border: 1px solid var(--ligne-forte); border-radius: var(--r-md); }
+.ej-tentative.petit { min-height: 58px; }
+.ej-tentative:focus, .ej-champ:focus { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+.ej-outils, .ej-choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ej-choix.colonne { flex-direction: column; align-items: stretch; }
+.ej-indices { display: flex; flex-direction: column; gap: 10px; }
+.ej-indices:empty { display: none; }
+.ej-indice, .ej-sol, .ej-remede, .ej-bareme, .ej-pre { padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--k-methode, var(--accent)) 8%, var(--surface));
+  border-left: 3px solid var(--k-methode, var(--accent)); }
+.ej-remede { border-left-color: var(--attention); background: color-mix(in srgb, var(--attention) 9%, var(--surface)); }
+.ej-sol { border-left-color: var(--ok); background: color-mix(in srgb, var(--ok) 7%, var(--surface)); }
+.ej-indice.neuf { animation: ej-entree .35s var(--ease); }
+@keyframes ej-entree { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ej-indice-t { margin: 0 0 6px; font-size: .78rem; font-weight: 700; color: var(--texte-2); text-transform: uppercase; letter-spacing: .04em; }
+.ej-indice-h > :first-child, .ej-sol > :last-child { margin-top: 0; } .ej-indice-h > :last-child { margin-bottom: 0; }
+.ej-correction { padding: 16px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--ligne-forte); }
+.ej-corr-t { margin: 0 0 8px; font: 650 1rem var(--font-titre); }
+.ej-alerte { padding: 12px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--attention) 12%, var(--surface)); }
+.ej-alerte p { margin: 0 0 8px; }
+.ej-bilan, .ej-fin { padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); display: flex; flex-direction: column; gap: 10px; }
+.ej-bilan[hidden] { display: none; }
+.ej-bilan-q, .ej-fin-t { margin: 0; font-weight: 650; }
+.ej-fin-t { display: flex; align-items: center; gap: 6px; font-size: 1.02rem; }
+.ej-doux { margin: 0; color: var(--texte-2); font-size: .88rem; }
+.ej-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ej-chip { padding: 6px 12px; border-radius: var(--r-full); border: 1px solid var(--ligne-forte); background: var(--surface); color: var(--texte-1); font: inherit; font-size: .85rem; cursor: pointer; }
+.ej-chip:hover { background: var(--surface-survol); }
+.ej-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-texte, #fff); }
+.ej-reponse { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ej-champ { flex: 1 1 180px; min-height: 38px; padding: 0 12px; font: inherit; color: var(--texte-1); background: var(--surface); border: 1px solid var(--ligne-forte); border-radius: var(--r-md); }
+.ej-qcm { display: flex; flex-direction: column; gap: 6px; flex-basis: 100%; }
+.ej-qcm label { display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--ligne); cursor: pointer; }
+.ej-verdict.ok { color: var(--ok); font-weight: 650; } .ej-verdict.ko { color: var(--erreur); font-weight: 650; }
+.ej-fil { display: flex; flex-direction: column; gap: 12px; }
+.ej-carte { padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--ligne); display: flex; flex-direction: column; gap: 10px; }
+.ej-carte.fait { opacity: .78; }
+.ej-carte-t { margin: 0; font-weight: 700; }
+.ej-exemple { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: ej; }
+.ej-exemple > li { counter-increment: ej; animation: ej-entree .3s var(--ease); }
+.ej-exemple > li::before { content: "Étape " counter(ej); font-size: .76rem; font-weight: 700; color: var(--texte-3); text-transform: uppercase; }
+.ej-ia { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--ligne-forte); display: flex; flex-direction: column; gap: 6px; }
+.ej-notion { position: fixed; inset: 0 0 0 auto; width: min(640px, 100vw); z-index: 1002; background: var(--bg); box-shadow: var(--ombre-pop);
+  display: flex; flex-direction: column; transform: translateX(100%); transition: transform .22s var(--ease); }
+.ej-notion.ouverte { transform: none; }
+.ej-notion-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--ligne); background: var(--surface); }
+.ej-notion-corps { overflow-y: auto; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 18px; }
+.ej-notion-partie h4 { margin: 0 0 8px; font: 650 1.05rem var(--font-titre); }
+.cours-extrait { line-height: 1.6; }
+.cours-extrait h3 { font-size: 1rem; }
+/* Plein écran (chapitres) */
+html.ej-ouvert, html.ej-ouvert body { overflow: hidden; }
+.ej-ecran { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; flex-direction: column; animation: ej-entree .2s var(--ease); }
+.ej-barre { display: flex; align-items: center; gap: 6px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); border-bottom: 1px solid var(--ligne); background: var(--surface); }
+.ej-barre-titre { flex: 1; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ej-pos { font-variant-numeric: tabular-nums; color: var(--texte-2); font-size: .88rem; min-width: 52px; text-align: center; }
+.ej-boite { flex: 1; overflow-y: auto; padding: 20px max(16px, calc((100vw - 820px) / 2)) 60px; }
+@media (max-width: 640px) {
+  .ej-boite { padding: 14px 12px 80px; }
+  .ej-enonce { padding: 12px 14px; }
+  .ej-outils .bouton { flex: 1 1 auto; }
+  .ej-notion { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) { .ej-indice.neuf, .ej-exemple > li, .ej-ecran { animation: none; } .ej-notion { transition: none; } }
+.ej-transfert { padding: 12px 14px; border-radius: var(--r-md, 12px); border: 1px solid var(--accent); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.ej-transfert p { margin: 0; }
+
+/* Exercices venus de prepa-python : affichage attendu et piège */
+.exo-joueur pre.sortie { position: relative; padding-top: 28px; background: var(--surface-2); border-style: dashed; }
+.exo-joueur pre.sortie::before { content: "Affichage"; position: absolute; top: 8px; left: 14px; font: 700 .64rem/1 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--texte-3); }
+.exo-joueur .piege-court { margin: 12px 0 0; padding: 10px 14px; border-radius: var(--r-md); background: color-mix(in srgb, var(--erreur) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--erreur) 22%, transparent); }
+.exo-joueur .piege-court::before { content: "⚠ Piège · "; font-weight: 700; color: var(--erreur); }

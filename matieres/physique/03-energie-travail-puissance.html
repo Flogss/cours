@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méca. ch. 4 — Énergie, travail et puissance</title>
+<meta name="description" content="Version simple : unités d'énergie, travail, puissance, énergie cinétique, théorème de l'énergie cinétique, énergie potentielle, conservation — exercices d'application + TD1 ex. 9 à 13 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Physique générale · SP107 · Mécanique ch. 4 · version simple</p>
+  <h1>Énergie, travail et puissance</h1>
+  <ul class="objectifs">
+    <li>Convertir les unités d'énergie (J, kWh, cal, eV).</li>
+    <li>Calculer le travail d'une force et une puissance.</li>
+    <li>Trouver une vitesse avec l'énergie, sans passer par le temps.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>L'énergie et ses unités</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>L'énergie, c'est ce qu'il faut pour faire bouger, chauffer, éclairer… Elle se mesure en <strong>joules (J)</strong>. 1 J ≈ l'énergie pour soulever une pomme (100 g) de 1 m.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Unité</th><th>En joules</th><th>Utilisée pour</th><th>Exemple</th></tr>
+  <tr><td>kWh</td><td>3,6 × 10⁶ J</td><td>électricité</td><td>2,5 kWh = 9,0 MJ</td></tr>
+  <tr><td>cal</td><td>4,184 J</td><td>alimentation (kcal)</td><td>2,5 × 10⁵ cal ≈ 1,05 MJ</td></tr>
+  <tr><td>eV</td><td>1,602 × 10⁻¹⁹ J</td><td>atomes, électrons</td><td>4,0 eV ≈ 6,41 × 10⁻¹⁹ J</td></tr>
+  <tr><td>tep</td><td>≈ 4,19 × 10¹⁰ J</td><td>énergie d'un pays</td><td>0,20 tep ≈ 8,38 GJ</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Le travail d'une force</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Le travail, c'est l'énergie qu'une force donne (ou enlève) pendant un déplacement. Seule la partie de la force <strong>dans le sens du déplacement</strong> compte.</p>
+  <p>Exemple : tu tires une valise. Si tu tires tout droit vers l'avant, toute ta force sert. Si tu tires vers le haut à 30°, une partie sert juste à soulever, pas à avancer.</p>
+</div>
+
+<div class="bloc def">
+  <h4>La formule</h4>
+  \[W = F \times d \times \cos\theta\]
+  <p>θ = angle entre la force et le déplacement, d = distance parcourue.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Angle θ</th><th>cos θ</th><th>Travail</th><th>Exemple</th></tr>
+  <tr><td>0° (même sens)</td><td>1</td><td>moteur (W &gt; 0)</td><td>le moteur d'une voiture</td></tr>
+  <tr><td>90° (perpendiculaire)</td><td>0</td><td>nul</td><td>le poids quand on marche à plat</td></tr>
+  <tr><td>180° (sens opposé)</td><td>−1</td><td>résistant (W &lt; 0)</td><td>les frottements</td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Le travail du poids</h4>
+  <p>\(W = mg(z_{départ} - z_{arrivée})\) : seule compte la différence de hauteur, pas le chemin. Descendre : W &gt; 0. Monter : W &lt; 0.</p>
+</div>
+
+<div class="bloc def">
+  <h4>La puissance : l'énergie par seconde</h4>
+  <p>\(P = \frac{W}{\Delta t}\) en watts (1 W = 1 J/s). Ou \(P = F \times v \times \cos\theta\).</p>
+</div>
+
+<div class="exemple">
+  <h4>Même travail, puissances différentes</h4>
+  <div class="enonce"><p>Un carton de 12 kg est monté sur une étagère à 1,80 m, en 2 s par Alex, en 6 s par Sam.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Travail fourni :</b> il faut vaincre le poids sur 1,80 m : \(W = mgh = 12 \times 9{,}81 \times 1{,}80 \approx 212\) J. Le même pour les deux.</li>
+      <li><b>Puissance d'Alex :</b> \(\frac{212}{2} = 106\) W.</li>
+      <li><b>Puissance de Sam :</b> \(\frac{212}{6} \approx 35\) W.</li>
+    </ol>
+    <p class="res">Même énergie ; Alex est 3 fois plus puissant parce qu'il va 3 fois plus vite.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Énergie cinétique, potentielle, mécanique</h2>
+
+<div class="tableau"><table>
+  <tr><th>Énergie</th><th>Formule</th><th>C'est…</th><th>Exemple</th></tr>
+  <tr><td>Cinétique</td><td>\(E_c = \frac12mv^2\)</td><td>l'énergie du mouvement</td><td>voiture 1 t à 20 m/s : 200 kJ</td></tr>
+  <tr><td>Potentielle de pesanteur</td><td>\(E_p = mgz\)</td><td>l'énergie stockée en hauteur</td><td>1 kg à 10 m : 98 J</td></tr>
+  <tr><td>Potentielle élastique</td><td>\(E_p = \frac12kx^2\)</td><td>l'énergie d'un ressort tendu</td><td>k = 100 N/m, x = 0,1 m : 0,5 J</td></tr>
+  <tr><td>Mécanique</td><td>\(E_m = E_c + E_p\)</td><td>le total</td><td></td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Les deux grands théorèmes</h4>
+  <ul>
+    <li><strong>Théorème de l'énergie cinétique (TEC)</strong> : \(E_c(\text{fin}) - E_c(\text{début}) = \) somme des travaux de toutes les forces.</li>
+    <li><strong>Conservation</strong> : sans frottements, \(E_m\) reste constante. L'énergie passe de « hauteur » à « vitesse » et inversement (comme un skateur dans un half-pipe). Avec frottements, \(E_m\) diminue : l'énergie part en chaleur.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Vitesse d'un objet qui tombe, avec l'énergie</h4>
+  <div class="enonce"><p>Une balle tombe de 5 m sans vitesse initiale (sans frottements). Vitesse au sol ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>En haut :</b> \(E_c = 0\) (immobile), \(E_p = mg \times 5\).</li>
+      <li><b>En bas :</b> \(E_p = 0\) (z = 0), \(E_c = \frac12mv^2\).</li>
+      <li><b>Conservation :</b> \(\frac12mv^2 = mg \times 5\). La masse se simplifie ! \(v^2 = 2 \times 9{,}81 \times 5 = 98{,}1\).</li>
+    </ol>
+    <p class="res">v ≈ 9,9 m/s (36 km/h), quelle que soit la masse de la balle.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercice d'application du cours (corrigé pas à pas)</h2>
+
+<details class="exo">
+  <summary><span class="tag">App. 21</span>La valise tirée</summary>
+  <div class="enonce"><p>v = 1,5 m·s⁻¹ constante, traction F = 80 N à 30° de l'horizontale, Δt = 12 s.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Puissance de la traction :</b> \(P = Fv\cos 30° = 80 \times 1{,}5 \times 0{,}866 \approx 104\) W.</li>
+      <li><b>Frottements :</b> la vitesse est constante, donc les forces se compensent sur l'horizontale : les frottements « mangent » exactement ce que la traction donne : \(P_f \approx -104\) W.</li>
+      <li><b>Poids et réaction :</b> verticaux, perpendiculaires au déplacement : puissance 0.</li>
+      <li><b>Travail en 12 s :</b> \(W = P \times \Delta t = 104 \times 12 \approx 1250\) J.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD1 : exercices 9 à 13 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 9</span>Travail d'une force sur un carton (d = 5 m)</summary>
+  <div class="enonce"><p>On déplace un carton de 15 kg de 5 m sous l'action d'une force \(\vec F\) de norme et de direction constantes : 1. force horizontale, déplacement horizontal ; 2. force à 30° de l'horizontale, déplacement horizontal ; 3. force verticale, déplacement vertical vers le haut. Calculer le travail de \(\vec F\) dans chaque cas (F donnée sur la figure du TD).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Cas 1 :</b> force et déplacement dans le même sens, θ = 0, cos = 1 : \(W = F \times 5\).</li>
+      <li><b>Cas 2 :</b> θ = 30°, cos 30° ≈ 0,866 : \(W = F \times 5 \times 0{,}866 \approx 4{,}33F\). Un peu moins : une partie de la force soulève au lieu de pousser.</li>
+      <li><b>Cas 3 :</b> force vers le haut, déplacement vers le haut, θ = 0 : \(W = F \times 5\).</li>
+    </ol>
+    <p class="res">Exemple avec F = 100 N : 500 J, 433 J, 500 J.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 10</span>Distance de freinage d'une voiture</summary>
+  <div class="enonce"><p>m = 1 t, de 0 à 50 m·s⁻¹, puis arrêt sur au plus 50 m.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Énergie à 50 m/s :</b> \(E_c = \frac12 \times 1000 \times 50^2 = 1{,}25 \times 10^6\) J.</li>
+      <li><b>Pour s'arrêter</b>, il faut enlever toute cette énergie : les freins font un travail de −1,25 MJ.</li>
+      <li><b>TEC :</b> travail des freins = \(-F \times d\) (force opposée au mouvement). \(-F \times 50 = 0 - 1{,}25 \times 10^6\), donc \(F = 25\,000\) N au minimum.</li>
+      <li><b>Formule générale :</b> \(d = \frac{mv^2}{2F}\). Unités : \(\frac{\text{kg} \cdot \text{m}^2/\text{s}^2}{\text{N}} = \frac{\text{J}}{\text{N}} = \text{m}\) ✔.</li>
+    </ol>
+    <p class="res">d dépend de \(v^2\) : rouler 2 fois plus vite = 4 fois plus de distance pour freiner.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 11</span>Chute libre verticale (H = 320 m)</summary>
+  <div class="enonce"><p>Un objet de masse m est lâché sans vitesse d'une hauteur H, sans frottements. 1. Référentiel adapté. 2. Type de mouvement et équation. 3. Retrouver les équations par le PFD. 4. Durée de chute et vitesse d'impact. 5. Retrouver la vitesse par le théorème de l'énergie cinétique. 6. A.N. : m = 10 kg, H = 320 m ; critiquer.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Référentiel :</b> le sol (terrestre). Axe z vers le bas, départ en z = 0.</li>
+      <li><b>PFD :</b> seule force, le poids : \(ma = mg\), donc a = g. Mouvement uniformément accéléré : \(v = gt\), \(z = \frac12gt^2\).</li>
+      <li><b>Durée :</b> \(z = H\) donne \(T = \sqrt{\frac{2H}{g}} = \sqrt{\frac{640}{9{,}81}} \approx 8{,}08\) s.</li>
+      <li><b>Vitesse :</b> \(v = gT \approx 79{,}2\) m/s.</li>
+      <li><b>Par l'énergie (TEC) :</b> \(\frac12mv^2 - 0 = mgH\), donc \(v = \sqrt{2gH} = \sqrt{6278} \approx 79{,}2\) m/s ✔. Même résultat, plus rapide.</li>
+    </ol>
+    <p class="res">79 m/s ≈ 285 km/h : irréaliste. En vrai, l'air freine beaucoup (un parachutiste plafonne vers 200 km/h).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 12</span>Pistolet à ressort</summary>
+  <div class="enonce"><p>k = 940 N/m, compression x = 25 cm, fléchette de 38 g, tir horizontal.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Avant le tir :</b> tout est dans le ressort : \(E = \frac12kx^2 = \frac12 \times 940 \times 0{,}25^2 \approx 29{,}4\) J.</li>
+      <li><b>Après le tir :</b> tout est dans la fléchette : \(\frac12mv^2\).</li>
+      <li><b>Égaler</b> (conservation) : \(\frac12 \times 0{,}038 \times v^2 = 29{,}4\), donc \(v^2 \approx 1546\).</li>
+    </ol>
+    <p class="res">v ≈ 39,3 m/s. (Attention aux unités : 25 cm = 0,25 m, 38 g = 0,038 kg.)</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 13</span>Centrale hydraulique</summary>
+  <div class="enonce"><p>h = 100 m, Q = 5,5 m³/s, ρ = 1000 kg/m³, rendement turbine 85 %, alternateur 98 %.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Masse d'eau par seconde :</b> 5,5 m³ × 1000 kg/m³ = 5500 kg chaque seconde.</li>
+      <li><b>Énergie par seconde</b> (= puissance) : cette eau tombe de 100 m : \(P = 5500 \times 9{,}81 \times 100 \approx 5{,}40 \times 10^6\) W = 5,40 MW. Formule : \(P = \rho Qgh\).</li>
+      <li><b>Turbine (85 %) :</b> \(0{,}85 \times 5{,}40 \approx 4{,}59\) MW. Le reste part en chaleur et turbulences.</li>
+      <li><b>Alternateur (98 %) :</b> \(0{,}98 \times 4{,}59 \approx 4{,}49\) MW d'électricité. (Les rendements se multiplient.)</li>
+      <li><b>Transformateur :</b> on monte la tension pour perdre moins d'énergie en chaleur dans les câbles.</li>
+      <li><b>En 3 h :</b> \(4{,}49\ \text{MW} \times 3\ \text{h} \approx 13{,}5\) MWh ≈ 4,85 × 10¹⁰ J.</li>
+    </ol>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Travail</h4><p>\(W = F\,d\cos\theta\). Poids : \(mg \times\) (hauteur perdue).</p></div>
+  <div class="bloc def"><h4>Puissance</h4><p>\(P = W/\Delta t\) (watts = joules par seconde).</p></div>
+  <div class="bloc prop"><h4>TEC</h4><p>Variation de \(\frac12mv^2\) = somme des travaux.</p></div>
+  <div class="bloc astuce"><h4>Conservation</h4><p>Sans frottements : \(\frac12mv^2 + mgz\) constant. Pratique pour une vitesse sans calculer le temps.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Oublier le cos θ ; convertir cm → m et g → kg ; multiplier les rendements.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

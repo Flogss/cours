@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Séance 3 — Sinusoïdal + arithmétique, éléments simples</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=12" defer></script>
+<script src="prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s3">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Préparation aux contrôles · Séance 3 · jeudi 5 novembre · 1 h 35</p>
+  <h1>Sinusoïdal + arithmétique, éléments simples</h1>
+  <ul class="objectifs">
+    <li>Lire une tension alternative ; utiliser les impédances et la loi d'Ohm complexe.</li>
+    <li>Faire une division euclidienne, décomposer en nombres premiers, compter les diviseurs, calculer un PGCD.</li>
+    <li>Découper une fraction de polynômes en petites fractions (éléments simples).</li>
+  </ul>
+  <p class="doux petit-texte">Si tu manques de temps : fais les exemples et les exercices « Application directe », et garde les exercices du TD pour la fin.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s3-b1">
+<h2>Rappel : Millman, Thévenin, polynômes</h2>
+<p class="objectif-bloc">vérifier qu'hier est encore là (5 minutes).</p>
+<div class="rappels">
+  <div class="rappel-q" id="q-s3-q1" data-id="s3-q1" data-notion="e2-millman"><p class="q">Trois fils vers X avec trois résistances égales : piles de 9 V, 3 V et un fil à la masse. \(V_X\) ?</p><div class="rep">La moyenne : \(\frac{9 + 3 + 0}{3} = 4\) V.</div></div>
+  <div class="rappel-q" id="q-s3-q2" data-id="s3-q2" data-notion="e2-thevenin"><p class="q">Comment trouver \(E_{th}\) ? et \(R_{th}\) ?</p><div class="rep">\(E_{th}\) : tension entre A et B sans rien brancher. \(R_{th}\) : pile remplacée par un fil, résistance vue depuis A et B.</div></div>
+  <div class="rappel-q" id="q-s3-q3" data-id="s3-q3" data-notion="al2-factorisation"><p class="q">Factoriser \(X^2 - 1\), puis \(X^3 - X\).</p><div class="rep">\((X - 1)(X + 1)\) ; \(X(X - 1)(X + 1)\).</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b2">
+<h2>Régime sinusoïdal et loi d'Ohm complexe</h2>
+<p class="objectif-bloc">transformer un circuit alternatif en calcul avec des complexes. C'est la dernière notion au programme du contrôle.</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<ul>
+  <li>En alternatif, la tension monte et descend comme une vague : \(u(t) = U_m\cos(\omega t)\).</li>
+  <li>\(U_m\) = la <b>hauteur max</b> (amplitude). ω = la <b>pulsation</b> (le nombre devant t).</li>
+  <li><b>Fréquence</b> \(f = \dfrac{\omega}{2\pi}\) = nombre de vagues par seconde (Hz). <b>Période</b> \(T = \dfrac1f\) = durée d'une vague.</li>
+</ul>
+</div>
+
+<figure class="graphe" data-x="-0.5,12.6" data-y="-2.5,2.5" data-pi="1" data-f="2*cos(x) ; 1.2*cos(x-PI/4)" data-noms="u(t) ; i(t)"></figure>
+<p class="doux petit-texte">Deux vagues de même période. i arrive à son maximum un peu après u : on dit que i est <b>en retard</b> (déphasage).</p>
+
+<div class="bloc methode"><h4>L'astuce : chaque composant devient un nombre complexe</h4>
+<ul>
+  <li>Résistance : \(R\).</li>
+  <li>Bobine : \(\j L\omega\).</li>
+  <li>Condensateur : \(\dfrac{1}{\j C\omega}\).</li>
+</ul>
+<p>(En électricité, j remplace i.) En série, on additionne, comme pour des résistances.</p>
+<p><b>Loi d'Ohm complexe</b> : \(\underline U = \underline Z \times \underline I\), comme \(U = RI\). Avec les amplitudes : \(U_m = |\underline Z| \times I_m\), donc \(I_m = \dfrac{U_m}{|\underline Z|}\).</p>
+</div>
+
+<figure class="schema"><!--schema impedances--><svg class="schema-svg" viewBox="0 0 469.2 156.4" width="469.2" role="img" xmlns="http://www.w3.org/2000/svg"><title>Les trois dipôles en sinusoïdal</title><line class="fil" x1="27.6" y1="73.6" x2="50.6" y2="73.6"/><line class="fil" x1="96.6" y1="73.6" x2="119.6" y2="73.6"/><rect class="comp fond" x="50.6" y="65.3" width="46" height="16.6" rx="2"/><text class="lbl" x="73.6" y="48.3" text-anchor="middle" dominant-baseline="middle">R</text><text class="lbl-cle" x="73.6" y="117.3" text-anchor="middle" dominant-baseline="middle">Z = R</text><line class="fil" x1="188.6" y1="73.6" x2="211.6" y2="73.6"/><line class="fil" x1="257.6" y1="73.6" x2="280.6" y2="73.6"/><path class="comp" d="M211.6,73.6 A5.8,5.8 0 0 1 223.1,73.6 A5.8,5.8 0 0 1 234.6,73.6 A5.8,5.8 0 0 1 246.1,73.6 A5.8,5.8 0 0 1 257.6,73.6"/><text class="lbl" x="234.6" y="46" text-anchor="middle" dominant-baseline="middle">L</text><text class="lbl-cle" x="234.6" y="117.3" text-anchor="middle" dominant-baseline="middle">Z = jLω</text><line class="fil" x1="349.6" y1="73.6" x2="390.5" y2="73.6"/><line class="fil" x1="400.7" y1="73.6" x2="441.6" y2="73.6"/><line class="comp epais" x1="390.5" y1="58" x2="390.5" y2="89.2"/><line class="comp epais" x1="400.7" y1="58" x2="400.7" y2="89.2"/><text class="lbl" x="395.6" y="48.3" text-anchor="middle" dominant-baseline="middle">C</text><text class="lbl-cle" x="395.6" y="117.3" text-anchor="middle" dominant-baseline="middle">Z = 1/(jCω)</text></svg><!--/schema--></figure>
+
+<div class="exemple"><h4>R et C en série</h4>
+<p>R = 100 Ω, C = 10 µF, ω = 1000 rad/s, tension d'amplitude \(U_m = 10\) V.</p>
+<ol class="etapes">
+  <li><b>Condensateur :</b> \(C\omega = 0{,}000\,01 \times 1000 = 0{,}01\), donc \(\underline Z_C = \frac{1}{0{,}01\j} = -100\j\).</li>
+  <li><b>Série, on additionne :</b> \(\underline Z = 100 - 100\j\).</li>
+  <li><b>Taille (Pythagore) :</b> \(|\underline Z| = \sqrt{100^2 + 100^2} \approx 141\ \Omega\).</li>
+  <li><b>Loi d'Ohm complexe :</b> amplitude du courant \(I_m = \frac{10}{141} \approx 0{,}071\) A.</li>
+</ol>
+</div>
+
+<h3>Teste-toi</h3>
+<div class="rappels">
+  <div class="rappel-q" id="q-s3-q4" data-id="s3-q4" data-notion="e3-sinus"><p class="q">\(u(t) = 10\cos(100\pi t)\) : amplitude ? fréquence ?</p><div class="rep">10 V ; \(f = \frac{100\pi}{2\pi} = 50\) Hz.</div></div>
+  <div class="rappel-q" id="q-s3-q5" data-id="s3-q5" data-notion="e3-impedances"><p class="q">Impédance d'une bobine ? d'un condensateur ? Loi d'Ohm complexe ?</p><div class="rep">\(\j L\omega\) ; \(\frac{1}{\j C\omega}\) ; \(\underline U = \underline Z\,\underline I\).</div></div>
+</div>
+
+<article class="exo-p" id="s3-e1" data-id="s3-e1" data-notion="e3-sinus" data-niv="1" data-methode="Amplitude = nombre devant cos ; ω = nombre devant t ; f = ω / 2π ; T = 1 / f.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Lire une vague</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>\(u(t) = 12\cos(100\pi t)\). Amplitude, fréquence, période ?</p></div>
+  <div class="indice"><p>Pour \(u(t) = U_m\cos(\omega t)\) :</p><ul><li>Amplitude \(U_m\) = le nombre devant le cos.</li><li>Pulsation ω = le nombre devant t (en rad/s).</li><li>Fréquence \(f = \dfrac{\omega}{2\pi}\) (en Hz) ; période \(T = \dfrac1f\) (en s).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Amplitude :</b> le nombre devant le cos, \(U_m = 12\) V.</li><li><b>Pulsation :</b> le nombre devant t, \(\omega = 100\pi \approx 314\) rad/s.</li><li><b>Fréquence :</b> \(f = \frac{\omega}{2\pi} = \frac{100\pi}{2\pi} = 50\) Hz (les π se simplifient).</li><li><b>Période :</b> \(T = \frac1f = \frac{1}{50} = 0{,}02\) s = 20 ms.</li></ol><p class="res">12 V ; 50 Hz ; 0,02 s.</p><p class="piege-court">confondre ω (≈ 314 rad/s) et f (50 Hz).</p></div>
+</article>
+
+<article class="exo-p" id="s3-e2" data-id="s3-e2" data-notion="e3-impedances" data-niv="2" data-methode="Z_L = jLω ; en série on additionne ; taille = √(partie réelle² + partie avec j²).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>R et bobine en série</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>R = 75 Ω en série avec une bobine L = 0,1 H, ω = 1000 rad/s. \(\underline Z\) et \(|\underline Z|\) ?</p></div>
+  <div class="indice"><ul><li>Impédances : résistance \(R\) ; bobine \(\j L\omega\) ; condensateur \(\dfrac{1}{\j C\omega}\).</li><li>En série, on <b>additionne</b> les impédances (comme des résistances).</li><li>Module de \(a + \j b\) : \(\sqrt{a^2 + b^2}\) (Pythagore).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Bobine :</b> \(\underline Z_L = \j L\omega = \j \times 0{,}1 \times 1000 = 100\j\ \Omega\).</li><li><b>Série, on additionne :</b> \(\underline Z = R + \underline Z_L = 75 + 100\j\).</li><li><b>Module :</b> \(|\underline Z| = \sqrt{75^2 + 100^2} = \sqrt{5625 + 10\,000} = \sqrt{15\,625} = 125\ \Omega\).</li></ol><p class="res">\(\underline Z = 75 + 100\j\) et \(|\underline Z| = 125\ \Omega\).</p><p class="piege-court">additionner 75 + 100 = 175 Ω : la partie avec j ne s'ajoute pas directement à R, on passe par Pythagore.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e3" data-id="s3-e3" data-notion="e3-impedances" data-niv="2" data-methode="Loi d'Ohm complexe en amplitudes : I = U / |Z|, puis U = |Z| × I pour chaque composant.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Loi d'Ohm complexe sur le même circuit</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>Le circuit précédent (\(\underline Z = 75 + 100\j\), \(|\underline Z| = 125\ \Omega\)) reçoit une tension d'amplitude 250 V. Amplitude du courant ? Amplitude de la tension sur la bobine ?</p></div>
+  <div class="indice"><ul><li>Loi d'Ohm complexe : \(\underline U = \underline Z \times \underline I\) (comme \(U = RI\)).</li><li>Avec les amplitudes : \(U_m = |\underline Z| \times I_m\), donc \(I_m = \dfrac{U_m}{|\underline Z|}\).</li><li>Pour un seul composant : \(U_{\text{composant}} = |\underline Z_{\text{composant}}| \times I_m\).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Courant, loi d'Ohm complexe sur tout le circuit :</b> \(I_m = \frac{U_m}{|\underline Z|} = \frac{250}{125} = 2\) A.</li><li><b>Bobine seule :</b> \(|\underline Z_L| = 100\ \Omega\) (calculé à l'exercice précédent).</li><li><b>Loi d'Ohm complexe sur la bobine :</b> \(U_L = |\underline Z_L| \times I_m = 100 \times 2 = 200\) V.</li></ol><p class="res">\(I_m = 2\) A et la bobine a une tension d'amplitude 200 V.</p><p class="piege-court">pour la bobine, on utilise son impédance à elle (100 Ω), pas celle de tout le circuit (125 Ω).</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s3-t1"><ul><li>Impédances : \(\underline Z_R = R\) ; \(\underline Z_C = \dfrac{1}{\j C\omega}\).</li><li>Pont diviseur avec des impédances (comme avec des résistances) : \(\underline U_R = \dfrac{\underline Z_R}{\underline Z_R + \underline Z_C} \times \underline E\).</li><li>Un circuit fait de R, L, C garde la <b>même pulsation</b> que la source.</li></ul></template>
+<template class="td-correction" data-pour="s3-t1"><ol class="etapes"><li><b>Impédance du condensateur :</b> \(\underline Z_C = \frac{1}{\j C\omega}\).</li><li><b>Tension sur R, pont diviseur :</b> R et C sont en série sous e(t) : \(\underline U = \frac{R}{R + \frac{1}{\j C\omega}}\,\underline E\).</li><li><b>On simplifie</b> en multipliant en haut et en bas par \(\j C\omega\) : \(\underline U = \frac{\j RC\omega}{\j RC\omega + 1}\,\underline E\).</li><li><b>Question 2 :</b> la pulsation de u est la même que celle de la source, ω.</li></ol><p class="res">\(\underline Z_C = \frac{1}{\j C\omega}\), \(\underline U = \frac{\j RC\omega}{1 + \j RC\omega}\,\underline E\), pulsation ω.</p></template>
+<!--td id="s3-t1" notion="e3-impedances" niv="2" src="electricite/03-regime-sinusoidal.html" tag="TD3 · Ex. 4" consigne="≈ 6 min. Questions 1) et 2) seulement." methode="Pont diviseur avec des impédances : U = R / (R + Z_C) × E, comme avec des résistances." -->
+<article class="exo-p" id="s3-t1" data-id="s3-t1" data-notion="e3-impedances" data-niv="2" data-methode="Pont diviseur avec des impédances : U = R / (R + Z_C) × E, comme avec des résistances.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Électricité · TD3 · Ex. 4</span></div>
+  <h3>Circuit RC : tension sur R puis sur C</h3></header>
+  <p class="consigne">≈ 6 min. Questions 1) et 2) seulement.</p>
+  <div class="enonce"><figure><img class="petit" src="../matieres/electricite/img/td-p07-2.png" alt="Circuit RC"></figure>
+    <p>\(e(t) = E_m\cos(\omega t)\). 1) \(\underline Z_C\) et \(\underline U\) sur R. 2) Pulsation de u. 3) Montrer \(U_m = E_m\dfrac{RC\omega}{\sqrt{R^2C^2\omega^2+1}}\) et \(\varphi = \dfrac\pi2 - \arctan(RC\omega)\). 4) \(\underline U_C\). 5) Limites.</p></div>
+  <div class="indice"><ul><li>Impédances : \(\underline Z_R = R\) ; \(\underline Z_C = \dfrac{1}{\j C\omega}\).</li><li>Pont diviseur avec des impédances (comme avec des résistances) : \(\underline U_R = \dfrac{\underline Z_R}{\underline Z_R + \underline Z_C} \times \underline E\).</li><li>Un circuit fait de R, L, C garde la <b>même pulsation</b> que la source.</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>Impédance du condensateur :</b> \(\underline Z_C = \frac{1}{\j C\omega}\).</li><li><b>Tension sur R, pont diviseur :</b> R et C sont en série sous e(t) : \(\underline U = \frac{R}{R + \frac{1}{\j C\omega}}\,\underline E\).</li><li><b>On simplifie</b> en multipliant en haut et en bas par \(\j C\omega\) : \(\underline U = \frac{\j RC\omega}{\j RC\omega + 1}\,\underline E\).</li><li><b>Question 2 :</b> la pulsation de u est la même que celle de la source, ω.</li></ol><p class="res">\(\underline Z_C = \frac{1}{\j C\omega}\), \(\underline U = \frac{\j RC\omega}{1 + \j RC\omega}\,\underline E\), pulsation ω.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>Diviseur :</b> \(\underline Z_C = \dfrac1{\j C\omega}\) ; \(\underline U = \dfrac{R}{R + \frac1{\j C\omega}}\underline E\). On multiplie haut et bas par \(\j C\omega\) : \(\underline U = \dfrac{\j RC\omega}{1 + \j RC\omega}\underline E\).</li>
+      <li><b>Pulsation :</b> la même que la source, \(\omega\) (circuit linéaire).</li>
+      <li><b>Module :</b> \(U_m = E_m\dfrac{|\j RC\omega|}{|1 + \j RC\omega|} = E_m\dfrac{RC\omega}{\sqrt{1 + R^2C^2\omega^2}}\). <b>Argument :</b> \(\arg(\j RC\omega) - \arg(1 + \j RC\omega) = \dfrac\pi2 - \arctan(RC\omega)\).</li>
+      <li><b>Sur C :</b> \(\underline U_C = \dfrac{\frac1{\j C\omega}}{R + \frac1{\j C\omega}}\underline E = \dfrac{1}{1 + \j RC\omega}\underline E\) : module \(\dfrac{E_m}{\sqrt{1 + R^2C^2\omega^2}}\), argument \(-\arctan(RC\omega)\).</li>
+      <li><b>Limites :</b> ω → 0 : \(U_C \to E_m\) (C ouvert, toute la tension est sur C). ω → ∞ : \(U_C \to 0\) (C devient un fil).</li>
+    </ol>
+    <p class="res">La tension sur C passe les basses fréquences (filtre passe-bas), celle sur R les hautes fréquences (passe-haut).</p></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/03-regime-sinusoidal.html#exercices-du-td3-corriges">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="e3-sinus,e3-impedances">
+<template class="td-indice" data-pour="s3-r1"><ul><li>Amplitude = la hauteur maximale de la courbe.</li><li>Période T = la durée d'une vague complète (d'un sommet au sommet suivant).</li><li>\(\omega = \dfrac{2\pi}{T}\).</li><li>\(\sin(x) = \cos\left(x - \frac\pi2\right)\).</li></ul></template>
+<template class="td-correction" data-pour="s3-r1"><ol class="etapes"><li><b>Amplitude :</b> la courbe monte jusqu'à 5 V, donc A = 5 V.</li><li><b>Période :</b> on lit T = 0,4 ms = \(0{,}4 \times 10^{-3}\) s.</li><li><b>Pulsation :</b> \(\omega = \frac{2\pi}{T} = \frac{2\pi}{0{,}4 \times 10^{-3}} = 5000\pi \approx 15\,708\) rad/s.</li><li><b>Avec un cosinus :</b> \(\sin(x) = \cos\left(x - \frac\pi2\right)\), donc \(u(t) = 5\cos\left(\omega t - \frac\pi2\right)\).</li></ol><p class="res">A = 5 V ; \(\omega = 5000\pi\) rad/s ; \(u(t) = 5\cos\left(\omega t - \frac\pi2\right)\).</p><p class="piege-court">oublier de convertir les ms en s avant de calculer ω.</p></template>
+<!--td id="s3-r1" notion="e3-sinus" niv="1" pour="renfort" src="electricite/03-regime-sinusoidal.html" tag="TD3 · Ex. 2" consigne="Pour t'entraîner encore : questions 1) à 3), en lisant le graphe (≈ 5 min)." -->
+<article class="exo-p" id="s3-r1" data-id="s3-r1" data-notion="e3-sinus" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Électricité · TD3 · Ex. 2</span></div>
+  <h3>Sinus → cosinus</h3></header>
+  <p class="consigne">Pour t'entraîner encore : questions 1) à 3), en lisant le graphe (≈ 5 min).</p>
+  <div class="enonce"><figure><img class="grand" src="../matieres/electricite/img/td-p06-2.png" alt="Signal u(t)"></figure>
+    <p>\(u(t) = A\sin(\omega t)\). 1) A ? 2) ω ? 3) Écrire avec un cosinus. 4) Tracer \(v(t) = 4\cos(\omega t)\) ; déphasage par rapport à u ?</p></div>
+  <div class="indice"><ul><li>Amplitude = la hauteur maximale de la courbe.</li><li>Période T = la durée d'une vague complète (d'un sommet au sommet suivant).</li><li>\(\omega = \dfrac{2\pi}{T}\).</li><li>\(\sin(x) = \cos\left(x - \frac\pi2\right)\).</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>Amplitude :</b> la courbe monte jusqu'à 5 V, donc A = 5 V.</li><li><b>Période :</b> on lit T = 0,4 ms = \(0{,}4 \times 10^{-3}\) s.</li><li><b>Pulsation :</b> \(\omega = \frac{2\pi}{T} = \frac{2\pi}{0{,}4 \times 10^{-3}} = 5000\pi \approx 15\,708\) rad/s.</li><li><b>Avec un cosinus :</b> \(\sin(x) = \cos\left(x - \frac\pi2\right)\), donc \(u(t) = 5\cos\left(\omega t - \frac\pi2\right)\).</li></ol><p class="res">A = 5 V ; \(\omega = 5000\pi\) rad/s ; \(u(t) = 5\cos\left(\omega t - \frac\pi2\right)\).</p><p class="piege-court">oublier de convertir les ms en s avant de calculer ω.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>A</b> = amplitude = <strong>5 V</strong>.</li>
+      <li><b>ω</b> = pulsation : \(T = 0{,}4\) ms → \(\omega = \dfrac{2\pi}{T} = 5000\pi \approx 15\,708\) rad/s.</li>
+      <li><b>Cosinus :</b> \(u(t) = 5\cos\left(\omega t - \dfrac\pi2\right)\).</li>
+      <li><b>v(t)</b> : amplitude 4 V, maximum à t = 0 (un quart de période avant celui de u, à 0,1 ms). \(v\) a une phase de 0, \(u\) de \(-\pi/2\) : <strong>v est en avance de \(\pi/2\) sur u</strong> (quadrature).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/electricite/03-regime-sinusoidal.html#exercices-du-td3-corriges">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b3">
+<h2>Arithmétique : diviseurs et PGCD</h2>
+<p class="objectif-bloc">tout le programme d'arithmétique du contrôle (jusqu'au 3.3, diviseurs communs).</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<ul>
+  <li><b>Division euclidienne</b> : \(a = b \times q + r\), avec un reste r plus petit que b. Exemple : \(17 = 5 \times 3 + 2\) (quotient 3, reste 2).</li>
+  <li><b>Nombre premier</b> : divisible seulement par 1 et par lui-même : 2, 3, 5, 7, 11, 13, 17…</li>
+  <li>Tout nombre se <b>casse en nombres premiers</b>, comme des briques de Lego : \(84 = 2 \times 2 \times 3 \times 7 = 2^2 \times 3 \times 7\).</li>
+  <li><b>PGCD</b> = le plus grand nombre qui divise les deux. PGCD(12, 18) = 6.</li>
+</ul>
+</div>
+
+<div class="bloc methode"><h4>Casser un nombre en nombres premiers</h4>
+<p>On divise par 2 tant qu'on peut, puis par 3, puis par 5, puis par 7… \(84 \div 2 = 42\), \(42 \div 2 = 21\), \(21 \div 3 = 7\), et 7 est premier. Donc \(84 = 2^2 \times 3 \times 7\).</p>
+<p class="doux petit-texte">Astuces : divisible par 3 si la somme des chiffres l'est ; par 5 si le nombre finit par 0 ou 5.</p>
+</div>
+
+<div class="bloc methode"><h4>Nombre de diviseurs</h4>
+<p>On ajoute 1 à chaque exposant et on multiplie. \(12 = 2^2 \times 3^1\) : \((2 + 1)(1 + 1) = 6\) diviseurs. Vérif : 1, 2, 3, 4, 6, 12 ✔.</p>
+</div>
+
+<div class="bloc methode"><h4>PGCD : deux méthodes</h4>
+<ol>
+  <li><b>Avec les nombres premiers</b> : on garde ceux qui sont <b>dans les deux</b>, avec le <b>plus petit</b> exposant. \(84 = 2^2 \times 3 \times 7\) et \(30 = 2 \times 3 \times 5\) : en commun 2 et 3, donc PGCD \(= 2 \times 3 = 6\).</li>
+  <li><b>Euclide</b> (pratique pour les grands nombres) : on divise, on garde le reste, on recommence avec le diviseur et le reste. Le PGCD est le <b>dernier reste qui n'est pas 0</b>.</li>
+</ol>
+</div>
+
+<div class="exemple"><h4>PGCD(84, 30) par Euclide</h4>
+<ol class="etapes">
+  <li>\(84 = 2 \times 30 + 24\) : on continue avec 30 et 24.</li>
+  <li>\(30 = 1 \times 24 + 6\) : on continue avec 24 et 6.</li>
+  <li>\(24 = 4 \times 6 + 0\) : reste nul, on s'arrête.</li>
+  <li>Le dernier reste non nul est 6 : <b>PGCD = 6</b>. (Même résultat qu'avec les nombres premiers ✔.)</li>
+</ol>
+</div>
+
+<h3>Teste-toi</h3>
+<div class="rappels">
+  <div class="rappel-q" id="q-s3-q6" data-id="s3-q6" data-notion="al3-pgcd"><p class="q">Division euclidienne de 23 par 4 ?</p><div class="rep">\(23 = 4 \times 5 + 3\) : quotient 5, reste 3.</div></div>
+  <div class="rappel-q" id="q-s3-q7" data-id="s3-q7" data-notion="al3-pgcd"><p class="q">Dans l'algorithme d'Euclide, où lit-on le PGCD ?</p><div class="rep">C'est le dernier reste qui n'est pas 0.</div></div>
+</div>
+
+<article class="exo-p" id="s3-e4" data-id="s3-e4" data-notion="al3-pgcd" data-niv="1" data-methode="a = b × q + r avec r plus petit que b.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Division euclidienne</h3></header>
+  <p class="consigne">≈ 2 min.</p>
+  <div class="enonce"><p>Division euclidienne de 200 par 7.</p></div>
+  <div class="indice"><ul><li>Division euclidienne de a par b : \(a = b \times q + r\), avec \(0 \le r \lt b\).</li><li>On cherche le plus grand multiple de b qui ne dépasse pas a.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Plus grand multiple de 7 sous 200 :</b> \(7 \times 28 = 196\) (et \(7 \times 29 = 203\) dépasse).</li><li><b>Reste :</b> \(200 - 196 = 4\), bien plus petit que 7 ✔.</li></ol><p class="res">\(200 = 7 \times 28 + 4\) : quotient 28, reste 4.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e5" data-id="s3-e5" data-notion="al3-pgcd" data-niv="1" data-methode="Diviser par 2, puis 3, puis 5… ; PGCD = nombres premiers communs avec le plus petit exposant.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>PGCD avec les nombres premiers</h3></header>
+  <p class="consigne">≈ 4 min.</p>
+  <div class="enonce"><p>Décomposer 120 et 84 en nombres premiers, puis calculer PGCD(120, 84).</p></div>
+  <div class="indice"><ul><li>Décomposer : diviser par 2 tant qu'on peut, puis par 3, 5, 7…</li><li>PGCD : on garde les nombres premiers présents <b>dans les deux</b>, chacun avec son <b>plus petit</b> exposant.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>120 :</b> \(120 \div 2 = 60\), \(60 \div 2 = 30\), \(30 \div 2 = 15\), \(15 \div 3 = 5\). Donc \(120 = 2^3 \times 3 \times 5\).</li><li><b>84 :</b> \(84 \div 2 = 42\), \(42 \div 2 = 21\), \(21 \div 3 = 7\). Donc \(84 = 2^2 \times 3 \times 7\).</li><li><b>Communs :</b> 2 (exposants 3 et 2 : on garde 2) et 3 (exposant 1). 5 et 7 ne sont que dans un des deux.</li><li><b>PGCD :</b> \(2^2 \times 3 = 12\).</li></ol><p class="res">\(120 = 2^3 \times 3 \times 5\), \(84 = 2^2 \times 3 \times 7\), PGCD = 12.</p><p class="verif">Vérification : \(120 = 12 \times 10\) et \(84 = 12 \times 7\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e6" data-id="s3-e6" data-notion="al3-pgcd" data-niv="1" data-methode="Euclide : diviser, garder le reste, recommencer ; le dernier reste non nul est le PGCD.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Euclide</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Calculer PGCD(150, 42) avec l'algorithme d'Euclide.</p></div>
+  <div class="indice"><ul><li>Algorithme d'Euclide : on divise a par b, on garde le reste r, puis on recommence avec b et r.</li><li>Quand le reste vaut 0, le PGCD est le <b>dernier reste qui n'était pas 0</b>.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li>\(150 = 3 \times 42 + 24\) : on continue avec 42 et 24.</li><li>\(42 = 1 \times 24 + 18\) : on continue avec 24 et 18.</li><li>\(24 = 1 \times 18 + 6\) : on continue avec 18 et 6.</li><li>\(18 = 3 \times 6 + 0\) : reste nul, on s'arrête.</li></ol><p class="res">PGCD(150, 42) = 6.</p><p class="verif">Vérification : \(150 = 6 \times 25\) et \(42 = 6 \times 7\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e7" data-id="s3-e7" data-notion="al3-pgcd" data-niv="2" data-methode="Décomposer, puis multiplier les (exposant + 1).">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Combien de diviseurs ?</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Combien de diviseurs a 72 ?</p></div>
+  <div class="indice"><ul><li>Décomposer en nombres premiers : \(n = p^a \times q^b \times \dots\)</li><li>Nombre de diviseurs = \((a + 1)(b + 1)\dots\) (on ajoute 1 à chaque exposant et on multiplie).</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>Décomposer :</b> \(72 = 8 \times 9 = 2^3 \times 3^2\).</li><li><b>Exposants :</b> 3 et 2. On ajoute 1 : 4 et 3.</li><li><b>On multiplie :</b> \(4 \times 3 = 12\).</li></ol><p class="res">72 a 12 diviseurs : 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72.</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s3-t2"><ul><li>Décomposer en nombres premiers ; nombre de diviseurs = produit des (exposant + 1).</li><li>PGCD : nombres premiers communs, avec le <b>plus petit</b> exposant. Ou Euclide : dernier reste non nul.</li><li>Pense à décomposer les nombres qui ne sont pas premiers : \(9^2 = (3^2)^2 = 3^4\).</li></ul></template>
+<template class="td-correction" data-pour="s3-t2"><p><b>Ex. 4 a) Diviseurs de 735</b></p><ol class="etapes"><li>\(735 = 5 \times 147 = 5 \times 3 \times 49 = 3 \times 5 \times 7^2\).</li><li>Exposants 1, 1, 2 : \((1 + 1)(1 + 1)(2 + 1) = 12\) diviseurs.</li><li>Liste : 1, 3, 5, 7, 15, 21, 35, 49, 105, 147, 245, 735.</li></ol><p><b>Ex. 5 a) PGCD de \(5^3 7^4 9^2\) et \(2^4 3^3 7\)</b></p><ol class="etapes"><li>\(9^2 = 3^4\), donc le premier nombre est \(3^4 \times 5^3 \times 7^4\).</li><li>Communs : 3 (exposants 4 et 3 → 3) et 7 (exposants 4 et 1 → 1).</li><li>PGCD \(= 3^3 \times 7 = 189\).</li></ol><p><b>Ex. 5 d) PGCD(582, 28)</b> par Euclide</p><ol class="etapes"><li>\(582 = 20 \times 28 + 22\) ; \(28 = 1 \times 22 + 6\) ; \(22 = 3 \times 6 + 4\) ; \(6 = 1 \times 4 + 2\) ; \(4 = 2 \times 2 + 0\).</li><li>Dernier reste non nul : 2.</li></ol><p class="res">735 a 12 diviseurs ; 5 a) 189 ; 5 d) 2.</p></template>
+<!--td id="s3-t2" notion="al3-pgcd" niv="2" src="algebre/03-arithmetique.html" tag="Ex. 4–5 ♦" consigne="≈ 6 min. Fais l'Ex. 4 a) et l'Ex. 5 a) et d)." methode="Décomposer en nombres premiers ; nombre de diviseurs = produit des (exposant + 1) ; PGCD = plus petits exposants, ou Euclide." -->
+<article class="exo-p" id="s3-t2" data-id="s3-t2" data-notion="al3-pgcd" data-niv="2" data-methode="Décomposer en nombres premiers ; nombre de diviseurs = produit des (exposant + 1) ; PGCD = plus petits exposants, ou Euclide.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Algèbre · TD 3.1 · Ex. 4–5 ♦</span></div>
+  <h3>Diviseurs et PGCD</h3></header>
+  <p class="consigne">≈ 6 min. Fais l'Ex. 4 a) et l'Ex. 5 a) et d).</p>
+  <div class="enonce"><p><strong>Ex. 4</strong> — a) Nombre de diviseurs de 735 et leur liste. c) Nombre de diviseurs communs à \(2^35^47^46^322^7\) et \(10^{11}21^513^4\).</p><p><strong>Ex. 5</strong> — Calculer \(a \wedge b\) : a) \(5^37^49^2\) et \(2^43^37\) ; b) \(5^37^49^2\) et \(2^413^37\) ; c) 23416183576351 et 75 ; d) 582 et 28 ; e) 127 et 1589.</p></div>
+  <div class="indice"><ul><li>Décomposer en nombres premiers ; nombre de diviseurs = produit des (exposant + 1).</li><li>PGCD : nombres premiers communs, avec le <b>plus petit</b> exposant. Ou Euclide : dernier reste non nul.</li><li>Pense à décomposer les nombres qui ne sont pas premiers : \(9^2 = (3^2)^2 = 3^4\).</li></ul></div>
+  <div class="correction"><p><b>Ex. 4 a) Diviseurs de 735</b></p><ol class="etapes"><li>\(735 = 5 \times 147 = 5 \times 3 \times 49 = 3 \times 5 \times 7^2\).</li><li>Exposants 1, 1, 2 : \((1 + 1)(1 + 1)(2 + 1) = 12\) diviseurs.</li><li>Liste : 1, 3, 5, 7, 15, 21, 35, 49, 105, 147, 245, 735.</li></ol><p><b>Ex. 5 a) PGCD de \(5^3 7^4 9^2\) et \(2^4 3^3 7\)</b></p><ol class="etapes"><li>\(9^2 = 3^4\), donc le premier nombre est \(3^4 \times 5^3 \times 7^4\).</li><li>Communs : 3 (exposants 4 et 3 → 3) et 7 (exposants 4 et 1 → 1).</li><li>PGCD \(= 3^3 \times 7 = 189\).</li></ol><p><b>Ex. 5 d) PGCD(582, 28)</b> par Euclide</p><ol class="etapes"><li>\(582 = 20 \times 28 + 22\) ; \(28 = 1 \times 22 + 6\) ; \(22 = 3 \times 6 + 4\) ; \(6 = 1 \times 4 + 2\) ; \(4 = 2 \times 2 + 0\).</li><li>Dernier reste non nul : 2.</li></ol><p class="res">735 a 12 diviseurs ; 5 a) 189 ; 5 d) 2.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>4 a)</b> \(735 = 5 \times 147 = 5 \times 3 \times 49 = 3 \cdot 5 \cdot 7^2\). Nombre : \((1 + 1)(1 + 1)(2 + 1) = 12\). Liste : 1, 3, 5, 7, 15, 21, 35, 49, 105, 147, 245, 735.</li>
+      <li><b>4 c) Tout décomposer :</b> \(6^3 = 2^33^3\), \(22^7 = 2^711^7\), donc le 1er = \(2^{13}3^35^47^411^7\). \(10^{11} = 2^{11}5^{11}\), \(21^5 = 3^57^5\), donc le 2e = \(2^{11}3^55^{11}7^513^4\).</li>
+      <li><b>Diviseurs communs</b> = diviseurs du PGCD = \(2^{11}3^35^47^4\) (plus petits exposants). Nombre : \(12 \times 4 \times 5 \times 5 = 1200\).</li>
+      <li><b>5 a)</b> \(9^2 = 3^4\). Communs : 3 (exposants 4 et 3 → 3) et 7 (4 et 1 → 1). PGCD \(3^3 \times 7 = 189\). <b>b)</b> Seul 7 est commun : 7.</li>
+      <li><b>5 c)</b> 75 = 3 × 5². Le grand nombre finit par 1 (pas divisible par 5) et la somme de ses chiffres est 55 (pas divisible par 3) : PGCD 1. <b>d)</b> 582 = 2 × 291, 28 = 4 × 7, 291 impair et pas divisible par 7 : PGCD 2.</li>
+      <li><b>5 e) Euclide :</b> \(1589 = 12 \times 127 + 65\) ; \(127 = 65 + 62\) ; \(65 = 62 + 3\) ; \(62 = 20 \times 3 + 2\) ; \(3 = 2 + 1\). Dernier reste non nul : 1.</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/03-arithmetique.html#exercices-du-td-3-1-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+
+<div class="adaptatif" data-notions="al3-pgcd">
+<template class="td-indice" data-pour="s3-r2"><ul><li>Division euclidienne : \(a = b \times q + r\) avec \(0 \le r \lt b\).</li><li>Un nombre est premier s'il n'a que 1 et lui-même comme diviseurs. Teste 2, 3, 5, 7 (divisible par 3 si la somme des chiffres l'est).</li></ul></template>
+<template class="td-correction" data-pour="s3-r2"><ol class="etapes"><li><b>Ex. 1 :</b> \(45 \times 10 = 450\) et \(45 \times 11 = 495\) dépasse 478. Reste \(478 - 450 = 28 \lt 45\). Donc \(478 = 45 \times 10 + 28\).</li><li><b>Ex. 2 a) On élimine :</b> 27 = 3 × 9 ; 57 = 3 × 19 ; 77 = 7 × 11 ; 87 = 3 × 29 (somme des chiffres divisible par 3 pour 27, 57, 87).</li><li>Il reste 17, 37, 47, 67, 97, qui ne sont divisibles ni par 2, ni par 3, ni par 5, ni par 7 : ils sont premiers.</li></ol><p class="res">\(478 = 45 \times 10 + 28\) ; premiers : 17, 37, 47, 67, 97.</p></template>
+<!--td id="s3-r2" notion="al3-pgcd" niv="1" pour="renfort" src="algebre/03-arithmetique.html" tag="Ex. 1–3 ♦" consigne="Pour t'entraîner encore : Ex. 1 (la première division) et Ex. 2 a) (≈ 5 min)." -->
+<article class="exo-p" id="s3-r2" data-id="s3-r2" data-notion="al3-pgcd" data-niv="1" data-pour="renfort">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Algèbre · TD 3.1 · Ex. 1–3 ♦</span></div>
+  <h3>Division, nombres premiers, factorisations</h3></header>
+  <p class="consigne">Pour t'entraîner encore : Ex. 1 (la première division) et Ex. 2 a) (≈ 5 min).</p>
+  <div class="enonce"><p><strong>Ex. 1</strong> — Division euclidienne à la main de 478 par 45, puis de 123654 par 987.</p><p><strong>Ex. 2</strong> — a) Trouver les nombres premiers parmi {17, 27, 37, 47, 57, 67, 77, 87, 97}. b) Le plus grand premier de {1, …, 100}.</p><p><strong>Ex. 3</strong> — Factoriser en produit de nombres premiers : a) 159, 383, 586, 4263, 7245, 39325 ; b) \(2^5 7^2 110^3\).</p></div>
+  <div class="indice"><ul><li>Division euclidienne : \(a = b \times q + r\) avec \(0 \le r \lt b\).</li><li>Un nombre est premier s'il n'a que 1 et lui-même comme diviseurs. Teste 2, 3, 5, 7 (divisible par 3 si la somme des chiffres l'est).</li></ul></div>
+  <div class="correction"><ol class="etapes"><li><b>Ex. 1 :</b> \(45 \times 10 = 450\) et \(45 \times 11 = 495\) dépasse 478. Reste \(478 - 450 = 28 \lt 45\). Donc \(478 = 45 \times 10 + 28\).</li><li><b>Ex. 2 a) On élimine :</b> 27 = 3 × 9 ; 57 = 3 × 19 ; 77 = 7 × 11 ; 87 = 3 × 29 (somme des chiffres divisible par 3 pour 27, 57, 87).</li><li>Il reste 17, 37, 47, 67, 97, qui ne sont divisibles ni par 2, ni par 3, ni par 5, ni par 7 : ils sont premiers.</li></ol><p class="res">\(478 = 45 \times 10 + 28\) ; premiers : 17, 37, 47, 67, 97.</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>1</b> : \(45 \times 10 = 450\), reste 28 : \(478 = 45 \times 10 + 28\). Et \(987 \times 125 = 123375\), reste 279 : \(123654 = 987 \times 125 + 279\).</li>
+      <li><b>2 a)</b> On élimine : 27 = 3 × 9, 57 = 3 × 19, 77 = 7 × 11, 87 = 3 × 29 (somme des chiffres divisible par 3 !). Restent 17, 37, 47, 67, 97 : premiers. <b>b)</b> 97.</li>
+      <li><b>3 a)</b> 159 = 3 × 53 ; 383 premier (aucun premier ≤ 19 ne le divise) ; 586 = 2 × 293 ; 4263 = 3 × 7² × 29 ; 7245 = 3² × 5 × 7 × 23 ; 39325 = 5² × 11² × 13.</li>
+      <li><b>3 b)</b> \(110 = 2 \times 5 \times 11\), donc \(110^3 = 2^3 5^3 11^3\). On ajoute les exposants de 2 : \(2^{5+3}\). Résultat \(2^8 \cdot 5^3 \cdot 7^2 \cdot 11^3\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/03-arithmetique.html#exercices-du-td-3-1-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b4">
+<h2>Polynômes : éléments simples</h2>
+<p class="objectif-bloc">découper une fraction de polynômes en petites fractions (partie 2.5 du cours, au programme).</p>
+
+<div class="bloc astuce"><h4>Comprendre en 2 minutes</h4>
+<p>Avec des nombres, on sait que \(\frac56 = \frac12 + \frac13\) : une « grosse » fraction est la somme de petites. On fait pareil avec des polynômes :</p>
+<p>\[\frac{1}{X(X - 1)} = \frac{1}{X - 1} - \frac{1}{X}\]</p>
+<p>Chaque facteur du bas donne <b>sa</b> petite fraction. Il reste juste à trouver le nombre en haut de chacune.</p>
+</div>
+
+<div class="bloc methode"><h4>La recette (méthode du cache)</h4>
+<ol>
+  <li><b>Factoriser le bas</b>. (Si le haut a un degré plus grand ou égal à celui du bas, on fait d'abord une division.)</li>
+  <li><b>Écrire une petite fraction par facteur</b> : \((X - a)\) donne \(\dfrac{A}{X - a}\).</li>
+  <li><b>Trouver A</b> : on <b>cache</b> le facteur \((X - a)\) dans la grosse fraction, et on remplace X par a dans ce qui reste.</li>
+  <li><b>Vérifier</b> avec une valeur simple, par exemple X = 0.</li>
+</ol>
+</div>
+
+<div class="exemple"><h4>deux facteurs simples</h4>
+<p>\(F = \dfrac{3X + 1}{(X - 1)(X + 1)} = \dfrac{A}{X - 1} + \dfrac{B}{X + 1}\).</p>
+<ol class="etapes">
+  <li><b>A :</b> on cache \((X - 1)\), il reste \(\frac{3X + 1}{X + 1}\). On met X = 1 : \(\frac{4}{2} = 2\). Donc A = 2.</li>
+  <li><b>B :</b> on cache \((X + 1)\), il reste \(\frac{3X + 1}{X - 1}\). On met X = −1 : \(\frac{-2}{-2} = 1\). Donc B = 1.</li>
+  <li><b>Résultat :</b> \(F = \dfrac{2}{X - 1} + \dfrac{1}{X + 1}\).</li>
+  <li><b>Vérif en X = 0 :</b> à gauche \(\frac{1}{-1} = -1\) ; à droite \(-2 + 1 = -1\) ✔.</li>
+</ol>
+</div>
+
+<div class="bloc piege"><h4>Si un facteur est au carré</h4>
+<p>\((X - a)^2\) donne <b>deux</b> petites fractions : \(\dfrac{A}{X - a} + \dfrac{B}{(X - a)^2}\). Le cache donne B (celle avec le carré). Pour A, on remplace X par une valeur simple des deux côtés (voir l'exercice 3).</p>
+</div>
+
+<article class="exo-p" id="s3-e8" data-id="s3-e8" data-notion="al2-elements" data-niv="1" data-methode="Une petite fraction par facteur ; cacher le facteur et remplacer X par sa racine.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Avec le cache</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Décomposer \(\dfrac{4}{(X - 2)(X + 2)}\).</p></div>
+  <div class="indice"><ul><li>Une petite fraction par facteur du bas : \(\dfrac{A}{X - a}\).</li><li>Méthode du cache : pour trouver A, on cache \((X - a)\) dans la grosse fraction et on remplace X par a dans ce qui reste.</li></ul></div><!--/indice-->
+  <div class="correction"><p>On cherche \(\dfrac{4}{(X - 2)(X + 2)} = \dfrac{A}{X - 2} + \dfrac{B}{X + 2}\).</p><ol class="etapes"><li><b>A :</b> on cache \((X - 2)\), il reste \(\frac{4}{X + 2}\). On met X = 2 : \(\frac{4}{4} = 1\).</li><li><b>B :</b> on cache \((X + 2)\), il reste \(\frac{4}{X - 2}\). On met X = −2 : \(\frac{4}{-4} = -1\).</li></ol><p class="res">\(\dfrac{1}{X - 2} - \dfrac{1}{X + 2}\).</p><p class="verif">Vérification en X = 0 : à gauche \(\frac{4}{-4} = -1\) ; à droite \(-\frac12 - \frac12 = -1\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e9" data-id="s3-e9" data-notion="al2-elements" data-niv="1" data-methode="Une petite fraction par facteur ; cacher le facteur et remplacer X par sa racine.">
+  <header><div class="etiquettes"><span class="niv niv-1">Application directe</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Avec un X en bas</h3></header>
+  <p class="consigne">≈ 3 min.</p>
+  <div class="enonce"><p>Décomposer \(\dfrac{5X - 1}{X(X - 1)}\).</p></div>
+  <div class="indice"><ul><li>Le bas \(X(X - 1)\) a deux facteurs : X (racine 0) et \(X - 1\) (racine 1).</li><li>Méthode du cache : on cache un facteur et on met X = sa racine dans ce qui reste.</li></ul></div><!--/indice-->
+  <div class="correction"><p>On cherche \(\dfrac{5X - 1}{X(X - 1)} = \dfrac{A}{X} + \dfrac{B}{X - 1}\).</p><ol class="etapes"><li><b>A :</b> on cache X, il reste \(\frac{5X - 1}{X - 1}\). On met X = 0 : \(\frac{-1}{-1} = 1\).</li><li><b>B :</b> on cache \((X - 1)\), il reste \(\frac{5X - 1}{X}\). On met X = 1 : \(\frac{4}{1} = 4\).</li></ol><p class="res">\(\dfrac{1}{X} + \dfrac{4}{X - 1}\).</p><p class="verif">Vérification en X = 2 : à gauche \(\frac{9}{2}\) ; à droite \(\frac12 + 4 = \frac92\) ✔.</p></div>
+</article>
+
+<article class="exo-p" id="s3-e10" data-id="s3-e10" data-notion="al2-elements" data-niv="2" data-methode="Facteur au carré : deux fractions ; le cache donne celle avec le carré, une valeur simple de X donne l'autre.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Exercice supplémentaire (créé pour ce site)</span></div>
+  <h3>Un facteur au carré</h3></header>
+  <p class="consigne">≈ 5 min.</p>
+  <div class="enonce"><p>Décomposer \(F = \dfrac{1}{X^2(X + 1)} = \dfrac{a}{X} + \dfrac{b}{X^2} + \dfrac{c}{X + 1}\).</p></div>
+  <div class="indice"><ul><li>Un facteur au carré \(X^2\) donne <b>deux</b> fractions : \(\dfrac{a}{X} + \dfrac{b}{X^2}\).</li><li>Le cache donne b (la fraction avec le carré) et c ; pour a, on remplace X par une valeur simple (X = 1) des deux côtés.</li></ul></div><!--/indice-->
+  <div class="correction"><ol class="etapes"><li><b>b :</b> on cache \(X^2\), il reste \(\frac{1}{X + 1}\). On met X = 0 : \(b = 1\).</li><li><b>c :</b> on cache \((X + 1)\), il reste \(\frac{1}{X^2}\). On met X = −1 : \(c = 1\).</li><li><b>a, avec X = 1 :</b> <i>Pourquoi X = 1 ?</i> L'égalité est vraie pour <b>tous</b> les X. Il ne manque que a, donc une seule valeur de X suffit pour le trouver. On ne peut pas prendre 0 ni −1 (division par 0), alors on prend la plus simple : 1 (X = 2 donnerait le même a). À gauche \(F(1) = \frac{1}{1 \times 2} = \frac12\) ; à droite \(a + b + \frac{c}{2} = a + 1 + \frac12\). Donc \(a + \frac32 = \frac12\), \(a = -1\).</li></ol><p class="res">\(F = -\dfrac1X + \dfrac{1}{X^2} + \dfrac{1}{X + 1}\).</p><p class="verif">Vérification en X = −2 : à gauche \(\frac{1}{4 \times (-1)} = -\frac14\) ; à droite \(\frac12 + \frac14 - 1 = -\frac14\) ✔.</p></div>
+</article>
+
+<h3>L'exercice du TD</h3>
+<template class="td-indice" data-pour="s3-t3"><ul><li>Si le haut a un degré <b>plus grand ou égal</b> à celui du bas : division d'abord.</li><li>Factoriser le bas (avec Δ pour un degré 2).</li><li>Une petite fraction par facteur, puis la méthode du cache.</li></ul></template>
+<template class="td-correction" data-pour="s3-t3"><p><b>8 a) \(\dfrac{X + 5}{X^2 - 2X - 3}\)</b></p><ol class="etapes"><li><b>Factoriser le bas :</b> \(\Delta = 4 + 12 = 16\), racines \(\frac{2 \pm 4}{2}\) : 3 et −1. Donc \(X^2 - 2X - 3 = (X - 3)(X + 1)\).</li><li><b>On cache \((X - 3)\), X = 3 :</b> \(\frac{3 + 5}{3 + 1} = \frac84 = 2\).</li><li><b>On cache \((X + 1)\), X = −1 :</b> \(\frac{-1 + 5}{-1 - 3} = \frac{4}{-4} = -1\).</li></ol><p class="res">\(\dfrac{2}{X - 3} - \dfrac{1}{X + 1}\).</p><p class="verif">Vérification en X = 0 : à gauche \(\frac{5}{-3}\) ; à droite \(-\frac23 - 1 = -\frac53\) ✔.</p><p><b>8 b) \(\dfrac{4X^2 + X - 1}{X + 1}\)</b> (si tu l'as fait)</p><ol class="etapes"><li>Le haut (degré 2) est plus gros que le bas (degré 1) : division par \(X + 1\).<div class="div-posee"><table><tr><td class="n"></td><td class="t">\(4X^2\)</td><td class="t">\(+X\)</td><td class="t">\(-1\)</td><td class="dv">\(X + 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-4X^2\)</td><td class="t">\(-4X\)</td><td></td><td class="dv q">\(4X - 3\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(-3X\)</td><td class="t">\(-1\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(+3X\)</td><td class="t">\(+3\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(2\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(4X^2 \div X = 4X\), on l'écrit au quotient. Puis \(4X \times (X + 1) = 4X^2 + 4X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-4X^2 - 4X\). On additionne la colonne : \(X - 4X = -3X\).</p><p><b>Tour ② :</b> \((-3X) \div X = -3\), on l'écrit au quotient. Puis \((-3) \times (X + 1) = -3X - 3\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(3X + 3\). On additionne la colonne : \(-1 + 3 = 2\).</p><p>Il reste <b>2</b> : plus de X, on s'arrête. C'est le reste.</p></div></li><li>Donc \(4X^2 + X - 1 = (X + 1)(4X - 3) + 2\).</li></ol><p class="res">\(4X - 3 + \dfrac{2}{X + 1}\).</p></template>
+<!--td id="s3-t3" notion="al2-elements" niv="2" src="algebre/02-polynomes.html" tag="Ex. 8–9 ♦" consigne="≈ 5 min. Fais l'Ex. 8 a). Si tu as encore du temps : 8 b) (division d'abord)." methode="Factoriser le bas, une petite fraction par facteur, puis le cache." -->
+<article class="exo-p" id="s3-t3" data-id="s3-t3" data-notion="al2-elements" data-niv="2" data-methode="Factoriser le bas, une petite fraction par facteur, puis le cache.">
+  <header><div class="etiquettes"><span class="niv niv-2">Exercice type</span><span class="src">Algèbre · TD 2.2 · Ex. 8–9 ♦</span></div>
+  <h3>Éléments simples</h3></header>
+  <p class="consigne">≈ 5 min. Fais l'Ex. 8 a). Si tu as encore du temps : 8 b) (division d'abord).</p>
+  <div class="enonce"><p><strong>Ex. 8</strong> — Décomposer sur ℝ : a) \(\frac{X + 5}{X^2 - 2X - 3}\) ; b) \(\frac{4X^2 + X - 1}{X + 1}\) ; c) \(\frac{4X^4 + X^2 - 1}{X^2(X + 1)}\) ; d) \(\frac{2}{(X - 1)^2(X^2 + 1)}\).</p><p><strong>Ex. 9 a)</strong> — Décomposer sur ℂ : \(\frac{5X}{(X + i)^2}\).</p></div>
+  <div class="indice"><ul><li>Si le haut a un degré <b>plus grand ou égal</b> à celui du bas : division d'abord.</li><li>Factoriser le bas (avec Δ pour un degré 2).</li><li>Une petite fraction par facteur, puis la méthode du cache.</li></ul></div>
+  <div class="correction"><p><b>8 a) \(\dfrac{X + 5}{X^2 - 2X - 3}\)</b></p><ol class="etapes"><li><b>Factoriser le bas :</b> \(\Delta = 4 + 12 = 16\), racines \(\frac{2 \pm 4}{2}\) : 3 et −1. Donc \(X^2 - 2X - 3 = (X - 3)(X + 1)\).</li><li><b>On cache \((X - 3)\), X = 3 :</b> \(\frac{3 + 5}{3 + 1} = \frac84 = 2\).</li><li><b>On cache \((X + 1)\), X = −1 :</b> \(\frac{-1 + 5}{-1 - 3} = \frac{4}{-4} = -1\).</li></ol><p class="res">\(\dfrac{2}{X - 3} - \dfrac{1}{X + 1}\).</p><p class="verif">Vérification en X = 0 : à gauche \(\frac{5}{-3}\) ; à droite \(-\frac23 - 1 = -\frac53\) ✔.</p><p><b>8 b) \(\dfrac{4X^2 + X - 1}{X + 1}\)</b> (si tu l'as fait)</p><ol class="etapes"><li>Le haut (degré 2) est plus gros que le bas (degré 1) : division par \(X + 1\).<div class="div-posee"><table><tr><td class="n"></td><td class="t">\(4X^2\)</td><td class="t">\(+X\)</td><td class="t">\(-1\)</td><td class="dv">\(X + 1\)</td></tr><tr class="dm"><td class="n">①</td><td class="t">\(-4X^2\)</td><td class="t">\(-4X\)</td><td></td><td class="dv q">\(4X - 3\)</td></tr><tr class="dr"><td class="n"></td><td class="t"></td><td class="t">\(-3X\)</td><td class="t">\(-1\)</td><td></td></tr><tr class="dm"><td class="n">②</td><td></td><td class="t">\(+3X\)</td><td class="t">\(+3\)</td><td></td></tr><tr class="dr"><td class="n"></td><td></td><td class="t"></td><td class="t">\(2\)</td><td></td></tr></table></div><div class="tours"><p><b>Tour ① :</b> \(4X^2 \div X = 4X\), on l'écrit au quotient. Puis \(4X \times (X + 1) = 4X^2 + 4X\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(-4X^2 - 4X\). On additionne la colonne : \(X - 4X = -3X\).</p><p><b>Tour ② :</b> \((-3X) \div X = -3\), on l'écrit au quotient. Puis \((-3) \times (X + 1) = -3X - 3\) ; on l'écrit en rouge avec les <b>signes changés</b> : \(3X + 3\). On additionne la colonne : \(-1 + 3 = 2\).</p><p>Il reste <b>2</b> : plus de X, on s'arrête. C'est le reste.</p></div></li><li>Donc \(4X^2 + X - 1 = (X + 1)(4X - 3) + 2\).</li></ol><p class="res">\(4X - 3 + \dfrac{2}{X + 1}\).</p>
+<details class="corr-td"><summary>Correction du TD pour toutes les questions</summary><div><ol class="etapes">
+      <li><b>8 a)</b> Le bas : \(X^2 - 2X - 3 = (X - 3)(X + 1)\). On cache (X − 3), X = 3 : \(\frac{8}{4} = 2\). On cache (X + 1), X = −1 : \(\frac{4}{-4} = -1\). Résultat \(\frac{2}{X - 3} - \frac{1}{X + 1}\).</li>
+      <li><b>8 b)</b> Haut de degré 2 &gt; bas : division. \(4X^2 + X - 1 = (X + 1)(4X - 3) + 2\). Résultat \(4X - 3 + \frac{2}{X + 1}\).</li>
+      <li><b>8 c)</b> Division : partie entière \(4X - 4\). Puis \(\frac{a}{X} + \frac{b}{X^2} + \frac{c}{X + 1}\) : b (X = 0 après × \(X^2\)) = \(\frac{-1}{1} = -1\) ; c (X = −1) = \(\frac{4 + 1 - 1}{1} = 4\) ; a avec X = 1. Résultat \(4X - 4 + \frac1X - \frac{1}{X^2} + \frac{4}{X + 1}\). Vérif X = 1 : gauche \(\frac{4}{2} = 2\), droite \(0 + 1 - 1 + 2 = 2\) ✔.</li>
+      <li><b>8 d)</b> Exemple du cours.</li>
+      <li><b>9 a) Astuce :</b> on écrit \(X = (X + i) - i\). Alors \(\frac{5(X + i) - 5i}{(X + i)^2} = \frac{5}{X + i} - \frac{5i}{(X + i)^2}\).</li>
+    </ol></div></details></div>
+  <p class="lien-cours"><a href="../matieres/algebre/02-polynomes.html#exercices-du-td-2-2-corriges-pas-a-pas">Voir dans le cours</a></p>
+</article>
+<!--/td-->
+</section>
+
+<section class="resume-seance">
+<h2>Résumé de la séance</h2>
+<p class="objectif-bloc">tout ce qu'il faut retenir, en une page. Relis-le avant de fermer.</p>
+<div class="resume-cols"><div class="resume-col"><h3>⚡ Sinusoïdal et loi d'Ohm complexe</h3><ul><li>\(u(t) = U_m\cos(\omega t)\) : \(U_m\) = amplitude, \(\omega = 2\pi f\), \(T = \dfrac1f\).</li><li>Impédances : \(R\) ; bobine \(\j L\omega\) ; condensateur \(\dfrac{1}{\j C\omega} = \dfrac{-\j}{C\omega}\).</li><li>En série, on additionne les impédances. Taille : \(|a + \j b| = \sqrt{a^2 + b^2}\).</li><li>Loi d'Ohm complexe : \(\underline U = \underline Z\,\underline I\) ; amplitudes : \(I_m = \dfrac{U_m}{|\underline Z|}\).</li></ul></div><div class="resume-col"><h3>∑ Arithmétique et éléments simples</h3><ul><li>Division euclidienne : \(a = bq + r\) avec \(0 \le r < b\).</li><li>Décomposer : diviser par 2 tant qu'on peut, puis 3, 5, 7…</li><li>Nombre de diviseurs : (exposant + 1) multipliés entre eux.</li><li>PGCD : premiers communs au plus petit exposant, ou Euclide (dernier reste non nul).</li><li>Éléments simples : (division si le haut est trop gros), factoriser le bas, une fraction par facteur, méthode du cache.</li></ul></div></div>
+<p class="une-chose"><b>Si tu ne retiens qu'une chose :</b> \(\underline Z_C = \dfrac{1}{\j C\omega}\) et \(I_m = \dfrac{U_m}{|\underline Z|}\) ; en algèbre, la méthode du cache.</p>
+<div class="btns"><a class="btn sec" href="formules.html">Toutes les formules expliquées</a></div>
+</section>
+
+<section class="bloc-seance" data-bloc="s3-b5">
+<h2>Bilan</h2>
+<p class="objectif-bloc">noter ce qui coince avant les examens blancs de demain.</p>
+<div class="carte bilan-auto"></div>
+<label class="doux petit-texte" for="bilan-s3">Mon bilan (sauvegardé automatiquement)</label>
+<textarea id="bilan-s3" class="bilan-perso" placeholder="Ce que je sais faire / ce qui coince encore"></textarea>
+<div class="btns"><button type="button" class="btn btn-fini">Terminer la séance</button><a class="btn sec" href="index.html">Tableau de bord</a></div>
+<p class="doux petit-texte">Demain : deux examens blancs de 45 minutes, chacun suivi de sa correction.</p>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>

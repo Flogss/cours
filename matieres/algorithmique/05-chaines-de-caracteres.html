@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 5 — Chaînes de caractères</title>
+<meta name="description" content="longueur(), parcours, concaténation, ASCII, palindrome, sous-chaîne, mots — CM3 (partie 3) + TD5 corrigé">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Algorithmique · TI102 · CM3 (partie 3) + TD5 · version simple</p>
+  <h1>Chaînes de caractères</h1>
+  <ul class="objectifs">
+    <li>Lire, afficher, parcourir une chaîne avec <code>longueur()</code>.</li>
+    <li>Construire une nouvelle chaîne par concaténation (une chaîne n'est pas modifiable).</li>
+    <li>Utiliser les codes ASCII : tester majuscule / minuscule / chiffre, convertir.</li>
+    <li>Écrire les classiques : inverser, palindrome, compter, sous-chaîne, mots.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Ce qu'il faut savoir</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une chaîne de caractères, c'est un <strong>tableau de lettres</strong> : "BONJOUR" a 7 cases, <code>s[1]</code> = 'B', <code>s[7]</code> = 'R'. Chaque caractère a un numéro secret (code ASCII) : 'A' = 65, 'B' = 66… ce qui permet de faire des calculs sur les lettres.</p>
+</div>
+
+<div class="bloc def">
+  <h4>Chaîne de caractères</h4>
+  <p>Une suite de caractères, vue comme un tableau de caractères indicé à partir de 1. Déclaration : <code>s : chaîne de caractères</code> (sans taille). Valeur entre <strong>guillemets doubles</strong> : <code>s ← "BONJOUR"</code>. Chaîne vide : <code>""</code>.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th></th><th>Tableau 1D</th><th>Chaîne de caractères</th></tr>
+  <tr><td>Saisie / affichage</td><td>case par case, avec une boucle</td><td><strong>en bloc</strong> : <code>Lire(s)</code>, <code>Ecrire(s)</code></td></tr>
+  <tr><td>Accès à un élément</td><td><code>T[i]</code></td><td><code>s[i]</code></td></tr>
+  <tr><td>Modifier un élément</td><td>oui (<code>T[i] ← …</code>)</td><td><strong>interdit</strong> (lecture seule)</td></tr>
+  <tr><td>Taille</td><td>taille logique n</td><td><code>longueur(s)</code></td></tr>
+</table></div>
+
+<div class="bloc prop">
+  <h4>Les règles du +</h4>
+  <ul>
+    <li>chaîne + chaîne → chaîne : <code>"Hello" + " World"</code> → <code>"Hello World"</code></li>
+    <li>chaîne + caractère → chaîne : <code>"ab" + 'c'</code> → <code>"abc"</code></li>
+    <li>caractère + entier → caractère (on décale le code ASCII) : <code>'a' + 1</code> → <code>'b'</code></li>
+  </ul>
+</div>
+
+<div class="bloc methode">
+  <h4>Tester et convertir un caractère c</h4>
+  <ul>
+    <li>Majuscule : <code>c ≥ 'A' ET c ≤ 'Z'</code> (codes 65 à 90)</li>
+    <li>Minuscule : <code>c ≥ 'a' ET c ≤ 'z'</code> (codes 97 à 122)</li>
+    <li>Chiffre : <code>c ≥ '0' ET c ≤ '9'</code> (codes 48 à 57)</li>
+    <li>Minuscule → majuscule : <code>c - 32</code> ; majuscule → minuscule : <code>c + 32</code></li>
+  </ul>
+</div>
+
+<div class="bloc piege">
+  <h4>Pièges</h4>
+  <ul>
+    <li><code>s[3] ← 'r'</code> et <code>Lire(s[2])</code> sont <strong>interdits</strong> : on construit une <strong>nouvelle</strong> chaîne <code>res ← res + …</code> en partant de <code>res ← ""</code>.</li>
+    <li><code>s[15]</code> n'existe pas si <code>longueur(s) = 13</code>.</li>
+    <li>'c' (caractère) ≠ "c" (chaîne). Ranger un caractère dans un entier donne son code ASCII.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Exemples corrigés</h2>
+
+<div class="exemple">
+  <h4>Inverser une chaîne</h4>
+  <div class="enonce"><p>À partir de <code>str = "hello"</code>, construire <code>rev = "olleh"</code>.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>On ne peut pas modifier str</b> → on fabrique <code>rev</code>, au départ vide.</li>
+      <li><b>On parcourt str à l'envers</b> (pas −1) et on ajoute chaque caractère à la fin de rev.</li>
+    </ol>
+<pre class="algo">rev ← ""
+Pour i ← longueur(str) à 1 [Pas -1] Faire
+    rev ← rev + str[i]
+Fin Pour
+Ecrire("La chaîne renversée est ", rev, "\NL")</pre>
+    <p class="res">rev : "" → "o" → "ol" → "oll" → "olle" → "olleh".</p>
+  </div>
+</div>
+
+<div class="exemple">
+  <h4>Chiffrer par décalage (code de César)</h4>
+  <div class="enonce"><p>Décaler chaque lettre de <code>str = "abcd"</code> de 1.</p></div>
+  <div class="correction">
+    <p><code>str[i] + 1</code> est un caractère (caractère + entier), qu'on colle à la fin de <code>res</code> (chaîne + caractère).</p>
+<pre class="algo">res ← ""
+Pour i ← 1 à longueur(str) Faire
+    res ← res + (str[i] + 1)
+Fin Pour
+Ecrire(res, "\NL")</pre>
+    <p class="res">'a'+1 = 'b', 'b'+1 = 'c'… → "bcde".</p>
+  </div>
+</div>
+
+<div class="exemple">
+  <h4>Compter les voyelles</h4>
+  <div class="enonce"><p>Compter les voyelles minuscules (a, e, i, o, u, y) de <code>s = "algorithmique"</code>.</p></div>
+  <div class="correction">
+<pre class="algo">nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    c ← s[i]
+    Si (c = 'a' OU c = 'e' OU c = 'i' OU c = 'o' OU c = 'u' OU c = 'y') alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour
+Ecrire(nb)</pre>
+    <p class="res"><strong>a</strong>-l-g-<strong>o</strong>-r-<strong>i</strong>-t-h-m-<strong>i</strong>-q-<strong>u</strong>-<strong>e</strong> → 6 voyelles.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD5 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1</span>Affichages de ALGO1, ALGO2, ALGO3</summary>
+  <div class="enonce">
+<div class="cote">
+<pre class="algo">(* ALGO1 : c est un ENTIER *)
+str ← "HeLLo"
+Pour i ← 1 à longueur(str) Faire
+    c ← str[i]
+    Ecrire(c, " ")
+Fin Pour</pre>
+<pre class="algo">(* ALGO2 *)
+str ← "Gdkkn"
+str2 ← ""
+Pour i ← 1 à longueur(str) Faire
+    str2 ← str2 + (str[i] + 1)
+Fin Pour
+Ecrire(str2)</pre>
+</div>
+<pre class="algo">(* ALGO3 *)
+Lire(str)
+Répéter
+    Lire(c)
+Tant que (c &lt; 97 OU c &gt; 122)
+str2 ← ""
+Pour i ← 1 à longueur(str) Faire
+    Si str[i] = c Alors
+        str2 ← str2 + (str[i] - 32)
+    Sinon
+        str2 ← str2 + str[i]
+    Fin Si
+Fin Pour
+Ecrire(str2)</pre>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>ALGO1 :</b> un caractère rangé dans un entier donne son code ASCII : H = 72, e = 101, L = 76, o = 111. <strong>Affiche : <code>72 101 76 76 111 </code></strong></li>
+      <li><b>ALGO2 :</b> chaque lettre avance de 1 : G→H, d→e, k→l, k→l, n→o. <strong>Affiche : <code>Hello</code></strong></li>
+      <li><b>ALGO3 :</b> la saisie de c est contrôlée (codes 97 à 122 = une minuscule). Chaque occurrence de c est remplacée par sa majuscule (−32), le reste est recopié. <strong>Rôle : mettre en majuscule toutes les occurrences de la lettre c.</strong> Ex. : str = "bonbon", c = 'o' → <code>bOnbOn</code>.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 2</span>Majuscules, lettres, tout en majuscules, remplacer par '-'</summary>
+  <div class="enonce"><p>(a) nombre de majuscules ("HeLLo" → 3) ; (b) nombre de lettres ("HeLLo!42" → 5) ; (c) afficher en majuscules ("HeLLo" → "HELLO") ; (d) remplacer chaque non-lettre par '-' ("He!L4Lo2" → "He-L-Lo-").</p></div>
+  <div class="correction">
+<pre class="algo">(* (a) *)
+nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≥ 'A' ET s[i] ≤ 'Z') alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour
+Ecrire(nb)
+
+(* (b) même boucle, condition élargie *)
+Si ((s[i] ≥ 'A' ET s[i] ≤ 'Z') OU (s[i] ≥ 'a' ET s[i] ≤ 'z')) alors
+    nb ← nb + 1
+Fin Si
+
+(* (c) *)
+res ← ""
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≥ 'a' ET s[i] ≤ 'z') alors
+        res ← res + (s[i] - 32)
+    Sinon
+        res ← res + s[i]
+    Fin Si
+Fin Pour
+Ecrire(res)
+
+(* (d) *)
+res ← ""
+Pour i ← 1 à longueur(s) Faire
+    Si ((s[i] ≥ 'A' ET s[i] ≤ 'Z') OU (s[i] ≥ 'a' ET s[i] ≤ 'z')) alors
+        res ← res + s[i]
+    Sinon
+        res ← res + '-'
+    Fin Si
+Fin Pour
+Ecrire(res)</pre>
+    <p class="res">(a) H, L, L → 3. (b) H, e, L, L, o → 5. (c) e→E, o→O → "HELLO". (d) !, 4, 2 deviennent '-' → "He-L-Lo-".</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 3</span>Nombre d'occurrences d'un caractère</summary>
+  <div class="enonce"><p>s = "HeLLo", c = 'L' → 2.</p></div>
+  <div class="correction">
+<pre class="algo">nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] = c) alors
+        nb ← nb + 1
+    Fin Si
+Fin Pour
+Ecrire(nb)</pre>
+    <p class="res">Attention à la casse : 'L' ≠ 'l'. "HeLLo" contient deux 'L' → 2.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4</span>Inverser une chaîne</summary>
+  <div class="enonce"><p>"HeLLo" → "oLLeH".</p></div>
+  <div class="correction">
+    <p>Voir l'exemple corrigé « Inverser une chaîne » : parcours de <code>longueur(s)</code> à 1 avec un pas de −1, et <code>rev ← rev + s[i]</code>.</p>
+    <p>Autre façon : parcours normal, en ajoutant chaque caractère <strong>devant</strong> : <code>rev ← s[i] + rev</code>.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5</span>Palindrome</summary>
+  <div class="enonce"><p>"radar" → « C'est un palindrome » ; "hello" → « Ce n'est pas un palindrome ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Comparer les caractères symétriques</b> : le 1er avec le dernier, le 2e avec l'avant-dernier… Le symétrique de i est <code>L − i + 1</code> (L = longueur).</li>
+      <li><b>Il suffit d'aller jusqu'au milieu</b> (i ≤ L / 2) et de s'arrêter à la première différence.</li>
+    </ol>
+<pre class="algo">L ← longueur(s)
+palin ← Vrai
+i ← 1
+Tant que (palin = Vrai ET i ≤ L / 2) Faire
+    Si (s[i] ≠ s[L - i + 1]) alors
+        palin ← Faux
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (palin = Vrai) alors
+    Ecrire("C'est un palindrome")
+Sinon
+    Ecrire("Ce n'est pas un palindrome")
+Fin Si</pre>
+    <p class="res">"radar" (L = 5, L/2 = 2) : r = r, a = a → palindrome. "hello" : h ≠ o → pas un palindrome.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 6</span>Ordre lexicographique</summary>
+  <div class="enonce"><p>s et u de même longueur. "aa", "ab" → « aa &lt; ab » ; "ca", "ba" → « ca &gt; ba » ; "dd", "dd" → « dd = dd ».</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Avancer tant que les caractères sont égaux.</b></li>
+      <li><b>Le premier caractère différent décide</b> (comparaison des codes ASCII). Si on arrive au bout, les chaînes sont égales.</li>
+    </ol>
+<pre class="algo">i ← 1
+Tant que (i ≤ longueur(s) ET s[i] = u[i]) Faire
+    i ← i + 1
+Fin Tant que
+Si (i &gt; longueur(s)) alors
+    Ecrire(s, " = ", u)
+Sinon
+    Si (s[i] &lt; u[i]) alors
+        Ecrire(s, " &lt; ", u)
+    Sinon
+        Ecrire(s, " &gt; ", u)
+    Fin Si
+Fin Si</pre>
+    <p class="res">"ca" / "ba" : i = 1, 'c' ≠ 'b' et 'c' &gt; 'b' → « ca &gt; ba ».</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7</span>u est-elle une sous-chaîne de s ?</summary>
+  <div class="enonce"><p>"LL" est une sous-chaîne de "HeLLo", "HL" ne l'est pas.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Essayer chaque position de départ p</b> dans s, de 1 à <code>longueur(s) − longueur(u) + 1</code> (après, u dépasserait).</li>
+      <li><b>À partir de p</b>, comparer u[1] avec s[p], u[2] avec s[p + 1]… : u[j] avec <code>s[p + j − 1]</code>.</li>
+    </ol>
+<pre class="algo">trouve ← Faux
+p ← 1
+Tant que (trouve = Faux ET p ≤ longueur(s) - longueur(u) + 1) Faire
+    j ← 1
+    Tant que (j ≤ longueur(u) ET s[p + j - 1] = u[j]) Faire
+        j ← j + 1
+    Fin Tant que
+    Si (j &gt; longueur(u)) alors      (* tous les caractères ont correspondu *)
+        trouve ← Vrai
+    Fin Si
+    p ← p + 1
+Fin Tant que
+Si (trouve = Vrai) alors
+    Ecrire(u, " est une sous-chaîne de ", s)
+Sinon
+    Ecrire(u, " n'est pas une sous-chaîne de ", s)
+Fin Si</pre>
+    <p class="res">s = "HeLLo", u = "LL" : p = 1 (H ≠ L), p = 2 (e ≠ L), p = 3 : L = L, L = L → trouvé.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8</span>Supprimer les caractères non alphabétiques</summary>
+  <div class="enonce"><p>"HeLLo!42" → "HeLLo".</p></div>
+  <div class="correction">
+    <p>Comme l'exercice 2(d), mais on <strong>n'ajoute rien</strong> quand ce n'est pas une lettre.</p>
+<pre class="algo">res ← ""
+Pour i ← 1 à longueur(s) Faire
+    Si ((s[i] ≥ 'A' ET s[i] ≤ 'Z') OU (s[i] ≥ 'a' ET s[i] ≤ 'z')) alors
+        res ← res + s[i]
+    Fin Si
+Fin Pour
+Ecrire(res)</pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9</span>Caractère le plus fréquent</summary>
+  <div class="enonce"><p>"HeLLo" → L (2 fois, les autres 1 fois).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Pour chaque caractère s[i]</b>, compter combien de fois il apparaît dans s (boucle interne).</li>
+      <li><b>Garder le record</b> : le plus grand compteur et le caractère correspondant.</li>
+    </ol>
+<pre class="algo">max_occ ← 0
+Pour i ← 1 à longueur(s) Faire
+    cpt ← 0
+    Pour j ← 1 à longueur(s) Faire
+        Si (s[j] = s[i]) alors
+            cpt ← cpt + 1
+        Fin Si
+    Fin Pour
+    Si (cpt &gt; max_occ) alors
+        max_occ ← cpt
+        car_max ← s[i]
+    Fin Si
+Fin Pour
+Ecrire(car_max)</pre>
+    <p class="res">H : 1 → record 1 (H) ; e : 1 ; L : 2 → record 2 (L) ; L : 2 ; o : 1 → affiche L.</p>
+    <p>Version rapide (minuscules seulement) : un tableau <code>cpt[26]</code> initialisé à 0 ; pour chaque caractère, <code>code ← s[i]</code> (entier) puis <code>cpt[code - 96] ← cpt[code - 96] + 1</code> ('a' = 97 va dans la case 1). On cherche ensuite le maximum du tableau.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10</span>Anagrammes</summary>
+  <div class="enonce"><p>"baba" / "abab" → anagrammes ; "baba" / "abac" → non.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Définition :</b> chaque lettre apparaît <strong>le même nombre de fois</strong> dans les deux mots (même longueur supposée).</li>
+      <li><b>Pour chaque lettre de s</b>, compter ses occurrences dans s et dans u ; à la première différence, ce ne sont pas des anagrammes.</li>
+    </ol>
+<pre class="algo">ana ← Vrai
+i ← 1
+Tant que (ana = Vrai ET i ≤ longueur(s)) Faire
+    ns ← 0
+    nu ← 0
+    Pour j ← 1 à longueur(s) Faire
+        Si (s[j] = s[i]) alors
+            ns ← ns + 1
+        Fin Si
+        Si (u[j] = s[i]) alors
+            nu ← nu + 1
+        Fin Si
+    Fin Pour
+    Si (ns ≠ nu) alors
+        ana ← Faux
+    Fin Si
+    i ← i + 1
+Fin Tant que
+Si (ana = Vrai) alors
+    Ecrire(s, " et ", u, " sont des anagrammes")
+Sinon
+    Ecrire(s, " et ", u, " ne sont pas des anagrammes")
+Fin Si</pre>
+    <p class="res">"baba" / "abac" : 'b' apparaît 2 fois dans s, 1 fois dans u → pas des anagrammes.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 11</span>Compter les mots</summary>
+  <div class="enonce"><p>"Hello world" → 2 ; "Hello world " → 2 ; " hello " → 1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Compter les espaces ne marche pas</b> (espaces au début, à la fin, ou doublés).</li>
+      <li><b>Compter les débuts de mot :</b> un mot commence en i si s[i] n'est pas un espace ET (i = 1 OU s[i − 1] est un espace).</li>
+    </ol>
+<pre class="algo">nb ← 0
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≠ ' ') alors
+        Si (i = 1) alors
+            nb ← nb + 1
+        Sinon
+            Si (s[i - 1] = ' ') alors
+                nb ← nb + 1
+            Fin Si
+        Fin Si
+    Fin Si
+Fin Pour
+Ecrire(nb)</pre>
+    <p class="res">" hello " : seul 'h' (i = 2, précédé d'un espace) est un début de mot → 1.</p>
+    <p>On sépare le test i = 1 pour ne jamais lire s[0], qui n'existe pas.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 12</span>Le mot le plus long</summary>
+  <div class="enonce"><p>"Hello all" → "Hello" ; "Hello world " → "Hello" ; " hello " → "hello".</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Construire le mot courant</b> lettre par lettre.</li>
+      <li><b>À chaque espace</b>, le mot est fini : on le compare au record, puis on le vide.</li>
+      <li><b>Après la boucle</b>, ne pas oublier le dernier mot (s'il n'y a pas d'espace final).</li>
+    </ol>
+<pre class="algo">mot ← ""
+plus_long ← ""
+Pour i ← 1 à longueur(s) Faire
+    Si (s[i] ≠ ' ') alors
+        mot ← mot + s[i]
+    Sinon
+        Si (longueur(mot) &gt; longueur(plus_long)) alors
+            plus_long ← mot
+        Fin Si
+        mot ← ""
+    Fin Si
+Fin Pour
+Si (longueur(mot) &gt; longueur(plus_long)) alors
+    plus_long ← mot
+Fin Si
+Ecrire(plus_long)</pre>
+    <p class="res">"Hello world " : "Hello" (5) devient le record ; "world" (5) n'est pas strictement plus long → on garde "Hello".</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc def"><h4>Chaîne</h4><p>Indices de 1 à <code>longueur(s)</code>, lecture seule. Lire / Ecrire en bloc.</p></div>
+  <div class="bloc prop"><h4>Le +</h4><p>chaîne + chaîne ou caractère → chaîne ; caractère + entier → caractère décalé.</p></div>
+  <div class="bloc methode"><h4>Construire</h4><p><code>res ← ""</code> puis <code>res ← res + …</code> dans une boucle.</p></div>
+  <div class="bloc astuce"><h4>ASCII</h4><p>'A' = 65, 'a' = 97, écart 32, '0' = 48.</p></div>
+  <div class="bloc methode"><h4>Symétrique</h4><p>Le caractère symétrique de s[i] est <code>s[L − i + 1]</code>.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Modifier s[i] ; lire s[0] ou s[L + 1] ; oublier le dernier mot ; confondre 'c' et "c".</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

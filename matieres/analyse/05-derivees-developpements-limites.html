@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 4 — Dérivées et développements limités</title>
+<meta name="description" content="Version simple : Rolle, accroissements finis, L'Hôpital, plan d'étude, dérivée = pente, tangente, points où ça casse, réciproque, DL = approximation par un polynôme — avec exemples concrets et TD ♦ corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Analyse 1 · SM101 · Chapitre 4 · version simple</p>
+  <h1>Dérivées et développements limités</h1>
+  <ul class="objectifs">
+    <li>Comprendre ce qu'est une dérivée (une pente) et la calculer.</li>
+    <li>Trouver la tangente à une courbe.</li>
+    <li>Repérer les endroits où une fonction « casse ».</li>
+    <li>Utiliser Rolle, les accroissements finis et L'Hôpital, puis étudier complètement une fonction (plan d'étude).</li>
+    <li>Remplacer une fonction compliquée par un polynôme simple près de 0 (le DL), et s'en servir pour les limites.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>La dérivée, c'est une pente</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Tu montes une route en vélo. La <strong>pente</strong> te dit à quel point ça monte à l'endroit où tu es : si elle est grande, ça monte fort ; si elle est négative, ça descend ; si elle vaut 0, c'est plat.</p>
+  <p>La dérivée \(f'(a)\), c'est exactement ça : <strong>la pente de la courbe de f au point d'abscisse a</strong>.</p>
+</div>
+
+<div class="exemple">
+  <h4>Lire une dérivée sur un exemple concret</h4>
+  <div class="enonce"><p>\(f(x) = x^2\). Quelle est la pente en \(x = 3\) ? en \(x = 0\) ? en \(x = -1\) ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>On dérive :</b> la dérivée de \(x^2\) est \(2x\). Donc \(f'(x) = 2x\).</li>
+      <li><b>En x = 3 :</b> \(f'(3) = 2 \times 3 = 6\). La courbe monte fort.</li>
+      <li><b>En x = 0 :</b> \(f'(0) = 0\). C'est plat : c'est le bas de la parabole.</li>
+      <li><b>En x = −1 :</b> \(f'(-1) = -2\). La courbe descend.</li>
+    </ol>
+    <figure class="graphe" data-x="-2.5,3.5" data-y="-1,10" data-f="x*x ; 6*x-9 ; 0*x ; -2*x-1" data-noms="f(x) = x² ; tangente en 3 ; tangente en 0 ; tangente en −1"></figure>
+    <p class="res">Le signe de la dérivée dit si ça monte (+) ou descend (−). C'est pour ça qu'on l'utilise pour les tableaux de variations.</p>
+  </div>
+</div>
+
+<div class="bloc prop">
+  <h4>Les dérivées à connaître (avec un exemple pour chacune)</h4>
+  <div class="tableau"><table>
+    <tr><th>Fonction</th><th>Dérivée</th><th>Exemple</th></tr>
+    <tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>\((x^5)' = 5x^4\)</td></tr>
+    <tr><td>\(\sqrt x\)</td><td>\(\frac{1}{2\sqrt x}\)</td><td>en x = 4 : \(\frac{1}{4}\)</td></tr>
+    <tr><td>\(\frac1x\)</td><td>\(-\frac{1}{x^2}\)</td><td>en x = 2 : \(-\frac14\)</td></tr>
+    <tr><td>\(e^x\)</td><td>\(e^x\)</td><td>elle ne change pas !</td></tr>
+    <tr><td>\(\ln x\)</td><td>\(\frac1x\)</td><td>en x = 5 : \(\frac15\)</td></tr>
+    <tr><td>\(\sin x\) / \(\cos x\)</td><td>\(\cos x\) / \(-\sin x\)</td><td>attention au signe − pour cos</td></tr>
+    <tr><td>\(\arctan x\)</td><td>\(\frac{1}{1 + x^2}\)</td><td></td></tr>
+  </table></div>
+</div>
+
+<div class="bloc prop">
+  <h4>Les 4 règles de calcul</h4>
+  <ul>
+    <li><strong>Somme</strong> : on dérive chaque morceau. \((x^3 + \sin x)' = 3x^2 + \cos x\).</li>
+    <li><strong>Produit</strong> : \((uv)' = u'v + uv'\). Exemple : \((x^2\ln x)' = 2x\ln x + x^2\cdot\frac1x = 2x\ln x + x\).</li>
+    <li><strong>Quotient</strong> : \(\left(\frac uv\right)' = \frac{u'v - uv'}{v^2}\).</li>
+    <li><strong>Composée</strong> (une fonction « dans » une autre) : on dérive l'extérieur, puis on multiplie par la dérivée de l'intérieur. Exemple : \(\left(e^{3x}\right)' = e^{3x} \times 3\) ; \(\left(\sin(x^2)\right)' = \cos(x^2) \times 2x\).</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Une composée, étape par étape</h4>
+  <div class="enonce"><p>Dériver \(f(x) = \sqrt{x^2 + 1}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Repérer l'intérieur :</b> \(u = x^2 + 1\). L'extérieur est la racine : \(f = \sqrt u\).</li>
+      <li><b>Dériver l'extérieur :</b> \((\sqrt u)' = \frac{1}{2\sqrt u}\).</li>
+      <li><b>Multiplier par la dérivée de l'intérieur :</b> \(u' = 2x\).</li>
+      <li><b>Assembler :</b> \(f'(x) = \frac{1}{2\sqrt{x^2 + 1}} \times 2x = \frac{x}{\sqrt{x^2 + 1}}\).</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>La tangente</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>La tangente, c'est la droite qui <strong>frôle</strong> la courbe en un point, avec la même pente. Si on zoome énormément sur la courbe, elle ressemble à sa tangente.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>La formule</h4>
+  \[y = f(a) + f'(a)(x - a)\]
+  <p>Il faut seulement deux nombres : <strong>f(a)</strong> (la hauteur du point) et <strong>f'(a)</strong> (la pente).</p>
+</div>
+
+<div class="exemple">
+  <h4>Tangente à \(f(x) = x^2\) en a = 3</h4>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Hauteur :</b> \(f(3) = 9\).</li>
+      <li><b>Pente :</b> \(f'(x) = 2x\), donc \(f'(3) = 6\).</li>
+      <li><b>Formule :</b> \(y = 9 + 6(x - 3) = 9 + 6x - 18 = 6x - 9\).</li>
+    </ol>
+    <p class="res">Tangente : \(y = 6x - 9\) (c'est la droite « tangente en 3 » du graphe plus haut).</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Quand une fonction « casse »</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une fonction est dérivable en un point si sa courbe y est <strong>lisse</strong> (pas de pointe, pas de mur vertical). Deux cas où ça ne marche pas :</p>
+  <ul>
+    <li><strong>Point anguleux</strong> : la courbe fait une pointe, comme un « V ». La pente à gauche et la pente à droite sont différentes. Exemple : \(|x|\) en 0 (pente −1 à gauche, +1 à droite).</li>
+    <li><strong>Tangente verticale</strong> : la courbe devient verticale, la pente est infinie. Exemple : \(\sqrt x\) en 0.</li>
+  </ul>
+</div>
+<figure class="graphe" data-x="-2,2" data-y="-0.5,2" data-f="abs(x) ; x>=0 ? sqrt(x) : NaN" data-noms="|x| : pointe en 0 ; √x : verticale en 0"></figure>
+
+<div class="bloc methode">
+  <h4>Où regarder ?</h4>
+  <p>Seulement aux endroits « dangereux » : là où une fonction par morceaux change de formule, là où il y a \(|\dots| = 0\), \(\sqrt{\dots} = 0\) ou \(\sqrt[3]{\dots} = 0\). Partout ailleurs, la fonction est dérivable, on applique juste les règles.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode pour une fonction par morceaux (point de raccord a)</h4>
+  <ol>
+    <li><b>Pas de saut :</b> valeur du morceau de gauche en a = valeur du morceau de droite en a.</li>
+    <li><b>Pas de pointe :</b> dérivée du morceau de gauche en a = dérivée du morceau de droite en a.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Un raccord qui fait une pointe</h4>
+  <div class="enonce"><p>\(f(x) = 2x + 3\) si \(x \lt 0\), et \(f(x) = x^2 + 3\) si \(x \geq 0\). Est-elle dérivable en 0 ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Pas de saut ?</b> À gauche : \(2 \times 0 + 3 = 3\). À droite : \(0^2 + 3 = 3\). Pareil, donc pas de saut ✔.</li>
+      <li><b>Pentes :</b> à gauche, \((2x + 3)' = 2\) → pente 2. À droite, \((x^2 + 3)' = 2x\) → en 0, pente 0.</li>
+      <li><b>Comparer :</b> 2 ≠ 0.</li>
+    </ol>
+    <figure class="graphe" data-x="-2,2" data-y="-1,7" data-f="x<0 ? 2*x+3 : x*x+3" data-pts="0,3,p"></figure>
+    <p class="res">La courbe arrive avec la pente 2 et repart à plat : c'est un point anguleux, f n'est pas dérivable en 0.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Les grands théorèmes : Rolle, accroissements finis, L'Hôpital</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><strong>Rolle</strong> : tu pars d'un point et tu reviens à la même altitude en roulant sans à-coups. À un moment, tu étais forcément « à plat » (en haut d'une bosse ou au fond d'un creux) : la pente était nulle.</p>
+  <p><strong>Accroissements finis</strong> : tu fais 120 km en 1 h. Ta vitesse moyenne est 120 km/h. À un moment au moins, ton compteur a affiché <em>exactement</em> 120 km/h. La pente moyenne entre deux points est atteinte quelque part par la tangente.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Théorème</th><th>Hypothèses</th><th>Conclusion</th></tr>
+  <tr><td>Fermat</td><td>f dérivable en c, et f a un maximum ou un minimum local en c (c pas au bord)</td><td>\(f'(c) = 0\) (la réciproque est fausse : \(x^3\) en 0)</td></tr>
+  <tr><td>Rolle</td><td>f continue sur [a, b], dérivable sur ]a, b[, \(f(a) = f(b)\)</td><td>il existe \(c \in ]a, b[\) avec \(f'(c) = 0\)</td></tr>
+  <tr><td>Accroissements finis</td><td>f continue sur [a, b], dérivable sur ]a, b[</td><td>il existe \(c \in ]a, b[\) avec \(f(b) - f(a) = f'(c)(b - a)\)</td></tr>
+  <tr><td>Monotonie</td><td>f dérivable sur un intervalle I</td><td>\(f' \ge 0\) sur I ⟺ f croissante ; \(f' \gt 0\) (sauf en des points isolés) ⟹ strictement croissante</td></tr>
+  <tr><td>Réciproque</td><td>f bijective, dérivable en \(x_0\), \(f'(x_0) \neq 0\), \(y_0 = f(x_0)\)</td><td>\((f^{-1})'(y_0) = \dfrac{1}{f'(x_0)}\)</td></tr>
+  <tr><td>L'Hôpital</td><td>forme \(\frac00\) ou \(\frac\infty\infty\) en \(x_0\), \(g' \neq 0\) près de \(x_0\), et \(\lim\frac{f'}{g'}\) existe</td><td>\(\lim\limits_{x \to x_0}\dfrac{f(x)}{g(x)} = \lim\limits_{x \to x_0}\dfrac{f'(x)}{g'(x)}\)</td></tr>
+</table></div>
+
+<div class="exemple">
+  <h4>Accroissements finis : une inégalité</h4>
+  <div class="enonce"><p>Montrer que pour tous réels a et b : \(|\sin b - \sin a| \le |b - a|\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Hypothèses :</b> sin est continue et dérivable partout, donc sur [a, b] (si a &lt; b ; si a = b, il n'y a rien à montrer).</li>
+      <li><b>Accroissements finis :</b> il existe c entre a et b avec \(\sin b - \sin a = \cos(c)\,(b - a)\).</li>
+      <li><b>Majorer :</b> \(|\cos c| \le 1\), donc \(|\sin b - \sin a| = |\cos c|\,|b - a| \le |b - a|\).</li>
+    </ol>
+    <p class="res">Exemple : \(|\sin 1 - \sin 0| = 0{,}841 \le 1\).</p>
+  </div>
+</div>
+
+<div class="exemple">
+  <h4>L'Hôpital : deux limites</h4>
+  <div class="enonce"><p>a) \(\lim\limits_{x \to +\infty}\dfrac{\ln x}{x}\) ; b) \(\lim\limits_{x \to 0}\dfrac{1 - \cos x}{x^2}\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a) Forme \(\frac\infty\infty\).</b> On dérive le haut et le bas <em>séparément</em> : \(\frac{1/x}{1} = \frac1x \to 0\). Donc la limite vaut 0.</li>
+      <li><b>b) Forme \(\frac00\).</b> Dérivées : \(\frac{\sin x}{2x}\), encore \(\frac00\). On recommence : \(\frac{\cos x}{2} \to \frac12\).</li>
+    </ol>
+    <p class="res">a) 0 ; b) \(\frac12\). Vérification b) avec x = 0,1 : 0,4996.</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Pièges</h4>
+  <ul>
+    <li>L'Hôpital ne s'applique qu'aux formes \(\frac00\) et \(\frac\infty\infty\) : vérifie-le avant de dériver.</li>
+    <li>On dérive le haut et le bas <strong>chacun de leur côté</strong> : ce n'est pas la dérivée du quotient.</li>
+    <li>Rolle et les accroissements finis donnent l'existence de c, pas sa valeur.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Plan d'étude d'une fonction</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Étudier une fonction, c'est faire un état des lieux complet, toujours dans le même ordre. À la fin, tout tient dans un tableau de variations, et on peut tracer la courbe.</p>
+</div>
+
+<div class="bloc methode">
+  <h4>Les 7 étapes (celles du cours)</h4>
+  <ol>
+    <li><strong>Domaine</strong> de définition.</li>
+    <li><strong>Parité ou périodicité</strong> : elles permettent d'étudier sur un intervalle plus petit.</li>
+    <li><strong>Continuité et dérivabilité</strong> sur l'intervalle d'étude (à justifier avant de dériver).</li>
+    <li><strong>Calculer et factoriser f′</strong>, puis étudier son signe (résoudre \(f'(x) \gt 0\) et \(f'(x) = 0\)).</li>
+    <li><strong>Limites aux bornes</strong> du domaine, valeurs des extremums et valeurs remarquables.</li>
+    <li><strong>Tableau de variations</strong> avec toutes ces informations.</li>
+    <li><strong>Courbe</strong>, en utilisant les symétries.</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>L'exemple du cours : f(x) = cos x − cos² x</h4>
+  <div class="enonce"><p>Étudier \(f(x) = \cos x - \cos^2x\).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Domaine :</b> cos est défini sur \(\R\), donc \(D_f = \R\).</li>
+      <li><b>Périodicité et parité :</b> cos est 2π-périodique, donc f aussi : on étudie sur [−π, π]. De plus \(f(-x) = \cos x - \cos^2x = f(x)\) : f est paire. On étudie donc seulement sur [0, π].</li>
+      <li><b>Dérivabilité :</b> f est dérivable sur \(\R\) (somme et produit de fonctions dérivables).</li>
+      <li><b>Dérivée factorisée :</b> \(f'(x) = -\sin x + 2\sin x\cos x = \sin x\,(2\cos x - 1)\).</li>
+      <li><b>Signe sur [0, π] :</b> \(\sin x \ge 0\). Et \(2\cos x - 1 \gt 0 \iff \cos x \gt \frac12 \iff x \lt \frac\pi3\). Donc \(f' \gt 0\) sur \(]0, \frac\pi3[\) et \(f' \lt 0\) sur \(]\frac\pi3, \pi[\).</li>
+      <li><b>Valeurs :</b> \(f(0) = 1 - 1 = 0\) ; \(f\left(\frac\pi3\right) = \frac12 - \frac14 = \frac14\) (maximum) ; \(f(\pi) = -1 - 1 = -2\) (minimum).</li>
+    </ol>
+    <div class="tableau"><table class="centre">
+      <tr><th>x</th><td>0</td><td></td><td>\(\frac\pi3\)</td><td></td><td>π</td></tr>
+      <tr><th>f′(x)</th><td>0</td><td>+</td><td>0</td><td>−</td><td>0</td></tr>
+      <tr><th>f(x)</th><td>0</td><td>↗</td><td>\(\frac14\)</td><td>↘</td><td>−2</td></tr>
+    </table></div>
+    <figure class="graphe" data-x="-6.3,6.3" data-y="-2.3,0.7" data-pi="1" data-f="cos(x)-cos(x)**2" data-pts="1.0472,0.25,p ; -1.0472,0.25,p ; 3.1416,-2,p ; -3.1416,-2,p"></figure>
+    <p class="res">Maximum \(\frac14\) en \(\pm\frac\pi3\) (+ 2kπ), minimum −2 en π (+ 2kπ). La courbe sur [−π, 0] s'obtient par symétrie (f paire), puis tout se répète tous les 2π.</p>
+  </div>
+</div>
+
+<div class="bloc piege">
+  <h4>Pièges</h4>
+  <ul>
+    <li>Étudier le signe de f′ sans l'avoir factorisée : on se perd. Factorise toujours.</li>
+    <li>Oublier les valeurs aux bornes et aux points où f′ s'annule : le tableau est incomplet.</li>
+    <li>f′(c) = 0 ne suffit pas pour un extremum : il faut que f′ change de signe en c.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Les développements limités (DL)</h2>
+<div class="bloc def"><h4>Pour le contrôle du 24 octobre</h4><p>Les DL sont la partie 4.4 du cours : ils ne sont <strong>pas</strong> au programme du contrôle de samedi (qui s'arrête au plan d'étude, 4.3). Les exercices 14 à 19 ci-dessous servent pour plus tard.</p></div>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Près de 0, beaucoup de fonctions compliquées ressemblent à un <strong>polynôme simple</strong>. Par exemple, pour x petit, \(\sin x \approx x\) : essaie à la calculatrice, \(\sin(0{,}01) = 0{,}0099998…\), presque 0,01.</p>
+  <p>Un DL, c'est cette approximation, écrite proprement : on garde les termes jusqu'à une certaine puissance (l'<strong>ordre</strong>), et on met « \(o(x^n)\) » pour dire « + des choses encore plus petites ».</p>
+</div>
+
+<div class="exemple">
+  <h4>Vérifier un DL avec des nombres</h4>
+  <div class="enonce"><p>Le DL de \(e^x\) est \(1 + x + \frac{x^2}{2} + \dots\) Testons avec x = 0,1.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Vraie valeur :</b> \(e^{0{,}1} = 1{,}10517…\)</li>
+      <li><b>Ordre 1 :</b> \(1 + 0{,}1 = 1{,}1\) (déjà proche).</li>
+      <li><b>Ordre 2 :</b> \(1 + 0{,}1 + \frac{0{,}01}{2} = 1{,}105\) (encore plus proche).</li>
+    </ol>
+    <p class="res">Plus l'ordre est grand, plus l'approximation est précise. C'est ce que fait une calculatrice.</p>
+  </div>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Près de 0</th><th>DL à connaître</th></tr>
+  <tr><td>\(e^x\)</td><td>\(1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \dots\)</td></tr>
+  <tr><td>\(\ln(1 + x)\)</td><td>\(x - \frac{x^2}{2} + \frac{x^3}{3} - \dots\)</td></tr>
+  <tr><td>\(\sin x\)</td><td>\(x - \frac{x^3}{6} + \dots\)</td></tr>
+  <tr><td>\(\cos x\)</td><td>\(1 - \frac{x^2}{2} + \frac{x^4}{24} - \dots\)</td></tr>
+  <tr><td>\(\frac{1}{1 + x}\)</td><td>\(1 - x + x^2 - x^3 + \dots\)</td></tr>
+  <tr><td>\(\sqrt{1 + x}\)</td><td>\(1 + \frac x2 - \frac{x^2}{8} + \dots\)</td></tr>
+  <tr><td>\(\arctan x\)</td><td>\(x - \frac{x^3}{3} + \dots\)</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>Fabriquer un nouveau DL</h4>
+  <ul>
+    <li><strong>Remplacer x</strong> par autre chose : \(e^{2x} = 1 + 2x + \frac{(2x)^2}{2} + \dots = 1 + 2x + 2x^2 + \dots\)</li>
+    <li><strong>Multiplier</strong> deux DL comme des polynômes, et jeter les puissances trop grandes.</li>
+  </ul>
+</div>
+
+<div class="exemple">
+  <h4>Utiliser un DL pour une limite</h4>
+  <div class="enonce"><p>\(\displaystyle\lim_{x \to 0}\frac{e^{x^2} - \cos x}{x^2}\) (forme « 0/0 », on ne peut pas conclure directement).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>DL de \(e^{x^2}\) :</b> on remplace x par \(x^2\) dans \(1 + x\) : \(e^{x^2} \approx 1 + x^2\).</li>
+      <li><b>DL de cos x :</b> \(\cos x \approx 1 - \frac{x^2}{2}\).</li>
+      <li><b>Numérateur :</b> \((1 + x^2) - (1 - \frac{x^2}{2}) = x^2 + \frac{x^2}{2} = \frac{3}{2}x^2\). Les 1 se sont annulés !</li>
+      <li><b>On divise par \(x^2\) :</b> \(\frac{\frac32x^2}{x^2} = \frac32\).</li>
+    </ol>
+    <p class="res">La limite vaut \(\frac32\). Le DL a « ouvert » la forme 0/0.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices ♦ du TD corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>Dérivabilité de 6 fonctions (a, c, e, g, k, l)</summary>
+  <div class="enonce"><p>Étudier la dérivabilité : a) \(\cos x + \sin^4 x\) ; c) \(\frac{2x^3 + 5x^5}{x^2 + 8}\) ; e) \(2x + 3\) si \(x \lt 0\), \(x^2 + 3\) si \(x \geq 0\) ; g) \((2x + 1)(x - |x - 1|)\) ; k) \(\arcsin(e^x - 3)\) ; l) \(\ln(1 - |x|)\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Six fonctions dont on étudie la dérivabilité : certaines sont dérivables partout, d'autres ont un « point dangereux » (raccord, valeur absolue, bord du domaine).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Repérer les points dangereux (raccord de morceaux, zéro dans une valeur absolue, bord d'arcsin ou de ln) ; ailleurs, règles de calcul ; en un point dangereux, taux d'accroissement à gauche et à droite.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((u^n)' = nu^{n-1}u'\) ; \(\left(\frac uv\right)' = \frac{u'v - uv'}{v^2}\) ; \(f\) dérivable en \(a\) ⟺ \(\frac{f(a + h) - f(a)}{h}\) a la même limite finie à gauche et à droite.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>a)</strong> Aucun endroit dangereux : dérivable partout. Pour \(\sin^4 x = (\sin x)^4\), c'est une composée : \(4\sin^3 x \times \cos x\). Donc \(f'(x) = -\sin x + 4\sin^3x\cos x\).</p>
+    <p><strong>c)</strong> Le dénominateur \(x^2 + 8\) n'est jamais nul (\(x^2 \geq 0\), donc \(x^2 + 8 \geq 8\)) : dérivable partout. Règle du quotient avec \(u = 2x^3 + 5x^5\), \(u' = 6x^2 + 25x^4\), \(v = x^2 + 8\), \(v' = 2x\) : \(f' = \frac{(6x^2 + 25x^4)(x^2 + 8) - (2x^3 + 5x^5)\cdot 2x}{(x^2 + 8)^2} = \frac{15x^6 + 202x^4 + 48x^2}{(x^2 + 8)^2}\).</p>
+    <p><strong>e)</strong> Hors de 0, f est un polynôme : dérivable. En 0 : continuité, à gauche \(2 \times 0 + 3 = 3\) et \(f(0) = 0^2 + 3 = 3\) : pas de saut. Taux d'accroissement à gauche (\(h \lt 0\)) : \(\frac{(2h + 3) - 3}{h} = 2\). À droite (\(h \gt 0\)) : \(\frac{(h^2 + 3) - 3}{h} = h \to 0\). Pente 2 à gauche, 0 à droite : différentes, donc f n'est <strong>pas dérivable en 0</strong> (point anguleux).</p>
+    <p><strong>g)</strong> Il y a \(|x - 1|\), donc le point dangereux est x = 1. On enlève la valeur absolue :</p>
+    <ul>
+      <li>si \(x \geq 1\) : \(|x - 1| = x - 1\), donc \(x - (x - 1) = 1\) et \(f(x) = 2x + 1\) ;</li>
+      <li>si \(x \lt 1\) : \(|x - 1| = 1 - x\), donc \(x - (1 - x) = 2x - 1\) et \(f(x) = (2x + 1)(2x - 1) = 4x^2 - 1\).</li>
+    </ul>
+    <p>En 1 : valeurs \(4 - 1 = 3\) et \(2 + 1 = 3\), pas de saut. Pentes : \((4x^2 - 1)' = 8x\) → 8 à gauche ; \((2x + 1)' = 2\) → 2 à droite. 8 ≠ 2 : <strong>point anguleux</strong> en 1.</p>
+    <p><strong>k)</strong> arcsin n'accepte que des nombres entre −1 et 1 : \(-1 \leq e^x - 3 \leq 1\), soit \(\ln 2 \leq x \leq \ln 4\). Dérivée (composée) : \(\frac{1}{\sqrt{1 - (e^x - 3)^2}} \times e^x\). Aux deux bords, la racine vaut 0 : on divise par 0, la pente est infinie → <strong>tangentes verticales</strong> en ln 2 et ln 4.</p>
+    <p><strong>l)</strong> Point dangereux : x = 0 (à cause de |x|). À droite, \(f = \ln(1 - x)\), pente \(-\frac{1}{1 - x}\) → −1 en 0. À gauche, \(f = \ln(1 + x)\), pente \(\frac{1}{1 + x}\) → +1 en 0. −1 ≠ 1 : <strong>point anguleux</strong> (la courbe fait un « Λ »).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fonction obtenue par opérations sur des fonctions dérivables est dérivable là où tout est défini. Aux raccords, il faut vérifier « à la main » : même hauteur (continuité) et même pente des deux côtés.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Conclure « dérivable » en un raccord juste parce qu'il n'y a pas de saut (e) est continue mais pas dérivable en 0).</li><li>Oublier la dérivée intérieure de \(\sin^4 x\).</li><li>Oublier qu'arcsin n'est pas dérivable en \(\pm1\) (bord du domaine).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Dérivabilité : 1) points dangereux ; 2) ailleurs, règles de dérivation ; 3) en chaque point dangereux, pentes à gauche et à droite.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">c) dérivée numérique en \(x = 1\) : 3,2716, et \(\frac{15 + 202 + 48}{81} = \frac{265}{81} \approx 3{,}2716\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Dérivabilité en 0 de \(f(x) = x^2\) si \(x &lt; 0\), \(x^3\) si \(x \ge 0\), et de \(\sqrt x\). <i>Réponses :</i> \(f\) : pentes 0 à gauche et 0 à droite, dérivable, \(f'(0) = 0\) ; \(\sqrt x\) : \(\frac{\sqrt h}{h} = \frac1{\sqrt h} \to +\infty\), tangente verticale, pas dérivable.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 1 ♦</span>Dérivabilité de p, s, v, x</summary>
+  <div class="enonce"><p>p) \(x^3\cos 2x\) ; s) \(\sqrt{\frac{\log_3(1 + x)}{x}}\) ; v) \(3\sin(x - 2)\sqrt[3]{2x - x^2}\) ; x) \(\frac{x - |x - 1|}{2x + |x + 1|}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Quatre fonctions : un produit, une racine d'un quotient avec logarithme, une racine cubique multipliée par un sinus, un quotient avec deux valeurs absolues.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Domaine d'abord, puis points dangereux : zéros sous une racine, zéros des valeurs absolues. En ces points, comparer les comportements (un facteur qui s'annule peut « réparer » la racine).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((uv)' = u'v + uv'\) ; \(\sqrt[3]{t}\) a une tangente verticale en 0 ; \(\sin(x - 2) \sim x - 2\) près de 2 ; enlever \(|a|\) en distinguant \(a \ge 0\) et \(a &lt; 0\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>p)</strong> Produit, dérivable partout : \(f' = 3x^2\cos 2x + x^3 \times (-\sin 2x \times 2) = 3x^2\cos 2x - 2x^3\sin 2x\).</p>
+    <p><strong>s)</strong> Il faut \(x \gt -1\) (logarithme) et \(x \neq 0\) (division). Le nombre sous la racine est toujours positif (si x &gt; 0, le log est positif ; si x &lt; 0, le log est négatif, et négatif ÷ négatif = positif). La racine n'est jamais celle de 0 : dérivable sur \(]-1, 0[ \cup ]0, +\infty[\).</p>
+    <p><strong>v)</strong> Points dangereux : là où \(2x - x^2 = x(2 - x) = 0\), soit x = 0 et x = 2.</p>
+    <ul>
+      <li>En x = 2 : \(\sin(x - 2)\) vaut aussi 0 et « écrase » le problème. La fonction se comporte comme \((x - 2)^{4/3}\), plate en 2 : dérivable, \(f'(2) = 0\).</li>
+      <li>En x = 0 : \(\sin(-2) \neq 0\) ne compense pas, et \(\sqrt[3]{2x}\) a une tangente verticale en 0 (comme \(\sqrt[3]{x}\)) : <strong>tangente verticale</strong>.</li>
+    </ul>
+    <p><strong>x)</strong> Deux valeurs absolues : points dangereux x = 1 et x = −1. Sans les valeurs absolues, on a trois morceaux : \(\frac{1}{3x + 1}\) (x ≥ 1), \(\frac{2x - 1}{3x + 1}\) (−1 ≤ x &lt; 1), \(\frac{2x - 1}{x - 1}\) (x &lt; −1). En 1 : pentes \(\frac5{16}\) et \(-\frac3{16}\) ; en −1 : pentes \(-\frac14\) et \(\frac54\). Différentes à chaque fois : <strong>deux points anguleux</strong>.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Près de 2, \(\sin(x - 2)\sqrt[3]{\dots}\) se comporte comme \((x - 2)^{1 + 1/3}\) : l'exposant est plus grand que 1, la courbe est plate. En 0, aucun facteur ne s'annule pour compenser : la pente devient infinie.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Dire que \(\sqrt{u}\) n'est jamais dérivable : elle l'est là où \(u &gt; 0\).</li><li>Oublier le facteur 2 dans \((\cos 2x)' = -2\sin 2x\).</li><li>Ne pas découper x) en trois morceaux.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Racine ou valeur absolue : le seul problème est là où l'intérieur s'annule ; regarder si un autre facteur s'annule au même endroit.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">p) dérivée numérique en 1 : −3,0670, et \(3\cos 2 - 2\sin 2 \approx -3{,}0670\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Dérivabilité en 2 de \((x - 2)|x - 2|\), et dérivée de \(x^2\cos 3x\). <i>Réponses :</i> \(\frac{h|h|}{h} = |h| \to 0\) : dérivable, \(f'(2) = 0\) ; \(2x\cos 3x - 3x^2\sin 3x\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 4 ♦ b</span>Tangente à \(f(x) = xe^{1/x} - x\) en 1</summary>
+  <div class="enonce"><p>Équation de la tangente au graphe de \(f(x) = xe^{1/x} - x\) au point d'abscisse 1.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Équation de la tangente à la courbe de \(f(x) = xe^{1/x} - x\) au point d'abscisse 1.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Formule de la tangente \(y = f(a) + f'(a)(x - a)\) : calculer la hauteur \(f(1)\) et la pente \(f'(1)\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((uv)' = u'v + uv'\) ; \((e^u)' = u'e^u\) ; \(\left(\frac1x\right)' = -\frac1{x^2}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Hauteur :</b> \(f(1) = 1 \times e^{1} - 1 = e - 1\).</li>
+      <li><b>Dériver \(xe^{1/x}\) (produit) :</b> \(u = x\), \(u' = 1\) ; \(v = e^{1/x}\), \(v' = e^{1/x} \times \left(-\frac{1}{x^2}\right)\) (composée). Donc \((xe^{1/x})' = e^{1/x} - \frac{e^{1/x}}{x}\).</li>
+      <li><b>Dérivée de f :</b> \(f'(x) = e^{1/x} - \frac{e^{1/x}}{x} - 1\).</li>
+      <li><b>Pente en 1 :</b> \(f'(1) = e - e - 1 = -1\).</li>
+      <li><b>Formule :</b> \(y = (e - 1) + (-1)(x - 1) = -x + e\).</li>
+    </ol>
+    <p class="res">Tangente : \(y = -x + e\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">La tangente est la droite qui passe par le point de la courbe avec la même pente que la courbe à cet endroit.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier la dérivée intérieure \(-\frac1{x^2}\) de \(e^{1/x}\).</li><li>Oublier le « − x » de \(f\) dans la dérivée (−1).</li><li>Écrire \(y = f'(a)x + f(a)\) sans le \((x - a)\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Tangente en \(a\) : \(y = f(a) + f'(a)(x - a)\), puis développer.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Dérivée numérique en 1 : −1,0000 ✔ ; la droite passe par \((1, e - 1)\) : \(-1 + e\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Tangente à \(f(x) = x\ln x\) en \(x = e\). <i>Réponse :</i> \(f(e) = e\), \(f'(x) = \ln x + 1\), \(f'(e) = 2\) : \(y = e + 2(x - e) = 2x - e\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 5 ♦</span>α, β pour que f soit continue et dérivable</summary>
+  <div class="enonce"><p>\(f(x) = e^{\alpha x} + 1\) si \(x \geq 1\) ; \(\beta(x^2 - 1) + 2\) si \(x \lt 1\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Une fonction en deux morceaux avec deux paramètres ; il faut la rendre continue puis dérivable au raccord \(x = 1\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Deux conditions au raccord : même hauteur des deux côtés (continuité), puis même pente des deux côtés (dérivabilité). Deux équations pour deux inconnues.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Continuité en \(a\) : limites à gauche et à droite égales à \(f(a)\) ; \((e^{\alpha x})' = \alpha e^{\alpha x}\) ; \((\beta(x^2 - 1))' = 2\beta x\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Pas de saut en 1 :</b> à droite, \(e^{\alpha} + 1\) ; à gauche, \(\beta(1 - 1) + 2 = 2\). Donc \(e^\alpha + 1 = 2\), soit \(e^\alpha = 1\), soit <strong>α = 0</strong>.</li>
+      <li><b>Pas de pointe en 1 :</b> pente à droite, \((e^{\alpha x} + 1)' = \alpha e^{\alpha x}\) → avec α = 0, ça fait 0. Pente à gauche, \((\beta(x^2 - 1) + 2)' = 2\beta x\) → en 1, \(2\beta\). Donc \(2\beta = 0\), soit <strong>β = 0</strong>.</li>
+    </ol>
+    <p class="res">α = β = 0. Vérification : f vaut alors 2 partout, une droite horizontale, bien lisse.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fonction dérivable est forcément continue : on commence par la hauteur, qui fixe \(\alpha\), puis la pente fixe \(\beta\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Imposer seulement l'égalité des pentes sans la continuité.</li><li>Calculer la pente de gauche en dérivant \(\beta(x^2 - 1) + 2\) comme \(2\beta\) au lieu de \(2\beta x\) (ici en 1 ça coïncide).</li><li>Oublier \(e^0 = 1\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Raccord à rendre dérivable : équation 1 = mêmes hauteurs, équation 2 = mêmes dérivées.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Avec \(\alpha = \beta = 0\), \(f(x) = 2\) des deux côtés : continue et dérivable ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \ln x\) si \(x \ge 1\), \(\alpha x + \beta\) si \(x &lt; 1\). <i>Réponse :</i> hauteurs : \(\alpha + \beta = 0\) ; pentes : \(\alpha = \frac11 = 1\) ; \(\alpha = 1\), \(\beta = -1\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 7 ♦</span>Réciproque de \(f(x) = \frac{\ln x - 3}{\ln x + 2}\)</summary>
+  <div class="enonce"><p>Dire si f est inversible et calculer \((f^{-1})'\left(-\frac32\right)\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer que \(f(x) = \frac{\ln x - 3}{\ln x + 2}\) est inversible et calculer la dérivée de sa réciproque en \(-\frac32\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Signe de \(f'\) sur chaque morceau du domaine, images disjointes ; puis formule \((f^{-1})'(y_0) = \frac1{f'(x_0)}\) avec \(f(x_0) = y_0\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\frac{a - 5}{a} = 1 - \frac5a\) ; \(\left(\frac1u\right)' = -\frac{u'}{u^2}\) ; \((f^{-1})'(y) = \frac1{f'(f^{-1}(y))}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>L'outil</h4><p>La réciproque « défait » f. Si la pente de f en \(x_0\) vaut p, la pente de \(f^{-1}\) au point correspondant vaut \(\frac1p\) (on échange les axes, donc on inverse la pente).</p></div>
+    <ol class="etapes">
+      <li><b>Domaine :</b> \(x \gt 0\) (ln) et \(\ln x \neq -2\), soit \(x \neq e^{-2}\).</li>
+      <li><b>Dérivée :</b> on écrit \(f = 1 - \frac{5}{\ln x + 2}\) (vérifier : \(\frac{\ln x + 2 - 5}{\ln x + 2}\) ✔). Alors \(f'(x) = \frac{5}{x(\ln x + 2)^2}\), toujours positive : f monte sur chaque morceau.</li>
+      <li><b>Inversible :</b> un morceau donne des valeurs &gt; 1, l'autre &lt; 1 ; chaque valeur est atteinte une seule fois : oui.</li>
+      <li><b>Quel x donne \(-\frac32\) ?</b> Essayons x = 1 : \(\ln 1 = 0\), \(f(1) = \frac{0 - 3}{0 + 2} = -\frac32\) ✔.</li>
+      <li><b>Pente en 1 :</b> \(f'(1) = \frac{5}{1 \times 2^2} = \frac54\).</li>
+    </ol>
+    <p class="res">\((f^{-1})'(-\frac32) = \frac{1}{5/4} = \frac45\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Échanger les axes x et y transforme une pente \(p\) en pente \(\frac1p\) : c'est pourquoi on n'a jamais besoin d'expliciter \(f^{-1}\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(\frac1{f'(-\frac32)}\) au lieu de \(\frac1{f'(1)}\).</li><li>Conclure « inversible » seulement parce que \(f' &gt; 0\) sur deux morceaux séparés : il faut aussi vérifier que les images ne se chevauchent pas.</li><li>Oublier \(x \ne e^{-2}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\((f^{-1})'(y_0)\) : 1) trouver \(x_0\) tel que \(f(x_0) = y_0\) (essayer des valeurs simples) ; 2) \(\frac1{f'(x_0)}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Dérivée numérique de \(f\) en 1 : 1,25 = \(\frac54\) ✔, donc \(\frac45\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = x^3 + x + 1\). Inversible ? \((f^{-1})'(3)\) ? <i>Réponses :</i> \(f'(x) = 3x^2 + 1 &gt; 0\), oui ; \(f(1) = 3\), \(f'(1) = 4\), donc \((f^{-1})'(3) = \frac14\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 8 ♦</span>Prouver des inégalités</summary>
+  <div class="enonce"><p>a) \(e^x \geq 1 + x\) ; b) \(\ln(1 + x) \leq x\) pour \(x \gt -1\) ; c) \(\frac2\pi x \leq \sin x \leq x\) sur \([0, \frac\pi2]\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trois inégalités classiques à démontrer : \(e^x \ge 1 + x\), \(\ln(1 + x) \le x\), et l'encadrement \(\frac2\pi x \le \sin x \le x\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Étudier la différence \(g = A - B\) : signe de \(g'\), tableau de variations, minimum \(\ge 0\). Pour \(\sin\) à gauche, la concavité.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Une fonction de dérivée \(\ge 0\) est croissante ; \(e^x &lt; 1\) si \(x &lt; 0\) ; \(\cos x \le 1\) ; une fonction concave est au-dessus de ses cordes.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc methode"><h4>La méthode (toujours la même)</h4><p>Pour montrer « A ≥ B », on étudie la différence \(g = A - B\) et on montre que son minimum est ≥ 0.</p></div>
+    <p><strong>a)</strong> \(g(x) = e^x - 1 - x\). \(g'(x) = e^x - 1\) : négatif si x &lt; 0 (car \(e^x \lt 1\)), positif si x &gt; 0. Donc g descend puis monte : son minimum est en 0, \(g(0) = 0\). Donc \(g \geq 0\), c'est-à-dire \(e^x \geq 1 + x\).</p>
+    <figure class="graphe" data-x="-2,2" data-y="-1,5" data-f="exp(x) ; 1+x" data-noms="eˣ ; 1 + x"></figure>
+    <p><strong>b)</strong> \(h(x) = x - \ln(1 + x)\), \(h'(x) = 1 - \frac{1}{1 + x} = \frac{x}{1 + x}\) : même signe que x. Minimum en 0 : \(h(0) = 0\). Donc \(\ln(1 + x) \leq x\).</p>
+    <p><strong>c)</strong> Droite : \(k(x) = x - \sin x\), \(k' = 1 - \cos x \geq 0\) (cos ≤ 1), donc k monte depuis \(k(0) = 0\) : \(k \geq 0\). Gauche : la courbe de sin entre 0 et \(\frac\pi2\) est « bombée vers le haut », elle reste au-dessus de la corde de (0, 0) à \((\frac\pi2, 1)\), d'équation \(y = \frac2\pi x\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Si la différence atteint son minimum en un point où elle vaut 0, elle ne peut jamais être négative : l'inégalité est vraie partout.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Comparer seulement en quelques valeurs de \(x\) (ce n'est pas une preuve).</li><li>Oublier le domaine \(x &gt; -1\) en b).</li><li>Dire \(1 - \cos x &gt; 0\) : elle est \(\ge 0\) seulement.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Prouver \(A \ge B\) : poser \(g = A - B\), dériver, trouver le minimum, vérifier qu'il vaut \(\ge 0\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(x = 0{,}5\) : \(e^{0{,}5} \approx 1{,}649 \ge 1{,}5\) ✔ ; \(\sin 1 \approx 0{,}841\) entre \(0{,}637\) et 1 ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer \(\ln x \le x - 1\) pour \(x &gt; 0\). <i>Réponse :</i> \(g(x) = x - 1 - \ln x\), \(g'(x) = 1 - \frac1x\), négatif avant 1, positif après : minimum \(g(1) = 0\), donc \(g \ge 0\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 9 ♦</span>\(\arcsin x + \arccos x = \frac\pi2\)</summary>
+  <div class="enonce"><p>Préciser le domaine puis montrer l'égalité.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Montrer que \(\arcsin x + \arccos x\) vaut toujours \(\frac\pi2\), après avoir précisé le domaine.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Dériver la somme : la dérivée est nulle, donc la somme est constante ; une valeur simple (\(x = 0\)) donne la constante.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\((\arcsin)' = \frac1{\sqrt{1 - x^2}}\), \((\arccos)' = -\frac1{\sqrt{1 - x^2}}\) sur \(]-1, 1[\) ; dérivée nulle sur un intervalle ⟹ fonction constante.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Domaine :</b> arcsin et arccos n'acceptent que [−1, 1].</li>
+      <li><b>Idée :</b> une fonction de dérivée nulle partout est constante. Soit \(g(x) = \arcsin x + \arccos x\) : \(g'(x) = \frac{1}{\sqrt{1 - x^2}} - \frac{1}{\sqrt{1 - x^2}} = 0\).</li>
+      <li><b>Trouver la constante :</b> avec x = 0, \(\arcsin 0 = 0\) et \(\arccos 0 = \frac\pi2\). Donc \(g = \frac\pi2\) partout.</li>
+    </ol>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Une fonction qui ne varie jamais garde la même valeur ; il suffit de la calculer en un point. Aux bords \(\pm1\), on vérifie directement (\(\frac\pi2 + 0\) et \(-\frac\pi2 + \pi\)).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier que la dérivée n'existe pas en \(\pm1\).</li><li>Appliquer « dérivée nulle ⟹ constante » sur un domaine qui n'est pas un intervalle.</li><li>Confondre \(\arccos 0 = \frac\pi2\) et \(\arccos 1 = 0\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Identité entre fonctions : dériver la différence (ou la somme), trouver 0, puis calculer la constante en un point simple.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(x = \frac12\) : \(\frac\pi6 + \frac\pi3 = \frac\pi2\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Montrer que \(\arctan x + \arctan\frac1x = \frac\pi2\) pour \(x &gt; 0\). <i>Réponse :</i> dérivée \(\frac1{1 + x^2} - \frac1{x^2}\cdot\frac{1}{1 + 1/x^2} = 0\) ; en \(x = 1\) : \(\frac\pi4 + \frac\pi4\). (Pour \(x &lt; 0\), la constante vaut \(-\frac\pi2\).)</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 10 ♦</span>\(f(x) = \frac{1}{e^x + e^{-x}}\) et sa réciproque</summary>
+  <div class="enonce"><p>a) Domaine, parité. b) Variations, limites. c-d) Réciproque g de f sur \([0, +\infty[\), son domaine. f) Expliciter g.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Étude de \(f(x) = \frac1{e^x + e^{-x}}\) : domaine, parité, variations, puis sa réciproque sur \([0, +\infty[\), à expliciter.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Variations par le signe de \(f'\) ; réciproque : poser \(X = e^x\), ce qui transforme \(y = f(x)\) en une équation du second degré en \(X\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\left(\frac1u\right)' = -\frac{u'}{u^2}\) ; \(e^{-x} = \frac1{e^x}\) ; \(aX^2 + bX + c = 0\) ⟹ \(X = \frac{-b \pm \sqrt\Delta}{2a}\) ; \(x = \ln X\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <figure class="graphe" data-x="-3,3" data-y="-0.3,1" data-f="1/(exp(x)+exp(-x))"></figure>
+    <ol class="etapes">
+      <li><b>a)</b> Le dénominateur est toujours &gt; 0 : domaine ℝ. En remplaçant x par −x, \(e^x\) et \(e^{-x}\) s'échangent, la somme ne change pas : f est <strong>paire</strong>.</li>
+      <li><b>b)</b> \(f' = -\frac{e^x - e^{-x}}{(e^x + e^{-x})^2}\). Pour x &gt; 0, \(e^x \gt e^{-x}\), donc f' &lt; 0 : f descend. Pour x &lt; 0, elle monte. Maximum \(f(0) = \frac12\). Quand x → ±∞, le dénominateur devient énorme : f → 0.</li>
+      <li><b>c-d)</b> Sur \([0, +\infty[\), f descend de \(\frac12\) vers 0 sans l'atteindre : chaque valeur de \(]0, \frac12]\) est atteinte une seule fois. g est définie sur \(]0, \frac12]\).</li>
+      <li><b>f)</b> On résout \(y = \frac{1}{X + \frac1X}\) avec \(X = e^x\) : \(yX^2 - X + y = 0\), équation du second degré en X : \(X = \frac{1 \pm \sqrt{1 - 4y^2}}{2y}\). Comme x ≥ 0, \(X \geq 1\) : on prend le « + ».</li>
+    </ol>
+    <p class="res">\(g(y) = \ln\dfrac{1 + \sqrt{1 - 4y^2}}{2y}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Sur \([0, +\infty[\), \(f\) est strictement décroissante et continue : chaque valeur de \(]0, \frac12]\) a un seul antécédent. Le choix du signe « + » vient de \(x \ge 0\), donc \(X = e^x \ge 1\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Garder les deux solutions de l'équation du second degré.</li><li>Oublier que \(f(x) &gt; 0\) : l'ensemble d'arrivée est \(]0, \frac12]\), pas \([0, \frac12]\).</li><li>Se tromper de signe dans \(f'\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Expliciter une réciproque avec \(e^x\) et \(e^{-x}\) : poser \(X = e^x\), résoudre en \(X\), garder la solution compatible, puis \(x = \ln X\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(y = 0{,}4\) : \(g(0{,}4) = \ln 2 \approx 0{,}693\) et \(f(\ln 2) = \frac1{2 + 0{,}5} = 0{,}4\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \frac{e^x}{1 + e^x}\) : variations et réciproque. <i>Réponses :</i> \(f'(x) = \frac{e^x}{(1 + e^x)^2} &gt; 0\), croissante de 0 à 1 ; \(y(1 + X) = X\) donne \(X = \frac y{1 - y}\), \(f^{-1}(y) = \ln\frac y{1 - y}\) sur \(]0, 1[\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 14 ♦</span>Calculer des DL (b, c, g, i, k, l, m)</summary>
+  <div class="enonce"><p>DL en 0 de : b) \((1 + x + 3x^2)\sin(x^2)\) à l'ordre 4 ; c) \((\ln(1 + x))^2\) à l'ordre 4 ; g) \(\sqrt{1 - x} + \sqrt{1 + x}\) à l'ordre 4 ; i) \(\frac{\sin x - 1}{\cos x + 1}\) à l'ordre 2 ; k) \(\frac{\ln(1 + x)}{\sin x}\) à l'ordre 3 ; l) \(\ln\frac{\sin x}{x}\) à l'ordre 4 ; m) \(\sqrt{1 + \sin x}\) à l'ordre 3.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Sept développements limités en 0 : produits, carré, somme de racines, quotients, logarithme d'un quotient, racine d'une composée.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Partir des DL usuels, remplacer la variable si besoin (\(x^2\) au lieu de \(x\)), multiplier ou composer en ne gardant que les puissances jusqu'à l'ordre demandé ; pour un quotient, \(\frac1{1 + u} = 1 - u + u^2 - \dots\)</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\sin x = x - \frac{x^3}6 + \dots\), \(\cos x = 1 - \frac{x^2}2 + \frac{x^4}{24}\), \(\ln(1 + x) = x - \frac{x^2}2 + \frac{x^3}3\), \((1 + x)^a = 1 + ax + \frac{a(a - 1)}2x^2 + \dots\), \(\frac1{1 - u} = 1 + u + u^2 + \dots\)</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>b)</strong> \(\sin(x^2) \approx x^2\) (on remplace x par \(x^2\) dans \(\sin x \approx x\) ; le terme suivant est en \(x^6\), trop petit). Puis \((1 + x + 3x^2) \times x^2 = x^2 + x^3 + 3x^4\).</p>
+    <p><strong>c)</strong> \(\ln(1 + x) \approx x - \frac{x^2}{2} + \frac{x^3}{3}\). Au carré, en gardant jusqu'à \(x^4\) : \(x^2\) ; \(-x^3\) (de \(2 \times x \times (-\frac{x^2}{2})\)) ; \(\frac{x^4}{4} + \frac{2x^4}{3} = \frac{11}{12}x^4\). Résultat : \(x^2 - x^3 + \frac{11}{12}x^4\).</p>
+    <p><strong>g)</strong> \(\sqrt{1 + x} \approx 1 + \frac x2 - \frac{x^2}{8} + \frac{x^3}{16} - \frac{5x^4}{128}\) ; pour \(\sqrt{1 - x}\) on remplace x par −x : les termes impairs changent de signe et s'annulent dans la somme : \(2 - \frac{x^2}{4} - \frac{5x^4}{64}\).</p>
+    <p><strong>i)</strong> \(\cos x + 1 \approx 2(1 - \frac{x^2}{4})\), donc \(\frac{1}{\cos x + 1} \approx \frac12(1 + \frac{x^2}{4})\) (car \(\frac{1}{1 - u} \approx 1 + u\)). Fois \(\sin x - 1 \approx -1 + x\) : \(-\frac12 + \frac x2 - \frac{x^2}{8}\).</p>
+    <p><strong>k)</strong> On divise haut et bas par x : \(\frac{1 - \frac x2 + \frac{x^2}{3} - \frac{x^3}{4}}{1 - \frac{x^2}{6}}\), et \(\frac{1}{1 - \frac{x^2}6} \approx 1 + \frac{x^2}{6}\). Produit : \(1 - \frac x2 + \frac{x^2}{2} - \frac{x^3}{3}\).</p>
+    <p><strong>l)</strong> \(\frac{\sin x}{x} \approx 1 - \frac{x^2}{6} + \frac{x^4}{120}\), de la forme \(1 + u\), et \(\ln(1 + u) \approx u - \frac{u^2}{2}\) : \(-\frac{x^2}{6} - \frac{x^4}{180}\).</p>
+    <p><strong>m)</strong> \(u = \sin x \approx x - \frac{x^3}{6}\), puis \(\sqrt{1 + u} \approx 1 + \frac u2 - \frac{u^2}{8} + \frac{u^3}{16}\) : \(1 + \frac x2 - \frac{x^2}{8} - \frac{x^3}{48}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Près de 0, chaque fonction est un polynôme + une erreur négligeable. On calcule avec ces polynômes comme avec des nombres, en jetant tout ce qui dépasse l'ordre voulu, car cela ne changerait que l'erreur.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Jeter des termes trop tôt (en c), le \(x^4\) vient de deux produits différents).</li><li>Oublier de diviser par \(x\) haut et bas avant d'utiliser \(\frac1{1 + u}\) en k).</li><li>Garder des puissances au-delà de l'ordre demandé (inutile et source d'erreurs).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">DL d'un produit ou d'une composée : DL usuels à l'ordre \(n\), multiplier en ne gardant que les termes de degré \(\le n\) ; quotient : se ramener à \(\frac1{1 + u}\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">c) en \(x = 0{,}01\) : \((\ln 1{,}01)^2 \approx 9{,}90091 \times 10^{-5}\) et \(x^2 - x^3 + \frac{11}{12}x^4 \approx 9{,}90092 \times 10^{-5}\) ✔ (écart d'ordre \(x^5\)).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">DL d'ordre 3 en 0 de \(e^x\sin x\) et de \(\cos x\ln(1 + x)\). <i>Réponses :</i> \(x + x^2 + \frac{x^3}3\) ; \(x - \frac{x^2}2 - \frac{x^3}6\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 14 ♦</span>Calculer des DL (s, u, v, w, x, y)</summary>
+  <div class="enonce"><p>s) \(\ln(\cos x)\), ordre 4 en 0 ; u) \(e^{\sqrt x}\), ordre 4 en 1 ; v) \(\ln(\sin x)\), ordre 3 en \(\frac\pi3\) ; w) \(e^{\sin^2 x - 1}\), ordre 3 en 0 ; x) \(\sin x(\cos x - 1)\), ordre 3 en 0 ; y) \((1 - \cos x)\ln(1 + x\sin x)\), ordre 3 en 0.</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Six DL : composées (\(\ln\cos\), \(e^{\sin^2}\)), DL en un point autre que 0 (\(x_0 = 1\), \(x_0 = \frac\pi3\)), et produits qui commencent très haut.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Composée : écrire l'intérieur comme \(1 + u\) ou \(a + u\) avec \(u\) petit. Point \(x_0 \ne 0\) : poser \(t = x - x_0\) et développer en \(t\) (ou par la formule de Taylor).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Taylor : \(f(x_0 + t) = f(x_0) + f'(x_0)t + \frac{f''(x_0)}2t^2 + \frac{f'''(x_0)}6t^3 + \dots\) ; \(\ln(1 + u) = u - \frac{u^2}2 + \dots\) ; \(e^{a + u} = e^a e^u\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>s)</strong> \(\cos x = 1 + u\) avec \(u = -\frac{x^2}{2} + \frac{x^4}{24}\). \(\ln(1 + u) \approx u - \frac{u^2}{2}\), et \(u^2 \approx \frac{x^4}{4}\) : \(-\frac{x^2}{2} - \frac{x^4}{12}\).</p>
+    <p><strong>u)</strong> En 1, on pose \(t = x - 1\) (t petit) et on développe en t : \(e^{\sqrt x} \approx e\left(1 + \frac t2 + \frac{t^3}{48} - \frac{5t^4}{384}\right)\).</p>
+    <p><strong>v)</strong> En \(\frac\pi3\), avec \(t = x - \frac\pi3\) et les dérivées (f' = cos/sin, f'' = −1/sin², …) : \(\ln\frac{\sqrt3}{2} + \frac{t}{\sqrt3} - \frac{2t^2}{3} + \frac{4t^3}{9\sqrt3}\).</p>
+    <p><strong>w)</strong> \(\sin^2 x \approx x^2\), donc \(e^{\sin^2x - 1} = e^{-1} \times e^{x^2} \approx e^{-1}(1 + x^2)\).</p>
+    <p><strong>x)</strong> \(\sin x \approx x\) et \(\cos x - 1 \approx -\frac{x^2}{2}\) : produit \(-\frac{x^3}{2}\).</p>
+    <p><strong>y)</strong> \(1 - \cos x \approx \frac{x^2}{2}\) et \(\ln(1 + x\sin x) \approx x^2\) : produit \(\approx \frac{x^4}{2}\). À l'ordre 3, il ne reste rien : le DL₃ est \(0 + o(x^3)\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le DL en \(x_0\) décrit \(f\) pour \(x\) proche de \(x_0\), c'est-à-dire pour \(t = x - x_0\) petit : il faut donc des puissances de \(t\), pas de \(x\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire le DL de \(e^{\sqrt x}\) en puissances de \(x\) au lieu de \(t = x - 1\).</li><li>Oublier le terme \(-\frac{u^2}2\) dans \(\ln(1 + u)\) (il donne une partie du \(x^4\) en s)).</li><li>Croire qu'un DL ne peut pas être \(0 + o(x^3)\) (y)).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">En \(x_0 \ne 0\) : \(t = x - x_0\), puis DL en \(t\) ; composée \(g(h(x))\) : écrire \(h(x) = h(0) + u\) et développer \(g\) autour de \(h(0)\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">s) en \(x = 0{,}1\) : \(\ln\cos 0{,}1 \approx -0{,}0050084\) et \(-\frac{x^2}2 - \frac{x^4}{12} \approx -0{,}0050083\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">DL d'ordre 3 en 0 de \(\ln(1 + \sin x)\), et DL d'ordre 2 de \(\sqrt x\) en 4. <i>Réponses :</i> \(x - \frac{x^2}2 + \frac{x^3}6\) ; avec \(t = x - 4\) : \(2 + \frac t4 - \frac{t^2}{64}\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 15 ♦</span>Trouver \(f^{(4)}(0)\) grâce aux DL</summary>
+  <div class="enonce"><p>a) \((1 + 2x + 3x^2)^{-1}\) ; b) \(\sin x - x\cos\frac{x}{\sqrt3}\) ; c) \(\ln(1 + x\arctan x) + 1 - e^{x^2}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Trouver la dérivée quatrième en 0 de trois fonctions, sans dériver quatre fois.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Calculer le DL d'ordre 4 en 0 et lire le coefficient \(a_4\) devant \(x^4\) : \(f^{(4)}(0) = 4! \times a_4 = 24a_4\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Formule de Taylor-Young : le coefficient de \(x^k\) vaut \(\frac{f^{(k)}(0)}{k!}\) ; \(\frac1{1 + u} = 1 - u + u^2 - u^3 + u^4\) ; une fonction impaire n'a que des puissances impaires.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <div class="bloc astuce"><h4>L'astuce</h4><p>Dans un DL, le nombre devant \(x^4\) vaut \(\frac{f^{(4)}(0)}{4!}\). Donc \(f^{(4)}(0) = 24 \times\) (nombre devant \(x^4\)). Pas besoin de dériver 4 fois !</p></div>
+    <p><strong>a)</strong> \(\frac{1}{1 + u}\) avec \(u = 2x + 3x^2\) : \(1 - u + u^2 - u^3 + u^4\). On ne cherche que les \(x^4\) : \(9\) (dans \(u^2\)), \(-36\) (dans \(-u^3\)), \(16\) (dans \(u^4\)). Total −11 : \(f^{(4)}(0) = 24 \times (-11) = -264\).</p>
+    <p><strong>b)</strong> La fonction est impaire (que des puissances impaires) : pas de \(x^4\), \(f^{(4)}(0) = 0\).</p>
+    <p><strong>c)</strong> \(x\arctan x \approx x^2 - \frac{x^4}{3}\), donc \(\ln(1 + \dots) \approx x^2 - \frac{x^4}3 - \frac{x^4}2\) ; et \(1 - e^{x^2} \approx -x^2 - \frac{x^4}{2}\). Somme : \(-\frac43x^4\), donc \(f^{(4)}(0) = 24 \times (-\frac43) = -32\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le DL est unique, et la formule de Taylor en est un : les coefficients sont donc forcément les \(\frac{f^{(k)}(0)}{k!}\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier de multiplier par \(4! = 24\).</li><li>Oublier une contribution au \(x^4\) (en a), il y en a dans \(u^2\), \(u^3\) et \(u^4\)).</li><li>Calculer tous les termes jusqu'à \(x^4\) alors que seul \(x^4\) est demandé (perte de temps).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(f^{(k)}(0) = k! \times\) (coefficient de \(x^k\) dans le DL en 0).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">a) \(u^2\) contient \(3x^2 \cdot 3x^2 = 9x^4\), \(-u^3\) contient \(-3 \times (2x)^2 \times 3x^2 = -36x^4\), \(u^4\) contient \(16x^4\) : \(9 - 36 + 16 = -11\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f^{(4)}(0)\) pour \(\cos 2x\) et pour \(e^{x^2}\). <i>Réponses :</i> \(\frac{(2x)^4}{24} = \frac23x^4\), donc \(24 \times \frac23 = 16\) ; \(\frac{x^4}2\), donc 12.</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 16–17 ♦</span>Limites avec les DL</summary>
+  <div class="enonce"><p>16 i) \(\lim_0\frac{\ln(x + 1) - \sin x}{x}\) ; l) \(\lim_0\frac{e^{x^2} - \cos x}{x^2}\) ; m) \(\lim_{+\infty}\left(x^2\ln(1 + \frac1x) - x\sqrt{1 - \frac1x}\right)\). 17 a) \(\lim_{0^+}\frac{\ln(1 + \sin 3x) - 3x}{1 - \cos 3x - \arcsin 3x^2}\) ; b) \(\lim_{0^+}\frac{\sin 3x^2 - \arctan 3x^2}{\ln(1 + 2\sqrt x) - 2\sqrt x}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Cinq limites de la forme \(\frac00\) ou \(\infty - \infty\) où les équivalents simples ne suffisent pas.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Faire un DL du numérateur et du dénominateur jusqu'au premier terme qui ne s'annule pas, puis comparer ces premiers termes ; en \(+\infty\), poser \(\frac1x\) petit.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">DL usuels de \(\ln(1 + u)\), \(e^u\), \(\cos u\), \(\sin u\), \(\arcsin u\), \(\arctan u\), \(\sqrt{1 + u}\) ; quotient de premiers termes \(\frac{ax^p}{bx^q}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>16 i)</strong> \(\ln(1 + x) - \sin x \approx (x - \frac{x^2}2) - x = -\frac{x^2}2\). Divisé par x : \(-\frac x2 \to 0\).</p>
+    <p><strong>16 l)</strong> DL à l'ordre 2 en 0 : \(e^{x^2} = 1 + x^2 + o(x^2)\) (on remplace u par \(x^2\) dans \(e^u = 1 + u + \dots\)) et \(\cos x = 1 - \frac{x^2}{2} + o(x^2)\). Différence : \(e^{x^2} - \cos x = x^2 + \frac{x^2}{2} + o(x^2) = \frac32x^2 + o(x^2)\). Divisé par \(x^2\) : \(\frac32 + o(1) \to \frac32\).</p>
+    <p><strong>16 m)</strong> En \(+\infty\), \(\frac1x\) est petit. \(x^2\ln(1 + \frac1x) \approx x^2(\frac1x - \frac{1}{2x^2}) = x - \frac12\) ; \(x\sqrt{1 - \frac1x} \approx x(1 - \frac{1}{2x}) = x - \frac12\). La différence tend vers <strong>0</strong>.</p>
+    <p><strong>17 a)</strong> Haut : \(\ln(1 + \sin 3x) \approx 3x - \frac{9x^2}{2}\), moins 3x : \(-\frac{9x^2}{2}\). Bas : \(1 - \cos 3x \approx \frac{9x^2}2\) et \(\arcsin 3x^2 \approx 3x^2\) : \(\frac{3x^2}{2}\). Quotient \(\frac{-9/2}{3/2} = -3\).</p>
+    <p><strong>17 b)</strong> Haut : très petit (ordre \(x^6\)). Bas : \(\ln(1 + v) - v \approx -\frac{v^2}{2} = -2x\) avec \(v = 2\sqrt x\). \(\frac{x^6}{x} \to 0\) : limite <strong>0</strong>.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Seul le premier terme non nul compte quand \(x \to 0\) : les termes suivants sont infiniment plus petits. Le DL sert à trouver ce premier terme quand il est « caché » par une compensation.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Faire « \(\ln(1 + \sin 3x) - 3x \sim 3x - 3x = 0\) ».</li><li>Ne pas aller assez loin dans le DL (en 17 a), il faut l'ordre 2).</li><li>En 16 m), oublier les termes \(-\frac12\) des deux côtés.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Limite indéterminée : DL des deux parties jusqu'au premier terme non nul, puis quotient des termes dominants.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">16 l) en \(x = 0{,}01\) : \(\frac{e^{0{,}0001} - \cos 0{,}01}{0{,}0001} \approx 1{,}5\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(\lim_0\frac{e^x - 1 - x}{x^2}\), \(\lim_0\frac{x - \sin x}{x^3}\), \(\lim_{+\infty}\left(x^2(e^{1/x} - 1) - x\right)\). <i>Réponses :</i> \(\frac12\) ; \(\frac16\) ; \(\frac12\).</div></div><!--/c9-->
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Ex. 18–19 ♦</span>Tangente en 0 et asymptotes avec les DL</summary>
+  <div class="enonce"><p>18 a) Étude près de 0 de \(f(x) = 2e^{2x}\sqrt{1 - 3x^2}\). 19) Comportement en ±∞ de a) \((3x + 1)(e^{1/x} - 1 - x)\) ; c) \(\frac{x}{1 + e^{1/x}}\).</p></div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Utiliser les DL pour la tangente en 0 (et la position de la courbe), puis pour les asymptotes obliques en \(\pm\infty\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">En 0 : DL d'ordre 2 ; « \(a + bx\) » est la tangente, le signe du terme suivant donne la position. En \(\pm\infty\) : poser \(t = \frac1x\), DL en \(t\), puis revenir à \(x\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(f(x) = a + bx + cx^2 + o(x^2)\) ⟹ tangente \(y = a + bx\), position selon le signe de \(cx^2\) ; \(f(x) = ax + b + \frac cx + o\left(\frac1x\right)\) ⟹ asymptote \(y = ax + b\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <p><strong>18 a)</strong> \(e^{2x} \approx 1 + 2x + 2x^2\) et \(\sqrt{1 - 3x^2} \approx 1 - \frac32x^2\). Produit × 2 : \(2 + 4x + x^2\).</p>
+    <ul>
+      <li>Limite en 0 : 2.</li>
+      <li>Tangente : la partie « 2 + 4x », soit \(y = 2 + 4x\).</li>
+      <li>Position : la courbe = tangente \(+ x^2\), et \(x^2 \geq 0\) : la courbe est <strong>au-dessus</strong>.</li>
+    </ul>
+    <p><strong>19 c)</strong> En ±∞, le calcul donne \(f(x) \approx \frac x2 - \frac14 + \frac{1}{48x^2}\). Pour x grand, le dernier morceau disparaît : la courbe colle à la droite \(y = \frac x2 - \frac14\) (<strong>asymptote</strong>), et reste au-dessus (\(\frac{1}{48x^2} \gt 0\)).</p>
+    <p><strong>19 a)</strong> Même méthode : \(f(x) \approx -3x^2 - x + 3 + \frac{5}{2x}\). Le \(-3x^2\) domine : la courbe part comme une parabole, pas d'asymptote droite.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le DL donne la courbe = droite + petit reste ; le signe de ce reste dit de quel côté de la droite se trouve la courbe.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>S'arrêter à l'ordre 1 et ne pas pouvoir conclure sur la position.</li><li>Conclure à une asymptote oblique alors que le DL commence par \(x^2\) (19 a)).</li><li>Oublier que le signe de \(\frac c x\) change entre \(+\infty\) et \(-\infty\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Tangente et position : DL à l'ordre du premier terme non nul après \(a + bx\). Asymptote : DL en \(\frac1x\), même lecture.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">18 a) en \(x = 0{,}01\) : \(2e^{0{,}02}\sqrt{1 - 0{,}0003} \approx 2{,}0401\) et \(2 + 4x + x^2 = 2{,}0401\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Tangente en 0 de \(e^x\sqrt{1 + 2x}\), et asymptote de \(xe^{1/x}\). <i>Réponses :</i> \(1 + 2x + x^2\) : tangente \(y = 1 + 2x\), courbe au-dessus ; \(xe^{1/x} = x + 1 + \frac1{2x} + \dots\) : asymptote \(y = x + 1\), au-dessus en \(+\infty\), en dessous en \(-\infty\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'analyse de janvier 2026, 1 h 50. Corrections rédigées pour ce site et comparées au corrigé officiel.</p>
+<details class="exo" data-notions="les-developpements-limites-dl la-derivee-c-est-une-pente" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex II ♦</span>DL d'ordre 7 et dérivées en 0</summary>
+  <div class="enonce"><p>\(f(x) = 12x^3(1 - \cos(2x^2)) + 3x\left(\ln(1 + 2x^2)\right)^2 + 4\sin(2x^2)\).</p><p>1) DL d'ordre 7 de \(f\) en 0. 2) \(x_0 = 0\) est-il un minimum local, un maximum local ou un point d'inflexion à tangente horizontale ? 3) Calculer \(f^{(4)}(0)\) et \(f^{(7)}(0)\).</p></div>
+  <div class="indices" hidden>
+    <p>DL usuels en \(u \to 0\) : \(\cos u = 1 - \frac{u^2}2 + \frac{u^4}{24} - \dots\) ; \(\sin u = u - \frac{u^3}6 + \dots\) ; \(\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 - \dots\)</p>
+    <p>Poser \(u = 2x^2\) : chaque puissance \(u^k\) donne \(x^{2k}\). Garder seulement ce qui donne un degré \(\le 7\) APRÈS multiplication par \(12x^3\) ou \(3x\).</p>
+    <p>\(12x^3(1 - \cos u)\) : il faut \(1 - \cos u\) jusqu'au degré 4 en \(x\). \(3x(\ln)^2\) : il faut \((\ln)^2\) jusqu'au degré 6.</p>
+    <p>2) Le premier terme non nul du DL décide : \(f(x) - f(0) \approx a_kx^k\). \(k\) pair et \(a_k &gt; 0\) : minimum local.</p>
+    <p>3) Taylor : le coefficient de \(x^k\) dans le DL est \(\frac{f^{(k)}(0)}{k!}\), donc \(f^{(k)}(0) = k! \times a_k\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">DL d'ordre 7 d'une somme de trois termes, puis nature du point 0 (minimum, maximum, inflexion) et deux dérivées en 0.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">DL de chaque terme séparément en remplaçant \(u\) par \(2x^2\) dans les DL usuels, en s'arrêtant à \(x^7\) ; lire le premier terme non nul pour la nature de 0 ; \(f^{(k)}(0) = k!\,a_k\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(1 - \cos u = \frac{u^2}2 - \dots\), \(\ln(1 + u) = u - \frac{u^2}2 + \dots\), \(\sin u = u - \frac{u^3}6 + \dots\) ; si \(f(x) - f(0) \sim cx^2\) avec \(c &gt; 0\) : minimum local.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Terme 1.</b> \(1 - \cos(2x^2) = \frac{(2x^2)^2}2 - \frac{(2x^2)^4}{24} + \dots = 2x^4 + o(x^7)\) (le terme suivant est en \(x^8\)). Donc \(12x^3(1 - \cos 2x^2) = 24x^7 + o(x^7)\).</li>
+      <li><b>Terme 2.</b> \(\ln(1 + 2x^2) = 2x^2 - \frac{(2x^2)^2}2 + \dots = 2x^2 - 2x^4 + O(x^6)\). Au carré : \(4x^4 - 8x^6 + O(x^8)\). Fois \(3x\) : \(12x^5 - 24x^7 + o(x^7)\).</li>
+      <li><b>Terme 3.</b> \(\sin(2x^2) = 2x^2 - \frac{(2x^2)^3}6 + O(x^{10}) = 2x^2 - \frac43x^6 + o(x^7)\). Fois 4 : \(8x^2 - \frac{16}3x^6\).</li>
+      <li><b>Somme.</b> \(f(x) = 8x^2 + 12x^5 - \frac{16}3x^6 + (24 - 24)x^7 + o(x^7) = 8x^2 + 12x^5 - \frac{16}3x^6 + o(x^7)\). (Vérifié par calcul exact des coefficients.)</li>
+      <li><b>2)</b> \(f(0) = 0\) et \(f(x) = 8x^2 + o(x^2)\) : près de 0, \(f(x) - f(0)\) a le signe de \(8x^2 \ge 0\). Donc \(f(x) \ge f(0)\) au voisinage : 0 est un minimum local (tangente horizontale \(y = 0\), car le DL n'a pas de terme en \(x\)).</li>
+      <li><b>3)</b> Le coefficient de \(x^4\) est 0, donc \(f^{(4)}(0) = 4! \times 0 = 0\). Le coefficient de \(x^7\) est 0 aussi, donc \(f^{(7)}(0) = 7! \times 0 = 0\). (Au passage : \(f''(0) = 2! \times 8 = 16\), \(f^{(5)}(0) = 5! \times 12 = 1440\).)</li>
+    </ol>
+    <p class="res">\(f(x) = 8x^2 + 12x^5 - \frac{16}3x^6 + o(x^7)\) ; minimum local en 0 ; \(f^{(4)}(0) = 0\) et \(f^{(7)}(0) = 0\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Près de 0, le signe de \(f(x) - f(0)\) est celui du premier terme non nul du DL : ici \(8x^2 \ge 0\), donc \(f\) ne descend jamais sous \(f(0)\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Ne pas voir que les termes en \(x^7\) se compensent (\(24 - 24 = 0\)).</li><li>Oublier \(7! = 5040\) ou \(4! = 24\) dans la formule de \(f^{(k)}(0)\).</li><li>Garder des termes en \(x^8\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Nature d'un point critique par DL : premier terme non nul \(cx^k\) ; \(k\) pair : extremum (min si \(c &gt; 0\)), \(k\) impair : inflexion.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">En \(x = 0{,}1\) : la valeur exacte et \(8x^2 + 12x^5 - \frac{16}3x^6\) coïncident à \(10^{-7}\) près ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = x^2 - \sin(x^2)\) : DL d'ordre 6 en 0, nature de 0, \(f^{(6)}(0)\). <i>Réponses :</i> \(\frac{x^6}6 + o(x^6)\) ; minimum local ; \(f^{(6)}(0) = 6! \times \frac16 = 120\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="quand-une-fonction-casse plan-d-etude-d-une-fonction" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex III ♦</span>\(\frac{|x - 5|\sqrt{x^2 - 1}}{x^2 - 9}\) : asymptotes et points de non-dérivabilité</summary>
+  <div class="enonce"><p>\(f(x) = \frac{|x - 5|\sqrt{x^2 - 1}}{x^2 - 9}\). 1) Calculer \(D_f\) et les droites asymptotes. 2) Classer les points de non-dérivabilité de \(f\).</p></div>
+  <div class="indices" hidden>
+    <p>\(D_f\) : \(x^2 - 1 \ge 0\) (racine) et \(x^2 - 9 \ne 0\) (dénominateur).</p>
+    <p>Asymptote verticale en \(a\) si \(f \to \pm\infty\) quand \(x \to a\) (dénominateur nul, numérateur non nul). Asymptote horizontale si \(f\) a une limite finie en \(\pm\infty\) : en \(\pm\infty\), \(\sqrt{x^2 - 1} \sim |x|\).</p>
+    <p>Points suspects pour la dérivabilité : là où une valeur absolue s'annule (\(x = 5\)) et là où une racine s'annule (\(x = \pm 1\)).</p>
+    <p>En \(x = 5\) : \(f(x) = |x - 5|\,h(x)\) avec \(h\) dérivable et \(h(5) \ne 0\). Calculer les taux d'accroissement à gauche et à droite.</p>
+    <p>En \(x = 1\) : \(\sqrt{x^2 - 1} = \sqrt{x + 1}\sqrt{x - 1}\), et \(\frac{\sqrt{x - 1}}{x - 1} = \frac1{\sqrt{x - 1}} \to +\infty\) : tangente verticale.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Fonction avec une valeur absolue et une racine : domaine, asymptotes, puis classement des points où elle n'est pas dérivable.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Domaine (racine \(\ge 0\), dénominateur \(\ne 0\)) ; asymptotes verticales aux zéros du dénominateur, horizontale par équivalents ; non-dérivabilité aux zéros de \(|x - 5|\) et de la racine.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\frac{|h|}{h} = \pm1\) selon le signe de \(h\) ; \(\sqrt{x^2 - 1} = \sqrt{(x - 1)(x + 1)}\) ; point anguleux = deux demi-tangentes différentes ; demi-tangente verticale = taux infini.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1) Domaine.</b> \(x^2 \ge 1\) ⇔ \(x \le -1\) ou \(x \ge 1\) ; et \(x \ne \pm 3\). \(D_f = ]-\infty, -3[ \cup ]-3, -1] \cup [1, 3[ \cup ]3, +\infty[\).</li>
+      <li><b>1) Asymptotes verticales.</b> En \(x = 3\) : numérateur \(2\sqrt8 \ne 0\), dénominateur \(\to 0\) : \(f \to \pm\infty\). En \(x = -3\) : numérateur \(8\sqrt8 \ne 0\) : idem. Droites \(x = 3\) et \(x = -3\).</li>
+      <li><b>1) En \(\pm\infty\).</b> \(|x - 5| \sim |x|\) et \(\sqrt{x^2 - 1} \sim |x|\), donc \(f(x) \sim \frac{|x| \cdot |x|}{x^2} = 1\). Asymptote horizontale \(y = 1\) en \(+\infty\) et en \(-\infty\). (Contrôle : \(f(10^6) \approx 0{,}999995\).)</li>
+      <li><b>2) En \(x = 5\).</b> \(f(x) = |x - 5|\,h(x)\) avec \(h(x) = \frac{\sqrt{x^2 - 1}}{x^2 - 9}\), \(h(5) = \frac{\sqrt{24}}{16} = \frac{\sqrt6}8\). Taux : \(\frac{f(x) - f(5)}{x - 5} = \frac{|x - 5|}{x - 5}h(x)\) → \(+\frac{\sqrt6}8\) à droite et \(-\frac{\sqrt6}8\) à gauche. Deux demi-tangentes différentes : point anguleux.</li>
+      <li><b>2) En \(x = 1\)</b> (bord du domaine, à droite). \(f(1) = 0\). Près de 1 : \(|x - 5| \to 4\), \(x^2 - 9 \to -8\), \(\sqrt{x + 1} \to \sqrt2\). \(\frac{f(x)}{x - 1} \approx \frac{4\sqrt2}{-8} \cdot \frac{\sqrt{x - 1}}{x - 1} = -\frac{\sqrt2}2 \cdot \frac1{\sqrt{x - 1}} \to -\infty\). Demi-tangente verticale : non dérivable. (Le corrigé officiel parle de « point cuspide » à droite et écrit \(+\infty\) : le signe est en fait \(-\) car \(x^2 - 9 &lt; 0\) près de 1 ; la conclusion, non dérivable avec tangente verticale, est la même.)</li>
+      <li><b>2) En \(x = -1\)</b> (bord, à gauche). Poser \(t = -1 - x \to 0^+\) : \(\sqrt{x^2 - 1} = \sqrt{(1 - x)(-1 - x)} \approx \sqrt2\sqrt t\), \(|x - 5| \to 6\), \(x^2 - 9 \to -8\). \(\frac{f(x)}{x + 1} \approx \frac{6\sqrt2\sqrt t}{-8 \cdot (-t)} = \frac{3\sqrt2}4 \cdot \frac1{\sqrt t} \to +\infty\). Demi-tangente verticale.</li>
+      <li><b>Ailleurs</b>, \(f\) est dérivable (produit et quotient de fonctions dérivables, racine d'un nombre &gt; 0, valeur absolue d'un nombre ≠ 0).</li>
+    </ol>
+    <p class="res">\(D_f = ]-\infty, -3[ \cup ]-3, -1] \cup [1, 3[ \cup ]3, +\infty[\) ; asymptotes \(x = \pm 3\) et \(y = 1\) ; point anguleux en 5 (pentes \(\pm\frac{\sqrt6}8\)) ; demi-tangentes verticales en \(\pm 1\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">\(|x - 5|\) fait un « coin » en 5 : la pente change de signe. \(\sqrt{x - 1}\) a une pente infinie en 1, d'où une demi-tangente verticale aux bords \(\pm1\) du domaine.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier \(x \ne \pm3\) dans le domaine.</li><li>Croire que \(f \sim \frac{x^2}{x^2}\) sans valeurs absolues (en \(-\infty\), \(|x - 5| = -(x - 5)\), mais le produit des deux \(|x|\) reste positif).</li><li>Confondre point anguleux (pentes finies différentes) et tangente verticale.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Non-dérivabilité : zéros des valeurs absolues (souvent point anguleux) et zéros sous les racines (souvent tangente verticale) ; calculer le taux de chaque côté.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(f(10^6) \approx 0{,}999995\) ✔ ; \(h(5) = \frac{\sqrt{24}}{16} \approx 0{,}306\).</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \frac{|x - 3|}{x - 1}\) : asymptotes, non-dérivabilité. <i>Réponses :</i> \(x = 1\) verticale ; \(y = 1\) en \(+\infty\), \(y = -1\) en \(-\infty\) ; en 3, taux \(\frac{|h|}{h(2 + h)} \to \pm\frac12\) : point anguleux.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2024-2025 (énoncés repris du corrigé officiel). Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="les-developpements-limites-dl la-tangente" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex2 ♦</span>\(f(x) = \frac2{1 + e^{2x}}\) : étude locale, bijection, intégrale</summary>
+  <div class="enonce"><p>\(f(x) = \frac2{1 + e^{2x}}\) sur ℝ. 1a) DL d'ordre 2 en 0. 1b) En déduire l'étude locale en 0 (limite, tangente, position de la courbe par rapport à la tangente). 2a) Justifier que \(f\) est une bijection de ℝ vers un intervalle \(I\) à déterminer. 2b) Déterminer sa réciproque. 3) Calculer \(I = \int_0^1 f(x)\,dx\).</p></div>
+  <div class="indices" hidden>
+    <p>\(e^X = 1 + X + \frac{X^2}2 + \frac{X^3}6 + o(X^3)\) avec \(X = 2x\) ; puis \(\frac1{1 + u} = 1 - u + u^2 - u^3 + o(u^3)\).</p>
+    <p>Si \(f(x) = a + bx + cx^k + o(x^k)\) avec \(c \ne 0\) : tangente \(y = a + bx\), et la position est donnée par le signe de \(cx^k\). Si le terme d'ordre 2 est nul, aller à l'ordre 3.</p>
+    <p>Bijection : continue et strictement monotone sur ℝ ⇒ bijection de ℝ sur l'intervalle entre les deux limites en \(\pm\infty\).</p>
+    <p>Réciproque : résoudre \(y = \frac2{1 + e^{2x}}\) en isolant \(e^{2x}\), puis appliquer ln.</p>
+    <p>Intégrale : multiplier en haut et en bas par \(e^{-2x}\) pour obtenir une forme \(-\frac{u'}{u}\) avec \(u = 1 + e^{-2x}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">\(f(x) = \frac2{1 + e^{2x}}\) : étude locale en 0 par DL, bijection et réciproque, puis une intégrale.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">DL via \(\frac1{1 + u}\) (pousser à l'ordre 3 car le terme en \(x^2\) est nul) ; signe de \(f'\) et limites pour la bijection ; résoudre \(y = f(x)\) en \(X = e^{2x}\) ; intégrale en multipliant haut et bas par \(e^{-2x}\).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(e^u = 1 + u + \frac{u^2}2 + \frac{u^3}6\) ; théorème de la bijection (continue + strictement monotone) ; \(\int\frac{u'}{u} = \ln|u|\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1a)</b> \(e^{2x} = 1 + 2x + 2x^2 + o(x^2)\), donc \(f(x) = \frac2{2 + 2x + 2x^2 + o(x^2)} = \frac1{1 + u}\) avec \(u = x + x^2 + o(x^2)\). \(\frac1{1 + u} = 1 - u + u^2 = 1 - x - x^2 + x^2 + o(x^2) = 1 - x + o(x^2)\).</li>
+      <li><b>1b) Ordre 3.</b> Le terme en \(x^2\) est nul : on pousse. \(e^{2x} = 1 + 2x + 2x^2 + \frac43x^3 + o(x^3)\), \(u = x + x^2 + \frac23x^3\), \(u^2 = x^2 + 2x^3 + o(x^3)\), \(u^3 = x^3 + o(x^3)\). \(1 - u + u^2 - u^3 = 1 - x + \left(-\frac23 + 2 - 1\right)x^3 = 1 - x + \frac13x^3 + o(x^3)\).</li>
+      <li><b>1b) Conclusions.</b> \(\lim_0 f = 1 = f(0)\). Tangente en 0 : \(y = 1 - x\). \(f(x) - (1 - x) \sim \frac{x^3}3\), du signe de \(x\) : courbe sous la tangente pour \(x &lt; 0\), au-dessus pour \(x &gt; 0\). La courbe traverse sa tangente : point d'inflexion en 0.</li>
+      <li><b>2a)</b> \(f\) est continue et dérivable sur ℝ, \(f'(x) = \frac{-4e^{2x}}{(1 + e^{2x})^2} &lt; 0\) : strictement décroissante. \(\lim_{-\infty} f = \frac21 = 2\) (car \(e^{2x} \to 0\)) et \(\lim_{+\infty} f = 0\). Donc \(f\) est une bijection de ℝ sur \(I = ]0, 2[\).</li>
+      <li><b>2b)</b> Pour \(y \in ]0, 2[\) : \(y = \frac2{1 + e^{2x}}\) ⇔ \(1 + e^{2x} = \frac2y\) ⇔ \(e^{2x} = \frac2y - 1\) (qui est \(&gt; 0\) car \(y &lt; 2\)) ⇔ \(x = \frac12\ln\left(\frac2y - 1\right)\). Donc \(f^{-1}(y) = \frac12\ln\left(\frac2y - 1\right)\). Contrôle : \(f^{-1}(1) = \frac12\ln 1 = 0\) et \(f(0) = 1\) ✔.</li>
+      <li><b>3)</b> \(f(x) = \frac{2e^{-2x}}{e^{-2x} + 1}\). Avec \(u = 1 + e^{-2x}\), \(u' = -2e^{-2x}\) : \(f = -\frac{u'}u\), primitive \(-\ln(1 + e^{-2x})\). \(I = -\ln(1 + e^{-2}) + \ln 2 = \ln 2 - \ln(1 + e^{-2}) \approx 0{,}566\) (vérifié numériquement).</li>
+    </ol>
+    <p class="res">\(f(x) = 1 - x + \frac{x^3}3 + o(x^3)\) : tangente \(y = 1 - x\), inflexion en 0 ; bijection de ℝ sur \(]0, 2[\), \(f^{-1}(y) = \frac12\ln\left(\frac2y - 1\right)\) ; \(I = \ln 2 - \ln(1 + e^{-2})\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Quand le terme d'ordre 2 est nul, la position par rapport à la tangente est donnée par le terme d'ordre 3, qui change de signe en 0 : la courbe traverse sa tangente (inflexion).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Conclure sur la position avec un DL d'ordre 2 dont le terme en \(x^2\) est nul.</li><li>Se tromper d'intervalle image : \(]0, 2[\) (bornes non atteintes).</li><li>Oublier le signe − en intégrant \(\frac{e^{-2x}}{e^{-2x} + 1}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Étude locale : DL jusqu'au premier terme non nul après la tangente ; bijection : monotonie stricte + limites aux bornes.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(x = 0{,}01\) : \(f(0{,}01) \approx 0{,}9900003\) et \(1 - x + \frac{x^3}3 \approx 0{,}9900003\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \frac1{1 + e^x}\) : DL d'ordre 3 en 0, réciproque, \(\int_0^1 f\). <i>Réponses :</i> \(\frac12 - \frac x4 + \frac{x^3}{48}\) (inflexion en 0) ; \(f^{-1}(y) = \ln\frac{1 - y}{y}\) sur \(]0, 1[\) ; \(\left[x - \ln(1 + e^x)\right]_0^1 = 1 - \ln(1 + e) + \ln 2 \approx 0{,}380\).</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="les-developpements-limites-dl" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex5 ♦</span>DL d'ordre 2 de \(\frac{x\cos 2x}{\ln(1 - 2x)}\)</summary>
+  <div class="enonce"><p>Déterminer le DL d'ordre 2 en 0 de \(f(x) = \frac{x\cos(2x)}{\ln(1 - 2x)}\).</p></div>
+  <div class="indices" hidden>
+    <p>\(\cos X = 1 - \frac{X^2}2 + o(X^2)\) et \(\ln(1 + X) = X - \frac{X^2}2 + \frac{X^3}3 + o(X^3)\).</p>
+    <p>Le dénominateur commence par \(-2x\) : il faut le développer jusqu'à l'ordre 3 pour garder l'ordre 2 après simplification par \(x\).</p>
+    <p>Factoriser \(-2x\) en bas et simplifier le \(x\) du haut.</p>
+    <p>Puis \(\frac1{1 + u} = 1 - u + u^2 + o(u^2)\).</p>
+    <p>Contrôle : \(f(x) \to -\frac12\) quand \(x \to 0\), car \(\ln(1 - 2x) \sim -2x\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">DL d'ordre 2 en 0 d'un quotient \(\frac{x\cos 2x}{\ln(1 - 2x)}\) dont le numérateur et le dénominateur s'annulent en 0.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Développer haut et bas à l'ordre 3, factoriser \(x\) en haut et en bas pour simplifier, puis inverser avec \(\frac1{1 + u}\) et multiplier.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\ln(1 + X) = X - \frac{X^2}2 + \frac{X^3}3\) avec \(X = -2x\) ; \(\cos 2x = 1 - 2x^2\) ; \(\frac1{1 + u} = 1 - u + u^2\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Numérateur.</b> \(\cos 2x = 1 - 2x^2 + o(x^2)\), donc \(x\cos 2x = x - 2x^3 + o(x^3)\).</li>
+      <li><b>Dénominateur.</b> \(X = -2x\) : \(\ln(1 - 2x) = -2x - \frac{4x^2}2 - \frac{8x^3}3 + o(x^3) = -2x\left(1 + x + \frac43x^2 + o(x^2)\right)\).</li>
+      <li><b>Simplifier par x.</b> \(f(x) = -\frac12 \cdot \frac{1 - 2x^2}{1 + x + \frac43x^2} + o(x^2)\).</li>
+      <li><b>Inverse.</b> \(u = x + \frac43x^2\) : \(\frac1{1 + u} = 1 - x - \frac43x^2 + x^2 = 1 - x - \frac13x^2 + o(x^2)\).</li>
+      <li><b>Produit.</b> \((1 - 2x^2)\left(1 - x - \frac13x^2\right) = 1 - x - \frac73x^2 + o(x^2)\). Fois \(-\frac12\) : \(f(x) = -\frac12 + \frac12x + \frac76x^2 + o(x^2)\) (vérifié numériquement).</li>
+    </ol>
+    <p class="res">\(f(x) = -\frac12 + \frac x2 + \frac76x^2 + o(x^2)\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Après simplification par \(x\), le dénominateur vaut \(-2\) en 0, il ne s'annule plus : on peut l'inverser par \(\frac1{1 + u}\). Il faut l'ordre 3 au départ car on perd un ordre en divisant par \(x\).</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Développer seulement à l'ordre 2 et perdre le \(x^2\) final.</li><li>Se tromper de signes avec \(X = -2x\) : \(-\frac{X^2}2 = -2x^2\), \(\frac{X^3}3 = -\frac83x^3\).</li><li>Oublier le terme \(u^2 = x^2\) dans \(\frac1{1 + u}\).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Quotient \(\frac00\) : factoriser la plus petite puissance de \(x\) en haut et en bas, puis \(\frac1{1 + u}\) ; prévoir un ordre de plus au départ.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Contrôle numérique de la correction : en \(x = 0{,}01\), écart avec \(-\frac12 + \frac x2 + \frac76x^2\) d'ordre \(10^{-6}\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">DL d'ordre 2 en 0 de \(\frac{x}{\ln(1 + x)}\). <i>Réponse :</i> \(\frac{\ln(1 + x)}x = 1 - \frac x2 + \frac{x^2}3\), donc \(1 + \frac x2 - \frac{x^2}{12} + o(x^2)\).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2023-2024. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="les-developpements-limites-dl la-tangente" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex2 ♦</span>DL d'ordre 2 de \(\frac{\ln(1 + 2x)}{e^{-x} - 1}\) et étude locale</summary>
+  <div class="enonce"><p>\(f(x) = \frac{\ln(1 + 2x)}{e^{-x} - 1}\). 1) DL d'ordre 2 en 0. 2) En déduire l'étude locale en 0 (limite, tangente, position de la courbe par rapport à la tangente).</p></div>
+  <div class="indices" hidden>
+    <p>\(\ln(1 + X) = X - \frac{X^2}2 + \frac{X^3}3 + o(X^3)\) et \(e^X = 1 + X + \frac{X^2}2 + \frac{X^3}6 + o(X^3)\).</p>
+    <p>Le haut et le bas commencent par un terme en \(x\) : développer les deux jusqu'à l'ordre 3, puis simplifier par \(x\).</p>
+    <p>Mettre le dénominateur sous la forme \(-x(1 + u)\) et utiliser \(\frac1{1 + u} = 1 - u + u^2 + o(u^2)\).</p>
+    <p>Si \(f(x) = a + bx + cx^2 + o(x^2)\) avec \(c \ne 0\) : tangente \(y = a + bx\) ; la courbe est au-dessus si \(c &gt; 0\), en dessous si \(c &lt; 0\).</p>
+    <p>\(f\) n'est pas définie en 0 : on parle de limite et de prolongement par continuité.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">DL d'ordre 2 de \(\frac{\ln(1 + 2x)}{e^{-x} - 1}\), puis étude locale en 0 (prolongement, tangente, position).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Même méthode qu'un quotient \(\frac00\) : DL à l'ordre 3, factoriser \(x\), inverser, multiplier ; puis lire \(a + bx\) (tangente) et le signe de \(cx^2\) (position).</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">\(\ln(1 + 2x) = 2x - 2x^2 + \frac83x^3\) ; \(e^{-x} = 1 - x + \frac{x^2}2 - \frac{x^3}6\) ; si \(f(x) = a + bx + cx^2 + o(x^2)\), tangente \(y = a + bx\), courbe du côté du signe de \(c\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Haut.</b> \(\ln(1 + 2x) = 2x - 2x^2 + \frac83x^3 + o(x^3) = 2x\left(1 - x + \frac43x^2 + o(x^2)\right)\).</li>
+      <li><b>Bas.</b> \(e^{-x} - 1 = -x + \frac{x^2}2 - \frac{x^3}6 + o(x^3) = -x\left(1 - \frac x2 + \frac{x^2}6 + o(x^2)\right)\).</li>
+      <li><b>Simplifier.</b> \(f(x) = -2\left(1 - x + \frac43x^2\right) \cdot \frac1{1 + u}\) avec \(u = -\frac x2 + \frac{x^2}6\). \(\frac1{1 + u} = 1 + \frac x2 - \frac{x^2}6 + \frac{x^2}4 = 1 + \frac x2 + \frac{x^2}{12} + o(x^2)\).</li>
+      <li><b>Produit.</b> \(\left(1 - x + \frac43x^2\right)\left(1 + \frac x2 + \frac{x^2}{12}\right) = 1 - \frac x2 + \left(\frac1{12} - \frac12 + \frac43\right)x^2 = 1 - \frac x2 + \frac{11}{12}x^2\). Fois −2 : \(f(x) = -2 + x - \frac{11}6x^2 + o(x^2)\).</li>
+      <li><b>2)</b> \(\lim_0 f = -2\) (on peut prolonger \(f\) par continuité avec \(f(0) = -2\)). Tangente : \(y = -2 + x\). \(f(x) - (-2 + x) \sim -\frac{11}6x^2 &lt; 0\) : la courbe est en dessous de la tangente près de 0.</li>
+    </ol>
+    <p class="res">\(f(x) = -2 + x - \frac{11}6x^2 + o(x^2)\) ; limite −2, tangente \(y = x - 2\), courbe en dessous.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le DL montre que \(f\) a une limite finie \(-2\) en 0 : on la prolonge par continuité, et le terme \(-\frac{11}6x^2\), toujours négatif, place la courbe sous sa tangente des deux côtés.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le signe − de \(e^{-x} - 1 \approx -x\).</li><li>Additionner mal \(\frac1{12} - \frac12 + \frac43 = \frac{11}{12}\).</li><li>Conclure « inflexion » alors que le terme d'ordre 2 est non nul.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Étude locale : DL d'ordre 2 ⟹ limite \(a\), tangente \(y = a + bx\), position = signe de \(c\).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(x = 0{,}01\) : \(f(0{,}01) \approx -1{,}99018\) et \(-2 + 0{,}01 - \frac{11}6 \times 0{,}0001 \approx -1{,}99018\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(f(x) = \frac{e^{2x} - 1}{\ln(1 + x)}\) : DL d'ordre 2 et étude locale en 0. <i>Réponses :</i> \(2 + 3x + \frac{13}6x^2\) ; limite 2, tangente \(y = 2 + 3x\), courbe au-dessus.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercice supplémentaire sur Rolle, les accroissements finis et L'Hôpital</h2>
+<p class="intro">Exercice créé pour ce site (aucun exercice du TD ne portait directement sur cette partie). Valeurs vérifiées par calcul.</p>
+<details class="exo" data-notions="les-grands-theoremes-rolle-accroissements-finis-l-hopital" data-niveau="4">
+  <summary><span class="tag">Ex. S1</span>Rolle, accroissements finis et L'Hôpital (créé pour ce site)</summary>
+  <div class="enonce"><p>1) Soit \(f(x) = x^3 - x\) sur \([0, 1]\). Vérifier les hypothèses du théorème de Rolle et trouver le réel \(c\) qu'il fournit. 2) Avec l'inégalité des accroissements finis appliquée à \(\ln\), montrer que pour \(0 &lt; a &lt; b\) : \(\dfrac{b - a}{b} &lt; \ln b - \ln a &lt; \dfrac{b - a}{a}\). En déduire un encadrement de \(\ln(1{,}1)\). 3) Calculer \(\displaystyle\lim_{x \to 0} \frac{\sin x - x}{x^3}\) avec la règle de L'Hôpital.</p></div>
+  <div class="indices" hidden>
+    <p>Rolle : \(f\) continue sur \([a, b]\), dérivable sur \(]a, b[\), \(f(a) = f(b)\) ⟹ il existe \(c \in\ ]a, b[\) avec \(f'(c) = 0\).</p>
+    <p>Accroissements finis : il existe \(c \in\ ]a, b[\) tel que \(f(b) - f(a) = f'(c)(b - a)\). Pour \(\ln\), \(f'(c) = \frac1c\) et \(a &lt; c &lt; b\).</p>
+    <p>De \(a &lt; c &lt; b\) on tire \(\frac1b &lt; \frac1c &lt; \frac1a\) (la fonction inverse est décroissante sur \(]0, +\infty[\)).</p>
+    <p>Pour \(\ln(1{,}1)\), prends \(a = 1\) et \(b = 1{,}1\) (et \(\ln 1 = 0\)).</p>
+    <p>L'Hôpital : si le quotient est de la forme \(\frac00\), on remplace par le quotient des dérivées. Ici il faut l'appliquer trois fois.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Hypothèses de Rolle.</b> \(f\) est un polynôme : continue sur \([0, 1]\) et dérivable sur \(]0, 1[\). \(f(0) = 0\) et \(f(1) = 1 - 1 = 0\), donc \(f(0) = f(1)\).</li>
+      <li><b>1) Le réel c.</b> \(f'(x) = 3x^2 - 1 = 0 \iff x^2 = \frac13 \iff x = \pm\frac{1}{\sqrt3}\). Le seul dans \(]0, 1[\) est \(c = \frac{1}{\sqrt3} \approx 0{,}577\).</li>
+      <li><b>2) Accroissements finis.</b> \(\ln\) est continue sur \([a, b]\) et dérivable sur \(]a, b[\) : il existe \(c \in\ ]a, b[\) tel que \(\ln b - \ln a = \frac{1}{c}(b - a)\).</li>
+      <li><b>2) Encadrement.</b> \(0 &lt; a &lt; c &lt; b\) donne \(\frac1b &lt; \frac1c &lt; \frac1a\). On multiplie par \(b - a &gt; 0\) : \(\frac{b - a}{b} &lt; \ln b - \ln a &lt; \frac{b - a}{a}\).</li>
+      <li><b>2) Application.</b> \(a = 1\), \(b = 1{,}1\) : \(\frac{0{,}1}{1{,}1} &lt; \ln(1{,}1) &lt; \frac{0{,}1}{1}\), soit \(0{,}0909 &lt; \ln(1{,}1) &lt; 0{,}1\) (vraie valeur : 0,0953).</li>
+      <li><b>3) Première dérivation.</b> En 0, \(\sin x - x \to 0\) et \(x^3 \to 0\) : forme \(\frac00\). Quotient des dérivées : \(\frac{\cos x - 1}{3x^2}\), encore \(\frac00\).</li>
+      <li><b>3) Deuxième et troisième dérivation.</b> \(\frac{-\sin x}{6x}\), encore \(\frac00\), puis \(\frac{-\cos x}{6} \to -\frac16\).</li>
+      <li><b>3) Conclusion.</b> \(\displaystyle\lim_{x \to 0} \frac{\sin x - x}{x^3} = -\frac16\). Vérification : avec le DL \(\sin x = x - \frac{x^3}{6} + o(x^3)\), on retrouve \(\frac{-x^3/6}{x^3} = -\frac16\).</li>
+    </ol>
+    <p class="res">1) \(c = \frac{1}{\sqrt3}\) ; 2) \(0{,}0909 &lt; \ln(1{,}1) &lt; 0{,}1\) ; 3) \(-\frac16\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-developpements-limites-dl la-tangente" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex2b ♦</span>DL de cos(3x)/(2 + sin(2x)) et position par rapport à la tangente</summary>
+  <div class="enonce"><p>\(f(x) = \frac{\cos(3x)}{2 + \sin(2x)}\).</p><p>1) Développement limité à l'ordre 2 en 0 de \(f\). 2) En déduire l'étude locale de \(f\) en 0 : limite, tangente et position de la courbe par rapport à la tangente.</p></div>
+  <div class="indices" hidden>
+    <p>DL usuels : \(\cos u = 1 - \frac{u^2}2 + o(u^2)\) ; \(\sin u = u + o(u^2)\).</p>
+    <p>On remplace \(u\) par \(3x\) ou \(2x\) : \(\cos(3x) = 1 - \frac{9x^2}2 + o(x^2)\), \(\sin(2x) = 2x + o(x^2)\).</p>
+    <p>\(\frac1{1 + u} = 1 - u + u^2 + o(u^2)\). On factorise le dénominateur : \(2 + 2x = 2(1 + x)\).</p>
+    <p>Si \(f(x) = a + bx + cx^2 + o(x^2)\) : la tangente en 0 est \(y = a + bx\).</p>
+    <p>Le signe de \(cx^2\) (près de 0) donne la position : \(c < 0\) ⇒ courbe sous la tangente.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> Numérateur : \(\cos(3x) = 1 - \frac{9x^2}2 + o(x^2)\). Dénominateur : \(2 + \sin(2x) = 2 + 2x + o(x^2) = 2(1 + x + o(x^2))\).</li>
+      <li>\(\frac1{1 + x} = 1 - x + x^2 + o(x^2)\), donc \(f(x) = \frac12\left(1 - \frac{9x^2}2\right)(1 - x + x^2) + o(x^2)\).</li>
+      <li>On développe en gardant les termes jusqu'à \(x^2\) : \(\left(1 - \frac{9x^2}2\right)(1 - x + x^2) = 1 - x + x^2 - \frac{9x^2}2 + o(x^2) = 1 - x - \frac72x^2 + o(x^2)\).</li>
+      <li>Donc \(f(x) = \frac12 - \frac x2 - \frac74x^2 + o(x^2)\).</li>
+      <li><b>2)</b> \(\lim_{x \to 0} f(x) = \frac12\). Tangente en 0 : \(y = \frac12 - \frac x2\).</li>
+      <li>\(f(x) - \left(\frac12 - \frac x2\right) = -\frac74x^2 + o(x^2)\), du signe de \(-\frac74x^2 < 0\) près de 0 : la courbe est <b>sous</b> sa tangente au voisinage de 0.</li>
+      <li><b>Contrôle.</b> Pour \(x = 0{,}001\) : \(\frac{f(x) - \frac12 + \frac x2}{x^2} \approx -1{,}748 \approx -\frac74\) ✔.</li>
+    </ol>
+    <p class="res">\(f(x) = \frac12 - \frac x2 - \frac74x^2 + o(x^2)\) ; tangente \(y = \frac12 - \frac x2\), courbe en dessous.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2021-2022 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse 2021-2022 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-developpements-limites-dl" data-niveau="6">
+  <summary><span class="tag">DE 21-22 Ex1 ♦</span>DL d'un quotient ln / exp et limite d'une différence</summary>
+  <div class="enonce"><p>Les deux questions sont indépendantes. 1) DL à l'ordre 2 en 0 de \(f(x) = \frac{\ln(1 + 2x)}{e^{3x} - 1}\). 2) Calculer \(\lim_{x \to 0} \left(\frac2{\ln(1 + 2x)} - \frac1x\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>DL usuels : \(\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 + o(u^3)\) ; \(e^u = 1 + u + \frac{u^2}2 + \frac{u^3}6 + o(u^3)\).</p>
+    <p>Numérateur et dénominateur commencent par un terme en \(x\) : on les développe à l'ordre 3, puis on simplifie par \(x\) pour garder l'ordre 2.</p>
+    <p>\(\frac1{1 + u} = 1 - u + u^2 + o(u^2)\) avec \(u \to 0\).</p>
+    <p>Forme \(\infty - \infty\) : on met au même dénominateur.</p>
+    <p>\(\ln(1 + 2x) \sim 2x\) en 0 : le dénominateur \(x\ln(1 + 2x)\) est équivalent à \(2x^2\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> \(\ln(1 + 2x) = 2x - 2x^2 + \frac83x^3 + o(x^3)\) et \(e^{3x} - 1 = 3x + \frac92x^2 + \frac92x^3 + o(x^3)\).</li>
+      <li>On simplifie par \(x\) : \(f(x) = \frac{2 - 2x + \frac83x^2}{3 + \frac92x + \frac92x^2} + o(x^2) = \frac23 \cdot \frac{1 - x + \frac43x^2}{1 + \frac32x + \frac32x^2}\).</li>
+      <li>\(u = \frac32x + \frac32x^2\) : \(\frac1{1 + u} = 1 - \frac32x - \frac32x^2 + \frac94x^2 + o(x^2) = 1 - \frac32x + \frac34x^2 + o(x^2)\).</li>
+      <li>Produit : \(\left(1 - x + \frac43x^2\right)\left(1 - \frac32x + \frac34x^2\right) = 1 - \frac52x + \left(\frac34 + \frac32 + \frac43\right)x^2 = 1 - \frac52x + \frac{43}{12}x^2 + o(x^2)\).</li>
+      <li>Donc \(f(x) = \frac23 - \frac53x + \frac{43}{18}x^2 + o(x^2)\).</li>
+      <li><b>2)</b> \(\frac2{\ln(1 + 2x)} - \frac1x = \frac{2x - \ln(1 + 2x)}{x\ln(1 + 2x)}\). Numérateur : \(2x - (2x - 2x^2) + o(x^2) = 2x^2 + o(x^2)\).</li>
+      <li>Dénominateur \(\sim x \cdot 2x = 2x^2\). Limite : \(\frac{2x^2}{2x^2} \to 1\) (on peut aussi utiliser L'Hôpital, comme le corrigé officiel).</li>
+    </ol>
+    <p class="res">\(f(x) = \frac23 - \frac53x + \frac{43}{18}x^2 + o(x^2)\) ; limite 1.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : CE 2021-2022 corrigé</h2>
+<p class="intro">Contrôle écrit (CE) d'analyse 2021-2022 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-developpements-limites-dl" data-niveau="6">
+  <summary><span class="tag">CE 21-22 Ex2 ♦</span>Deux DL à l'ordre 2 : produit et quotient</summary>
+  <div class="enonce"><p>DL à l'ordre 2 en 0 de : a) \(f(x) = (e^{3x} + 1)\sqrt{1 + 2x}\) ; b) \(g(x) = \frac{\ln(1 + 2x)}{\sin x}\).</p></div>
+  <div class="indices" hidden>
+    <p>\(e^u = 1 + u + \frac{u^2}2 + o(u^2)\) ; \(\sqrt{1 + u} = 1 + \frac u2 - \frac{u^2}8 + o(u^2)\).</p>
+    <p>Produit de DL : on multiplie et on ne garde que les termes de degré ≤ 2.</p>
+    <p>\(\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 + o(u^3)\) ; \(\sin x = x - \frac{x^3}6 + o(x^3)\).</p>
+    <p>Quotient dont numérateur et dénominateur commencent en \(x\) : DL à l'ordre 3, puis on simplifie par \(x\).</p>
+    <p>\(\frac1{1 - u} = 1 + u + o(u)\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> \(e^{3x} + 1 = 2 + 3x + \frac92x^2 + o(x^2)\) ; \(\sqrt{1 + 2x} = 1 + x - \frac{(2x)^2}8 + o(x^2) = 1 + x - \frac{x^2}2 + o(x^2)\).</li>
+      <li>Produit : \(2 + 2x - x^2 + 3x + 3x^2 + \frac92x^2 + o(x^2) = 2 + 5x + \frac{13}2x^2 + o(x^2)\).</li>
+      <li><b>Contrôle</b> pour \(x = 0{,}001\) : \(\frac{f(x) - 2 - 5x}{x^2} \approx 6{,}51 \approx \frac{13}2\) ✔.</li>
+      <li><b>b)</b> \(\ln(1 + 2x) = 2x - 2x^2 + \frac83x^3 + o(x^3)\), \(\sin x = x\left(1 - \frac{x^2}6 + o(x^2)\right)\).</li>
+      <li>\(g(x) = \left(2 - 2x + \frac83x^2\right)\left(1 + \frac{x^2}6\right) + o(x^2) = 2 - 2x + \left(\frac83 + \frac13\right)x^2 + o(x^2)\).</li>
+      <li>\(g(x) = 2 - 2x + 3x^2 + o(x^2)\).</li>
+    </ol>
+    <p class="res">a) \(2 + 5x + \frac{13}2x^2 + o(x^2)\) ; b) \(2 - 2x + 3x^2 + o(x^2)\).</p>
+  </div>
+</details>
+<details class="exo" data-notions="les-developpements-limites-dl la-tangente" data-niveau="6">
+  <summary><span class="tag">CE 21-22 Ex4 ♦</span>DL de ln(sin x / x) + cos x et tangente (bonus)</summary>
+  <div class="enonce"><p>\(f(x) = \ln\left(\frac{\sin x}x\right) + \cos x\) (prolongée par \(f(0) = 1\)). a) DL à l'ordre 2 en 0. b) Tangente en 0 et position de la courbe.</p></div>
+  <div class="indices" hidden>
+    <p>\(\frac{\sin x}x = 1 - \frac{x^2}6 + o(x^2)\).</p>
+    <p>\(\ln(1 + X) = X + o(X)\) avec \(X = -\frac{x^2}6 + o(x^2) \to 0\).</p>
+    <p>\(\cos x = 1 - \frac{x^2}2 + o(x^2)\).</p>
+    <p>Vérifier la valeur en 0 : \(\ln 1 + \cos 0 = 1\).</p>
+    <p>Tangente : \(y = a + bx\) ; le signe du terme en \(x^2\) donne la position.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>a)</b> \(\frac{\sin x}x = 1 - \frac{x^2}6 + o(x^2)\), donc \(\ln\left(\frac{\sin x}x\right) = -\frac{x^2}6 + o(x^2)\).</li>
+      <li>\(f(x) = -\frac{x^2}6 + 1 - \frac{x^2}2 + o(x^2) = 1 - \frac23x^2 + o(x^2)\).</li>
+      <li><b>b)</b> Tangente en 0 : \(y = 1\) (pas de terme en \(x\)). \(f(x) - 1 \sim -\frac23x^2 < 0\) : la courbe est <b>sous</b> la tangente.</li>
+      <li><b>Contrôle</b> : \(\frac{f(0{,}001) - 1}{0{,}001^2} \approx -0{,}667\) ✔.</li>
+      <li><b>Remarque.</b> Le corrigé officiel écrit \(\ln\left(\frac{\sin x}x\right) = 1 + o(x^2)\) et trouve \(2 - \frac{x^2}2\), tangente \(y = 2\) : c'est faux, car \(\frac{\sin x}x \to 1\) donne \(\ln \to 0\), et \(f(0) = 1\). La conclusion « courbe sous la tangente » reste vraie.</li>
+    </ol>
+    <p class="res">\(f(x) = 1 - \frac23x^2 + o(x^2)\) ; tangente \(y = 1\), courbe en dessous.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2019-2020 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'analyse du 18/01/2020 (Ef'Réussite, sujet seul). Corrections rédigées pour ce site, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="les-developpements-limites-dl la-tangente" data-niveau="6">
+  <summary><span class="tag">DE 19-20 Ex1-2 ♦</span>DL, tangente et asymptote oblique</summary>
+  <div class="enonce"><p><b>Ex 1.</b> \(f(x) = \frac{\ln(1 + 2x)}{e^x - 1}\). 1) DL à l'ordre 2 en 0. 2) Étude locale en 0 : limite, tangente, position.</p><p><b>Ex 2.</b> 1) DL à l'ordre 2 en 0 de \(\sqrt{1 + 4x}\). 2) Branche infinie en \(+\infty\) de \(g(x) = x\sqrt{\frac{x + 4}x}\) : limite, asymptote, position.</p></div>
+  <div class="indices" hidden>
+    <p>\(\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 + o(u^3)\) ; \(e^x - 1 = x + \frac{x^2}2 + \frac{x^3}6 + o(x^3)\).</p>
+    <p>Quotient : on simplifie par \(x\), puis \(\frac1{1 + u} = 1 - u + u^2 + o(u^2)\).</p>
+    <p>\(\sqrt{1 + u} = 1 + \frac u2 - \frac{u^2}8 + o(u^2)\).</p>
+    <p>En \(+\infty\) : \(\sqrt{\frac{x + 4}x} = \sqrt{1 + \frac4x}\), et on utilise le DL avec \(u = \frac4x \to 0\).</p>
+    <p>Si \(g(x) = ax + b + \frac cx + o\left(\frac1x\right)\), la droite \(y = ax + b\) est asymptote ; le signe de \(\frac cx\) donne la position.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Ex 1. 1)</b> \(f(x) = \frac{2x - 2x^2 + \frac83x^3}{x + \frac{x^2}2 + \frac{x^3}6} + o(x^2) = \frac{2 - 2x + \frac83x^2}{1 + \frac x2 + \frac{x^2}6}\).</li>
+      <li>\(u = \frac x2 + \frac{x^2}6\) : \(\frac1{1 + u} = 1 - \frac x2 - \frac{x^2}6 + \frac{x^2}4 = 1 - \frac x2 + \frac{x^2}{12} + o(x^2)\).</li>
+      <li>Produit : \(\left(2 - 2x + \frac83x^2\right)\left(1 - \frac x2 + \frac{x^2}{12}\right) = 2 - x - 2x + \left(\frac16 + 1 + \frac83\right)x^2 = 2 - 3x + \frac{23}6x^2 + o(x^2)\).</li>
+      <li><b>2)</b> \(\lim_0 f = 2\) ; tangente \(y = 2 - 3x\) ; \(f(x) - (2 - 3x) \sim \frac{23}6x^2 > 0\) : courbe <b>au-dessus</b>.</li>
+      <li><b>Ex 2. 1)</b> \(\sqrt{1 + 4x} = 1 + 2x - \frac{16x^2}8 + o(x^2) = 1 + 2x - 2x^2 + o(x^2)\).</li>
+      <li><b>2)</b> Pour \(x > 0\) : \(g(x) = x\sqrt{1 + \frac4x}\). Avec \(u = \frac1x\) dans le DL précédent : \(\sqrt{1 + \frac4x} = 1 + \frac2x - \frac2{x^2} + o\left(\frac1{x^2}\right)\).</li>
+      <li>\(g(x) = x + 2 - \frac2x + o\left(\frac1x\right)\) : \(\lim_{+\infty} g = +\infty\), asymptote oblique \(y = x + 2\), et \(g(x) - (x + 2) \sim -\frac2x < 0\) : courbe <b>sous</b> l'asymptote.</li>
+      <li><b>Contrôle</b> : pour \(x = 10^4\), \((g(x) - x - 2) \times x \approx -2\) ✔.</li>
+    </ol>
+    <p class="res">\(f(x) = 2 - 3x + \frac{23}6x^2 + o(x^2)\), tangente \(y = 2 - 3x\), courbe au-dessus ; \(\sqrt{1 + 4x} = 1 + 2x - 2x^2 + o(x^2)\) ; asymptote \(y = x + 2\), courbe en dessous.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc astuce"><h4>Dérivée</h4><p>C'est la pente. f' &gt; 0 : ça monte. f' &lt; 0 : ça descend.</p></div>
+  <div class="bloc prop"><h4>Tangente</h4><p>\(y = f(a) + f'(a)(x - a)\) : il faut f(a) et f'(a).</p></div>
+  <div class="bloc methode"><h4>Raccord</h4><p>Même valeur des deux côtés (pas de saut), puis même pente (pas de pointe).</p></div>
+  <div class="bloc def"><h4>DL</h4><p>Approximation par un polynôme près de 0. Sert à débloquer les limites « 0/0 ».</p></div>
+  <div class="bloc piege"><h4>Erreurs fréquentes</h4><p>Oublier de multiplier par la dérivée de l'intérieur (composée) ; oublier le − de la dérivée de cos.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

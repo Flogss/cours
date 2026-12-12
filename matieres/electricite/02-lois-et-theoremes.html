@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 — Lois et théorèmes</title>
+<meta name="description" content="Ohm, Kirchhoff, ponts diviseurs, superposition, Millman, Thévenin, Norton — TD2 + TD supplémentaire 2 corrigés">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Électricité générale · SP106 · Chapitre 2 · version simple</p>
+  <h1>Lois et théorèmes</h1>
+  <ul class="objectifs">
+    <li>Écrire la loi des nœuds et la loi des mailles avec les bons signes.</li>
+    <li>Utiliser un pont diviseur de tension ou de courant <strong>sans</strong> passer par Kirchhoff.</li>
+    <li>Calculer un potentiel avec Millman ou avec la superposition.</li>
+    <li>Trouver le générateur équivalent de Thévenin et de Norton d'un circuit.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Loi d'Ohm et lois de Kirchhoff</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><strong>Loi des nœuds</strong> : à un carrefour, tout ce qui arrive repart (il n'y a pas de stock). 3 A arrivent, 1 A part à gauche ⟹ 2 A partent à droite.</p>
+  <p><strong>Loi des mailles</strong> : si tu fais une boucle en montagne et que tu reviens au départ, tu as monté autant que descendu. Sur une boucle du circuit, les tensions s'additionnent à 0 (en comptant leur sens).</p>
+</div>
+
+<div class="bloc def">
+  <h4>Vocabulaire</h4>
+  <p><strong>Nœud</strong> : point où se rejoignent au moins 3 fils. <strong>Branche</strong> : morceau entre deux nœuds, parcouru par un même courant. <strong>Maille</strong> : chemin fermé formé de branches.</p>
+</div>
+
+<figure><img class="grand" src="img/cours-p13-1.png" alt="Nœuds et mailles"><figcaption>Un circuit à 3 mailles : nœuds A, B, C, D.</figcaption></figure>
+
+<div class="cote">
+<div class="bloc prop">
+  <h4>Loi des nœuds</h4>
+  <p>Somme des courants qui <strong>arrivent</strong> = somme des courants qui <strong>partent</strong>.</p>
+  <p>Sur la figure : \(I_0 = I_1 + I_2\) et \(I_2 = I_3 + I_4\).</p>
+</div>
+<div class="bloc prop">
+  <h4>Loi des mailles</h4>
+  <p>En faisant le tour d'une maille dans un sens choisi : somme des tensions <strong>dans le sens du parcours</strong> − somme des tensions <strong>en sens inverse</strong> = 0.</p>
+  <p>Sur la figure : \(E - U_1 = 0\) ; \(U_1 - U_2 - U_4 = 0\).</p>
+</div>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode : circuit à une seule maille</h4>
+  <ol>
+    <li>Choisir un sens pour \(I\) (s'il n'est pas donné).</li>
+    <li>Flécher chaque résistance en convention récepteur : sa tension \(RI\) est en <strong>sens inverse</strong> de \(I\).</li>
+    <li>Faire le tour dans le sens de \(I\) : +E pour un générateur dont la flèche est dans le sens du parcours, −E sinon ; \(-RI\) pour chaque résistance.</li>
+    <li>Résoudre. Si \(I &lt; 0\), le courant circule en réalité dans l'autre sens.</li>
+  </ol>
+</div>
+</section>
+
+<section>
+<h2>Les ponts diviseurs</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Deux résistances en série se <strong>partagent la tension</strong> proportionnellement à leur taille. Exemple : 12 V sur 1 kΩ + 2 kΩ : la grosse prend 2/3 (8 V), la petite 1/3 (4 V).</p>
+  <p>Deux résistances en parallèle se <strong>partagent le courant</strong>, mais à l'envers : la plus petite résistance prend le plus de courant (l'eau prend le tuyau le plus large).</p>
+</div>
+
+<div class="cote">
+<div class="bloc prop">
+  <h4>Diviseur de tension</h4>
+  <figure><img class="petit" src="img/cours-p14-1.png" alt="Pont diviseur de tension"></figure>
+  <p>\(R_1\) et \(R_2\) en <strong>série</strong> sous la tension \(E\) :</p>
+  \[U_2 = \frac{R_2}{R_1 + R_2}\,E\]
+  <p>La tension se partage au prorata des résistances.</p>
+</div>
+<div class="bloc prop">
+  <h4>Diviseur de courant</h4>
+  <figure><img class="petit" src="img/cours-p14-2.png" alt="Pont diviseur de courant"></figure>
+  <p>\(R_1\) et \(R_2\) en <strong>parallèle</strong>, alimentées par \(I\) :</p>
+  \[I_1 = \frac{R_2}{R_1 + R_2}\,I\]
+  <p>Attention : au numérateur, la résistance <strong>de l'autre branche</strong>.</p>
+</div>
+</div>
+
+<div class="bloc piege">
+  <h4>Condition du diviseur de tension</h4>
+  <p>Les deux résistances doivent être parcourues par <strong>le même courant</strong> : rien ne doit être branché au point milieu. Sinon, remplacer d'abord ce qui est branché par sa résistance équivalente.</p>
+</div>
+
+<div class="exemple">
+  <h4>Diviseur de tension, puis avec une charge</h4>
+  <div class="enonce"><p>\(E = 12\) V, \(R_1 = 1\ \text{k}\Omega\) (en haut), \(R_2 = 2\ \text{k}\Omega\) (en bas). 1) Tension \(U_2\) aux bornes de \(R_2\). 2) On branche une charge \(R_c = 2\ \text{k}\Omega\) en parallèle sur \(R_2\). Nouvelle valeur de \(U_2\) ?</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>À vide :</b> \(U_2 = \dfrac{2}{1+2} \times 12 = 8\) V.</li>
+      <li><b>Avec la charge :</b> \(R_2\) et \(R_c\) ne sont plus seules : on les regroupe d'abord, \(R_2 \parallel R_c = \dfrac{2 \times 2}{2+2} = 1\ \text{k}\Omega\).</li>
+      <li><b>Nouveau diviseur :</b> \(U_2 = \dfrac{1}{1+1} \times 12 = 6\) V.</li>
+    </ol>
+    <p class="res">8 V à vide, 6 V en charge : brancher quelque chose sur un diviseur change sa tension.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Superposition et Millman</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p><strong>Superposition</strong> : avec deux robinets qui remplissent la même baignoire, le débit total = débit du 1<sup>er</sup> seul + débit du 2<sup>e</sup> seul. On calcule l'effet de chaque générateur séparément, puis on additionne.</p>
+  <p><strong>Millman</strong> : le potentiel d'un nœud est une <strong>moyenne</strong> des potentiels voisins, chacun pesant plus si sa résistance est petite.</p>
+</div>
+
+<div class="bloc prop">
+  <h4>Principe de superposition (circuit linéaire)</h4>
+  <p>Avec plusieurs générateurs, la réponse (courant ou tension) est la <strong>somme des réponses dues à chaque générateur seul</strong>. Pour garder un seul générateur, on <strong>éteint</strong> les autres :</p>
+  <ul>
+    <li>générateur de tension éteint → <strong>fil</strong> (court-circuit) ;</li>
+    <li>générateur de courant éteint → <strong>interrupteur ouvert</strong>.</li>
+  </ul>
+</div>
+
+<div class="bloc prop">
+  <h4>Théorème de Millman</h4>
+  <figure><img src="img/cours-p16-1.png" alt="Théorème de Millman"></figure>
+  <p>Un nœud X relié à des points de potentiels \(V_i\) par des résistances \(R_i\) :</p>
+  \[V_X = \frac{\displaystyle\sum_i \frac{V_i}{R_i}}{\displaystyle\sum_i \frac{1}{R_i}}\]
+  <p>Une branche reliée à la masse compte avec \(V_i = 0\) : rien au numérateur, mais <strong>\(1/R_i\) au dénominateur</strong>. Une branche « générateur \(E\) + résistance \(R\) » compte comme un point de potentiel \(E\) (si le − est côté masse).</p>
+</div>
+
+<div class="exemple">
+  <h4>Même potentiel, deux méthodes</h4>
+  <div class="enonce"><p>Nœud A relié à : \(E_1 = 12\) V par \(R_1 = 2\ \Omega\) ; \(E_2 = 6\) V par \(R_2 = 2\ \Omega\) ; la masse par \(R_3 = 1\ \Omega\). Calculer \(V_A\).</p></div>
+  <div class="correction">
+    <p><strong>Méthode 1 : Millman.</strong></p>
+    \[V_A = \frac{\frac{12}{2} + \frac{6}{2} + \frac{0}{1}}{\frac12 + \frac12 + \frac11} = \frac{6 + 3}{2} = 4{,}5\ \text{V}\]
+    <p><strong>Méthode 2 : superposition.</strong></p>
+    <ol class="etapes">
+      <li><b>\(E_1\) seul</b> (\(E_2\) remplacé par un fil) : \(R_2\) et \(R_3\) en parallèle = \(2/3\ \Omega\). Diviseur : \(V_A' = 12 \times \dfrac{2/3}{2 + 2/3} = 12 \times \dfrac14 = 3\) V.</li>
+      <li><b>\(E_2\) seul</b> : \(R_1 \parallel R_3 = 2/3\ \Omega\), \(V_A'' = 6 \times \dfrac14 = 1{,}5\) V.</li>
+      <li><b>Somme :</b> \(V_A = 3 + 1{,}5 = 4{,}5\) V ✔.</li>
+    </ol>
+    <p class="res">\(V_A = 4{,}5\) V. Millman est le plus rapide dès qu'on cherche le potentiel d'un seul nœud.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Thévenin et Norton</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Un circuit compliqué, vu depuis deux bornes, se comporte <strong>exactement comme une simple pile</strong> (une tension \(E_{th}\) avec une résistance \(R_{th}\)). Comme une prise murale : tu ne sais pas ce qu'il y a derrière, mais tu sais qu'elle donne 230 V.</p>
+</div>
+
+<div class="cote">
+<div class="bloc prop">
+  <h4>Thévenin</h4>
+  <p>Vu de deux bornes A et B, tout circuit linéaire équivaut à un générateur \(E_{th}\) en <strong>série</strong> avec \(R_{th}\).</p>
+  <ul>
+    <li>\(E_{th}\) = tension \(U_{AB}\) <strong>à vide</strong> (rien branché entre A et B).</li>
+    <li>\(R_{th}\) = résistance vue entre A et B, <strong>générateurs éteints</strong>.</li>
+  </ul>
+</div>
+<div class="bloc prop">
+  <h4>Norton</h4>
+  <p>Même circuit vu comme un générateur de courant \(I_{no}\) en <strong>parallèle</strong> avec \(R_{no}\).</p>
+  <ul>
+    <li>\(I_{no}\) = courant de <strong>court-circuit</strong> entre A et B \(= E_{th}/R_{th}\).</li>
+    <li>\(R_{no} = R_{th}\).</li>
+  </ul>
+</div>
+</div>
+
+<div class="bloc methode">
+  <h4>Méthode Thévenin</h4>
+  <ol>
+    <li>Enlever la charge branchée entre A et B.</li>
+    <li>\(R_{th}\) : éteindre les générateurs (tension → fil, courant → ouvert) et calculer la résistance équivalente vue de A et B.</li>
+    <li>\(E_{th}\) : remettre les générateurs, calculer \(U_{AB}\) à vide (diviseur, Millman ou superposition). Une résistance dont une borne est « en l'air » n'est traversée par aucun courant : pas de tension à ses bornes.</li>
+    <li>Rebrancher la charge \(r\) : \(I = \dfrac{E_{th}}{R_{th} + r}\).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Thévenin du montage du cours</h4>
+  <div class="enonce">
+    <figure><img class="petit" src="img/cours-p17-1.png" alt="Montage pour Thévenin"></figure>
+    <p>\(E = 12\) V, \(R_1 = 4\ \Omega\), \(R_2 = 12\ \Omega\), \(R_3 = 2\ \Omega\). Générateur équivalent entre A et B, puis courant dans une charge \(r = 6\ \Omega\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>\(R_{th}\)</b> : \(E\) devient un fil, donc \(R_1\) et \(R_2\) sont en parallèle (entre le nœud du milieu et B), puis en série avec \(R_3\) : \(R_{th} = R_3 + \dfrac{R_1R_2}{R_1+R_2} = 2 + \dfrac{48}{16} = 5\ \Omega\).</li>
+      <li><b>\(E_{th}\)</b> : à vide, aucun courant dans \(R_3\), donc \(U_{AB}\) = tension sur \(R_2\). \(R_1\) et \(R_2\) sont alors en série : diviseur \(E_{th} = \dfrac{12}{4+12} \times 12 = 9\) V.</li>
+      <li><b>Charge :</b> \(I = \dfrac{9}{5 + 6} \approx 0{,}82\) A.</li>
+      <li><b>Norton :</b> \(I_{no} = \dfrac{9}{5} = 1{,}8\) A en parallèle avec \(5\ \Omega\).</li>
+    </ol>
+    <p class="res">\(E_{th} = 9\) V, \(R_{th} = 5\ \Omega\) ; \(I_{no} = 1{,}8\) A.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices du TD2 corrigés</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 1</span>Tension entre deux bornes</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p02-1.png" alt="Schéma TD2 exercice 1"></figure>
+    <p>1) \(R = 8\ \Omega\), \(I = 0{,}3\) A, \(E = 5\) V. 2) \(I = 0{,}1\) A, \(R = 30\ \Omega\), \(E = -15\) V. Que vaut \(U = V_A - V_B\) ?</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Nommer le point M</b> entre \(R\) et le générateur. \(U = V_A - V_B = (V_A - V_M) - (V_B - V_M)\).</li>
+      <li><b>Sur R :</b> le courant va de A vers M, donc \(V_A - V_M = RI\).</li>
+      <li><b>Sur le générateur :</b> la borne + est du côté de B, donc \(V_B - V_M = E\).</li>
+      <li><b>Bilan :</b> \(U = RI - E\).</li>
+    </ol>
+    <p class="res">1) \(U = 8 \times 0{,}3 - 5 = -2{,}6\) V. 2) \(U = 30 \times 0{,}1 - (-15) = 18\) V.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 2</span>Réseau R-2R</summary>
+  <div class="enonce">
+    <figure><img src="img/td-p02-2.png" alt="Réseau R-2R"></figure>
+    <p>1) \(R_{eq}\) et courant \(I\). 2) Effet d'un motif supplémentaire. 3) Courant \(I_j\) dans la j-ième résistance 2R.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Partir du bout :</b> la dernière branche R-R vaut \(R + R = 2R\). Elle est en parallèle avec la dernière 2R : \(2R \parallel 2R = R\).</li>
+      <li><b>On remonte :</b> ce R est en série avec la résistance R du haut : \(2R\), en parallèle avec la 2R précédente : \(R\)… À chaque étape on retombe sur la même valeur.</li>
+      <li><b>Au début :</b> la première R du haut + R = \(R_{eq} = 2R\), donc \(I = \dfrac{E}{2R}\).</li>
+      <li><b>Motif ajouté :</b> \(R_{eq}\) reste \(2R\) → <strong>\(I\) ne change pas</strong>.</li>
+      <li><b>Courants :</b> à chaque nœud, le courant arrive sur deux branches de même résistance \(2R\) : il se partage <strong>en deux moitiés égales</strong>. Donc \(I_1 = I/2\), \(I_2 = I/4\)…</li>
+    </ol>
+    <p class="res">\(R_{eq} = 2R\), \(I = \dfrac{E}{2R}\), \(I_j = \dfrac{I}{2^j} = \dfrac{E}{2^{j+1}R}\) (la dernière branche R porte le même courant que la dernière 2R). C'est le principe des convertisseurs numérique → analogique.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 3</span>Circuit à deux générateurs</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p02-3.png" alt="Schéma TD2 exercice 3"></figure>
+    <p>\(R = 10\ \Omega\), \(U = 10\) V, \(E = 15\) V. 1) Conventions de U et E. 2) Courant \(I\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Sens de I :</b> horaire (vers la droite en haut, vers la gauche en bas).</li>
+      <li><b>U</b> (en haut) : sa flèche pointe vers la gauche, le courant va vers la droite → sens contraires → <strong>convention récepteur</strong> (U reçoit de l'énergie, comme une batterie qu'on charge).</li>
+      <li><b>E</b> (en bas) : flèche vers la gauche, courant vers la gauche → même sens → <strong>convention générateur</strong>.</li>
+      <li><b>Loi des mailles</b> (tour horaire) : \(+E\) (même sens que le parcours), \(-RI\), \(-U\) : \(E - RI - U = 0\).</li>
+    </ol>
+    <p class="res">\(I = \dfrac{E - U}{R} = \dfrac{15 - 10}{10} = 0{,}5\) A.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 4</span>Deux générateurs, deux résistances</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p03-1.png" alt="Schéma TD2 exercice 4"></figure>
+    <p>\(R_1 = 40\ \Omega\), \(R_2 = 10\ \Omega\), \(U = 5\) V, \(E = 15\) V. 1) Conventions. 2) Courant \(I\). 3) Courant si U est branché dans l'autre sens.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Conventions :</b> la flèche de U pointe vers la droite comme I → <strong>générateur</strong>. La flèche de E pointe vers la gauche comme I en bas → <strong>générateur</strong>. Les deux poussent le courant dans le même sens.</li>
+      <li><b>Maille (sens horaire) :</b> \(E + U - R_1I - R_2I = 0\) ⟹ \(I = \dfrac{E + U}{R_1 + R_2} = \dfrac{20}{50} = 0{,}4\) A.</li>
+      <li><b>U retourné :</b> il s'oppose maintenant au courant : \(E - U - (R_1 + R_2)I = 0\) ⟹ \(I = \dfrac{10}{50} = 0{,}2\) A.</li>
+    </ol>
+    <p class="res">0,4 A, puis 0,2 A avec U inversé.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 5</span>Pont diviseur de tension</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p03-2.png" alt="Schéma TD2 exercice 5"></figure>
+    <p>\(E = 20\) V, \(R_1 = 10\ \Omega\), \(R_2 = 30\ \Omega\), \(R_3 = 5\ \Omega\), \(R_4 = 10\ \Omega\). Tension aux bornes des 4 résistances.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Regrouper ce qui est après \(R_1\) :</b> \(R_3 + R_4 = 15\ \Omega\), en parallèle avec \(R_2\) : \(R' = \dfrac{30 \times 15}{45} = 10\ \Omega\).</li>
+      <li><b>Premier diviseur</b> (\(R_1\) en série avec \(R'\)) : \(U_1 = \dfrac{10}{10+10} \times 20 = 10\) V et \(U_2 = U' = 10\) V (\(R_2\) est aux bornes de \(R'\)).</li>
+      <li><b>Second diviseur</b> sur \(R_3 + R_4\) sous 10 V : \(U_3 = \dfrac{5}{15} \times 10 \approx 3{,}33\) V, \(U_4 = \dfrac{10}{15} \times 10 \approx 6{,}67\) V.</li>
+    </ol>
+    <p class="res">\(U_1 = 10\) V, \(U_2 = 10\) V, \(U_3 \approx 3{,}33\) V, \(U_4 \approx 6{,}67\) V. Vérification : \(U_1 + U_2 = 20\) V = E et \(U_3 + U_4 = U_2\) ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 6</span>Pont diviseur de courant</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p03-3.png" alt="Schéma TD2 exercice 6"></figure>
+    <p>\(I = 1\) A, \(R_1 = 10\ \Omega\), \(R_2 = 30\ \Omega\), \(R_3 = 5\ \Omega\), \(R_4 = 10\ \Omega\). Courant dans les 4 résistances.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Lire le circuit :</b> le courant monte dans la source, part sur le fil du haut, puis passe soit par \(R_2\), soit par \(R_4\) suivie de \(R_3\). Les deux chemins se rejoignent au nœud entre \(R_1\) et \(R_3\), puis tout repasse par \(R_1\).</li>
+      <li><b>\(R_1\)</b> porte tout le courant : \(I_1 = 1\) A.</li>
+      <li><b>Diviseur de courant</b> entre la branche \(R_2\) (30 Ω) et la branche \(R_3 + R_4\) (15 Ω) : \(I_2 = \dfrac{15}{30 + 15} \times 1 = \dfrac13\) A ; \(I_3 = I_4 = \dfrac{30}{45} \times 1 = \dfrac23\) A.</li>
+    </ol>
+    <p class="res">\(I_1 = 1\) A, \(I_2 \approx 0{,}33\) A, \(I_3 = I_4 \approx 0{,}67\) A. La branche la moins résistante prend le plus de courant.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 7</span>Pont de Wheatstone</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p03-4.png" alt="Pont de Wheatstone"></figure>
+    <p>1) Si \(I_5 = 0\), relation entre \(V_A\) et \(V_B\) ? 2) Condition sur \(R_1, R_2, R_3, R_4\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>\(I_5 = 0\)</b> ⟹ tension nulle aux bornes de \(R_5\) (\(U = R_5 I_5\)) ⟹ <strong>\(V_A = V_B\)</strong>.</li>
+      <li><b>Deux diviseurs indépendants :</b> sans courant dans \(R_5\), \(R_1\) et \(R_2\) sont en série sous \(E\) (de C à D), de même \(R_3\) et \(R_4\). En prenant D comme référence : \(V_A = \dfrac{R_2}{R_1+R_2}E\), \(V_B = \dfrac{R_4}{R_3+R_4}E\).</li>
+      <li><b>Égaliser :</b> \(\dfrac{R_2}{R_1+R_2} = \dfrac{R_4}{R_3+R_4}\) ⟹ \(R_2R_3 + R_2R_4 = R_1R_4 + R_2R_4\).</li>
+    </ol>
+    <p class="res">Pont équilibré ⟺ \(R_1R_4 = R_2R_3\) (« produits en croix »). Sert à mesurer une résistance inconnue.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 8</span>Le moyenneur de tension</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p04-1.png" alt="Moyenneur de tension"></figure>
+    <p>\(E_1 = 6\) V, \(E_2 = 12\) V, \(E_3 = 9\) V, trois résistances \(R\). 1) \(V_A\) et \(U_{AB}\). 2) Dépend de R ? Fonction ? 3) Résistance de droite = 2R. 4) Circuit qui calcule une moyenne de notes.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Millman en A</b> (B à la masse) : \(V_A = \dfrac{\frac{E_1}{R} + \frac{E_2}{R} + \frac{E_3}{R}}{\frac3R} = \dfrac{E_1 + E_2 + E_3}{3} = \dfrac{27}{3} = 9\) V, donc \(U_{AB} = 9\) V.</li>
+      <li><b>R se simplifie</b> : le résultat ne dépend pas de R. Le circuit calcule la <strong>moyenne</strong> des tensions.</li>
+      <li><b>Avec 2R à droite :</b> \(V_A = \dfrac{\frac6R + \frac{12}R + \frac{9}{2R}}{\frac1R + \frac1R + \frac1{2R}} = \dfrac{22{,}5}{2{,}5} = 9\) V. C'est maintenant une moyenne <strong>pondérée</strong> (poids 1, 1, ½) ; ici on retrouve 9 V par coïncidence car \(E_3 = 9\) V est déjà la moyenne de 6 et 12.</li>
+      <li><b>Moyenne de notes :</b> chaque note devient une tension (14, 11, 13, 8, 12 V), et le <strong>poids</strong> d'une branche est \(1/R_i\). Coefficients : 0,2 pour les 3 CC ensemble (soit \(\frac{1}{15}\) chacun), 0,2 = \(\frac{3}{15}\) pour le TP, 0,6 = \(\frac{9}{15}\) pour le DE. Conductances proportionnelles à 1, 1, 1, 3, 9 → par exemple \(R_{CC} = 9\ \text{k}\Omega\) (×3), \(R_{TP} = 3\ \text{k}\Omega\), \(R_{DE} = 1\ \text{k}\Omega\).</li>
+    </ol>
+    <p class="res">\(V_A = \dfrac{14 + 11 + 13 + 3 \times 12 + 9 \times 8}{15} = \dfrac{146}{15} \approx 9{,}73\) V → moyenne 9,73/20.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 9</span>Générateurs en parallèle : Thévenin et Norton</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p04-2.png" alt="Schéma TD2 exercice 9"></figure>
+    <p>1) Thévenin du dipôle AB. 2) Avec une 3<sup>e</sup> branche \((E_3, R_3)\). 3) Avec \(n\) branches. 4) Norton.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>\(R_{th}\)</b> : générateurs éteints (fils) → \(R_1\) et \(R_2\) en parallèle : \(R_{th} = \dfrac{R_1R_2}{R_1+R_2}\).</li>
+      <li><b>\(E_{th}\)</b> = \(V_A\) à vide, par Millman : \(E_{th} = \dfrac{\frac{E_1}{R_1} + \frac{E_2}{R_2}}{\frac1{R_1} + \frac1{R_2}} = \dfrac{E_1R_2 + E_2R_1}{R_1 + R_2}\).</li>
+      <li><b>3 branches :</b> \(E_{th} = \dfrac{\frac{E_1}{R_1} + \frac{E_2}{R_2} + \frac{E_3}{R_3}}{\frac1{R_1} + \frac1{R_2} + \frac1{R_3}}\), \(\dfrac1{R_{th}} = \dfrac1{R_1} + \dfrac1{R_2} + \dfrac1{R_3}\).</li>
+      <li><b>n branches :</b> \(E_{th} = \dfrac{\sum E_i/R_i}{\sum 1/R_i}\), \(\dfrac1{R_{th}} = \sum \dfrac1{R_i}\).</li>
+      <li><b>Norton :</b> \(I_{no} = \dfrac{E_{th}}{R_{th}} = \sum \dfrac{E_i}{R_i}\) (la somme des courants de court-circuit de chaque branche), \(R_{no} = R_{th}\).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD2 · Ex. 10</span>Thévenin et Norton du circuit en échelle</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/td-p05-1.png" alt="Schéma TD2 exercice 10"></figure>
+    <p>Générateur de Thévenin puis de Norton entre A et B (A et B aux bornes de \(R_4\)).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>\(R_{th}\)</b> : E devient un fil → \(R_1 \parallel R_2\), puis + \(R_3\), le tout en parallèle avec \(R_4\) :
+        \[R_{th} = \left(\frac{R_1R_2}{R_1+R_2} + R_3\right) \parallel R_4\]</li>
+      <li><b>\(E_{th}\)</b> = tension sur \(R_4\) à vide : c'est \(U_4\) de l'exercice 5 (deux diviseurs à la suite) :
+        \[E_{th} = E\,\frac{R'}{R_1 + R'}\cdot\frac{R_4}{R_3+R_4}\quad\text{avec } R' = R_2 \parallel (R_3+R_4)\]</li>
+      <li><b>Norton :</b> \(I_{no} = E_{th}/R_{th}\), \(R_{no} = R_{th}\).</li>
+      <li><b>Application</b> avec les valeurs de l'ex. 5 : \(R_1 \parallel R_2 = 7{,}5\ \Omega\), \(+R_3 = 12{,}5\ \Omega\), \(\parallel R_4\) : \(R_{th} = \dfrac{12{,}5 \times 10}{22{,}5} \approx 5{,}56\ \Omega\) ; \(E_{th} \approx 6{,}67\) V ; \(I_{no} = 6{,}67 / 5{,}56 = 1{,}2\) A.</li>
+    </ol>
+    <p class="res">Vérification directe de \(I_{no}\) : A et B en court-circuit annulent \(R_4\) ; \(R_{tot} = 10 + 30 \parallel 5 \approx 14{,}29\ \Omega\), \(I = 1{,}4\) A, et dans \(R_3\) : \(\frac{30}{35} \times 1{,}4 = 1{,}2\) A ✔.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD supplémentaire 2 corrigé</h2>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 1</span>Courant dans R₁ : circuits 1 à 4</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p03-1.png" alt="Circuit 1"><figcaption>1 : R₁ = 100 Ω, R₂ = 1 kΩ, U = 5 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p03-2.png" alt="Circuit 2"><figcaption>2 : R₁ = 1 kΩ, R₂ = 10 kΩ, U = 15 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p03-3.png" alt="Circuit 3"><figcaption>3 : R₁ = 10 kΩ, R₂ = R₃ = 1 kΩ, U = 15 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p03-4.png" alt="Circuit 4"><figcaption>4 : R₁ = 100 Ω, R₂…R₇ = 10 kΩ, U = 20 V</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Circuit 1</b> (série) : \(I = \dfrac{U}{R_1 + R_2} = \dfrac{5}{1100} \approx 4{,}55\) mA.</li>
+      <li><b>Circuit 2</b> : \(R_1\) est directement sous la tension U (en parallèle) : \(I_1 = \dfrac{U}{R_1} = \dfrac{15}{1000} = 15\) mA. Les autres résistances en parallèle ne changent rien au courant dans \(R_1\).</li>
+      <li><b>Circuit 3</b> : même raisonnement : \(I_1 = \dfrac{15}{10\,000} = 1{,}5\) mA.</li>
+      <li><b>Circuit 4</b> : \(I_1 = \dfrac{20}{100} = 0{,}2\) A.</li>
+    </ol>
+    <p class="res">En parallèle sur une source de tension, chaque résistance a sa propre loi d'Ohm \(I = U/R\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 1</span>Courant dans R₁ : circuits 5 à 7</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p03-5.png" alt="Circuit 5"><figcaption>5 : R₁ = R₂ = R₃ = 10 kΩ, R₄ = R₅ = 100 Ω, U = 10 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p04-1.png" alt="Circuit 6"><figcaption>6 : toutes à 1 kΩ, U = 10 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p04-2.png" alt="Circuit 7"><figcaption>7 : R₁ = R₃ = 1 kΩ, R₂ = R₄ = 100 Ω, U = 20 V</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <p><strong>Circuit 5</strong> : le groupe (\(R_1, R_2, R_3\)) en parallèle est en série avec le groupe (\(R_4, R_5\)) en parallèle.</p>
+    <ol class="etapes">
+      <li>\(R_1 \parallel R_2 \parallel R_3 = 10/3 \approx 3{,}333\ \text{k}\Omega\) ; \(R_4 \parallel R_5 = 50\ \Omega\) ; \(R_{eq} \approx 3383\ \Omega\).</li>
+      <li>Courant total : \(I = 10 / 3383 \approx 2{,}96\) mA. Il se partage en 3 parts égales dans le groupe du haut : \(I_1 \approx 0{,}99\) mA.</li>
+    </ol>
+    <p><strong>Circuit 6</strong> : pas de fil au milieu → deux colonnes indépendantes sous 10 V.</p>
+    <ol class="etapes">
+      <li>Colonne de \(R_1\) : \(R_1 + R_5 = 2\ \text{k}\Omega\), donc \(I_1 = 10/2000 = 5\) mA.</li>
+    </ol>
+    <p><strong>Circuit 7</strong> : (\(R_1 \parallel R_2\)) en série avec (\(R_3 \parallel R_4\)).</p>
+    <ol class="etapes">
+      <li>\(R_1 \parallel R_2 = \dfrac{1000 \times 100}{1100} \approx 90{,}9\ \Omega\), idem en bas : les deux groupes sont égaux, donc chacun a \(20/2 = 10\) V.</li>
+      <li>\(I_1 = 10 / 1000 = 10\) mA.</li>
+    </ol>
+    <p class="res">Circuit 5 : ≈ 0,99 mA ; circuit 6 : 5 mA ; circuit 7 : 10 mA.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 1</span>Courant dans R₁ : circuits 8 et 9 (avec des potentiels)</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p04-3.png" alt="Circuit 8"><figcaption>9 : R₁ = R₂ = 1 kΩ, E₁ = 10 V, E₂ = 4 V</figcaption></figure>
+    </div>
+    <p>Circuit 8 : \(R_1 = 200\ \Omega\) entre deux points de potentiels \(E_1 = 10\) V (gauche) et \(E_2 = 15\) V (droite) par rapport à la masse.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Circuit 8 :</b> tension aux bornes de \(R_1\) = \(E_1 - E_2 = -5\) V, donc \(I = \dfrac{-5}{200} = -25\) mA de gauche à droite : 25 mA circulent <strong>de droite à gauche</strong> (du potentiel le plus haut vers le plus bas).</li>
+      <li><b>Circuit 9 :</b> le fil du haut est relié à la borne + de \(E_1\) : son potentiel vaut 10 V. En descendant dans la branche de droite, on traverse \(E_2\) du − vers le + : on gagne 4 V. Le haut de \(R_1\) est donc à \(10 + 4 = 14\) V, le bas à 0 V.</li>
+      <li><b>Loi d'Ohm :</b> \(I_1 = \dfrac{14}{1000} = 14\) mA, vers le bas.</li>
+    </ol>
+    <p class="res">Circuit 8 : 25 mA (de droite à gauche). Circuit 9 : 14 mA. \(R_2\), directement sous \(E_1\), ne change rien au courant dans \(R_1\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 2</span>Ponts diviseurs : tension U₀</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p05-1.png" alt="Diviseur 1"><figcaption>1 : R₁ = 100 Ω, R₂ = 1 kΩ, U = 5 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p05-2.png" alt="Diviseur 2"><figcaption>2 : R₁ = R₂ = R₃ = 10 kΩ, R₄ = R₅ = 100 Ω, U = 10 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p05-3.png" alt="Diviseur 3"><figcaption>3 : R₁ = R₂ = R₃ = 1 kΩ, R₄ = R₅ = 10 kΩ, U = 10 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p05-4.png" alt="Diviseur 4"><figcaption>4 : R₁ = R₂ = R₃ = 10 kΩ, R₄…R₇ = 1 kΩ, U = 20 V</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1 :</b> \(U_0 = \dfrac{R_1}{R_1 + R_2} U = \dfrac{100}{1100} \times 5 \approx 0{,}455\) V.</li>
+      <li><b>2 :</b> U₀ est sur le groupe \(R_4 \parallel R_5 = 50\ \Omega\), en série avec \(R_1 \parallel R_2 \parallel R_3 \approx 3333\ \Omega\) : \(U_0 = \dfrac{50}{3333 + 50} \times 10 \approx 0{,}148\) V.</li>
+      <li><b>3 :</b> deux colonnes indépendantes sous 10 V. U₀ est sur \(R_2 \parallel R_3 = 500\ \Omega\), en série avec \(R_4 = 10\ \text{k}\Omega\) : \(U_0 = \dfrac{0{,}5}{0{,}5 + 10} \times 10 \approx 0{,}476\) V.</li>
+      <li><b>4 (diviseurs en cascade)</b> : nœud X après \(R_1\), nœud Y après \(R_3\).
+        <ul>
+          <li>Sous Y : \(R_4 \parallel R_5 + R_6 = 0{,}5 + 1 = 1{,}5\ \text{k}\Omega\).</li>
+          <li>Sous X : (\(R_2 + R_7 = 11\ \text{k}\Omega\)) en parallèle avec (\(R_3 + 1{,}5 = 11{,}5\ \text{k}\Omega\)) : \(\approx 5{,}62\ \text{k}\Omega\).</li>
+          <li>\(V_X = \dfrac{5{,}62}{10 + 5{,}62} \times 20 \approx 7{,}20\) V ; \(V_Y = \dfrac{1{,}5}{10 + 1{,}5} \times 7{,}20 \approx 0{,}939\) V ; \(U_0 = \dfrac{1}{0{,}5 + 1} \times 0{,}939 \approx 0{,}626\) V.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="res">0,455 V ; 0,148 V ; 0,476 V ; 0,626 V.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 3</span>Potentiel en A sans Kirchhoff</summary>
+  <div class="enonce">
+    <figure><img class="petit" src="img/sup-p06-1.png" alt="Schéma supp. 2 ex. 3"></figure>
+    <p>\(r = 5\ \Omega\), \(R_1 = 20\ \Omega\), \(R_2 = 40\ \Omega\), \(R_3 = 10\ \Omega\), \(E = 20\) V. 1) \(V_A\) par diviseur. 2) Courants. 3) Loi des nœuds en A.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Sous A :</b> \(R_2\) et \(R_3\) vont toutes les deux à la masse : en parallèle, \(\dfrac{40 \times 10}{50} = 8\ \Omega\).</li>
+      <li><b>Diviseur</b> avec \(r + R_1 = 25\ \Omega\) au-dessus : \(V_A = \dfrac{8}{25 + 8} \times 20 \approx 4{,}85\) V.</li>
+      <li><b>Courants :</b> dans \(r\) et \(R_1\) : \(I = \dfrac{20}{33} \approx 0{,}606\) A ; dans \(R_2\) : \(\dfrac{4{,}85}{40} \approx 0{,}121\) A ; dans \(R_3\) : \(\dfrac{4{,}85}{10} \approx 0{,}485\) A.</li>
+      <li><b>Nœud A :</b> \(0{,}121 + 0{,}485 = 0{,}606\) A ✔ (ce qui entre = ce qui sort).</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 4</span>Millman : point A, puis points B et C</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p06-2.png" alt="Millman 1"><figcaption>1 : R₁ = 10, R₂ = 5, R₃ = 20 Ω, E₁ = 10 V, E₂ = 5 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p06-3.png" alt="Millman 2"><figcaption>2 : R₁ = 400, R₂ = 200, R₃ = 100, R₄ = 300, R₅ = 200, R₆ = 100 Ω, E = 10 V</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <p><strong>1.</strong> \(V_A = \dfrac{\frac{10}{10} + \frac{5}{5} + \frac{0}{20}}{\frac1{10} + \frac15 + \frac1{20}} = \dfrac{2}{0{,}35} \approx 5{,}71\) V.</p>
+    <p><strong>2.</strong> Le haut de \(R_1\) et de \(R_2\) est au potentiel E = 10 V. B est relié à E (par \(R_1\)), à C (par \(R_6\)), à la masse (par \(R_4\)). C est relié à E (par \(R_2 + R_3 = 300\ \Omega\) en série), à B (par \(R_6\)), à la masse (par \(R_5\)).</p>
+    <ol class="etapes">
+      <li><b>Millman en B :</b> \(V_B\left(\frac1{400} + \frac1{100} + \frac1{300}\right) = \frac{10}{400} + \frac{V_C}{100}\). En multipliant par 1200 : \(19V_B = 30 + 12V_C\).</li>
+      <li><b>Millman en C :</b> \(V_C\left(\frac1{300} + \frac1{100} + \frac1{200}\right) = \frac{10}{300} + \frac{V_B}{100}\). En multipliant par 600 : \(11V_C = 20 + 6V_B\).</li>
+      <li><b>Résoudre :</b> \(V_C = \frac{20 + 6V_B}{11}\), donc \(209V_B = 330 + 240 + 72V_B\) ⟹ \(137V_B = 570\).</li>
+    </ol>
+    <p class="res">\(V_B = 570/137 \approx 4{,}16\) V et \(V_C \approx 4{,}09\) V.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 5</span>Générateur de Thévenin équivalent</summary>
+  <div class="enonce">
+    <div class="cote">
+      <figure><img class="petit" src="img/sup-p07-1.png" alt="Thévenin 1"><figcaption>1 : R₁ = 5 Ω, R₂ = 10 Ω, E = 10 V</figcaption></figure>
+      <figure><img class="petit" src="img/sup-p07-2.png" alt="Thévenin 2"><figcaption>2 : R₁ = 4 Ω, R₂ = 10 Ω, E₁ = 10 V, E₂ = 8 V</figcaption></figure>
+    </div>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Circuit 1 :</b> \(R_{th}\) : E éteint → \(R_1 \parallel R_2 = \frac{50}{15} \approx 3{,}33\ \Omega\). \(E_{th}\) : à vide, \(R_1\) et \(R_2\) en série sous E, \(U_{AB}\) = tension sur \(R_2\) : \(\frac{10}{15} \times 10 \approx 6{,}67\) V.</li>
+      <li><b>Circuit 2 :</b> deux branches (\(E_1, R_1\)) et (\(E_2, R_2\)) entre A et B. \(R_{th} = R_1 \parallel R_2 = \frac{40}{14} \approx 2{,}86\ \Omega\). Millman : \(E_{th} = \dfrac{\frac{10}{4} + \frac{8}{10}}{\frac14 + \frac1{10}} = \dfrac{3{,}3}{0{,}35} \approx 9{,}43\) V.</li>
+    </ol>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">Supp. 2 · Ex. 6</span>Transformations Thévenin ↔ Norton : courant I₄</summary>
+  <div class="enonce">
+    <figure><img src="img/sup-p07-3.png" alt="Transformations Thévenin Norton"></figure>
+    <p>\(R_1 = 60\ \Omega\), \(R_2 = 100\ \Omega\), \(R_3 = 30\ \Omega\), \(R_4 = 40\ \Omega\), \(E_1 = 10\) V, \(I_2 = 100\) mA, \(E_3 = 7\) V. Calculer \(I_4\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Toutes les branches sont en parallèle</b> entre le fil du haut et le fil du bas. On transforme chaque « E en série avec R » en Norton : source \(E/R\) en parallèle avec R. Branche 1 : \(10/60 \approx 0{,}167\) A ; branche 3 : \(7/30 \approx 0{,}233\) A (vers le haut toutes les deux, comme \(I_2\)).</li>
+      <li><b>Sources de courant en parallèle : elles s'additionnent</b> : \(I = 0{,}167 + 0{,}1 + 0{,}233 = 0{,}5\) A.</li>
+      <li><b>Résistances en parallèle</b> (sauf \(R_4\)) : \(\dfrac1{R} = \dfrac1{60} + \dfrac1{100} + \dfrac1{30} = 0{,}06\) ⟹ \(R \approx 16{,}7\ \Omega\).</li>
+      <li><b>Retour en Thévenin :</b> \(E_{th} = RI = 16{,}7 \times 0{,}5 \approx 8{,}33\) V, \(R_{th} = 16{,}7\ \Omega\).</li>
+      <li><b>Charge \(R_4\) :</b> \(I_4 = \dfrac{8{,}33}{16{,}7 + 40} \approx 0{,}147\) A.</li>
+    </ol>
+    <p class="res">\(I_4 \approx 147\) mA (vers le bas dans \(R_4\), comme fléché).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2025-2026 corrigé</h2>
+<p class="intro">Sujet du devoir écrit (DE) d'électricité du 17/12/2025, 1 h 50, calculatrice autorisée. Corrections rédigées pour ce site, chaque résultat vérifié.</p>
+<details class="exo" data-notions="superposition-et-millman thevenin-et-norton loi-d-ohm-et-lois-de-kirchhoff" data-niveau="6">
+  <summary><span class="tag">DE 25-26 Ex1 ♦</span>Deux batteries en parallèle : Millman, superposition, Thévenin</summary>
+  <div class="enonce"><p>Deux sources réelles de tension sont en parallèle sur une charge \(R_U\) entre A et B (B à la masse) : branche 1 = \(E_1\) en série avec \(R_1\) ; branche 2 = \(E_2\) en série avec \(R_2\) ; branche du milieu = \(R_U\). \(U\) est la tension aux bornes de \(R_U\) (\(U = V_A - V_B\)).</p><p>1) Comment nomme-t-on la résistance placée à l'intérieur d'une source de tension réelle ? 2) On remplace \(E_1\) et \(E_2\) par des fils : que vaut \(R_{eq}\) entre A et B ? 3) Avec Millman, montrer que \(U = R_{eq}\left(\frac{E_1}{R_1} + \frac{E_2}{R_2}\right)\). 4) (Bonus) Retrouver ce résultat par superposition. 5) Sans calcul, que vaut \(U\) si \(R_U = 0\) ? 6) Avec la question 3, trouver \(U_{vide}\) quand \(R_U \to +\infty\). A.N. : \(R_1 = 10\ \Omega\), \(R_2 = 20\ \Omega\), \(E_1 = 9\) V, \(E_2 = 12\) V. 7) Donner \(R_{th}\) et \(E_{th}\) du générateur de Thévenin équivalent aux deux batteries (\(R_U\) est la charge externe, pas dans le Thévenin) et dessiner le montage. 8) (Bonus) Avec \(E_2 &gt; E_1\), montrer qu'aucun courant ne circule dans la batterie 1 si et seulement si \(E_2 = E_1\left(1 + \frac{R_2}{R_U}\right)\).</p></div>
+  <div class="indices" hidden>
+    <p>Résistances en parallèle : \(\frac1{R_{eq}} = \frac1{R_1} + \frac1{R_2} + \dots\)</p>
+    <p>Millman au nœud A (B à la masse) : \(V_A = \frac{\sum \frac{E_k}{R_k}}{\sum \frac1{R_k}}\), où \(E_k\) est la f.é.m. de la branche \(k\) (0 pour une branche sans source).</p>
+    <p>Superposition : on garde une seule source, on éteint les autres (source de tension éteinte = fil), puis on additionne les tensions obtenues. Pont diviseur : \(U = E\frac{R_{bas}}{R_{haut} + R_{bas}}\).</p>
+    <p>Thévenin vu de la charge : \(E_{th}\) = tension à vide (charge enlevée), \(R_{th}\) = résistance vue des bornes, sources éteintes.</p>
+    <p>Courant dans la branche 1 (de la source vers A) : \(I_1 = \frac{E_1 - U}{R_1}\). \(I_1 = 0\) ⇔ \(U = E_1\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Deux sources réelles (une source idéale + sa résistance interne) alimentent ensemble une charge \(R_U\). On veut la tension \(U\) aux bornes de la charge, puis un modèle simple (Thévenin) des deux batteries vues par la charge.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Un seul nœud inconnu (A, puisque B est à la masse) : Millman donne \(U\) en une ligne. La superposition sert de vérification. Pour Thévenin : tension à vide (charge enlevée) et résistance vue de A et B, sources éteintes.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Millman : \(V_A = \dfrac{\sum E_k/R_k}{\sum 1/R_k}\) ; éteindre une source de tension = la remplacer par un fil ; résistances en parallèle ; pont diviseur de tension.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1)</b> C'est la <b>résistance interne</b> de la source.</li>
+      <li><b>2)</b> Sources remplacées par des fils : \(R_1\), \(R_2\) et \(R_U\) relient toutes A à B, donc sont en parallèle : \(\frac1{R_{eq}} = \frac1{R_1} + \frac1{R_2} + \frac1{R_U}\).</li>
+      <li><b>3) Millman en A.</b> \(U = V_A = \frac{\frac{E_1}{R_1} + \frac{E_2}{R_2} + \frac0{R_U}}{\frac1{R_1} + \frac1{R_2} + \frac1{R_U}} = R_{eq}\left(\frac{E_1}{R_1} + \frac{E_2}{R_2}\right)\).</li>
+      <li><b>4) Superposition, \(E_1\) seule.</b> \(E_2\) devient un fil : \(R_2\) et \(R_U\) sont en parallèle, \(R_p = \frac{R_2R_U}{R_2 + R_U}\). Pont diviseur : \(U' = E_1\frac{R_p}{R_1 + R_p} = \frac{E_1}{1 + R_1/R_p} = \frac{E_1}{1 + \frac{R_1}{R_2} + \frac{R_1}{R_U}} = \frac{E_1/R_1}{\frac1{R_1} + \frac1{R_2} + \frac1{R_U}} = R_{eq}\frac{E_1}{R_1}\).</li>
+      <li><b>4) \(E_2\) seule</b>, même calcul en échangeant 1 et 2 : \(U'' = R_{eq}\frac{E_2}{R_2}\). Somme : \(U = U' + U''\) ✔. (Contrôle numérique avec \(R_U = 7\ \Omega\) : les deux méthodes donnent 5,12 V.)</li>
+      <li><b>5)</b> \(R_U = 0\) est un fil entre A et B : la tension aux bornes d'un fil est nulle, \(U = 0\).</li>
+      <li><b>6)</b> Quand \(R_U \to +\infty\), \(\frac1{R_U} \to 0\) et \(R_{eq} \to \frac{R_1R_2}{R_1 + R_2}\). \(U_{vide} = \frac{R_1R_2}{R_1 + R_2}\left(\frac{E_1}{R_1} + \frac{E_2}{R_2}\right) = \frac{E_1R_2 + E_2R_1}{R_1 + R_2} = \frac{9 \times 20 + 12 \times 10}{30} = \frac{300}{30} = 10\) V.</li>
+      <li><b>7)</b> \(E_{th} = U_{vide} = 10\) V. \(R_{th}\) : sources éteintes, sans \(R_U\), on voit \(R_1 \parallel R_2 = \frac{10 \times 20}{30} = \frac{20}3 \approx 6{,}67\ \Omega\). Dessin : une source \(E_{th} = 10\) V en série avec \(R_{th} = 6{,}67\ \Omega\), branchée sur \(R_U\). Alors \(U = E_{th}\frac{R_U}{R_{th} + R_U}\).</li>
+      <li><b>8) Sens ⇒.</b> Si aucun courant ne traverse la batterie 1, \(R_1\) n'a pas de tension : \(U = E_1\). Tout le courant de \(R_U\), \(\frac{E_1}{R_U}\), vient de la batterie 2 : \(\frac{E_2 - E_1}{R_2} = \frac{E_1}{R_U}\), d'où \(E_2 = E_1 + \frac{R_2}{R_U}E_1 = E_1\left(1 + \frac{R_2}{R_U}\right)\).</li>
+      <li><b>8) Sens ⇐.</b> Si \(E_2 = E_1\left(1 + \frac{R_2}{R_U}\right)\), alors \(\frac{E_2}{R_2} = \frac{E_1}{R_2} + \frac{E_1}{R_U}\), donc \(\frac{E_1}{R_1} + \frac{E_2}{R_2} = E_1\left(\frac1{R_1} + \frac1{R_2} + \frac1{R_U}\right) = \frac{E_1}{R_{eq}}\). Millman : \(U = E_1\), donc \(I_1 = \frac{E_1 - U}{R_1} = 0\). (Cohérent avec \(E_2 &gt; E_1\), car \(\frac{R_2}{R_U} &gt; 0\).)</li>
+    </ol>
+    <p class="res">\(R_{eq} = \left(\frac1{R_1} + \frac1{R_2} + \frac1{R_U}\right)^{-1}\) ; \(U = 0\) si \(R_U = 0\) ; \(U_{vide} = E_{th} = 10\) V ; \(R_{th} = \frac{20}3\ \Omega\) ; \(I_1 = 0\) ⇔ \(E_2 = E_1(1 + R_2/R_U)\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Millman n'est que la loi des nœuds en A écrite avec la loi d'Ohm : \(\frac{E_1 - U}{R_1} + \frac{E_2 - U}{R_2} - \frac{U}{R_U} = 0\). En isolant \(U\), on retrouve la formule de la question 3.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le terme \(\frac1{R_U}\) au dénominateur de Millman (la branche sans source compte quand même).</li><li>Mettre \(R_U\) dans \(R_{th}\) : la charge est ce qu'on branche sur le Thévenin, elle n'en fait pas partie.</li><li>Confondre \(U_{vide}\) (sans charge) et \(U\) (avec charge).</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Thévenin vu par une charge : on enlève la charge ; \(E_{th}\) = tension à vide ; \(R_{th}\) = résistance vue des bornes, sources éteintes.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(U_{vide} = 10\) V est bien entre \(E_1 = 9\) V et \(E_2 = 12\) V : c'est une moyenne des deux sources pondérée par \(\frac1{R_1}\) et \(\frac1{R_2}\). Cas limite : \(R_U = 0\) redonne \(U = 0\) ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(E_1 = 6\) V, \(R_1 = 2\ \Omega\), \(E_2 = 12\) V, \(R_2 = 4\ \Omega\), charge \(R_U = 4\ \Omega\). Donner \(E_{th}\), \(R_{th}\), puis \(U\). <i>Réponses :</i> \(E_{th} = \frac{6 \times 4 + 12 \times 2}{6} = 8\) V ; \(R_{th} = \frac{2 \times 4}{6} = \frac43\ \Omega\) ; \(U = 8 \times \frac{4}{4 + 4/3} = 6\) V (Millman : \(\frac{3 + 3 + 0}{0{,}5 + 0{,}25 + 0{,}25} = 6\) V ✔).</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2024-2025 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité classé « 2024-2025 » sur Ef'Réussite (copie datée du 18/01/2024), 1 h 50. Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié.</p>
+<details class="exo" data-notions="superposition-et-millman loi-d-ohm-et-lois-de-kirchhoff" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex1 ♦</span>Pont de Wheatstone : Millman sur deux nœuds</summary>
+  <div class="enonce"><p>Une source \(E\) alimente, entre A (en haut) et B (masse), deux branches : à gauche \(R\) (A→C) puis \(R\) (C→B) ; à droite \(R\) (A→D) puis \(R\) (D→B). Une résistance centrale \(R\) relie C et D. Toutes les résistances valent \(R\).</p><p>1) On supprime la résistance centrale : dessiner le circuit et donner la résistance équivalente (A.N. \(R = 100\ \Omega\)). 2) On la rebranche. Avec Millman en C et en D, montrer que \(3V_C - V_D = E\) et \(-V_C + 3V_D = E\). 3) Montrer que \(V_C = V_D = \frac E2\) est solution. 4) Que vaut \(I_{CD}\) ? 5) En déduire la résistance équivalente et le courant fourni (A.N. \(R = 100\ \Omega\), \(E = 10\) V).</p></div>
+  <div class="indices" hidden>
+    <p>Série : \(R_1 + R_2\). Parallèle : \(\frac{R_1R_2}{R_1 + R_2}\) ; deux résistances égales \(R'\) en parallèle donnent \(\frac{R'}2\).</p>
+    <p>Millman au nœud N : \(V_N = \frac{\sum \frac{V_k}{R_k}}{\sum \frac1{R_k}}\), où \(V_k\) est le potentiel à l'autre bout de chaque résistance reliée à N.</p>
+    <p>En C, les trois voisins sont A (\(V_A = E\)), B (\(V_B = 0\)) et D.</p>
+    <p>Loi d'Ohm dans la résistance centrale : \(I_{CD} = \frac{V_C - V_D}R\).</p>
+    <p>Si aucun courant ne passe dans une résistance, on peut l'enlever sans rien changer au reste du circuit.</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Un pont de Wheatstone où toutes les résistances valent \(R\). On cherche la résistance équivalente sans puis avec la résistance centrale, les potentiels de C et D et le courant dans la branche centrale.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Deux nœuds inconnus (C et D) : Millman en C et en D donne un système de deux équations. La symétrie du montage laisse deviner la solution, qu'on vérifie.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Millman en un nœud ; association série et parallèle ; loi d'Ohm \(I_{CD} = \frac{V_C - V_D}{R}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>1)</b> Sans la résistance centrale : deux branches de \(2R\) en parallèle entre A et B. \(R_{eq} = \frac{2R \times 2R}{2R + 2R} = R = 100\ \Omega\).</li>
+      <li><b>2) Millman en C.</b> \(V_C = \frac{\frac ER + \frac0R + \frac{V_D}R}{\frac3R} = \frac{E + V_D}3\), donc \(3V_C - V_D = E\). <b>En D</b>, par symétrie : \(V_D = \frac{E + V_C}3\), donc \(-V_C + 3V_D = E\).</li>
+      <li><b>3)</b> Avec \(V_C = V_D = \frac E2\) : \(3\frac E2 - \frac E2 = E\) ✔ pour les deux équations. (Le système a un déterminant \(9 - 1 = 8 \ne 0\), donc c'est la seule solution.)</li>
+      <li><b>4)</b> \(I_{CD} = \frac{V_C - V_D}R = 0\) : aucun courant ne traverse la résistance centrale (pont « équilibré »).</li>
+      <li><b>5)</b> La résistance centrale ne joue aucun rôle : on retrouve le circuit de la question 1, \(R_{eq} = R = 100\ \Omega\). Courant fourni par la source : \(I = \frac E{R_{eq}} = \frac{10}{100} = 0{,}1\) A (et 0 A dans la résistance centrale).</li>
+    </ol>
+    <p class="res">\(R_{eq} = R = 100\ \Omega\) dans les deux cas ; \(V_C = V_D = \frac E2\), \(I_{CD} = 0\) ; \(I = 0{,}1\) A.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Les deux branches latérales sont deux ponts diviseurs identiques : C et D sont tous les deux à \(\frac E2\). Sans différence de potentiel, aucun courant ne passe dans la branche centrale, qu'on peut donc enlever (pont équilibré). En général, l'équilibre a lieu quand les deux diviseurs ont le même rapport.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Oublier le terme \(\frac{V_D}{R}\) dans Millman en C (la résistance centrale relie C à D, pas à la masse).</li><li>Conclure \(I_{CD} = 0\) « par symétrie » sans le vérifier avec les équations.</li><li>Compter la résistance centrale en série avec une branche.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Pont de Wheatstone : si les deux diviseurs ont le même rapport, la branche centrale ne porte aucun courant ; on l'enlève et on calcule avec les associations simples.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Bilan de puissance : la source fournit \(EI = 10 \times 0{,}1 = 1\) W ; chacune des 4 résistances latérales est parcourue par 0,05 A et reçoit \(100 \times 0{,}05^2 = 0{,}25\) W, soit 1 W au total ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">\(E = 8\) V. Branche gauche : 100 Ω (A→C) puis 300 Ω (C→B). Branche droite : 200 Ω (A→D) puis 600 Ω (D→B). Résistance centrale 50 Ω. Le pont est-il équilibré ? Courant fourni ? <i>Réponses :</i> \(V_C = 8 \times \frac{300}{400} = 6\) V et \(V_D = 8 \times \frac{600}{800} = 6\) V : équilibré, \(I_{CD} = 0\). \(R_{eq} = 400 \parallel 800 = \frac{800}{3} \approx 266{,}7\ \Omega\), \(I = \frac{8}{800/3} = 0{,}03\) A.</div></div><!--/c9-->
+  </div>
+</details>
+<details class="exo" data-notions="thevenin-et-norton les-ponts-diviseurs" data-niveau="6">
+  <summary><span class="tag">DE 24-25 Ex2 ♦</span>Thévenin et Norton d'un dipôle AB</summary>
+  <div class="enonce"><p>Dipôle AB : une source \(E\) en série avec \(R_1\), puis, entre A et B, \(R_2\) et \(R_3\) en parallèle. \(E = 10\) V, \(R_1 = 100\ \Omega\), \(R_2 = 300\ \Omega\), \(R_3 = 100\ \Omega\).</p><p>1) Déterminer et dessiner le générateur de Thévenin \((E_{th}, R_{th})\) du dipôle AB (expressions littérales et valeurs). 2) En déduire le générateur de Norton \((I_{no}, R_{no})\).</p></div>
+  <div class="indices" hidden>
+    <p>\(E_{th}\) = tension à vide entre A et B (rien n'est branché sur AB).</p>
+    <p>Ici, à vide, \(R_1\) est en série avec \(R_{23} = R_2 \parallel R_3\) : pont diviseur \(E_{th} = E\frac{R_{23}}{R_1 + R_{23}}\).</p>
+    <p>\(R_{th}\) : éteindre la source (fil) et calculer la résistance vue depuis A et B : \(R_1\), \(R_2\), \(R_3\) relient alors toutes A à B.</p>
+    <p>Passage Thévenin → Norton : \(I_{no} = \frac{E_{th}}{R_{th}}\) et \(R_{no} = R_{th}\).</p>
+    <p>Dessins : Thévenin = source de tension \(E_{th}\) en série avec \(R_{th}\) ; Norton = source de courant \(I_{no}\) en parallèle avec \(R_{no}\).</p>
+  </div>
+  <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Un dipôle actif (source \(E\) et trois résistances) vu entre A et B. On veut ses deux modèles équivalents : Thévenin \((E_{th}, R_{th})\) puis Norton \((I_{no}, R_{no})\).</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">\(E_{th}\) = tension à vide entre A et B (pont diviseur) ; \(R_{th}\) = résistance vue de A et B, source éteinte ; Norton se déduit de Thévenin.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p">Résistances en parallèle ; pont diviseur ; source de tension éteinte = fil ; \(I_{no} = \frac{E_{th}}{R_{th}}\) et \(R_{no} = R_{th}\).</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+    <ol class="etapes">
+      <li><b>Parallèle \(R_2 \parallel R_3\).</b> \(R_{23} = \frac{300 \times 100}{400} = 75\ \Omega\).</li>
+      <li><b>1) \(E_{th}\).</b> \(E_{th} = E\frac{R_{23}}{R_1 + R_{23}} = 10 \times \frac{75}{175} \approx 4{,}29\) V.</li>
+      <li><b>1) \(R_{th}\).</b> Source éteinte : \(R_1\), \(R_2\), \(R_3\) en parallèle entre A et B. \(R_{th} = \left(\frac1{R_1} + \frac1{R_2} + \frac1{R_3}\right)^{-1} = \left(\frac1{100} + \frac1{300} + \frac1{100}\right)^{-1} = \frac{300}7 \approx 42{,}9\ \Omega\).</li>
+      <li><b>2) Norton.</b> \(I_{no} = \frac{E_{th}}{R_{th}} = \frac{30/7}{300/7} = 0{,}1\) A et \(R_{no} = R_{th} \approx 42{,}9\ \Omega\).</li>
+      <li><b>Contrôle.</b> \(I_{no}\) est aussi le courant de court-circuit entre A et B : A relié à B court-circuite \(R_2\) et \(R_3\), il reste \(\frac E{R_1} = \frac{10}{100} = 0{,}1\) A ✔.</li>
+    </ol>
+    <p class="res">\(E_{th} = E\frac{R_{23}}{R_1 + R_{23}} \approx 4{,}29\) V, \(R_{th} = \frac{300}7 \approx 42{,}9\ \Omega\) ; \(I_{no} = 0{,}1\) A, \(R_{no} = R_{th}\).</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Un circuit linéaire vu de deux bornes se comporte toujours comme une source idéale + une résistance. Les deux modèles ont la même tension à vide et le même courant de court-circuit : c'est ce qui permet de passer de l'un à l'autre.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Calculer \(R_{th}\) sans éteindre la source.</li><li>Oublier \(R_1\) dans \(R_{th}\) : une fois \(E\) éteinte, \(R_1\) se retrouve elle aussi entre A et B.</li><li>Prendre \(R_{no} = \frac1{R_{th}}\) : la résistance est la même dans les deux modèles.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">\(E_{th}\) à vide, \(I_{no}\) en court-circuit, et \(R_{th} = \frac{E_{th}}{I_{no}}\) comme contrôle.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">\(\frac{E_{th}}{I_{no}} = \frac{4{,}29}{0{,}1} \approx 42{,}9\ \Omega = R_{th}\) ✔, et le courant de court-circuit calculé directement vaut bien \(\frac{E}{R_1} = 0{,}1\) A.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Même montage avec \(E = 12\) V, \(R_1 = 6\ \Omega\), \(R_2 = 6\ \Omega\), \(R_3 = 3\ \Omega\). <i>Réponses :</i> \(R_{23} = 2\ \Omega\), \(E_{th} = 12 \times \frac{2}{8} = 3\) V, \(R_{th} = \left(\frac16 + \frac16 + \frac13\right)^{-1} = 1{,}5\ \Omega\), \(I_{no} = \frac{3}{1{,}5} = 2\) A \(= \frac{12}{6}\) ✔.</div></div><!--/c9-->
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité du 13 janvier 2024 (Ef'Réussite), 1 h 50. Corrections rédigées pour ce site à partir du sujet, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="loi-d-ohm-et-lois-de-kirchhoff" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex1 ♦</span>Réseau de résistances en échelle (limite)</summary>
+  <div class="enonce"><p>Un « motif » = une résistance \(R\) en série (sur le fil du haut) suivie d'une résistance \(R\) en dérivation (entre le fil du haut et le fil du bas). Entre A et B, on met plusieurs motifs à la suite, le dernier est fermé par sa résistance en dérivation.</p><p>1) Calculer \(R_{AB}\) avec un seul motif. 2) Avec deux motifs. 3) Avec trois motifs. 4) En déduire \(R_{AB}\) avec \(n\) motifs et sa limite quand \(n \to \infty\). 5) A.N. : \(R_{AB}(n = 2)\) et \(R_{AB}(\infty)\) pour \(R = 100\ \Omega\).</p></div>
+  <div class="indices" hidden>
+    <p>Série : les résistances s'ajoutent, \(R_1 + R_2\).</p>
+    <p>Parallèle (deux résistances) : \(\frac{R_1R_2}{R_1 + R_2}\), « produit sur somme ».</p>
+    <p>On réduit toujours depuis le bout le plus éloigné de A : le dernier motif vu depuis l'avant-dernier est une simple résistance.</p>
+    <p>Ajouter un motif devant un réseau \(R_{n-1}\) : la résistance en dérivation se met en parallèle avec \(R_{n-1}\), puis on ajoute la résistance en série : \(R_n = R + \frac{R\,R_{n-1}}{R + R_{n-1}}\).</p>
+    <p>Si une suite converge vers \(\ell\), sa limite vérifie la même relation : \(\ell = R + \frac{R\ell}{R + \ell}\). On garde la solution positive.</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) Un motif.</b> \(R\) en série avec \(R\) (rien d'autre derrière) : \(R_1 = R + R = 2R\).</li>
+      <li><b>Relation de récurrence.</b> Avec \(n\) motifs, depuis A on voit \(R\) en série, puis la résistance en dérivation \(R\) en parallèle avec les \(n - 1\) motifs suivants (\(R_{n-1}\)) : \(R_n = R + \frac{R\,R_{n-1}}{R + R_{n-1}}\).</li>
+      <li><b>2) Deux motifs.</b> \(R_2 = R + \frac{R \times 2R}{R + 2R} = R + \frac{2R}3 = \frac{5R}3\).</li>
+      <li><b>3) Trois motifs.</b> \(R_3 = R + \frac{R \times \frac{5R}3}{R + \frac{5R}3} = R + \frac{\frac{5R^2}3}{\frac{8R}3} = R + \frac{5R}8 = \frac{13R}8\).</li>
+      <li><b>4) Forme générale.</b> Les coefficients 2/1, 5/3, 13/8 sont des quotients de nombres de Fibonacci (1, 1, 2, 3, 5, 8, 13, 21, …) : \(R_n = \frac{F_{2n+1}}{F_{2n}}R\) (suite : 34/21, 89/55…).</li>
+      <li><b>Limite.</b> Si \(R_n \to \ell\) : \(\ell = R + \frac{R\ell}{R + \ell}\). On multiplie par \(R + \ell\) : \(\ell R + \ell^2 = R^2 + R\ell + R\ell\), soit \(\ell^2 - R\ell - R^2 = 0\).</li>
+      <li>Discriminant \(\Delta = R^2 + 4R^2 = 5R^2\). Racine positive : \(\ell = \frac{R + R\sqrt5}2 = \frac{1 + \sqrt5}2R \approx 1{,}618\,R\) (le nombre d'or).</li>
+      <li><b>5) A.N.</b> \(R_{AB}(2) = \frac{5 \times 100}3 \approx 166{,}7\ \Omega\) ; \(R_{AB}(\infty) = \frac{1 + \sqrt5}2 \times 100 \approx 161{,}8\ \Omega\).</li>
+    </ol>
+    <p class="res">\(R_1 = 2R\), \(R_2 = \frac{5R}3\), \(R_3 = \frac{13R}8\), \(R_n = R + \frac{RR_{n-1}}{R + R_{n-1}} \to \frac{1 + \sqrt5}2R\) ; A.N. 166,7 Ω et 161,8 Ω.</p>
+  </div>
+</details>
+<details class="exo" data-notions="thevenin-et-norton les-ponts-diviseurs" data-niveau="6">
+  <summary><span class="tag">DE 23-24 Ex2 ♦</span>Thévenin puis Norton d'un dipôle</summary>
+  <div class="enonce"><p>Une source \(E\) (borne + en haut) alimente \(R_1\) (fil du haut) ; au nœud N après \(R_1\), \(R_3\) descend vers le fil du bas (relié à B) et \(R_2\) continue vers la borne A.</p><p>\(E = 10\) V, \(R_1 = 100\ \Omega\), \(R_2 = 300\ \Omega\), \(R_3 = 100\ \Omega\).</p><p>1) Déterminer le générateur de Thévenin (\(E_{th}\), \(R_{th}\)) du dipôle AB (expressions littérales puis A.N.). 2) En déduire le générateur de Norton (\(I_{no}\), \(R_{no}\)).</p></div>
+  <div class="indices" hidden>
+    <p>\(E_{th}\) = tension à vide \(U_{AB}\) quand rien n'est branché entre A et B.</p>
+    <p>À vide, aucun courant ne traverse \(R_2\) : la chute de tension dans \(R_2\) est nulle, donc \(V_A = V_N\).</p>
+    <p>Pont diviseur de tension : \(U_{R_3} = E\frac{R_3}{R_1 + R_3}\) (même courant dans \(R_1\) et \(R_3\)).</p>
+    <p>\(R_{th}\) : on éteint la source de tension (on la remplace par un fil) et on calcule la résistance vue depuis A et B.</p>
+    <p>Passage Thévenin → Norton : \(I_{no} = \frac{E_{th}}{R_{th}}\) et \(R_{no} = R_{th}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) \(E_{th}\).</b> À vide, \(R_2\) ne porte aucun courant, donc \(U_{AB} = U_{R_3}\).</li>
+      <li>\(R_1\) et \(R_3\) sont en série sous \(E\) : pont diviseur \(E_{th} = E\frac{R_3}{R_1 + R_3} = 10 \times \frac{100}{200} = 5\) V.</li>
+      <li><b>\(R_{th}\).</b> On remplace \(E\) par un fil : \(R_1\) relie alors N au fil du bas, comme \(R_3\) : \(R_1\) et \(R_3\) sont en parallèle.</li>
+      <li>Vu de A : \(R_2\) en série avec \((R_1 \parallel R_3)\) : \(R_{th} = R_2 + \frac{R_1R_3}{R_1 + R_3} = 300 + \frac{100 \times 100}{200} = 350\ \Omega\).</li>
+      <li><b>2) Norton.</b> \(I_{no} = \frac{E_{th}}{R_{th}} = \frac{5}{350} \approx 1{,}43 \times 10^{-2}\) A \(= 14{,}3\) mA, et \(R_{no} = R_{th} = 350\ \Omega\).</li>
+      <li><b>Vérification.</b> \(I_{no}\) est aussi le courant de court-circuit A–B : \(R_2 \parallel R_3 = 75\ \Omega\), courant total \(\frac{10}{175}\), part dans \(R_2\) : \(\frac{10}{175} \times \frac{100}{400} = \frac1{70} \approx 14{,}3\) mA ✔.</li>
+    </ol>
+    <p class="res">\(E_{th} = \frac{ER_3}{R_1 + R_3} = 5\) V, \(R_{th} = R_2 + R_1 \parallel R_3 = 350\ \Omega\) ; \(I_{no} \approx 14{,}3\) mA, \(R_{no} = 350\ \Omega\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE 2022-2023 corrigé</h2>
+<p class="intro">Devoir écrit (DE) d'électricité 2022-2023 (Ef'Réussite). Corrections rédigées pour ce site, comparées au corrigé officiel, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="thevenin-et-norton les-ponts-diviseurs" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex1 ♦</span>Thévenin, courant dans une charge, Norton</summary>
+  <div class="enonce"><p>Une source \(E = 20\) V alimente \(R_1 = 250\ \Omega\) (fil du haut) et \(R_2 = 250\ \Omega\) (fil du bas, en série dans la boucle). Entre les deux fils, \(R_3 = 100\ \Omega\) et \(R_4 = 300\ \Omega\) sont branchées en parallèle. Ensuite \(R_5 = 200\ \Omega\) (fil du haut) mène à la borne A ; le fil du bas mène à B. Une charge \(R_c = 750\ \Omega\) est branchée entre A et B.</p><p>1) Modèle de Thévenin vu de A et B (charge débranchée) : \(E_{th}\), \(R_{th}\). 2) En déduire le courant \(I_c\) dans \(R_c\). 3) Modèle de Norton (\(R_N\), \(I_N\)) à partir de Thévenin.</p></div>
+  <div class="indices" hidden>
+    <p>Parallèle : \(R_{34} = \frac{R_3R_4}{R_3 + R_4}\). Série : on additionne.</p>
+    <p>\(E_{th}\) = tension à vide : la charge est débranchée, donc aucun courant dans \(R_5\) et \(U_{AB} = U_{R_{34}}\).</p>
+    <p>Pont diviseur : \(R_1\), \(R_{34}\) et \(R_2\) sont parcourues par le même courant, donc \(U_{R_{34}} = E\frac{R_{34}}{R_1 + R_2 + R_{34}}\).</p>
+    <p>\(R_{th}\) : on remplace la source de tension par un fil et on regarde depuis A et B. Suivez le chemin \(R_1\) → fil (ex-source) → \(R_2\) : il relie les deux bornes de \(R_{34}\). Deux chemins entre les mêmes nœuds sont en parallèle.</p>
+    <p>Charge sur un Thévenin : \(I_c = \frac{E_{th}}{R_{th} + R_c}\). Norton : \(I_N = \frac{E_{th}}{R_{th}}\), \(R_N = R_{th}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) \(R_{34}\).</b> \(R_{34} = \frac{100 \times 300}{400} = 75\ \Omega\).</li>
+      <li><b>\(E_{th}\).</b> Charge débranchée : \(R_5\) ne porte aucun courant, donc \(E_{th} = U_{R_{34}}\). La boucle \(E\), \(R_1\), \(R_{34}\), \(R_2\) est une seule maille : \(E_{th} = E\frac{R_{34}}{R_1 + R_2 + R_{34}} = \frac{20 \times 75}{575} \approx 2{,}61\) V.</li>
+      <li><b>\(R_{th}\) (énoncé).</b> On remplace \(E\) par un fil. Le corrigé officiel compte \(R_1\) et \(R_2\) en série avec \(R_{34}\) puis \(R_5\) : \(R_{th} = R_1 + R_2 + R_{34} + R_5 = 250 + 250 + 75 + 200 = 775\ \Omega\).</li>
+      <li><b>Attention (lecture du schéma).</b> En réalité, une fois \(E\) remplacée par un fil, \(R_1\) et \(R_2\) forment une branche \(R_1 + R_2 = 500\ \Omega\) branchée aux bornes de \(R_{34}\) : elles sont en <b>parallèle</b> avec \(R_{34}\), pas en série. On obtient alors \(R_{th} = R_5 + \frac{500 \times 75}{575} \approx 200 + 65{,}2 = 265{,}2\ \Omega\). C'est la bonne valeur ; la valeur 775 Ω du corrigé officiel vient d'une erreur de regroupement.</li>
+      <li><b>2) Courant dans la charge.</b> \(I_c = \frac{E_{th}}{R_{th} + R_c} = \frac{2{,}61}{265{,}2 + 750} \approx 2{,}57\) mA. (Avec la valeur du corrigé : \(\frac{2{,}61}{1525} \approx 1{,}71\) mA.)</li>
+      <li><b>3) Norton.</b> \(R_N = R_{th} \approx 265\ \Omega\) et \(I_N = \frac{E_{th}}{R_{th}} = \frac{2{,}61}{265{,}2} \approx 9{,}8\) mA. (Corrigé officiel : \(R_N = 775\ \Omega\), \(I_N \approx 3{,}4\) mA ; il écrit d'ailleurs « 75 Ω » par erreur pour \(R_N\).)</li>
+      <li><b>Vérification.</b> Court-circuit A–B : \(R_5 \parallel R_{34} = \frac{200 \times 75}{275} \approx 54{,}5\ \Omega\), courant total \(\frac{20}{554{,}5}\), part dans \(R_5\) : \(\frac{20}{554{,}5} \times \frac{75}{275} \approx 9{,}8\) mA \(= I_N\) ✔.</li>
+    </ol>
+    <p class="res">\(E_{th} \approx 2{,}61\) V ; \(R_{th} = R_5 + (R_1 + R_2) \parallel R_{34} \approx 265\ \Omega\) ; \(I_c \approx 2{,}57\) mA ; \(I_N \approx 9{,}8\) mA (le corrigé officiel trouve 775 Ω, 1,71 mA et 3,4 mA).</p>
+  </div>
+</details>
+<details class="exo" data-notions="superposition-et-millman" data-niveau="6">
+  <summary><span class="tag">DE 22-23 Ex2 ♦</span>Superposition : deux sources, quatre résistances</summary>
+  <div class="enonce"><p>Quatre branches verticales relient le fil du haut au fil du bas : 1) la source \(E_1 = 15\) V (+ en haut), puis \(R_1 = 100\ \Omega\) sur le fil du haut ; 2) \(R_2 = 100\ \Omega\) en série avec la source \(E_2 = 8\) V (+ vers le haut) ; 3) \(R_3 = 250\ \Omega\) ; 4) \(R_4 = 180\ \Omega\). \(U\) est la tension aux bornes de \(R_4\) (+ en haut). \(I\) est le courant qui part, sur le fil du haut, vers l'ensemble \(R_3\), \(R_4\).</p><p>1) Par superposition, déterminer \(U\) (détailler les étapes). 2) En déduire \(I\).</p></div>
+  <div class="indices" hidden>
+    <p>Superposition : on garde une seule source à la fois, on éteint les autres (source de tension éteinte = fil), puis on additionne les tensions trouvées.</p>
+    <p>Quand \(E_2\) est éteinte, la branche 2 devient \(R_2\) seule, en parallèle avec \(R_3\) et \(R_4\).</p>
+    <p>Trois résistances en parallèle : \(\frac1{R_{eq}} = \frac1{R_a} + \frac1{R_b} + \frac1{R_c}\).</p>
+    <p>Pont diviseur : \(U' = E_1\frac{R_{234}}{R_1 + R_{234}}\).</p>
+    <p>Ohm : \(I\) traverse l'ensemble \(R_3 \parallel R_4\) sous la tension \(U\), donc \(I = \frac U{R_{34}}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Source \(E_1\) seule</b> (\(E_2\) → fil). \(R_{234} = R_2 \parallel R_3 \parallel R_4\) : \(\frac1{R_{234}} = \frac1{100} + \frac1{250} + \frac1{180}\), donc \(R_{234} = \frac{100 \times 250 \times 180}{100 \times 250 + 100 \times 180 + 250 \times 180} = \frac{4\,500\,000}{88\,000} \approx 51{,}14\ \Omega\).</li>
+      <li>Pont diviseur : \(U' = \frac{51{,}14 \times 15}{100 + 51{,}14} \approx 5{,}07\) V.</li>
+      <li><b>Source \(E_2\) seule</b> (\(E_1\) → fil). Cette fois \(R_1\) est en parallèle avec \(R_3\) et \(R_4\) : \(R_{134} = R_1 \parallel R_3 \parallel R_4 \approx 51{,}14\ \Omega\) (même valeur, car \(R_1 = R_2\)).</li>
+      <li>Pont diviseur : \(U'' = \frac{51{,}14 \times 8}{100 + 51{,}14} \approx 2{,}71\) V.</li>
+      <li><b>Somme.</b> \(U = U' + U'' \approx 5{,}07 + 2{,}71 = 7{,}78\) V.</li>
+      <li><b>Contrôle par Millman</b> (fil du bas = 0) : \(U = \frac{\frac{15}{100} + \frac{8}{100}}{\frac1{100} + \frac1{100} + \frac1{250} + \frac1{180}} \approx 7{,}78\) V ✔.</li>
+      <li><b>2) Courant \(I\).</b> \(R_{34} = \frac{250 \times 180}{430} \approx 104{,}7\ \Omega\), donc \(I = \frac U{R_{34}} = \frac{7{,}78 \times 430}{45\,000} \approx 0{,}0743\) A \(= 74{,}3\) mA.</li>
+    </ol>
+    <p class="res">\(U' \approx 5{,}07\) V, \(U'' \approx 2{,}71\) V, \(U \approx 7{,}78\) V ; \(I = \frac U{R_3 \parallel R_4} \approx 74{,}3\) mA.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>Exercices d'annales : DE P1-PLUS 2023-2024 corrigé</h2>
+<p class="intro">Devoir écrit d'électricité de la filière P1-PLUS, 2023-2024 (Ef'Réussite). Pas de corrigé officiel en ligne : corrections rédigées pour ce site, chaque résultat vérifié numériquement.</p>
+<details class="exo" data-notions="loi-d-ohm-et-lois-de-kirchhoff les-ponts-diviseurs" data-niveau="6">
+  <summary><span class="tag">P1+ 23-24 Ex1 ♦</span>Une seule maille : résistance équivalente, courants, tensions</summary>
+  <div class="enonce"><p>Une source \(E = 1\) V (borne + en A) alimente une seule boucle : A → \(R_1\) → B → (\(R_2\) en parallèle avec \(R_3\)) → C → \(R_4\) → D → (\(R_5\) en parallèle avec \(R_6\)) → E (masse) → retour à la source. \(R_1 = R_2 = R_3 = 10\ \Omega\), \(R_4 = 500\ \Omega\), \(R_5 = R_6 = 200\ \Omega\). \(i_1\) est le courant dans \(R_1\), \(i_2\), \(i_3\) ceux de \(R_2\), \(R_3\), \(i_4\) celui de \(R_4\), \(i_5\), \(i_6\) ceux de \(R_5\), \(R_6\).</p><p>1) Résistance équivalente \(R_{eq}\) entre A et E (détailler). 2) Calculer tous les courants. 3) Calculer les tensions \(U_{BC}\) et \(U_{DE}\).</p></div>
+  <div class="indices" hidden>
+    <p>Parallèle de deux résistances égales \(R'\) : \(\frac{R'}2\). Série : on additionne.</p>
+    <p>Dans une seule maille, le courant principal est le même partout : \(i_1 = \frac E{R_{eq}}\).</p>
+    <p>Diviseur de courant : deux résistances égales en parallèle se partagent le courant en deux moitiés égales.</p>
+    <p>Loi des nœuds : le courant qui entre dans un groupe parallèle est égal à la somme des courants des branches.</p>
+    <p>Loi d'Ohm sur un groupe : \(U = R_{groupe} \times i\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1)</b> \(R_2 \parallel R_3 = \frac{10}2 = 5\ \Omega\) ; \(R_5 \parallel R_6 = \frac{200}2 = 100\ \Omega\).</li>
+      <li>Tout est en série dans la boucle : \(R_{eq} = R_1 + 5 + R_4 + 100 = 10 + 5 + 500 + 100 = 615\ \Omega\).</li>
+      <li><b>2)</b> \(i_1 = \frac E{R_{eq}} = \frac1{615} \approx 1{,}63 \times 10^{-3}\) A \(= 1{,}63\) mA. Le même courant traverse \(R_4\) : \(i_4 = i_1 \approx 1{,}63\) mA.</li>
+      <li>\(R_2 = R_3\) : le courant se partage en deux, \(i_2 = i_3 = \frac{i_1}2 \approx 0{,}813\) mA. De même \(R_5 = R_6\) : \(i_5 = i_6 \approx 0{,}813\) mA.</li>
+      <li><b>3)</b> \(U_{BC} = (R_2 \parallel R_3)\,i_1 = 5 \times 1{,}626 \times 10^{-3} \approx 8{,}13 \times 10^{-3}\) V \(= 8{,}13\) mV.</li>
+      <li>\(U_{DE} = (R_5 \parallel R_6)\,i_1 = 100 \times 1{,}626 \times 10^{-3} \approx 0{,}163\) V.</li>
+      <li><b>Contrôle</b> (loi des mailles) : \(U_{R_1} + U_{BC} + U_{R_4} + U_{DE} = 0{,}0163 + 0{,}0081 + 0{,}813 + 0{,}163 \approx 1\) V \(= E\) ✔.</li>
+    </ol>
+    <p class="res">\(R_{eq} = 615\ \Omega\) ; \(i_1 = i_4 \approx 1{,}63\) mA, \(i_2 = i_3 = i_5 = i_6 \approx 0{,}813\) mA ; \(U_{BC} \approx 8{,}13\) mV, \(U_{DE} \approx 0{,}163\) V.</p>
+  </div>
+</details>
+<details class="exo" data-notions="thevenin-et-norton les-ponts-diviseurs" data-niveau="6">
+  <summary><span class="tag">P1+ 23-24 Ex2 ♦</span>Thévenin et Norton d'un réseau en T</summary>
+  <div class="enonce"><p>Une source \(E_1 = 9\) V est suivie de \(R_1\) (fil du haut) et \(R_5\) (fil du bas). Une résistance \(R_3\) relie ensuite le fil du haut au fil du bas. Puis \(R_2\) (fil du haut) mène à A et \(R_4\) (fil du bas) mène à B. Une charge \(R_L\) peut être branchée entre A et B. \(R_1 = R_2 = 150\ \Omega\), \(R_3 = 300\ \Omega\), \(R_4 = R_5 = 150\ \Omega\).</p><p>1) Générateur de Thévenin (\(E_{th}\), \(R_{th}\)) entre A et B. 2) En déduire le modèle de Norton (\(I_N\), \(R_N\)).</p></div>
+  <div class="indices" hidden>
+    <p>\(E_{th}\) = tension à vide entre A et B (charge débranchée) : aucun courant dans \(R_2\) ni \(R_4\).</p>
+    <p>Alors \(U_{AB}\) est la tension aux bornes de \(R_3\) : pont diviseur avec \(R_1\), \(R_3\), \(R_5\) en série.</p>
+    <p>\(R_{th}\) : on remplace \(E_1\) par un fil. \(R_1\) et \(R_5\) forment alors un seul chemin entre les deux bornes de \(R_3\).</p>
+    <p>Parallèle : \(\frac{R_aR_b}{R_a + R_b}\) ; deux résistances égales \(R'\) en parallèle donnent \(\frac{R'}2\).</p>
+    <p>Norton : \(I_N = \frac{E_{th}}{R_{th}}\), \(R_N = R_{th}\).</p>
+  </div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>1) \(E_{th}\).</b> À vide, \(R_2\) et \(R_4\) ne portent aucun courant : \(U_{AB} = U_{R_3}\).</li>
+      <li>\(R_1\), \(R_3\), \(R_5\) en série sous \(E_1\) : \(E_{th} = E_1\frac{R_3}{R_1 + R_3 + R_5} = 9 \times \frac{300}{600} = 4{,}5\) V.</li>
+      <li><b>\(R_{th}\).</b> \(E_1\) → fil : le chemin \(R_1 + R_5 = 300\ \Omega\) est en parallèle avec \(R_3 = 300\ \Omega\), soit \(\frac{300}2 = 150\ \Omega\).</li>
+      <li>Vu de A et B, on ajoute \(R_2\) et \(R_4\) en série : \(R_{th} = 150 + 150 + 150 = 450\ \Omega\).</li>
+      <li><b>2) Norton.</b> \(I_N = \frac{4{,}5}{450} = 0{,}01\) A \(= 10\) mA ; \(R_N = 450\ \Omega\) (la source de courant \(I_N\) est en parallèle avec \(R_N\)).</li>
+      <li><b>Vérification</b> (court-circuit A–B) : \(R_3 \parallel (R_2 + R_4) = 300 \parallel 300 = 150\ \Omega\), courant total \(\frac9{300 + 150} = 20\) mA, la moitié passe dans A–B : 10 mA ✔.</li>
+    </ol>
+    <p class="res">\(E_{th} = 4{,}5\) V, \(R_{th} = 450\ \Omega\) ; \(I_N = 10\) mA, \(R_N = 450\ \Omega\).</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>Kirchhoff</h4><p>Nœuds : entrant = sortant. Mailles : somme algébrique = 0.</p></div>
+  <div class="bloc prop"><h4>Diviseurs</h4><p>\(U_2 = \frac{R_2}{R_1+R_2}E\) (série). \(I_1 = \frac{R_2}{R_1+R_2}I\) (parallèle, résistance d'en face).</p></div>
+  <div class="bloc methode"><h4>Millman</h4><p>\(V_X = \frac{\sum V_i/R_i}{\sum 1/R_i}\) ; la masse compte au dénominateur.</p></div>
+  <div class="bloc methode"><h4>Superposition</h4><p>Un générateur à la fois ; tension éteinte = fil, courant éteint = ouvert.</p></div>
+  <div class="bloc def"><h4>Thévenin / Norton</h4><p>\(E_{th}\) à vide, \(R_{th}\) générateurs éteints ; \(I_{no} = E_{th}/R_{th}\), \(R_{no} = R_{th}\).</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Diviseur avec quelque chose branché au milieu ; signe d'un générateur dans la maille ; oublier une branche vers la masse dans Millman.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méca. ch. 3 — Forces et lois de Newton</title>
+<meta name="description" content="Version simple : forces usuelles, gravitation, Coulomb, trois lois de Newton, méthode du PFD, plan incliné, poulie, plongeur — exercices d'application + TD1 ex. 5 à 8 corrigés pas à pas">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Physique générale · SP107 · Mécanique ch. 3 · version simple</p>
+  <h1>Forces et lois de Newton</h1>
+  <ul class="objectifs">
+    <li>Lister toutes les forces qui agissent sur un objet.</li>
+    <li>Utiliser \(\sum\vec F = m\vec a\) pour trouver le mouvement.</li>
+    <li>Résoudre les cas classiques : pente, poulie, saut.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+<h2>Les forces</h2>
+
+<div class="bloc astuce">
+  <h4>L'idée</h4>
+  <p>Une force, c'est une poussée ou une traction. Elle se mesure en newtons (N). Ordre de grandeur : tenir une pomme dans la main, c'est environ 1 N ; le poids d'une personne de 70 kg, c'est environ 700 N.</p>
+</div>
+
+<div class="tableau"><table>
+  <tr><th>Force</th><th>Formule</th><th>Direction</th><th>Exemple</th></tr>
+  <tr><td>Poids</td><td>\(P = mg\) (g ≈ 9,81 N/kg)</td><td>vers le bas</td><td>sac de 2 kg : 19,6 N</td></tr>
+  <tr><td>Réaction du support</td><td>inconnue (on la calcule)</td><td>perpendiculaire au support</td><td>la table qui retient le livre</td></tr>
+  <tr><td>Tension d'un fil</td><td>T</td><td>le long du fil</td><td>corde, câble</td></tr>
+  <tr><td>Frottements</td><td>f</td><td>contre le mouvement</td><td>air, sol</td></tr>
+  <tr><td>Gravitation</td><td>\(F = G\frac{m_1m_2}{r^2}\), \(G = 6{,}674 \times 10^{-11}\)</td><td>attire toujours</td><td>Terre-Lune</td></tr>
+  <tr><td>Électrique (Coulomb)</td><td>\(F = k\frac{|q_1q_2|}{r^2}\), \(k \approx 9 \times 10^9\)</td><td>attire (+ −) ou repousse (+ +)</td><td>proton-électron</td></tr>
+</table></div>
+
+<div class="bloc piege">
+  <h4>Masse ≠ poids</h4>
+  <p>La <strong>masse</strong> (kg) est la quantité de matière : la même sur Terre et sur la Lune. Le <strong>poids</strong> (N) est la force d'attraction : 70 kg pèse 687 N sur Terre mais seulement 113 N sur la Lune.</p>
+</div>
+</section>
+
+<section>
+<h2>Les trois lois de Newton</h2>
+
+<div class="tableau"><table>
+  <tr><th>Loi</th><th>En clair</th><th>Exemple</th></tr>
+  <tr><td>1. Inertie</td><td>Si les forces se compensent, l'objet reste immobile ou garde sa vitesse en ligne droite.</td><td>Dans un bus qui freine, tu continues vers l'avant.</td></tr>
+  <tr><td>2. PFD : \(\sum\vec F = m\vec a\)</td><td>La somme des forces fait accélérer, d'autant moins que l'objet est lourd.</td><td>Pousser une voiture vs un vélo.</td></tr>
+  <tr><td>3. Actions réciproques</td><td>Si A pousse B, B pousse A avec la même force en sens inverse.</td><td>Tu pousses le mur, le mur te pousse.</td></tr>
+</table></div>
+
+<div class="bloc methode">
+  <h4>La méthode en 6 étapes (toujours la même)</h4>
+  <ol>
+    <li><strong>Système</strong> (quel objet ?) et <strong>référentiel</strong> (souvent le sol), avec des axes.</li>
+    <li><strong>Bilan des forces</strong> avec un schéma.</li>
+    <li>Écrire \(\sum\vec F = m\vec a\).</li>
+    <li><strong>Projeter</strong> sur chaque axe (x et y).</li>
+    <li>Trouver a, puis la vitesse v(t) (on intègre ; la constante = vitesse de départ).</li>
+    <li>Puis la position x(t) (on intègre encore ; la constante = position de départ).</li>
+  </ol>
+</div>
+
+<div class="exemple">
+  <h4>Une voiture qui démarre puis freine</h4>
+  <div class="enonce"><p>m = 1000 kg ; le moteur pousse avec 1800 N, l'air freine avec 300 N, pendant 10 s depuis l'arrêt. Puis elle freine sur 100 m jusqu'à l'arrêt.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forces horizontales :</b> 1800 N vers l'avant, 300 N vers l'arrière. Somme = 1500 N vers l'avant. (Poids et réaction du sol se compensent verticalement.)</li>
+      <li><b>PFD :</b> \(1500 = 1000 \times a\), donc a = 1,5 m/s².</li>
+      <li><b>Après 10 s :</b> \(v = 1{,}5 \times 10 = 15\) m/s (54 km/h) ; \(x = \frac12 \times 1{,}5 \times 10^2 = 75\) m.</li>
+      <li><b>Freinage :</b> \(v^2 - v_0^2 = 2a\Delta x\) : \(0 - 225 = 2a \times 100\), donc a = −1,125 m/s².</li>
+      <li><b>Force de freinage :</b> \(-F_{frein} - 300 = 1000 \times (-1{,}125)\), donc \(F_{frein} = 825\) N (l'air aide à freiner).</li>
+    </ol>
+    <p class="res">3e loi : la route pousse les roues de 1800 N vers l'avant, les roues poussent la route de 1800 N vers l'arrière.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Exercices d'application du cours (corrigés pas à pas)</h2>
+
+<details class="exo">
+  <summary><span class="tag">App. 16</span>Skieur tiré par un tire-fesse</summary>
+  <div class="enonce"><p>Un skieur de masse m remonte une pente d'angle α, tiré par la perche d'un tire-fesse qui fait l'angle β avec la pente (frottements négligés). 1. Bilan des forces. 2. Expression de la résultante dans un repère (Ox) parallèle à la pente, (Oy) perpendiculaire. 3. Projections.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forces :</b> le poids \(\vec P\), la réaction de la neige \(\vec R\), la traction de la perche \(\vec T\).</li>
+      <li><b>Somme :</b> \(\vec P + \vec R + \vec T\).</li>
+      <li><b>Le poids</b> (voir l'exemple du skieur, chapitre 1) : \((-mg\sin\alpha,\ -mg\cos\alpha)\).</li>
+      <li><b>La réaction</b> est perpendiculaire à la pente : \((0, R)\).</li>
+      <li><b>La perche</b> fait l'angle β avec la pente : \((T\cos\beta,\ T\sin\beta)\).</li>
+    </ol>
+    <p class="res">Sur x : \(T\cos\beta - mg\sin\alpha\). Sur y : \(R + T\sin\beta - mg\cos\alpha\).</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">App. 17</span>Gravitation contre force électrique dans l'atome d'hydrogène</summary>
+  <div class="enonce"><p>Dans l'atome (proton, neutron, électron ; \(m_p \approx 1{,}67 \times 10^{-27}\) kg, \(m_e \approx 9{,}11 \times 10^{-31}\) kg, \(e = 1{,}6 \times 10^{-19}\) C, distance proton-électron \(r_H \approx 5{,}3 \times 10^{-11}\) m). 1. Entre quelles paires existe une interaction gravitationnelle ? 2. Électrique ? 3. Norme de la force gravitationnelle proton-électron. 4. Norme de la force électrique. 5. Comparer.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Gravitation :</b> entre toutes les paires (tout ce qui a une masse s'attire).</li>
+      <li><b>Électrique :</b> seulement proton-électron (le neutron n'a pas de charge).</li>
+      <li><b>Gravitation :</b> \(F_G = \frac{6{,}674 \times 10^{-11} \times 1{,}67 \times 10^{-27} \times 9{,}11 \times 10^{-31}}{(5{,}3 \times 10^{-11})^2} \approx 3{,}6 \times 10^{-47}\) N.</li>
+      <li><b>Électrique :</b> \(F_E = \frac{9 \times 10^9 \times (1{,}6 \times 10^{-19})^2}{(5{,}3 \times 10^{-11})^2} \approx 8{,}2 \times 10^{-8}\) N.</li>
+    </ol>
+    <p class="res">\(\frac{F_E}{F_G} \approx 2 \times 10^{39}\) : dans l'atome, la gravitation ne compte pas du tout.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>TD1 : exercices 5 à 8 corrigés pas à pas</h2>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 5</span>Projections de forces (méthode)</summary>
+  <div class="enonce"><p>Déterminer les composantes \((F_x, F_y)\) de chacune des forces de normes \(F_1, F_2, F_3\) représentées sur la figure du TD (chaque force fait un angle donné avec un axe).</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Repérer l'angle</b> entre la force et l'axe x.</li>
+      <li><b>Appliquer</b> \(F_x = F\cos\theta\), \(F_y = F\sin\theta\). Si l'angle est donné par rapport à l'axe y, on échange cos et sin.</li>
+      <li><b>Vérifier les signes sur le dessin :</b> la force va vers la gauche ⟹ \(F_x\) négatif ; vers le bas ⟹ \(F_y\) négatif.</li>
+    </ol>
+    <p class="res">Exemple : F = 10 N à 30° vers le haut-gauche : \(F_x = -10\cos 30° \approx -8{,}7\) N, \(F_y = 10\sin 30° = 5\) N.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 6</span>La poussée du carton (équilibre)</summary>
+  <div class="enonce"><p>m = 15 kg ; Adel pousse vers la droite avec \(F_1 = 25\) N, bras à 60° au-dessus de la table ; Lara vers la gauche avec \(F_2 = 14{,}43\) N à 30°.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Forces :</b> poids P, réaction de la table N, poussées \(F_1\) et \(F_2\). Les bras viennent d'en haut : les deux poussées appuient aussi <strong>vers le bas</strong>.</li>
+      <li><b>Équilibre</b> (carton immobile) : la somme des forces est nulle, sur x et sur y.</li>
+      <li><b>Sur x :</b> \(25\cos 60° - 14{,}43\cos 30° = 12{,}5 - 12{,}5 = 0\) ✔. Les deux élèves s'annulent horizontalement.</li>
+      <li><b>Sur y :</b> \(N = mg + F_1\sin 60° + F_2\sin 30° = 147{,}2 + 21{,}7 + 7{,}2\).</li>
+    </ol>
+    <p class="res">N ≈ 176 N : plus que le poids (147 N), car les élèves appuient sur le carton.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 7</span>Un livre sur une table relié à un bloc suspendu</summary>
+  <div class="enonce"><p>Livre S, M = 3,3 kg, sans frottement ; bloc H, m = 2,1 kg ; corde et poulie idéales.</p></div>
+  <div class="correction">
+    <ol class="etapes">
+      <li><b>Idée :</b> le bloc tombe et tire le livre. Comme ils sont attachés, ils ont la même accélération a, et la corde tire avec la même tension T des deux côtés.</li>
+      <li><b>Livre (horizontal) :</b> seule la tension le fait avancer : \(T = Ma\).</li>
+      <li><b>Bloc (vertical, vers le bas) :</b> le poids tire vers le bas, la corde retient : \(mg - T = ma\).</li>
+      <li><b>Additionner les deux :</b> T disparaît : \(mg = (M + m)a\), donc \(a = \frac{2{,}1 \times 9{,}81}{3{,}3 + 2{,}1} \approx 3{,}81\) m/s².</li>
+      <li><b>Tension :</b> \(T = 3{,}3 \times 3{,}81 \approx 12{,}6\) N.</li>
+    </ol>
+    <p class="res">Vérif : T (12,6 N) &lt; poids du bloc (20,6 N), sinon il ne tomberait pas ✔.</p>
+  </div>
+</details>
+
+<details class="exo">
+  <summary><span class="tag">TD1 · Ex. 8</span>Saut du haut du plongeoir</summary>
+  <div class="enonce"><p>\(v_0 = 4{,}50\) m·s⁻¹ à α = 40°, départ en \(y_0 = 6\) m, g = 9,8 m·s⁻².</p></div>
+  <div class="correction">
+    <figure class="graphe" data-x="-0.5,5.5" data-y="-0.5,7" data-f="x>=0 && x<=4.97 ? -0.4123*x*x+0.8391*x+6 : NaN" data-pts="0,6,p ; 4.97,0,p"></figure>
+    <ol class="etapes">
+      <li><b>Vitesse de départ découpée :</b> horizontale \(4{,}5\cos 40° \approx 3{,}45\) m/s, verticale \(4{,}5\sin 40° \approx 2{,}89\) m/s.</li>
+      <li><b>PFD :</b> seule force, le poids, donc \(a_x = 0\) et \(a_y = -9{,}8\).</li>
+      <li><b>Intégrer :</b> \(x = 3{,}45t\) (vitesse constante à l'horizontale) et \(y = -4{,}9t^2 + 2{,}89t + 6\).</li>
+      <li><b>Trajectoire :</b> \(t = \frac{x}{3{,}45}\), donc \(y \approx -0{,}41x^2 + 0{,}84x + 6\) (parabole).</li>
+      <li><b>Entrée dans l'eau</b> (y = 0) : \(0{,}41x^2 - 0{,}84x - 6 = 0\), racine positive \(x \approx 4{,}97\) m.</li>
+      <li><b>Instant et vitesse :</b> \(t = \frac{4{,}97}{3{,}45} \approx 1{,}44\) s ; \(v_y = 2{,}89 - 9{,}8 \times 1{,}44 \approx -11{,}2\) m/s ; \(v = \sqrt{3{,}45^2 + 11{,}2^2} \approx 11{,}7\) m/s.</li>
+    </ol>
+    <p class="res">Vérif par l'énergie : \(v = \sqrt{v_0^2 + 2gh} = \sqrt{20{,}25 + 117{,}6} \approx 11{,}7\) m/s ✔.</p>
+  </div>
+</details>
+</section>
+
+<section>
+<h2>L'essentiel</h2>
+<div class="essentiel">
+  <div class="bloc prop"><h4>PFD</h4><p>\(\sum\vec F = m\vec a\). Forces qui se compensent ⟹ vitesse constante.</p></div>
+  <div class="bloc methode"><h4>6 étapes</h4><p>Système, forces, PFD, projeter, intégrer pour v, intégrer pour x.</p></div>
+  <div class="bloc astuce"><h4>Deux objets liés</h4><p>Même a, même T : écrire le PFD pour chacun puis additionner.</p></div>
+  <div class="bloc piege"><h4>Pièges</h4><p>Masse ≠ poids ; la réaction n'est pas toujours égale au poids ; les frottements s'opposent au mouvement.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

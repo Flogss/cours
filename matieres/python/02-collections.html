@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 2 — Les collections : tuples, sets, dictionnaires</title>
+<meta name="description" content="CM5 de Python : tuples, sets et dictionnaires — créer, accéder, modifier, parcourir, convertir">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/cours.js" defer></script>
+<!-- cours-core --><script src="../../assets/core.js"></script>
+</head>
+<body>
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<header class="chap">
+  <p class="surtitre">Programmation en Python · TI101 · CM5 · version simple</p>
+  <h1>Les collections : tuples, sets, dictionnaires</h1>
+  <ul class="objectifs">
+    <li>Choisir entre liste, tuple, set et dictionnaire.</li>
+    <li>Créer, lire, modifier et parcourir chacun.</li>
+    <li>Éviter les pièges classiques : <code>(3)</code> n'est pas un tuple, <code>{}</code> n'est pas un set, clé absente = KeyError.</li>
+  </ul>
+</header>
+<main>
+
+<section>
+  <h2>Vue d'ensemble : quatre boîtes différentes</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>Les types <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> rangent <b>une</b> valeur. Les collections en rangent <b>plusieurs</b>. Chacune a ses règles, comme des rangements différents :</p>
+    <ul>
+      <li><b>liste</b> = une étagère numérotée qu'on peut réorganiser ;</li>
+      <li><b>tuple</b> = une étagère numérotée <b>sous vitrine</b> (on regarde, on ne touche pas) ;</li>
+      <li><b>set</b> = un sac sans ordre où chaque objet n'apparaît qu'une fois ;</li>
+      <li><b>dictionnaire</b> = un répertoire : on cherche par <b>nom</b> (la clé) pour trouver le <b>numéro</b> (la valeur).</li>
+    </ul>
+  </div>
+  <div class="tableau"><table class="centre">
+    <thead><tr><th></th><th>list</th><th>tuple</th><th>set</th><th>dict</th></tr></thead>
+    <tbody>
+      <tr><td>Écriture</td><td><code>[1, 2]</code></td><td><code>(1, 2)</code></td><td><code>{1, 2}</code></td><td><code>{"a": 1}</code></td></tr>
+      <tr><td>Vide</td><td><code>[]</code></td><td><code>()</code></td><td><code>set()</code></td><td><code>{}</code></td></tr>
+      <tr><td>Ordonné, indices</td><td>oui</td><td>oui</td><td>non</td><td>accès par clé</td></tr>
+      <tr><td>Modifiable</td><td>oui</td><td><b>non</b></td><td>oui</td><td>oui</td></tr>
+      <tr><td>Doublons</td><td>oui</td><td>oui</td><td><b>non</b></td><td>clés uniques</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Les tuples</h2>
+  <div class="bloc def"><h4>Définition</h4>
+    <p>Un tuple s'écrit entre <b>parenthèses</b>. Il peut mélanger des types (nombres, chaînes, listes, autres tuples). Il est <b>ordonné</b> (indices à partir de 0) et <b>immuable</b> : une fois créé, on ne peut plus le changer.</p>
+  </div>
+  <div class="exemple"><h4>Lire un tuple avec des indices</h4>
+    <div class="enonce"><pre class="python">t2 = (1, 4.5, "a", "abc")
+print(t2[0], t2[2], t2[-1])
+t3 = (1, 4.5, "a", [12, 56], ("abc", 12.5))
+print(t3[3][1], t3[4][0])</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Un indice :</b> <code>t2[0]</code> = 1, <code>t2[2]</code> = "a", <code>t2[-1]</code> = le dernier = "abc".</li>
+        <li><b>Deux indices pour un élément dans un élément :</b> <code>t3[3]</code> est la liste <code>[12, 56]</code>, donc <code>t3[3][1]</code> = 56 ; <code>t3[4][0]</code> = "abc".</li>
+      </ol>
+      <pre>1 a abc
+56 abc</pre>
+    </div>
+  </div>
+  <div class="bloc piege"><h4>Piège : le tuple à un seul élément</h4>
+    <pre class="python">t = (3)
+print(type(t))
+t = (3,)
+print(type(t), t)</pre>
+    <pre>&lt;class 'int'&gt;
+&lt;class 'tuple'&gt; (3,)</pre>
+    <p><code>(3)</code> est juste le nombre 3 entre parenthèses de calcul, comme <code>(3 + 2)</code>. Pour un tuple d'un élément, il faut <b>une virgule</b> : <code>(3,)</code>.</p>
+  </div>
+  <div class="bloc prop"><h4>Ce qui marche comme pour les listes</h4>
+    <p>Indices négatifs, tranches, <code>len</code>, parcours avec <code>for</code>, concaténation avec <code>+</code> :</p>
+    <pre class="python">x = (1, 2, 3)
+print(x[:2], x[-1], len(x))
+print((1, 2) + (3, 4) + (5,))</pre>
+    <pre>(1, 2) 3 3
+(1, 2, 3, 4, 5)</pre>
+    <p>Ce qui ne marche <b>pas</b> : <code>x[0] = 9</code> donne <code>TypeError</code>, et il n'y a pas d'<code>append</code>.</p>
+  </div>
+  <div class="bloc methode"><h4>Affectation multiple et fonctions</h4>
+    <pre class="python">a, b = 3, 2
+a, b = b, a      # échange en une ligne
+print(a, b)</pre>
+    <pre>2 3</pre>
+    <p>C'est aussi ce qui se passe quand une fonction fait <code>return nom, age</code> : elle renvoie un tuple, qu'on récupère avec <code>n, a = nom_age()</code> ou avec des indices <code>info[0]</code>, <code>info[1]</code>.</p>
+  </div>
+  <div class="bloc methode"><h4>Conversions</h4>
+    <pre class="python">cours = ("maths", "info", "physique")
+print(" | ".join(cours))          # tuple → chaîne
+print(tuple("1,-17,3".split(",")))  # chaîne → liste → tuple
+print(list((1, 2)))               # tuple → liste</pre>
+    <pre>maths | info | physique
+('1', '-17', '3')
+[1, 2]</pre>
+    <p><code>split</code> donne des <b>chaînes</b> (<code>'1'</code>, pas <code>1</code>). Pour modifier un tuple, on le convertit en liste, on modifie, puis on reconvertit.</p>
+  </div>
+  <div class="bloc astuce"><h4>Tuple ou liste ?</h4>
+    <p><b>Liste</b> : une suite d'éléments du même genre qu'on traite l'un après l'autre et qui peut changer (des notes, des noms). <b>Tuple</b> : quelques valeurs qui vont ensemble et ne bougent pas (des coordonnées <code>(x, y)</code>, les sorties d'une fonction).</p>
+  </div>
+</section>
+
+<section>
+  <h2>Les sets (ensembles)</h2>
+  <div class="bloc def"><h4>Définition</h4>
+    <p>Un set s'écrit entre <b>accolades</b> : <code>{"banane", "pomme"}</code>. Il n'a <b>pas d'ordre</b> (donc pas d'indices) et <b>pas de doublons</b>. Le set vide s'écrit <code>set()</code>.</p>
+  </div>
+  <div class="bloc piege"><h4>Piège</h4>
+    <p><code>{}</code> est un <b>dictionnaire</b> vide, pas un set : <code>type({})</code> donne <code>&lt;class 'dict'&gt;</code>.</p>
+  </div>
+  <div class="exemple"><h4>À quoi sert un set</h4>
+    <div class="enonce"><pre class="python">fruits = {"apple", "orange", "apple", "pear", "orange"}
+print(len(fruits), "apple" in fruits, "grape" in fruits)</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Les doublons disparaissent :</b> il reste apple, orange, pear, donc 3 éléments.</li>
+        <li><b>Tester l'appartenance :</b> <code>in</code> répond True ou False.</li>
+      </ol>
+      <pre>3 True False</pre>
+    </div>
+  </div>
+  <div class="bloc prop"><h4>Opérations d'ensembles</h4>
+    <p>Avec <code>a = set("abracadabra")</code> = {a, b, r, c, d} et <code>b = set("alacazam")</code> = {a, l, c, z, m} :</p>
+    <div class="tableau"><table class="centre">
+      <thead><tr><th>Opération</th><th>Sens</th><th>Résultat</th></tr></thead>
+      <tbody>
+        <tr><td><code>a | b</code></td><td>union : dans a ou dans b</td><td>{a, b, c, d, l, m, r, z}</td></tr>
+        <tr><td><code>a &amp; b</code></td><td>intersection : dans les deux</td><td>{a, c}</td></tr>
+        <tr><td><code>a - b</code></td><td>différence : dans a mais pas dans b</td><td>{b, d, r}</td></tr>
+      </tbody>
+    </table></div>
+    <p>À l'écran, Python affiche ces éléments dans un ordre quelconque : c'est normal, un set n'a pas d'ordre.</p>
+  </div>
+  <div class="bloc methode"><h4>Modifier et parcourir</h4>
+    <pre class="python">m = {"A", "B", "C"}
+m.add("D")       # ajouté
+m.add("C")       # déjà là : sans effet
+print(len(m))
+m.remove("C")
+print(len(m))
+for lettre in m:
+    print(lettre)</pre>
+    <p>Affiche 4, puis 3, puis les lettres A, B, D dans un ordre quelconque.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Les dictionnaires</h2>
+  <div class="bloc astuce"><h4>L'idée</h4>
+    <p>Un dictionnaire, c'est un <b>répertoire</b> : à chaque <b>clé</b> (le nom qu'on cherche) correspond une <b>valeur</b> (ce qu'on trouve). <code>jours = {1: "lundi", 2: "mardi"}</code> : la clé 2 donne "mardi".</p>
+  </div>
+  <div class="bloc def"><h4>Règles</h4>
+    <ul>
+      <li>Paires <code>clé: valeur</code> entre accolades, séparées par des virgules.</li>
+      <li>Les <b>clés sont uniques</b> ; les valeurs peuvent se répéter.</li>
+      <li>On accède par la clé, pas par une position : <code>d[cle]</code>.</li>
+    </ul>
+  </div>
+  <div class="exemple"><h4>Lire, modifier, ajouter, supprimer</h4>
+    <div class="enonce"><pre class="python">jours = {1: "lundi", 2: "mardi", 3: "mercredi"}
+print(jours[2])
+jours[1] = "Monday"   # la clé 1 existe : on remplace
+jours[4] = "jeudi"    # la clé 4 n'existe pas : on ajoute
+del jours[3]          # on supprime la paire de clé 3
+print(jours)
+print(len(jours))</pre></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Lire :</b> <code>jours[2]</code> donne "mardi".</li>
+        <li><b>Affecter une clé :</b> elle est remplacée si elle existe, créée sinon.</li>
+        <li><b>Supprimer :</b> <code>del d[cle]</code>.</li>
+      </ol>
+      <pre>mardi
+{1: 'Monday', 2: 'mardi', 4: 'jeudi'}
+3</pre>
+    </div>
+  </div>
+  <div class="bloc piege"><h4>Piège : clé absente</h4>
+    <p><code>jours[5]</code> alors que la clé 5 n'existe pas donne <code>KeyError</code>. On teste avant avec <code>if 5 in jours:</code> (<code>in</code> regarde les <b>clés</b>, pas les valeurs).</p>
+  </div>
+  <div class="bloc methode"><h4>Parcourir un dictionnaire</h4>
+    <pre class="python">jours = {1: "lundi", 2: "mardi"}
+for cle in jours:              # (ou jours.keys()) : les clés
+    print(cle, end=" ")
+print()
+for cle, val in jours.items(): # les paires
+    print(cle, "->", val)
+print(list(jours.values()))    # les valeurs</pre>
+    <pre>1 2
+1 -> lundi
+2 -> mardi
+['lundi', 'mardi']</pre>
+  </div>
+</section>
+
+<section>
+  <h2>Exercices corrigés</h2>
+  <p class="doux">Les exercices 1 et 2 sont les activités du CM5 ; les autres sont des exercices supplémentaires (créés pour ce site). Toutes les sorties ont été vérifiées en exécutant le code.</p>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 1 ♦</span>Compter les mots (activité du CM5)</summary>
+    <div class="enonce"><p>À partir de la liste <code>["the", "cat", "sat", "on", "the", "mat"]</code>, construire un dictionnaire qui associe à chaque mot son nombre d'apparitions.</p></div>
+    <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Construire, à partir d'une liste de mots, un dictionnaire qui donne pour chaque mot son nombre d'apparitions.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Motif « compteur » : un dictionnaire vide, une boucle sur la liste, et pour chaque mot soit on ajoute 1, soit on crée la clé avec la valeur 1.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p"><code>d = {}</code> ; <code>cle in d</code> teste si la clé existe ; <code>d[cle] = v</code> crée ou remplace ; <code>d[cle] += 1</code> exige que la clé existe déjà.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+      <ol class="etapes">
+        <li><b>Partir d'un dictionnaire vide :</b> <code>compte = {}</code>.</li>
+        <li><b>Parcourir les mots :</b> pour chaque mot, on regarde s'il est déjà une clé.</li>
+        <li><b>Mettre à jour le compteur :</b> déjà présent → +1 ; sinon on crée la clé avec la valeur 1.</li>
+      </ol>
+      <pre class="python">words = ["the", "cat", "sat", "on", "the", "mat"]
+compte = {}
+for w in words:
+    if w in compte:
+        compte[w] += 1
+    else:
+        compte[w] = 1
+print(compte)</pre>
+      <pre>{'the': 2, 'cat': 1, 'sat': 1, 'on': 1, 'mat': 1}</pre>
+      <p class="res">Piège : écrire directement <code>compte[w] += 1</code> sans le test donne KeyError au premier mot.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Le dictionnaire garde un compteur par mot ; chaque passage dans la boucle met à jour un seul compteur, donc à la fin chaque valeur est le nombre d'apparitions.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Écrire <code>compte[w] += 1</code> sans test : <code>KeyError</code> au premier mot.</li><li>Remettre le dictionnaire à <code>{}</code> à l'intérieur de la boucle.</li><li>Tester <code>if w in words</code> (la liste) au lieu de <code>if w in compte</code>.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Compter avec un dictionnaire : <code>if x in d: d[x] += 1</code> sinon <code>d[x] = 1</code> (ou <code>d[x] = d.get(x, 0) + 1</code>).</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">La somme des valeurs vaut \(2 + 1 + 1 + 1 + 1 = 6\), le nombre de mots de la liste ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Compter les lettres de <code>"banane"</code>. <i>Réponse :</i> même boucle sur les caractères : <code>{'b': 1, 'a': 2, 'n': 2, 'e': 1}</code>.</div></div><!--/c9-->
+  </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 2 ♦</span>La paire de plus petite clé (activité du CM5)</summary>
+    <div class="enonce"><p>Écrire une fonction qui prend un dictionnaire à clés entières et renvoie la paire <code>(clé, valeur)</code> de plus petite clé. Tester avec <code>{10: "dix", 3: "trois", 7: "sept"}</code>.</p></div>
+    <div class="correction">
+    <!--c9--><div class="corr9"><p class="corr9-t">1. Analyse de l'énoncé</p><div class="corr9-p">Écrire une fonction qui renvoie la paire (clé, valeur) de plus petite clé d'un dictionnaire à clés entières.</div><p class="corr9-t">2. Choix de la méthode</p><div class="corr9-p">Motif « meilleur candidat » : garder la meilleure paire trouvée, parcourir <code>dico.items()</code>, remplacer quand on trouve une clé plus petite, renvoyer à la fin.</div><p class="corr9-t">3. Prérequis</p><div class="corr9-p"><code>for cle, valeur in d.items()</code> parcourt les paires ; <code>None</code> sert de « pas encore de candidat » ; <code>return a, b</code> renvoie un tuple.</div><p class="corr9-t">4. Résolution complète</p></div><!--/c9-->
+      <ol class="etapes">
+        <li><b>Retenir le meilleur candidat :</b> deux variables <code>cle_min</code> et <code>valeur_min</code>, au départ <code>None</code>.</li>
+        <li><b>Parcourir les paires :</b> <code>for cle, valeur in dico.items()</code>.</li>
+        <li><b>Remplacer si plus petit :</b> si on n'a pas encore de candidat ou si la clé est plus petite.</li>
+        <li><b>Renvoyer la paire :</b> <code>return cle_min, valeur_min</code>.</li>
+      </ol>
+      <pre class="python">def paire_plus_petite_cle(dico):
+    cle_min = None
+    valeur_min = None
+    for cle, valeur in dico.items():
+        if cle_min is None or cle &lt; cle_min:
+            cle_min, valeur_min = cle, valeur
+    return cle_min, valeur_min
+
+print(paire_plus_petite_cle({10: "dix", 3: "trois", 7: "sept"}))</pre>
+      <pre>(3, 'trois')</pre>
+      <p class="res">(3, 'trois') : un tuple, puisque la fonction renvoie deux valeurs.</p>
+    <!--c9--><div class="corr9"><p class="corr9-t">5. Pourquoi ça marche</p><div class="corr9-p">Après avoir vu chaque paire, le candidat est la plus petite clé parmi celles déjà vues ; à la fin du parcours, c'est donc la plus petite de toutes.</div><p class="corr9-t">6. Erreurs classiques</p><div class="corr9-p"><ul><li>Initialiser <code>cle_min = 0</code> : faux si toutes les clés sont positives.</li><li>Mettre le <code>return</code> dans la boucle (on s'arrête au premier tour).</li><li>Mettre à jour la clé sans mettre à jour la valeur.</li></ul></div><p class="corr9-t">7. Méthode à retenir</p><div class="corr9-p">Minimum ou maximum : candidat initial (<code>None</code> ou le premier élément), parcours, remplacement, renvoi après la boucle.</div><p class="corr9-t">8. Vérification</p><div class="corr9-p">Avec <code>{10: "dix", 3: "trois", 7: "sept"}</code> : candidats successifs 10, puis 3, puis 3 reste : <code>(3, 'trois')</code> ✔.</div><p class="corr9-t">9. Exercice semblable (créé pour ce site)</p><div class="corr9-p">Renvoyer la paire de plus grande clé de <code>{4: "quatre", 9: "neuf", 1: "un"}</code>. <i>Réponse :</i> même fonction avec <code>cle &gt; cle_max</code> : <code>(9, 'neuf')</code>.</div></div><!--/c9-->
+  </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 3</span>Les admis (créé pour ce site)</summary>
+    <div class="enonce"><p>Avec <code>notes = {"Alice": 14, "Bob": 9, "Chloé": 17}</code>, construire la liste des noms ayant au moins 10.</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Préparer une liste vide :</b> <code>admis = []</code>.</li>
+        <li><b>Parcourir nom et note ensemble :</b> avec <code>.items()</code>.</li>
+        <li><b>Garder les bons :</b> si la note est ≥ 10, on ajoute le nom avec <code>append</code>.</li>
+      </ol>
+      <pre class="python">notes = {"Alice": 14, "Bob": 9, "Chloé": 17}
+admis = []
+for nom, n in notes.items():
+    if n >= 10:
+        admis.append(nom)
+print(admis)</pre>
+      <pre>['Alice', 'Chloé']</pre>
+    </div>
+  </details>
+
+  <details class="exo" data-notions="vue-d-ensemble-quatre-boites-differentes les-sets-ensembles">
+    <summary><span class="tag">Ex. 4</span>Combien de valeurs différentes ? (créé pour ce site)</summary>
+    <div class="enonce"><p>Qu'affiche <code>L = [3, 1, 3, 2, 1, 3]</code> puis <code>print(len(set(L)), sorted(set(L)))</code> ?</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Convertir en set :</b> les doublons disparaissent, il reste {1, 2, 3}.</li>
+        <li><b>Compter et trier :</b> <code>len</code> donne 3 ; <code>sorted</code> renvoie une liste triée.</li>
+      </ol>
+      <pre>3 [1, 2, 3]</pre>
+    </div>
+  </details>
+
+  <details class="exo">
+    <summary><span class="tag">Ex. 5</span>Prévoir l'affichage (créé pour ce site)</summary>
+    <div class="enonce"><p>Pour chaque ligne, donner l'affichage ou l'erreur : <code>print(type((7)))</code> ; <code>t = (1, 2)</code> puis <code>t[0] = 5</code> ; <code>d = {"a": 1}</code> puis <code>print(d["b"])</code> ; <code>print(len({1, 1, 2}))</code>.</p></div>
+    <div class="correction">
+      <ol class="etapes">
+        <li><b>Parenthèses sans virgule :</b> <code>(7)</code> est l'entier 7 → <code>&lt;class 'int'&gt;</code>.</li>
+        <li><b>Tuple immuable :</b> <code>t[0] = 5</code> → TypeError.</li>
+        <li><b>Clé absente :</b> <code>d["b"]</code> → KeyError.</li>
+        <li><b>Set sans doublon :</b> {1, 2} → 2.</li>
+      </ol>
+      <p class="res">int · TypeError · KeyError · 2.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>L'essentiel</h2>
+  <div class="essentiel">
+    <div class="bloc methode"><h4>Tuple</h4><p><code>(1, 2)</code>, ordonné, immuable. Un élément : <code>(3,)</code>. Sert aux affectations multiples et aux sorties multiples des fonctions.</p></div>
+    <div class="bloc methode"><h4>Set</h4><p><code>{1, 2}</code>, sans ordre, sans doublon ; vide : <code>set()</code>. <code>add</code>, <code>remove</code>, <code>in</code>, <code>|</code> <code>&amp;</code> <code>-</code>.</p></div>
+    <div class="bloc methode"><h4>Dictionnaire</h4><p><code>{cle: valeur}</code>, clés uniques. <code>d[cle]</code> lit ; <code>d[cle] = v</code> crée ou remplace ; <code>del d[cle]</code> supprime.</p></div>
+    <div class="bloc methode"><h4>Parcours</h4><p><code>for c in d</code> (clés), <code>d.values()</code>, <code>for c, v in d.items()</code>.</p></div>
+    <div class="bloc methode"><h4>Conversions</h4><p><code>list(t)</code>, <code>tuple(L)</code>, <code>set(L)</code> (enlève les doublons), <code>"sep".join(t)</code>, <code>s.split(",")</code> (donne des chaînes).</p></div>
+    <div class="bloc piege"><h4>Pièges</h4><p><code>(3)</code> n'est pas un tuple. <code>{}</code> est un dict. Clé absente → KeyError. <code>in</code> sur un dict teste les clés.</p></div>
+  </div>
+</section>
+</main>
+</div>
+</div>
+<!-- cours-nav --><script src="../../assets/retour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jour J : 15 minutes de relecture — révision Python</title>
+<script src="../assets/core.js"></script>
+<link rel="stylesheet" href="../assets/cours.css?v=24">
+<link rel="stylesheet" href="../prepa/prepa.css?v=22">
+<script src="../assets/cours.js?v=22" defer></script>
+<script src="prepa-data.js?v=2" defer></script>
+<script src="../prepa/prepa.js?v=13" defer></script>
+</head>
+<body data-page="seance" data-seance="s4">
+<div class="mise-en-page">
+<nav class="sommaire"></nav>
+<div>
+<nav class="prepa-nav"></nav>
+<header class="chap">
+  <p class="surtitre">Contrôle de Python · Jeudi 26 novembre · 15 min, avant le contrôle</p>
+  <h1>Jour J : 15 minutes de relecture</h1>
+  <ul class="objectifs"><li>Réactiver les réflexes du QCM sans rien apprendre de nouveau.</li><li>Arriver au contrôle reposé.</li></ul>
+  <p class="doux petit-texte">Comment faire : lis « Comprendre en 2 minutes », puis fais les questions et les exercices sur une feuille avant de regarder la correction.</p>
+  <div class="seance-prog"></div>
+</header>
+<main>
+
+<section class="bloc-seance" data-bloc="s4-b1">
+<h2>Questions éclair</h2>
+<p class="objectif-bloc">réponds de tête, puis vérifie (10 minutes).</p>
+<p class="doux">Jour du contrôle : aucune nouvelle notion. Si une réponse te surprend, relis la carte correspondante de la fiche.</p><div class="rappels">
+<div class="rappel-q" id="q-s4-q1" data-id="s4-q1" data-notion="p1-operateurs"><p class="q"><code>9 / 3</code> vaut 3 ou 3.0 ?</p><div class="rep">3.0 : / donne toujours un float.</div></div>
+<div class="rappel-q" id="q-s4-q2" data-id="s4-q2" data-notion="p1-operateurs"><p class="q">Que vaut <code>7 % 3 + 7 // 3</code> ?</p><div class="rep">1 + 2 = 3.</div></div>
+<div class="rappel-q" id="q-s4-q3" data-id="s4-q3" data-notion="p1-io"><p class="q">Type de <code>input()</code> ?</p><div class="rep">Toujours str.</div></div>
+<div class="rappel-q" id="q-s4-q4" data-id="s4-q4" data-notion="p1-boucles"><p class="q">Dernière valeur de i dans <code>for i in range(3, 12, 4)</code> ?</p><div class="rep">i = 3, 7, 11 : la dernière est 11.</div></div>
+<div class="rappel-q" id="q-s4-q5" data-id="s4-q5" data-notion="p2-listes"><p class="q"><code>L = [9, 8, 7, 6]</code>. <code>L[-2]</code> ? <code>L[:2]</code> ?</p><div class="rep">7 ; [9, 8].</div></div>
+<div class="rappel-q" id="q-s4-q6" data-id="s4-q6" data-notion="p2-listes"><p class="q"><code>[1, 2] * 2 + [3]</code> ?</p><div class="rep">[1, 2, 1, 2, 3].</div></div>
+<div class="rappel-q" id="q-s4-q7" data-id="s4-q7" data-notion="p2-chaines"><p class="q"><code>chr(ord(&quot;C&quot;) + 32)</code> ?</p><div class="rep">"c" (67 + 32 = 99).</div></div>
+<div class="rappel-q" id="q-s4-q8" data-id="s4-q8" data-notion="p2-listes2d"><p class="q"><code>M = [[1, 2], [3, 4], [5, 6]]</code>. <code>len(M)</code> ? <code>M[2][1]</code> ?</p><div class="rep">3 lignes ; 6.</div></div>
+<div class="rappel-q" id="q-s4-q9" data-id="s4-q9" data-notion="p3-format"><p class="q"><code>&quot;{:.1f}&quot;.format(2.46)</code> ? <code>round(2.46)</code> ?</p><div class="rep">"2.5" ; 2.</div></div>
+<div class="rappel-q" id="q-s4-q10" data-id="s4-q10" data-notion="p3-modules"><p class="q">Après <code>import random as rd</code>, comment tirer un entier de 1 à 10 inclus ?</p><div class="rep"><code>rd.randint(1, 10)</code>.</div></div>
+</div>
+</section>
+
+<section class="bloc-seance" data-bloc="s4-b2">
+<h2>Les 10 pièges du QCM</h2>
+<p class="objectif-bloc">les relire une fois, calmement (5 minutes).</p>
+<div class="bloc methode"><h4>Les 10 pièges classiques du QCM</h4><ol><li><b>/ et //</b> : 7 / 2 = 3.5 ; 7 // 2 = 3 ; 7 % 2 = 1.</li><li><b>= et ==</b> : = range une valeur, == compare.</li><li><b>input</b> renvoie un str : "3" + "3" = "33".</li><li><b>int(2.9)</b> = 2 (on coupe) ; round(2.9) = 3 (on arrondit).</li><li><b>range(a, b)</b> s'arrête à b − 1.</li><li><b>Indices</b> : de 0 à len − 1 ; L[-1] = dernier ; L[len(L)] = erreur.</li><li><b>Tranches</b> L[n:p] : indices n à p − 1.</li><li><b>Chaînes</b> : on ne modifie pas une lettre (TypeError).</li><li><b>import math</b> → math.sqrt ; <b>from math import *</b> → sqrt.</li><li><b>randint(a, b)</b> inclut b ; <b>randrange(a, b)</b> l'exclut.</li></ol></div><div class="btns"><button type="button" class="btn btn-fini">Terminer</button><a class="btn sec" href="formules.html">Fiche Python</a></div>
+</section>
+
+</main>
+</div>
+</div>
+</body>
+</html>
